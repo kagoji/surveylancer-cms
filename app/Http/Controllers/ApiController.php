@@ -440,11 +440,12 @@ class ApiController extends Controller
 
             $accessinfo = \Request::input('accessinfo');
             $userinfo = \Request::input('userinfo');
-            $imei_no= isset($accessinfo['imei_no']) ? trim($accessinfo['imei_no']):'';
-            $access_token= isset($accessinfo['token']) ? trim($accessinfo['token']):'';
 
 
-            if( !empty($userinfo)){
+            if( !empty($userinfo) && !empty($accessinfo)){
+
+                $imei_no= isset($accessinfo['imei_no']) ? trim($accessinfo['imei_no']):'';
+                $access_token= isset($accessinfo['token']) ? trim($accessinfo['token']):'';
 
                 $participate_mobile=$userinfo['participate_mobile'];
 
@@ -1618,11 +1619,13 @@ class ApiController extends Controller
 
             $accessinfo = \Request::input('accessinfo');
             $userinfo = \Request::input('userinfo');
-            $imei_no= isset($accessinfo['imei_no']) ? trim($accessinfo['imei_no']):'';
-            $access_token= isset($accessinfo['access_token']) ? trim($accessinfo['access_token']):'';
 
 
-            if( !empty($userinfo)){
+
+            if( !empty($userinfo) && !empty($accessinfo)){
+
+                $imei_no= isset($accessinfo['imei_no']) ? trim($accessinfo['imei_no']):'';
+                $access_token= isset($accessinfo['access_token']) ? trim($accessinfo['access_token']):'';
 
                 $surveyer_mobile=$userinfo['surveyer_mobile'];
 
