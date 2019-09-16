@@ -88,22 +88,21 @@ class QuestionController extends Controller
     public function Store(Request $request)
     {
         $v = \Validator::make($request->all(), [
-            'question_title' => 'required',
+            /*'question_title' => 'required',
             'question_type' => 'required',
-            // 'question_campaign_name' => 'required',
             'question_campaign_id' => 'required',
             'question_position' => 'required',
             'question_special' => 'required',
             'question_option_1' => 'required',
             'question_option_2' => 'required',
             'question_option_3' => 'required',
-            'question_points' => 'required',
+            'question_points' => 'required',*/
         ]);
 
 
         if($v->passes()){
 
-            try{
+            // try{
 
                 $question_campaign_id=$request->input('question_campaign_id');
 
@@ -112,6 +111,24 @@ class QuestionController extends Controller
                     $question_campaign_name=$campaign_info->campaign_name;
                 }else{
                     return redirect()->back()->with('errormessage','Invalid Campaign');
+                }
+
+
+                $question_title=$request->input('question_title');
+                $slug=explode(' ', strtolower($request->input('question_title')));
+                $question_title_slug=implode('-', $slug);
+
+                if(!empty($request->file('question_image'))){
+
+                    $image_wide = $request->file('question_image');
+                    $img_location_wide=$image_wide->getRealPath();
+                    $img_ext_wide=$image_wide->getClientOriginalExtension();
+                    $question_image=\App\Admin::QuestionImageUpload($img_location_wide,$img_ext_wide,$question_title_slug);
+
+                }
+                else{
+                    $question_image='';
+
                 }
 
 
@@ -128,11 +145,11 @@ class QuestionController extends Controller
                 $data['question_option_new']=$request->input('question_option_new');
                 $data['question_points']=$request->input('question_points');
                 // $data['question_published_date']='';
+                $data['question_image']=$question_image;
                 $data['question_published_status']=0;
                 $data['question_status']=1;
                 $data['question_created_by'] = \Auth::user()->id;
                 $data['question_updated_by'] = \Auth::user()->id;
-               
 
 
                 $question_insert = \App\Question::firstOrCreate(
@@ -149,15 +166,16 @@ class QuestionController extends Controller
 
                 }else return redirect()->back()->with('errormessage','Blog already created.');
 
-            }catch (\Exception $e){
+            /*}catch (\Exception $e){
                 $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
                 \App\System::ErrorLogWrite($message);
                 return redirect()->back()->with('errormessage','Something wrong happend in questions Upload');
-            }
+            }*/
         } else{
             return redirect()->back()->withErrors($v)->withInput();
         }
     }
+
 
     /********************************************
     ## Change publish status for individual.
@@ -236,6 +254,23 @@ class QuestionController extends Controller
 
                 $question_data= \DB::table('question_tbl')->where('id', $id)->first();
 
+
+                $question_title=$request->input('question_title');
+                $slug=explode(' ', strtolower($request->input('question_title')));
+                $question_title_slug=implode('-', $slug);
+
+                if(!empty($request->file('question_image'))){
+
+                    $image_wide = $request->file('question_image');
+                    $img_location_wide=$image_wide->getRealPath();
+                    $img_ext_wide=$image_wide->getClientOriginalExtension();
+                    $question_image=\App\Admin::QuestionImageUpload($img_location_wide,$img_ext_wide,$question_title_slug);
+
+                }
+                else{
+                    $question_image=$question_data->question_image;
+                }
+
                 $data['question_title']=$request->input('question_title');
                 $data['question_type']=$request->input('question_type');
                 $data['question_campaign_name']=$question_campaign_name;
@@ -249,6 +284,7 @@ class QuestionController extends Controller
                 $data['question_option_new']=$request->input('question_option_new');
                 $data['question_points']=$request->input('question_points');
                 // $data['question_published_date']='';
+                $data['question_image']=$question_image;
                 $data['question_updated_by'] = \Auth::user()->id;
 
                 $update=\DB::table('question_tbl')->where('id', $id)->update($data);

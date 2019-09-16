@@ -106,6 +106,44 @@
 
                         <div class="form-group">
                             <label class="col-sm-3 control-label">
+                                <strong>Question Image</strong>(Ratio: 480x270)
+                            </label>
+                            <div class="col-sm-9">
+                                <div class="fileupload fileupload-new" data-provides="fileupload">
+                                    <?php
+                                    if ($edit->question_image != '') {
+                                        $question_image = $edit->question_image;
+                                    } else {
+                                        $question_image = '/images/default.jpg';
+                                    }
+                                    ?>
+                                    <div class="fileupload-new thumbnail" style="width: 170px; height: 100px;">
+                                        <img width="150px" height="150px" src="{{asset($question_image)}}" alt="">
+                                    </div>
+                                    <div class="fileupload-preview fileupload-exists"
+                                         style="max-width: 150px; max-height: 150px; line-height: 20px;">
+                                    </div>
+                                    <div class="user-edit-image-buttons">
+                                        <span class="btn btn-light-grey btn-file">
+                                            <span class="fileupload-new"><i class="fa fa-picture"></i>
+                                                Select image
+                                            </span>
+                                            <span class="fileupload-exists"><i class="fa fa-picture"></i>
+                                                Change
+                                            </span>
+                                            <input type="file" name="question_image" value="{{ $edit->question_image }}">
+                                        </span>
+                                        <a href="#" class="btn fileupload-exists btn-light-grey" data-dismiss="fileupload">
+                                            <i class="fa fa-times"></i> Remove
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+
+                        <div class="form-group">
+                            <label class="col-sm-3 control-label">
                                 <strong>Question Position</strong>
                                 <span class="symbol required" aria-required="true"></span>
                             </label>

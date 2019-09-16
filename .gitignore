@@ -36,3 +36,4 @@ composer.lock
 npm-debug.log
 composer.phar
 *.log
+/config/database.php

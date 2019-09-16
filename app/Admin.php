@@ -28,7 +28,7 @@ class Admin extends Model
 
 
     /**
-     * Upload user image.
+     * Upload common image.
      *
      * @param string $img_location, $slug, $img_ext
      * @return user profile image.
@@ -40,6 +40,25 @@ class Admin extends Model
             mkdir('images/survey/'.$image_type.'/small/', 0777, true);
         }
         $path2 = 'images/survey/'.$image_type.'/small/' . $filename;
+        Image::make($img_location)->save($path2);
+        return $path2;
+    }
+
+
+
+    /**
+     * Upload question image.
+     *
+     * @param string $img_location, $slug, $img_ext
+     * @return user profile image.
+     */
+    public static function QuestionImageUpload($img_location, $img_ext_wide, $question_title_slug)
+    {
+        $filename  = $question_title_slug.'-'.time().'-'.rand(1111111,9999999);
+        if (!file_exists('images/question/small/')) {
+            mkdir('images/question/small/', 0777, true);
+        }
+        $path2 = 'images/question/small/' . $filename;
         Image::make($img_location)->save($path2);
         return $path2;
     }
@@ -82,6 +101,68 @@ class Admin extends Model
         }
         return null;
     }
+
+
+
+    /********************************************
+    ## AppProfileImageUpload
+    *********************************************/
+
+    public static function AppProfileImageUpload($FILE,$name_slug){
+
+       try{
+            $file = $FILE["user_profile_image"]['tmp_name'];
+
+            $ext = explode('.',$FILE['user_profile_image']['name']);
+            $file_ext   = array('jpg','png','gif','bmp','JPG','jpeg');
+            $post_ext   = end($ext);
+            $photo_name = explode(' ', trim(strtolower($FILE['user_profile_image']['name'])));
+            $photo_name = implode('_', $photo_name);
+            $photo_type = $FILE['user_profile_image']['type'];
+            $photo_size = $FILE['user_profile_image']['size'];
+            $photo_tmp  = $FILE['user_profile_image']['tmp_name'];
+            $photo_error= $FILE['user_profile_image']['error'];
+        
+            if( in_array($post_ext,$file_ext) && ($photo_error == 0 )){
+
+                $filename  = $name_slug.'-'.time().'-'.rand(1111111,9999999).'.'.$post_ext;
+
+            /*directory create*/
+            if (!file_exists('images/user/userprofile/'))
+               mkdir('images/user/userprofile/', 0777, true);
+
+            $path = public_path('images/user/userprofile/' . $filename);
+            \Image::make($file)->resize(150, 150)->save($path);
+
+
+            $user_profile_image=$filename;
+            return $user_profile_image;
+
+            }
+
+        }catch(\Exception $e){
+
+             $response["errors"]= [
+                "statusCode"=> 501,
+                "errorMessage"=> $e->getMessage(),
+                "serverReferenceCode"=> date('Y-m-d H:i:s'),
+            "file_system" =>$FILE,
+            ];
+
+
+            $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
+
+            \App\System::ErrorLogWrite($message);
+           
+            return \Response::json($response);
+        }
+
+    }
+
+
+
+
+
 
 	
 }

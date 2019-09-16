@@ -19,6 +19,124 @@ class ApiController extends Controller
     /********************************************
     ## GetAccessToken
      *********************************************/
+    /*public function GetAccessToken(Request $request){
+
+        $now=date('Y-m-d H:i:s');
+        try{
+
+
+            $user_app_key = $request->input('user_app_key');
+            $user_imei_info = $request->input('user_imei_info');
+            // $user_mobile =$request->input('user_mobile');
+            $user_mobile ="01777777777";
+            $email =$request->input('email');
+
+            if(!empty($user_app_key) && !empty($user_imei_info)){
+
+                $current_user =\DB::table('users')->where('user_imei_info', $user_imei_info)->first();
+
+                if(empty($current_user)){
+
+
+                    $data['name'] = 'Unknown';
+                    $data['name_slug'] = 'unknown';
+                    $data['user_type'] = 'app';
+                    $data['user_role'] = 'app';
+                    $data['user_mobile'] = $user_mobile;
+                    $data['user_app_key'] = $user_app_key;
+                    $data['user_imei_info'] = $user_imei_info;
+                    $data['login_status'] = 0;
+                    $data['status'] = 'active';
+                    $data['user_profile_image'] = '';
+                    $data['email'] = $email;
+                    $data['password']=\Hash::make('1234');
+                    $data['plain_password']='1234';
+
+
+
+                    $user_info =\DB::table('users')->insert($data);
+
+                    if($user_info)
+
+                        $success_message ="Registration Successfully Completed";
+
+                    else $success_message ="Already Registered";
+
+                    #ForToken
+                    $response["iTunes"]= 1;
+                    $data['password']='1234';
+
+                    $response["success"]= [
+                        "statusCode"=> 200,
+                        "successMessage"=> $success_message,
+                        "serverReferenceCode"=>$now
+                    ];
+
+                }else{
+
+                    $update_data['user_app_key'] = !empty($request->input('user_app_key'))?$request->input('user_app_key'):'anonymous';
+                    $update_data['user_imei_info'] = !empty($request->input('user_imei_info'))?$request->input('user_imei_info'):'anonymous';;
+                    $update_data['user_profile_image'] = '';
+
+                    $user_info =\DB::table('users')->where('user_imei_info', $user_imei_info)->update($update_data);
+
+                    $response["iTunes"]= 1;
+                    // $data['user_mobile'] = $user_mobile;
+                    $data['user_imei_info']=$update_data['user_imei_info']
+                    $data['password']=$current_user->plain_password;
+                    $response["success"]= [
+                            "statusCode"=> 200,
+                            "errorMessage"=> "Already Register User",
+                            "serverReferenceCode"=> $now
+                        ];
+
+                }
+
+
+
+                if(!$token = \JWTAuth::attempt($data))
+                    throw new \Exception("Something Wrong In Token");
+
+
+                $response["token"]= $token;
+
+                \App\System::APILogWrite(\Request::all(),$response);
+                return \Response::json($response);
+
+
+            }else{
+
+                $response["errors"]= [
+                    "statusCode"=> 403,
+                    "successMessage"=> 'App Key and imei no required.',
+                    "serverReferenceCode"=>$now
+                ];
+
+                \App\System::APILogWrite(\Request::all(),$response);
+                return \Response::json($response);
+
+            }
+
+
+
+        }catch(\Exception $e){
+            $response["errors"]= [
+                "statusCode"=> 501,
+                "errorMessage"=> $e->getMessage(),
+                "serverReferenceCode"=> $now,
+            ];
+
+            $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
+
+            \App\System::ErrorLogWrite($message);
+            \App\System::APILogWrite(\Request::all(),$response);
+            return \Response::json($response);
+        }
+    }*/
+
+    /********************************************
+    ## GetAccessToken
+     *********************************************/
     public function GetAccessToken(Request $request){
 
         $now=date('Y-m-d H:i:s');
@@ -29,40 +147,45 @@ class ApiController extends Controller
             $accessinfo = \Request::input('accessinfo');
 
             $imei_no= isset($accessinfo['imei_no']) ? \App\Api::IMEIChecker($accessinfo['imei_no']):'';
-            $app_key= isset($accessinfo['app_key']) ? \App\Api::AppKeyChecker($accessinfo['app_key']):'';
+            $app_key= isset($accessinfo['user_app_key']) ? \App\Api::AppKeyChecker($accessinfo['user_app_key']):'';
             $user_mobile= isset($accessinfo['user_mobile']) ? \App\Api::AppKeyChecker($accessinfo['user_mobile']):'';
             $email= isset($accessinfo['email']) ? \App\Api::AppKeyChecker($accessinfo['email']):'';
            
 
 
             $app_key = $request->input('user_app_key');
+            $imei_no = $request->input('imei_no');
 
-            if(empty($app_key))
+            /*if(empty($app_key))
                 throw new \Exception("User APP Key is Required.");
 
+            if(empty($imei_no))
+                throw new \Exception("Imei no Key is Required.");*/
 
-            if(!empty($request->input('user_mobile'))){
+
+            // if(!empty($request->input('user_mobile'))){
 
 
                 $user_mobile = substr($request->input('user_mobile'), -11);
 
                 $mobile_num_count=strlen($user_mobile);
 
-                if(is_numeric($user_mobile) && $mobile_num_count == 11){
+                if(!empty($app_key) && !empty($imei_no)){
 
 
                     $data['login_status'] = 0;
                     $data['status'] = 'active';
 
                         
-                    /*$user_info = \App\User::updateOrCreate(
-                        ['user_app_key' =>$data['user_app_key']],
-                        ['user_mobile' =>$data['user_mobile']],
-                        $data
-                    );*/
+                    // $user_info = \App\User::updateOrCreate(
+                    //     ['user_app_key' =>$data['user_app_key']],
+                    //     ['user_mobile' =>$data['user_mobile']],
+                    //     $data
+                    // );
 
 
-                    $current_user =\DB::table('users')->where('user_mobile', $user_mobile)->first();
+                    // $current_user =\DB::table('users')->where('user_mobile', $user_mobile)->first();
+                    $current_user =\DB::table('users')->where('user_imei_info', $imei_no)->first();
 
                     if(empty($current_user)){
 
@@ -137,7 +260,7 @@ class ApiController extends Controller
 
                     $response["errors"]= [
                         "statusCode"=> 403,
-                        "successMessage"=> 'Mobile number is to be 11 digit.',
+                        "successMessage"=> 'App key and imei no required.',
                         "serverReferenceCode"=>$now
                     ];
 
@@ -147,7 +270,7 @@ class ApiController extends Controller
                 }
 
 
-            }else{
+            /*}else{
 
                 $response["errors"]= [
                     "statusCode"=> 403,
@@ -158,7 +281,7 @@ class ApiController extends Controller
                 \App\System::APILogWrite(\Request::all(),$response);
                 return \Response::json($response);
 
-            }
+            }*/
 
 
 
@@ -339,19 +462,21 @@ class ApiController extends Controller
                         $slug=explode(' ', strtolower($userinfo['participate_name']));
                         $participate_name_slug=implode('-', $slug);
 
-                        /*if($request->file('participate_profile_image')!=null){
 
-                            #ImageUpload
-                            $image_wide = $request->file('participate_profile_image');
-                            $img_location_wide=$image_wide->getRealPath();
-                            $img_ext_wide=$image_wide->getClientOriginalExtension();
-                            $participate_profile_image=\App\Admin::CommonImageUpload($img_location_wide,$img_ext_wide,$image_type,$participate_name);
+                        $participate_info=\DB::table('participate_tbl')->where('participate_mobile',$userinfo['participate_mobile'])->first();
 
-                            $participate_profile_image="";
 
-                        }else{*/
-                            $participate_profile_image="";
-                        // }
+                        if(!empty($userinfo['participate_profile_image'])){
+
+                            $file_data = $userinfo['participate_profile_image'];
+
+                            $image_path =\App\Admin::AppProfileImageUpload($file_data,$participate_name_slug);
+                            $participate_profile_image=$image_path;
+
+                        }
+                        else{
+                            $participate_profile_image= isset($participate_info->participate_profile_image)?$participate_info->participate_profile_image : '';
+                        }
 
 
                         $participate_registration_confirm=array(
@@ -378,7 +503,6 @@ class ApiController extends Controller
 
 
 
-
                         $participate_registration_update=array(
                             'participate_name' => $userinfo['participate_name'],
                             'participate_name_slug' => $participate_name_slug,
@@ -399,8 +523,6 @@ class ApiController extends Controller
                         );
 
 
-                        $participate_info=\DB::table('participate_tbl')->where('participate_mobile',$userinfo['participate_mobile'])->first();
-
                         if(empty($participate_info)){
 
                             $participate_registration_info=\DB::table('participate_tbl')->insertGetId($participate_registration_confirm);
@@ -412,8 +534,6 @@ class ApiController extends Controller
                         }
 
                         // \App\System::EventLogWrite('insert,participate_tbl',json_encode($participate_registration_confirm));
-
-
 
                         $login_data['name']=ucwords($userinfo['participate_name']);
                         $login_data['name_slug']=$participate_name_slug;
@@ -1533,6 +1653,19 @@ class ApiController extends Controller
                             }*/
 
 
+                            if(!empty($userinfo['surveyer_profile_image'])){
+
+                                $file_data = $userinfo['surveyer_profile_image'];
+
+                                $image_path =\App\Admin::AppProfileImageUpload($file_data,$surveyer_name_slug);
+                                $surveyer_profile_image=$image_path;
+
+                            }
+                            else{
+                                $surveyer_profile_image= isset($surveyer_info->surveyer_profile_image)?$surveyer_info->surveyer_profile_image : '';
+                            }
+
+
                             $data['surveyer_name']=$userinfo['surveyer_name'];
                             $data['surveyer_name_slug']=$surveyer_name_slug;
                             $data['surveyer_email']=$userinfo['surveyer_email'];
@@ -1543,13 +1676,13 @@ class ApiController extends Controller
                             $data['surveyer_address']=$userinfo['surveyer_address'];
                             $data['surveyer_nid']=$userinfo['surveyer_nid'];
                             $data['surveyer_zone']=$userinfo['surveyer_zone'];
-                            $data['surveyer_profile_image']='';
+                            $data['surveyer_profile_image']=$surveyer_profile_image;
                             $data['surveyer_status']=0;
                            
 
                             $surveyer_insert=\App\Surveyer::insertGetId($data);
 
-                            $surveyer_info=\App\Surveyer::where('id', $id)->first();
+                            $surveyer_info=\App\Surveyer::where('id', $surveyer_insert)->first();
 
                             $login_data['name']=ucwords($userinfo['surveyer_name']);
                             $login_data['name_slug']=$surveyer_name_slug;
@@ -2865,11 +2998,9 @@ class ApiController extends Controller
 
                 if(is_numeric($requester_mobile) && strlen($requester_mobile) == 11){
 
+                    if(empty($requester_mobile)){
 
-                    $requester_info =\App\Requester::where('requester_mobile',$requester_mobile)->first();
-
-                    if(empty($requester_info)){
-
+                        $requester_info =\App\Requester::where('requester_mobile',$requester_mobile)->first();
 
                         $success = \DB::transaction(function () use($request) {
 
@@ -2884,13 +3015,18 @@ class ApiController extends Controller
 
 
 
-                            /*if($request->file('requester_profile_image')!=null){
-                                #ImageUpload
-                                $image_wide = $request->file('requester_profile_image');
-                                $img_location_wide=$image_wide->getRealPath();
-                                $img_ext_wide=$image_wide->getClientOriginalExtension();
-                                $requester_profile_image=\App\Admin::CommonImageUpload($img_location_wide,$img_ext_wide,$image_type,$requester_name);
-                            }*/
+                            if(!empty($userinfo['requester_profile_image'])){
+
+                                $file_data = $userinfo['requester_profile_image'];
+
+                                $image_path =\App\Admin::AppProfileImageUpload($file_data,$participate_name_slug);
+                                $requester_profile_image=$image_path;
+
+                            }
+                            else{
+                                $requester_profile_image= isset($requester_info->requester_profile_image)?$requester_info->requester_profile_image : '';
+                            }
+
 
                             $data['requester_name']=$userinfo['requester_name'];
                             $data['requester_name_slug']=$requester_name_slug;
