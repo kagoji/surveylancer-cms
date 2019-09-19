@@ -163,7 +163,6 @@ class ApiController extends Controller
                 throw new \Exception("Imei no Key is Required.");*/
 
 
-            // if(!empty($request->input('user_mobile'))){
 
 
                 $user_mobile = substr($request->input('user_mobile'), -11);
@@ -250,7 +249,6 @@ class ApiController extends Controller
                         throw new \Exception("Something Wrong In Token");
 
 
-                    // $response["access_token"]= $token;
                     $response["token"]= $token;
 
                     \App\System::APILogWrite(\Request::all(),$response);
@@ -268,21 +266,6 @@ class ApiController extends Controller
                     return \Response::json($response);
 
                 }
-
-
-            /*}else{
-
-                $response["errors"]= [
-                    "statusCode"=> 403,
-                    "successMessage"=> 'Mobile number is required.',
-                    "serverReferenceCode"=>$now
-                ];
-
-                \App\System::APILogWrite(\Request::all(),$response);
-                return \Response::json($response);
-
-            }*/
-
 
 
         }catch(\Exception $e){
@@ -449,7 +432,7 @@ class ApiController extends Controller
 
                 $participate_mobile=$userinfo['participate_mobile'];
 
-                if(is_numeric($participate_mobile) && strlen($participate_mobile)==11){
+                if(!empty($participate_mobile) && is_numeric($participate_mobile) && strlen($participate_mobile)==11){
 
 
                     $success = \DB::transaction(function () use($userinfo) {
@@ -527,14 +510,17 @@ class ApiController extends Controller
                         if(empty($participate_info)){
 
                             $participate_registration_info=\DB::table('participate_tbl')->insertGetId($participate_registration_confirm);
+                            // \App\System::EventLogWrite('insert,participate_tbl',json_encode($participate_registration_confirm));
+
 
                         }else{
 
                             $participate_registration_info=\DB::table('participate_tbl')->where('participate_mobile',$userinfo['participate_mobile'])->update($participate_registration_confirm);
+                            // \App\System::EventLogWrite('update,participate_tbl',json_encode($participate_registration_confirm));
+
 
                         }
 
-                        // \App\System::EventLogWrite('insert,participate_tbl',json_encode($participate_registration_confirm));
 
                         $login_data['name']=ucwords($userinfo['participate_name']);
                         $login_data['name_slug']=$participate_name_slug;
@@ -565,7 +551,7 @@ class ApiController extends Controller
 
                         if(!isset($error)){
 
-                            // \App\System::EventLogWrite('insert,participate_tbl',json_encode($participate_registration_confirm));
+                            \App\System::EventLogWrite('updateOrCreate, participate_tbl',json_encode($participate_registration_confirm));
                             \DB::commit();
 
                             
@@ -1629,11 +1615,12 @@ class ApiController extends Controller
 
                 $surveyer_mobile=$userinfo['surveyer_mobile'];
 
-                if(is_numeric($surveyer_mobile) && strlen($surveyer_mobile) == 11){
 
-                    $surveyer_info =\App\Requester::where('surveyer_mobile',$surveyer_mobile)->first();
+                if(empty($surveyer_mobile)){
 
-                    if(empty($surveyer_info)){
+                    if(is_numeric($surveyer_mobile) && strlen($surveyer_mobile) == 11){
+
+                        $surveyer_info =\App\Requester::where('surveyer_mobile',$surveyer_mobile)->first();
 
                         $success = \DB::transaction(function () use($request) {
 
@@ -1745,11 +1732,11 @@ class ApiController extends Controller
 
                         $response["errors"]= [
                             "statusCode"=> 403,
-                            "errorMessage"=> "Already you are registerd.",
+                            "errorMessage"=> "Invalid mobile number, please provide 11 digit number.",
                             "serverReferenceCode"=> $now
                         ];
 
-                        \App\Api::ResponseLogWrite('Invalid Mobile Number.',json_encode($response));
+                        \App\Api::ResponseLogWrite('Invalid mobile number, please provide 11 digit number.',json_encode($response));
 
                         return \Response::json($response);
                     }
@@ -1760,11 +1747,11 @@ class ApiController extends Controller
 
                     $response["errors"]= [
                             "statusCode"=> 403,
-                            "errorMessage"=> "Invalid Mobile Number.",
+                            "errorMessage"=> "Please Provide  Mobile Number.",
                             "serverReferenceCode"=> $now
                         ];
 
-                    \App\Api::ResponseLogWrite('Invalid Mobile Number.',json_encode($response));
+                    \App\Api::ResponseLogWrite('Please Provide  Mobile Number.',json_encode($response));
 
                     return \Response::json($response);
                 } 
