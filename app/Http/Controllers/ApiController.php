@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 use App\User;
 use App\System;
 use Exception;
+use DB;
 
 class ApiController extends Controller
 {
@@ -432,6 +433,7 @@ class ApiController extends Controller
             $userinfo = \Request::input('userinfo');
 
 
+
             if( !empty($userinfo) && !empty($accessinfo)){
 
                 $imei_no= isset($accessinfo['imei_no']) ? trim($accessinfo['imei_no']):'';
@@ -442,7 +444,7 @@ class ApiController extends Controller
                 if(!empty($participate_mobile) && is_numeric($participate_mobile) && strlen($participate_mobile)==11){
 
 
-                    $success = \DB::transaction(function () use($userinfo) {
+                    $success = \DB::transaction(function () use($userinfo, $participate_mobile, $accessinfo, $now) {
 
 
                         $participate_profile_image='';
@@ -475,7 +477,7 @@ class ApiController extends Controller
                             'participate_name_slug' => $participate_name_slug,
                             'participate_email' => $userinfo['participate_email'],
                             'participate_mobile' =>$userinfo['participate_mobile'],
-                            'status' => 1,
+                            'participate_status' => 1,
                             'participate_age' => $userinfo['participate_age'],
                             'participate_join_date' =>$userinfo['participate_join_date'],
                             'participate_district' => $userinfo['participate_district'],
@@ -517,13 +519,13 @@ class ApiController extends Controller
                         if(empty($participate_info)){
 
                             $participate_registration_info=\DB::table('participate_tbl')->insertGetId($participate_registration_confirm);
-                            // \App\System::EventLogWrite('insert,participate_tbl',json_encode($participate_registration_confirm));
+                            \App\System::EventLogWrite('insert,participate_tbl',json_encode($participate_registration_confirm));
 
 
                         }else{
 
                             $participate_registration_info=\DB::table('participate_tbl')->where('participate_mobile',$userinfo['participate_mobile'])->update($participate_registration_confirm);
-                            // \App\System::EventLogWrite('update,participate_tbl',json_encode($participate_registration_confirm));
+                            \App\System::EventLogWrite('update,participate_tbl',json_encode($participate_registration_confirm));
 
 
                         }
@@ -536,19 +538,19 @@ class ApiController extends Controller
                         $login_data['email']=$userinfo['participate_email'];
                         $login_data['user_mobile']=$userinfo['participate_mobile'];
                         $login_data['user_profile_image']=$participate_profile_image;
+                        $login_data['password']=bcrypt($userinfo['password']);
+                        $login_data['plain_password']=$userinfo['password'];
                         $login_data['login_status']='0';
                         $login_data['status']='active';
                         $login_data['updated_at']=$now;
 
-                        // $login_data_insert=\App\User::insertGetId($login_data);
 
-                        $login_data_insert = \App\User::updateOrCreate(
-                            [
-                                'user_mobile' => $login_data['user_mobile'],
-                            ],
-                            $login_data
-                        );
-
+                        $login_data_info=\App\User::where('user_mobile',$participate_mobile)->first();
+                        if(!empty($login_data_info)){
+                            $login_data_insert=\App\User::where('user_mobile',$participate_mobile)->update($login_data);
+                        }else{
+                            $login_data_insert=\App\User::insert($login_data);
+                        }
 
 
                         if(!$participate_registration_info || !$login_data_insert){
@@ -580,8 +582,7 @@ class ApiController extends Controller
                             "serverReferenceCode"=>$now
                         ];
 
-                        $response["participateinfo"]=$participate_registration_info;
-
+                        $response["participateinfo"] =\DB::table('participate_tbl')->where('participate_mobile',$participate_mobile)->first();
 
                         \App\Api::ResponseLogWrite('Registration Successfully',json_encode($response));
                         return \Response::json($response);
@@ -647,14 +648,13 @@ class ApiController extends Controller
             $imei_no= isset($accessinfo['imei_no']) ? trim($accessinfo['imei_no']):'';
             $access_token= isset($accessinfo['token']) ? trim($accessinfo['token']):'';
 
-
             if( !empty($logininfo)){
 
                     $user_mobile = $logininfo['user_mobile'];
                     $password = $logininfo['password'];
                     $user_role = $logininfo['user_role'];
 
-                    $surveyer_info=\DB::table('users')->where('user_mobile',$user_mobile)->where('user_role', $user_role)->where('status','1')->first();
+                    $surveyer_info=\DB::table('users')->where('user_mobile',$user_mobile)->where('user_role', $user_role)->where('status','active')->first();
 
                 if(!empty($surveyer_info)){
 
@@ -747,6 +747,8 @@ class ApiController extends Controller
 
 
     }
+
+
 
      /********************************************
      ## ProfileUpdate 
@@ -863,24 +865,40 @@ class ApiController extends Controller
 
             if( !empty($userinfo)){
 
-                $participate_mobile=$userinfo['participate_mobile'];
+                    $participate_mobile=$userinfo['participate_mobile'];
 
-                $participate_info=\DB::table('participate_tbl')
-                ->where('participate_mobile', $participate_mobile)
-                ->first();
+                    $participate_info=\DB::table('participate_tbl')
+                    ->where('participate_mobile', $participate_mobile)
+                    ->first();
 
-                $response["success"]= [
-                    "statusCode"=> 200,
-                    "successMessage"=> "Get Participate Info Successfully.",
-                    "serverReferenceCode"=>$now
-                ];
-
-                $response["participateinfo"]=$participate_info;
-
-                \App\System::APILogWrite(\Request::all(),$response);
-                return \Response::json($response);
+                if( !empty($participate_info)){
 
 
+                    $response["success"]= [
+                        "statusCode"=> 200,
+                        "successMessage"=> "Get Participate Info Successfully.",
+                        "serverReferenceCode"=>$now
+                    ];
+
+                    $response["participateinfo"]=$participate_info;
+
+                    \App\System::APILogWrite(\Request::all(),$response);
+                    return \Response::json($response);
+
+
+
+                }else{
+
+                    $response["errors"]= [
+                            "statusCode"=> 403,
+                            "errorMessage"=> "Invalid User Info",
+                            "serverReferenceCode"=> $now
+                        ];
+
+                    \App\Api::ResponseLogWrite('Invalid User Info',json_encode($response));
+
+                    return \Response::json($response);
+                }
 
             }else{
 
@@ -932,25 +950,43 @@ class ApiController extends Controller
             $access_token= isset($accessinfo['token']) ? trim($accessinfo['token']):'';
 
 
-            if( !empty($userinfo)){
+            if(!empty($userinfo)){
 
                 $participate_mobile=$userinfo['participate_mobile'];
 
+                $participate_info=\DB::table('participate_tbl')
+                    ->where('participate_mobile', $participate_mobile)
+                    ->first();
+
                 $campaign_info= \App\Campaign::where('campaign_status',1)->orderBy('id','DESC')->get();
 
-                $response["success"]= [
-                    "statusCode"=> 200,
-                    "successMessage"=> "Get Campaign Successfully.",
-                    "serverReferenceCode"=>$now
-                ];
+                if( !empty($participate_info) && !empty($campaign_info)){
 
-                $response["campaign_info"]=$campaign_info;
+                    $response["success"]= [
+                        "statusCode"=> 200,
+                        "successMessage"=> "Get Campaign Successfully.",
+                        "serverReferenceCode"=>$now
+                    ];
 
-
-                \App\Api::ResponseLogWrite('Get Campaign Successfully',json_encode($response));
-                return \Response::json($response);
+                    $response["campaign_info"]=$campaign_info;
 
 
+                    \App\Api::ResponseLogWrite('Get Campaign Successfully',json_encode($response));
+                    return \Response::json($response);
+
+
+                }else{
+
+                    $response["errors"]= [
+                            "statusCode"=> 403,
+                            "errorMessage"=> "Invalid user or currently not available campaign",
+                            "serverReferenceCode"=> $now
+                        ];
+
+                    \App\Api::ResponseLogWrite('Invalid user or currently not available campaign',json_encode($response));
+
+                    return \Response::json($response);
+                }
 
             }else{
 
@@ -1007,10 +1043,22 @@ class ApiController extends Controller
 
                 $participate_mobile=$userinfo['participate_mobile'];
 
-                $all_content= \App\CampaignParticipate::where('campaign_participate_mobile', $participate_mobile)
-                ->join('campaign_tbl', 'campaign_tbl.id', '=', 'campaign_participate_tbl.participate_campaign_id')
-                ->select('campaign_tbl.id AS campaign_id', 'campaign_tbl.*', 'campaign_participate_tbl.*')
-                ->orderBy('id','DESC')->get();
+                $all_campaign_participate_info= \App\CampaignParticipate::where('campaign_participate_mobile', $participate_mobile)->get();
+
+                if(!empty($all_campaign_participate_info) && count($all_campaign_participate_info)>0){
+
+                    $all_content= \App\CampaignParticipate::where('campaign_participate_mobile', $participate_mobile)
+                    ->join('campaign_tbl', 'campaign_tbl.id', '=', 'campaign_participate_tbl.participate_campaign_id')
+                    ->select('campaign_tbl.id AS campaign_id', 'campaign_tbl.*', 'campaign_participate_tbl.*')
+                    ->orderBy('id','DESC')->get();
+                    $response["campaign_participate_info"]=$all_content;
+
+
+                }else {
+                    $response["campaign_participate_info"]="There are no participate campaign info";
+
+                }
+
 
 
                 $response["success"]= [
@@ -1019,7 +1067,6 @@ class ApiController extends Controller
                     "serverReferenceCode"=>$now
                 ];
 
-                $response["campaign_participate_info"]=$all_content;
 
 
                 \App\Api::ResponseLogWrite('Get Campaign Participate Successfully',json_encode($response));
@@ -1080,25 +1127,41 @@ class ApiController extends Controller
             if( !empty($userinfo)){
 
                 $campaign_id=$campaigninfo['campaign_id'];                
-                $participate_mobile=$userinfo['participate_mobile'];                
+                $participate_mobile=$userinfo['participate_mobile'];
+
 
                 $campaign_info= \App\Campaign::where('id', $campaign_id)->first();
                 $all_content= \App\QuestionAnswer::where('answer_campaign_id', $campaign_id)->where('answer_participate_mobile', $participate_mobile)->orderBy('id','ASC')->get();
 
-                $response["success"]= [
-                    "statusCode"=> 200,
-                    "successMessage"=> "Get question answer info successfully.",
-                    "serverReferenceCode"=>$now
-                ];
-
-                $response["campaign_info"]=$campaign_info;
-                $response["question_answer_info"]=$all_content;
+                if( !empty($campaign_info) &&  !empty($all_content)){
 
 
-                \App\Api::ResponseLogWrite('Get question answer info successfully',json_encode($response));
-                return \Response::json($response);
+                    $response["success"]= [
+                        "statusCode"=> 200,
+                        "successMessage"=> "Get question answer info successfully.",
+                        "serverReferenceCode"=>$now
+                    ];
+
+                    $response["campaign_info"]=$campaign_info;
+                    $response["question_answer_info"]=$all_content;
 
 
+                    \App\Api::ResponseLogWrite('Get question answer info successfully',json_encode($response));
+                    return \Response::json($response);
+
+
+                }else{
+
+                    $response["errors"]= [
+                            "statusCode"=> 403,
+                            "errorMessage"=> "Invalid Camapign or empty question info",
+                            "serverReferenceCode"=> $now
+                        ];
+
+                    \App\Api::ResponseLogWrite('Invalid User Info',json_encode($response));
+
+                    return \Response::json($response);
+                }
 
             }else{
 
@@ -1233,13 +1296,13 @@ class ApiController extends Controller
 
                 $campaign_id=$campaigninfo['campaign_id']; 
 
-                $question_position=$campaigninfo['question_position'];
+                // $question_position=$campaigninfo['question_position'];
 
                 $participate_mobile=$userinfo['participate_mobile'];                
 
                 $response['select_campaign_info'] = \DB::table('campaign_tbl')->where('id',$campaign_id)->where('campaign_status','1')->orderby('id','desc')->first();
 
-                $response['select_question_info'] = \DB::table('question_tbl')->where('question_campaign_id',$campaign_id)->where('question_position',$question_position)->where('question_status','1')->orderby('id','desc')->first();
+                // $response['select_question_info'] = \DB::table('question_tbl')->where('question_campaign_id',$campaign_id)->where('question_position',$question_position)->where('question_status','1')->orderby('id','desc')->first();
 
                 $response['all_question_info'] = \DB::table('question_tbl')->where('question_campaign_id',$campaign_id)->where('question_status','1')->orderby('id','desc')->get();
 
@@ -1505,10 +1568,10 @@ class ApiController extends Controller
 
 
     /********************************************
-    ## ParticipateQuestionInfo
+    ## participateQuestionInfo
     *********************************************/
 
-    public function ParticipateQuestionInfo(){
+    public function participateQuestionInfo(){
 
         $now=date('Y-m-d H:i:s');
 
@@ -1547,9 +1610,6 @@ class ApiController extends Controller
                     "serverReferenceCode"=>$now
                 ];
 
-                /*$response["campaign_info"]=$campaign_info;
-                $response["question_answer_info"]=$all_content;*/
-
 
                 \App\Api::ResponseLogWrite('Get question info successfully',json_encode($response));
                 return \Response::json($response);
@@ -1587,15 +1647,6 @@ class ApiController extends Controller
 
 
     }
-
-
-
-
-
-
-
-
-
 
 
 
@@ -1718,22 +1769,12 @@ class ApiController extends Controller
                             $login_data['plain_password']=$userinfo['password'];
                             $login_data['updated_at']=$now;
 
-                            // $login_data_insert=\App\User::insertGetId($login_data);
                             $login_data_info=\App\User::where('user_mobile',$surveyer_mobile)->first();
                             if(!empty($login_data_info)){
                                 $login_data_insert=\App\User::where('user_mobile',$surveyer_mobile)->update($login_data);
                             }else{
                                 $login_data_insert=\App\User::insert($login_data);
                             }
-
-                            // $login_data_insert = \App\User::updateOrCreate(
-                            //     [
-                            //         'user_mobile' => $login_data['user_mobile'],
-                            //     ],
-                            //     $login_data
-                            // );
-
-
 
 
                             $participate_registration_confirm=array(
@@ -1917,16 +1958,32 @@ class ApiController extends Controller
                 ->where('surveyer_mobile', $surveyer_mobile)
                 ->first();
 
-                $response["success"]= [
-                    "statusCode"=> 200,
-                    "successMessage"=> "Get Surveyer Info Successfully.",
-                    "serverReferenceCode"=>$now
-                ];
+                if( !empty($surveyer_info)){
 
-                $response["surveyerinfo"]=$surveyer_info;
 
-                \App\System::APILogWrite(\Request::all(),$response);
-                return \Response::json($response);
+                    $response["success"]= [
+                        "statusCode"=> 200,
+                        "successMessage"=> "Get Surveyer Info Successfully.",
+                        "serverReferenceCode"=>$now
+                    ];
+
+                    $response["surveyerinfo"]=$surveyer_info;
+
+                    \App\System::APILogWrite(\Request::all(),$response);
+                    return \Response::json($response);
+
+                }else{
+
+                    $response["errors"]= [
+                            "statusCode"=> 403,
+                            "errorMessage"=> "Invalid User Info",
+                            "serverReferenceCode"=> $now
+                        ];
+
+                    \App\Api::ResponseLogWrite('Invalid Surveyer Info',json_encode($response));
+
+                    return \Response::json($response);
+                }
 
 
 
@@ -1984,6 +2041,9 @@ class ApiController extends Controller
 
 
                 $surveyer_mobile=$userinfo['surveyer_mobile'];
+
+                $surveyer_mobile="01767679591";
+
 
                 $surveyer_assign_info =  \App\SurveyerAssign::
                     where('surveyer_assign_tbl.assign_surveyer_mobile',$surveyer_mobile)
@@ -2066,6 +2126,8 @@ class ApiController extends Controller
             $access_token= isset($accessinfo['token']) ? trim($accessinfo['token']):'';
 
             $surveyer_mobile=$userinfo['surveyer_mobile'];
+            $surveyer_mobile="01412582259";
+            $campaigninfo['search_campaign_id']="1";
 
 
             if(!empty($userinfo) && !empty($campaigninfo)){
@@ -2095,12 +2157,14 @@ class ApiController extends Controller
                             });
                         }
                     })
-                        ->where('surveyer_assign_tbl.assign_surveyer_mobile',$surveyer_mobile)
+                        ->join('surveyer_assign_tbl', 'surveyer_assign_tbl.assign_surveyer_id', '=', 'question_answer_tbl.answer_surveyer_id')
                         ->join('campaign_tbl', 'campaign_tbl.id', '=', 'question_answer_tbl.answer_campaign_id')
                         ->join('question_tbl', 'question_tbl.id', '=', 'question_answer_tbl.answer_question_id')
+                        ->where('surveyer_assign_tbl.assign_surveyer_mobile',$surveyer_mobile)
                         ->orderBy('question_answer_tbl.id','DESC')
                         ->select('question_answer_tbl.id AS question_answer_id', 'campaign_tbl.*' , 'question_tbl.*', 'question_answer_tbl.*')
                         ->get();
+
                         // ->paginate(20);
 
                     // $search_campaign_id = isset($_GET['search_campaign_id'])? $_GET['search_campaign_id']:0;
@@ -2143,7 +2207,7 @@ class ApiController extends Controller
                     "serverReferenceCode"=>$now
                 ];
 
-                $response["all_content"]=$all_content;
+                // $response["all_content"]=$all_content;
 
                 \App\System::APILogWrite(\Request::all(),$response);
                 return \Response::json($response);
@@ -2206,6 +2270,7 @@ class ApiController extends Controller
             $access_token= isset($accessinfo['token']) ? trim($accessinfo['token']):'';
 
             $surveyer_mobile=$userinfo['surveyer_mobile'];
+            // $surveyer_mobile="01412582259";
 
 
             if(!empty($userinfo) && !empty($questioninfo)){
