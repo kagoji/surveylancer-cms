@@ -22,6 +22,9 @@ class authJWT
         try {
 
             $user = JWTAuth::parseToken()->authenticate();
+
+            var_dump($user);
+            exit;
             \App\System::CustomLogWritter("apilog","jwt_log",$user);
 
         } catch (Exception $e) {
