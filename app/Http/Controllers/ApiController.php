@@ -1607,7 +1607,7 @@ class ApiController extends Controller
     public function surveyerRegistration(){
         $now=date('Y-m-d H:i:s');
 
-        // try{
+        try{
 
             $accessinfo = \Request::input('accessinfo');
             $userinfo = \Request::input('userinfo');
@@ -1775,11 +1775,12 @@ class ApiController extends Controller
                 return \Response::json($response);
             }
 
-        /*}catch(\Exception $e){
+        }catch(\Exception $e){
 
             $response["errors"]= [
                     "statusCode"=> 501,
-                    "errorMessage"=> "Missing or incorrect data, Sorry the requested resource does not exist",
+                    // "errorMessage"=> "Missing or incorrect data, Sorry the requested resource does not exist",
+                    "errorMessage"=> $e->getMessage(),
                     "serverReferenceCode"=> $now,
                 ];
 
@@ -1789,7 +1790,7 @@ class ApiController extends Controller
             \App\System::ErrorLogWrite($message);
             \App\Api::ResponseLogWrite($message,json_encode($response));
             return \Response::json($response);
-        }*/
+        }
 
 
     }
