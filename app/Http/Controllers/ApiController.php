@@ -224,14 +224,15 @@ class ApiController extends Controller
                     }else{
 
                         $update_data['user_mobile'] = $user_mobile;
-                        $update_data['user_app_key'] = !empty($request->input('user_app_key'))?$request->input('user_app_key'):'anonymous';
-                        $update_data['user_imei_info'] = !empty($request->input('user_imei_info'))?$request->input('user_imei_info'):'anonymous';;
+                        $update_data['user_app_key'] = !empty($request->input('user_app_key'))?$request->input('user_app_key'): $current_user->user_app_key;
+                        $update_data['user_imei_info'] = !empty($request->input('user_imei_info'))?$request->input('user_imei_info'): $current_user->user_app_key;
                         $update_data['user_profile_image'] = '';
 
                         $user_info =\DB::table('users')->where('user_mobile', $user_mobile)->update($update_data);
 
                         $response["iTunes"]= 1;
                         $data['user_mobile'] = $user_mobile;
+                        // $data['user_imei_info'] = $imei_no;
                         $data['password']=$current_user->plain_password;
                         // $data['password']='1234';
                         $response["success"]= [
