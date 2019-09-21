@@ -1628,7 +1628,7 @@ class ApiController extends Controller
                         $surveyer_info =\App\Surveyer::where('surveyer_mobile',$surveyer_mobile)->first();
 
 
-                        $success = \DB::transaction(function () use($accessinfo, $userinfo, $surveyer_info, $now) {
+                        $success = \DB::transaction(function () use($accessinfo, $userinfo, $surveyer_info, $now, $surveyer_mobile) {
 
                             $surveyer_profile_image='';
                             $image_type='surveyer';
