@@ -1675,13 +1675,15 @@ class ApiController extends Controller
                             $data['surveyer_profile_image']=$surveyer_profile_image;
                             $data['surveyer_status']=0;
                            
-
-                            $surveyer_insert=\App\Surveyer::insertGetId($data);
-
-                            $surveyer_info=\App\Surveyer::where('id', $surveyer_insert)->first();
+                            if(!empty($surveyer_info)){
+                                $surveyer_insert=\App\Surveyer::where('surveyer_mobile', $surveyer_info->surveyer_info)->update($data);
+                            }else{
+                                $surveyer_insert=\App\Surveyer::insertGetId($data);
+                                $surveyer_info=\App\Surveyer::where('id', $surveyer_insert)->first();
+                            }
 
                             $login_data['name']=ucwords($userinfo['surveyer_name']);
-                            $login_data['name_slug']=isset($surveyer_name_slug)?$surveyer_name_slug:'Unknown';
+                            $login_data['name_slug']=$surveyer_name_slug;
                             $login_data['user_type']='surveyer';
                             $login_data['user_role']='surveyer';
                             $login_data['email']=$userinfo['surveyer_email'];
@@ -1695,6 +1697,7 @@ class ApiController extends Controller
                             $login_data['updated_at']=$now;
 
                             // $login_data_insert=\App\User::insertGetId($login_data);
+                            // $login_data_insert=\App\User::where('user_mobile',$surveyer_mobile)->update($login_data);
 
                             $login_data_insert = \App\User::updateOrCreate(
                                 [
