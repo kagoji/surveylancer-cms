@@ -20,8 +20,6 @@ class authJWT
 
         $now=date('Y-m-d H:i:s');
         try {
-            var_dump($request);
-            exit;
 
             $user = JWTAuth::parseToken()->authenticate();
             \App\System::CustomLogWritter("apilog","jwt_log",$user);
