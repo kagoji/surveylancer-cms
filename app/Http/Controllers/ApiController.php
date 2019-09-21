@@ -165,9 +165,12 @@ class ApiController extends Controller
 
 
 
-                $user_mobile = substr($request->input('user_mobile'), -11);
+                if(!empty($request->input('user_mobile'))){
 
-                $mobile_num_count=strlen($user_mobile);
+                    $user_mobile = substr($request->input('user_mobile'), -11);
+
+                    $mobile_num_count=strlen($user_mobile);
+                }
 
                 if(!empty($app_key) && !empty($imei_no)){
 
@@ -228,11 +231,13 @@ class ApiController extends Controller
                         $update_data['user_imei_info'] = !empty($request->input('user_imei_info'))?$request->input('user_imei_info'): $current_user->user_app_key;
                         $update_data['user_profile_image'] = '';
 
-                        $user_info =\DB::table('users')->where('user_mobile', $user_mobile)->update($update_data);
+                        // $user_info =\DB::table('users')->where('user_mobile', $user_mobile)->update($update_data);
+                        $user_info =\DB::table('users')->where('user_imei_info', $imei_no)->update($update_data);
+
 
                         $response["iTunes"]= 1;
-                        $data['user_mobile'] = $user_mobile;
-                        // $data['user_imei_info'] = $imei_no;
+                        // $data['user_mobile'] = $user_mobile;
+                        // $data['user_imei_info'] = $current_user->user_imei_info;
                         $data['password']=$current_user->plain_password;
                         // $data['password']='1234';
                         $response["success"]= [

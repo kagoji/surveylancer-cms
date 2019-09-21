@@ -19,8 +19,7 @@ class authJWT
     {
 
         $now=date('Y-m-d H:i:s');
-        var_dump($request);
-        exit;
+
         try {
 
             $user = JWTAuth::parseToken()->authenticate();
