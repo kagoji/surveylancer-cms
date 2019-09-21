@@ -1681,7 +1681,7 @@ class ApiController extends Controller
                             $surveyer_info=\App\Surveyer::where('id', $surveyer_insert)->first();
 
                             $login_data['name']=ucwords($userinfo['surveyer_name']);
-                            $login_data['name_slug']=isset($surveyer_name_slug?$surveyer_name_slug:'';
+                            $login_data['name_slug']=isset($surveyer_name_slug)?$surveyer_name_slug:'';
                             $login_data['user_type']='surveyer';
                             $login_data['user_role']='surveyer';
                             $login_data['email']=$userinfo['surveyer_email'];
@@ -1708,14 +1708,14 @@ class ApiController extends Controller
                                 $error=1;
                             }
 
-                            /*if(!isset($error)){
+                            if(!isset($error)){
                                 \App\System::EventLogWrite('insert,surveyer_tbl',json_encode($data));
                                 \App\System::EventLogWrite('insert,users',json_encode($login_data));
                                 \DB::commit();
                             }else{
                                 \DB::rollback();
                                 throw new Exception("Error Processing Request", 1);
-                            }*/
+                            }
                             
                         });
 
