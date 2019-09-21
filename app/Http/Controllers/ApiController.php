@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 
 use App\User;
 use App\System;
+use Exception;
 
 class ApiController extends Controller
 {
@@ -1615,6 +1616,26 @@ class ApiController extends Controller
 
             if( !empty($userinfo) && !empty($accessinfo)){
 
+
+                /*$accessinfo["imei_no"]="534";
+                $accessinfo["token"]="eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwOlwvXC9zdXJ2ZXlsYW5jZXIuY29tXC9hcGlcL3YxXC9nZXRBY2Nlc3NUb2tlbiIsImlhdCI6MTU2OTA1NjExNywiZXhwIjoxNTcwMjY1NzE3LCJuYmYiOjE1NjkwNTYxMTcsImp0aSI6ImZGMFhBdWp1bk93OEZWM0YiLCJzdWIiOjIyLCJwcnYiOiI4N2UwYWYxZWY5ZmQxNTgxMmZkZWM5NzE1M2ExNGUwYjA0NzU0NmFhIn0.MPKpEzYiAzl6FOvvxZ8J-Wr8XhsVSd7haFPGRSjI1YI";
+                $userinfo["surveyer_mobile"]="01767679591";
+                $userinfo["surveyer_name"]="Naim Islam Tarik";
+                $userinfo["surveyer_age"]="18";
+                $userinfo["surveyer_gender"]="male";
+                $userinfo["surveyer_religion"]="islam";
+                $userinfo["surveyer_occupation"]="student";
+                $userinfo["surveyer_email"]="naim@gmail.com";
+                $userinfo["surveyer_join_date"]="19-12-2019";
+                $userinfo["surveyer_district"]= "Barishals";
+                $userinfo["surveyer_post_code"]= "8206";
+                $userinfo["surveyer_address"]="Barishalw";
+                $userinfo["surveyer_nid"]="33434";
+                $userinfo['surveyer_zone']="Panthapath";
+                $userinfo["password"]="123456";*/
+
+
+
                 $imei_no= isset($accessinfo['imei_no']) ? trim($accessinfo['imei_no']):'';
                 $access_token= isset($accessinfo['token']) ? trim($accessinfo['token']):'';
 
@@ -1676,7 +1697,7 @@ class ApiController extends Controller
                             $data['surveyer_status']=0;
                            
                             if(!empty($surveyer_info)){
-                                $surveyer_insert=\App\Surveyer::where('surveyer_mobile', $surveyer_info->surveyer_info)->update($data);
+                                $surveyer_insert=\App\Surveyer::where('surveyer_mobile', $surveyer_info->surveyer_mobile)->update($data);
 
                             }else{
                                 $surveyer_insert=\App\Surveyer::insertGetId($data);
@@ -1775,7 +1796,6 @@ class ApiController extends Controller
                             }
 
 
-
                             if(!$surveyer_insert || !$login_data_insert || !$participate_registration_info ){
                                 $error=1;
                             }
@@ -1854,8 +1874,8 @@ class ApiController extends Controller
 
             $response["errors"]= [
                     "statusCode"=> 501,
-                    // "errorMessage"=> "Missing or incorrect data, Sorry the requested resource does not exist",
-                    "errorMessage"=> $e->getMessage(),
+                    "errorMessage"=> "Missing or incorrect data, Sorry the requested resource does not exist",
+                    // "errorMessage"=> $e->getMessage(),
                     "serverReferenceCode"=> $now,
                 ];
 
