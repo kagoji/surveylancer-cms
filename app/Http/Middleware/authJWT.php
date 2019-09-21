@@ -18,10 +18,9 @@ class authJWT
     public function handle($request, Closure $next)
     {
 
-       var_dump($request->header('Authorization'));
+       /*var_dump($request->header('Authorization'));
        var_dump(JWTAuth::parseToken()->authenticate());
-
-      exit();
+       exit();*/
 
         $now=date('Y-m-d H:i:s');
 
