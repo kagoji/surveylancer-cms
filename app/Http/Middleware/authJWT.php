@@ -19,18 +19,14 @@ class authJWT
     {
 
         $now=date('Y-m-d H:i:s');
-        // try {
+        var_dump($request);
+        exit;
+        try {
 
             $user = JWTAuth::parseToken()->authenticate();
+            \App\System::CustomLogWritter("apilog","jwt_log",$user);
 
-            var_dump($user);
-            echo "<br/>";
-            var_dump($request);
-
-            exit;
-            // \App\System::CustomLogWritter("apilog","jwt_log",$user);
-
-        /*} catch (Exception $e) {
+        } catch (Exception $e) {
             if ($e instanceof \Tymon\JWTAuth\Exceptions\TokenInvalidException){
 
                 $response["errors"]= [
@@ -77,7 +73,7 @@ class authJWT
             }
         }
 
-        return $next($request);*/
+        return $next($request);
     }
 
 
