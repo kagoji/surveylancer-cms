@@ -1722,7 +1722,7 @@ class ApiController extends Controller
                                 'participate_name_slug' => $surveyer_name_slug,
                                 'participate_email' => $userinfo['surveyer_email'],
                                 'participate_mobile' =>$userinfo['surveyer_mobile'],
-                                'status' => 1,
+                                'participate_status' => 1,
                                 'participate_age' => $userinfo['surveyer_age'],
                                 'participate_join_date' =>$userinfo['surveyer_join_date'],
                                 'participate_district' => $userinfo['surveyer_district'],
