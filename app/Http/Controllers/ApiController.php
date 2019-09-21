@@ -1625,7 +1625,7 @@ class ApiController extends Controller
 
                     if(is_numeric($surveyer_mobile) && strlen($surveyer_mobile) == 11){
 
-                        $surveyer_info =\App\Requester::where('surveyer_mobile',$surveyer_mobile)->first();
+                        $surveyer_info =\App\Surveyer::where('surveyer_mobile',$surveyer_mobile)->first();
 
                         $success = \DB::transaction(function () use($request) {
 
