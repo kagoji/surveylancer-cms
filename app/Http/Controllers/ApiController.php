@@ -1612,12 +1612,6 @@ class ApiController extends Controller
             $accessinfo = \Request::input('accessinfo');
             $userinfo = \Request::input('userinfo');
 
-            var_dump($accessinfo);
-            echo "<br/>";
-            var_dump($userinfo['surveyer_mobile']);
-            exit;
-
-
 
             if( !empty($userinfo) && !empty($accessinfo)){
 
@@ -1627,7 +1621,7 @@ class ApiController extends Controller
                 $surveyer_mobile=$userinfo['surveyer_mobile'];
 
 
-                if(empty($surveyer_mobile)){
+                if(!empty($surveyer_mobile)){
 
                     if(is_numeric($surveyer_mobile) && strlen($surveyer_mobile) == 11){
 
