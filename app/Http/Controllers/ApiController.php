@@ -1768,7 +1768,7 @@ class ApiController extends Controller
 
                             }else{
 
-                                $participate_registration_info=\DB::table('participate_tbl')->where('participate_mobile',$userinfo['participate_mobile'])->update($participate_registration_confirm);
+                                $participate_registration_info=\DB::table('participate_tbl')->where('participate_mobile',$userinfo['surveyer_mobile'])->update($participate_registration_confirm);
                                 \App\System::EventLogWrite('update,participate_tbl',json_encode($participate_registration_confirm));
 
 
