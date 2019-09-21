@@ -1697,14 +1697,19 @@ class ApiController extends Controller
                             $login_data['updated_at']=$now;
 
                             // $login_data_insert=\App\User::insertGetId($login_data);
-                            // $login_data_insert=\App\User::where('user_mobile',$surveyer_mobile)->update($login_data);
+                            $login_data_info=\App\User::where('user_mobile',$surveyer_mobile)->first();
+                            if(!empty($login_data_info)){
+                                $login_data_insert=\App\User::where('user_mobile',$surveyer_mobile)->update($login_data);
+                            }else{
+                                $login_data_insert=\App\User::insert($login_data);
+                            }
 
-                            $login_data_insert = \App\User::updateOrCreate(
-                                [
-                                    'user_mobile' => $login_data['user_mobile'],
-                                ],
-                                $login_data
-                            );
+                            // $login_data_insert = \App\User::updateOrCreate(
+                            //     [
+                            //         'user_mobile' => $login_data['user_mobile'],
+                            //     ],
+                            //     $login_data
+                            // );
 
 
                             if(!$surveyer_insert || !$login_data_insert ){
