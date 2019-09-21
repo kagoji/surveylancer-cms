@@ -1628,7 +1628,7 @@ class ApiController extends Controller
                         $surveyer_info =\App\Surveyer::where('surveyer_mobile',$surveyer_mobile)->first();
 
 
-                        // $success = \DB::transaction(function () use($userinfo, $userinfo) {
+                        $success = \DB::transaction(function () use($userinfo, $userinfo, $surveyer_info) {
 
                             $surveyer_profile_image='';
                             $image_type='surveyer';
@@ -1649,7 +1649,7 @@ class ApiController extends Controller
                             }*/
 
 
-                            /*if(!empty($userinfo['surveyer_profile_image'])){
+                            if(!empty($userinfo['surveyer_profile_image'])){
 
                                 $file_data = $userinfo['surveyer_profile_image'];
 
@@ -1708,16 +1708,16 @@ class ApiController extends Controller
                                 $error=1;
                             }
 
-                            if(!isset($error)){
+                            /*if(!isset($error)){
                                 \App\System::EventLogWrite('insert,surveyer_tbl',json_encode($data));
                                 \App\System::EventLogWrite('insert,users',json_encode($login_data));
                                 \DB::commit();
                             }else{
                                 \DB::rollback();
                                 throw new Exception("Error Processing Request", 1);
-                            }
+                            }*/
                             
-                        });*/
+                        });
 
 
                         $response["success"]= [
