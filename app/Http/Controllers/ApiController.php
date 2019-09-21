@@ -1627,7 +1627,8 @@ class ApiController extends Controller
 
                         $surveyer_info =\App\Surveyer::where('surveyer_mobile',$surveyer_mobile)->first();
 
-                        $success = \DB::transaction(function () use($userinfo, $userinfo) {
+
+                        // $success = \DB::transaction(function () use($userinfo, $userinfo) {
 
                             $surveyer_profile_image='';
                             $image_type='surveyer';
@@ -1648,7 +1649,7 @@ class ApiController extends Controller
                             }*/
 
 
-                            if(!empty($userinfo['surveyer_profile_image'])){
+                            /*if(!empty($userinfo['surveyer_profile_image'])){
 
                                 $file_data = $userinfo['surveyer_profile_image'];
 
@@ -1716,7 +1717,7 @@ class ApiController extends Controller
                                 throw new Exception("Error Processing Request", 1);
                             }
                             
-                        });
+                        });*/
 
 
                         $response["success"]= [
