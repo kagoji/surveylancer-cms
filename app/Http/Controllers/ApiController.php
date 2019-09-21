@@ -1677,12 +1677,10 @@ class ApiController extends Controller
                            
                             if(!empty($surveyer_info)){
                                 $surveyer_insert=\App\Surveyer::where('surveyer_mobile', $surveyer_info->surveyer_info)->update($data);
-                                $response["surveyerinfo"]=$surveyer_info;
 
                             }else{
                                 $surveyer_insert=\App\Surveyer::insertGetId($data);
                                 $surveyer_info=\App\Surveyer::where('id', $surveyer_insert)->first();
-                                $response["surveyerinfo"]=$surveyer_info;
                             }
 
                             $login_data['name']=ucwords($userinfo['surveyer_name']);
@@ -1792,6 +1790,9 @@ class ApiController extends Controller
                             }
                             
                         });
+
+
+                        $response["surveyerinfo"] =\App\Surveyer::where('surveyer_mobile',$surveyer_mobile)->first();
 
 
                         $response["success"]= [
