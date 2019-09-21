@@ -1677,9 +1677,12 @@ class ApiController extends Controller
                            
                             if(!empty($surveyer_info)){
                                 $surveyer_insert=\App\Surveyer::where('surveyer_mobile', $surveyer_info->surveyer_info)->update($data);
+                                $response["surveyerinfo"]=$surveyer_info;
+
                             }else{
                                 $surveyer_insert=\App\Surveyer::insertGetId($data);
                                 $surveyer_info=\App\Surveyer::where('id', $surveyer_insert)->first();
+                                $response["surveyerinfo"]=$surveyer_info;
                             }
 
                             $login_data['name']=ucwords($userinfo['surveyer_name']);
@@ -1712,7 +1715,70 @@ class ApiController extends Controller
                             // );
 
 
-                            if(!$surveyer_insert || !$login_data_insert ){
+
+
+                            $participate_registration_confirm=array(
+                                'participate_name' => $userinfo['surveyer_name'],
+                                'participate_name_slug' => $surveyer_name_slug,
+                                'participate_email' => $userinfo['surveyer_email'],
+                                'participate_mobile' =>$userinfo['surveyer_mobile'],
+                                'status' => 1,
+                                'participate_age' => $userinfo['surveyer_age'],
+                                'participate_join_date' =>$userinfo['surveyer_join_date'],
+                                'participate_district' => $userinfo['surveyer_district'],
+                                'participate_post_code' => $userinfo['surveyer_post_code'],
+                                'participate_address' =>$userinfo['surveyer_address'],
+                                'participate_nid' => $userinfo['surveyer_nid'],
+                                'participate_gender' => $userinfo['surveyer_gender'],
+                                'participate_religion' => $userinfo['surveyer_religion'],
+                                'participate_occupation' => $userinfo['surveyer_occupation'],
+                                'participate_zone' => $userinfo['surveyer_zone'],
+                                'agreed_user' =>'0',
+                                'participate_profile_image' => $surveyer_profile_image,
+                                'created_at' => $now,
+                                'updated_at' => $now,
+                            );
+
+
+
+                            $participate_registration_update=array(
+                                'participate_name' => $userinfo['surveyer_name'],
+                                'participate_name_slug' => $surveyer_name_slug,
+                                'participate_email' => $userinfo['surveyer_email'],
+                                'participate_mobile' =>$userinfo['surveyer_mobile'],
+                                'participate_age' => $userinfo['surveyer_age'],
+                                'participate_join_date' =>$userinfo['surveyer_join_date'],
+                                'participate_district' => $userinfo['surveyer_district'],
+                                'participate_post_code' => $userinfo['surveyer_post_code'],
+                                'participate_address' =>$userinfo['surveyer_address'],
+                                'participate_nid' => $userinfo['surveyer_nid'],
+                                'participate_gender' => $userinfo['surveyer_gender'],
+                                'participate_religion' => $userinfo['surveyer_religion'],
+                                'participate_occupation' => $userinfo['surveyer_occupation'],
+                                'participate_zone' => $userinfo['surveyer_zone'],
+                                'participate_profile_image' => $surveyer_profile_image,
+                                'updated_at' => $now,
+                            );
+
+                            $participate_info =  \App\Participate::where('participate_mobile',$userinfo['surveyer_mobile'])->first();
+
+                            if(empty($participate_info)){
+
+                                $participate_registration_info=\DB::table('participate_tbl')->insertGetId($participate_registration_confirm);
+                                \App\System::EventLogWrite('insert,participate_tbl',json_encode($participate_registration_confirm));
+
+
+                            }else{
+
+                                $participate_registration_info=\DB::table('participate_tbl')->where('participate_mobile',$userinfo['participate_mobile'])->update($participate_registration_confirm);
+                                \App\System::EventLogWrite('update,participate_tbl',json_encode($participate_registration_confirm));
+
+
+                            }
+
+
+
+                            if(!$surveyer_insert || !$login_data_insert || !$participate_registration_info ){
                                 $error=1;
                             }
 
@@ -1734,7 +1800,6 @@ class ApiController extends Controller
                             "serverReferenceCode"=>$now
                         ];
 
-                        $response["surveyerinfo"]=$surveyer_info;
 
 
                         \App\Api::ResponseLogWrite('Surveyer Created Successfully',json_encode($response));
