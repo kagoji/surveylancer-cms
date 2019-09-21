@@ -1612,6 +1612,11 @@ class ApiController extends Controller
             $accessinfo = \Request::input('accessinfo');
             $userinfo = \Request::input('userinfo');
 
+            var_dump($accessinfo);
+            echo "<br/>";
+            var_dump($userinfo);
+            exit;
+
 
 
             if( !empty($userinfo) && !empty($accessinfo)){
