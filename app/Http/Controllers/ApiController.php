@@ -692,7 +692,6 @@ class ApiController extends Controller
                             'participate_email' => $userinfo['participate_email'],
                             'participate_mobile' =>$userinfo['participate_mobile'],
                             'participate_age' => $userinfo['participate_age'],
-                            'participate_join_date' =>$userinfo['participate_join_date'],
                             'participate_district' => $userinfo['participate_district'],
                             'participate_post_code' => $userinfo['participate_post_code'],
                             'participate_address' =>$userinfo['participate_address'],
