@@ -553,20 +553,13 @@ class ApiController extends Controller
                     if(\Auth::attempt($credentials)){
 
 
-
-
-                        $requestlog_update_data=[
-                            "request_response"=>json_encode($response),
-                            "updated_at"=>$now,
-                        ];
-
                         $user_update_data=[
                             "updated_at"=>$now,
                         ];
                                                 
                         $client_registration_update=\DB::table('users')->where('id', $user_info->id)->update($user_update_data);
 
-                        $update_user_info=\DB::table('users')->where('user_mobile',$user_mobile)->where('user_role', $user_role)->select('users.name, users.email,  users.user_mobile, users.district, users.nid, users.user_role')->where('status','active')->first();
+                        $update_user_info=\DB::table('users')->where('user_mobile',$user_mobile)->where('user_role', $user_role)->select('users.name', 'users.email',  'users.user_mobile', 'users.district', 'users.nid', 'users.user_role')->where('status','active')->first();
 
                                 
                         $response["success"]= [
@@ -575,7 +568,12 @@ class ApiController extends Controller
                             "serverReferenceCode"=>$now
                         ];
 
-                        $response["logininfo"]= $user_info;
+                        $response["logininfo"]= $update_user_info;
+
+                        $requestlog_update_data=[
+                            "request_response"=>json_encode($response),
+                            "updated_at"=>$now,
+                        ];
 
 
                         \App\Api::ResponseLogWrite('Successfully Login.',json_encode($response));
@@ -625,7 +623,8 @@ class ApiController extends Controller
 
             $response["errors"]= [
                     "statusCode"=> 501,
-                    "errorMessage"=> "Missing or incorrect data, Sorry the requested resource does not exist",
+                    // "errorMessage"=> "Missing or incorrect data, Sorry the requested resource does not exist",
+                    "errorMessage"=> $e->getMessage(),
                     "serverReferenceCode"=> $now,
                 ];
 
