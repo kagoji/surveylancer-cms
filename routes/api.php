@@ -45,7 +45,7 @@ Route::group(['prefix' => '/v1','middleware' => ['api']], function() {
 
         Route::post('/participateRegistration', array('as'=>'Participate Registration', 'uses'=>'ApiController@participateRegistration'));
 
-    	Route::get('/participateProfileUpdate', array('as'=>'Participate Update', 'uses'=>'ApiController@participateProfileUpdate'));
+    	Route::post('/participateProfileUpdate', array('as'=>'Participate Update', 'uses'=>'ApiController@participateProfileUpdate'));
 
     	Route::post('/getParticipateInfo', array('as'=>'Get Participate Info', 'uses'=>'ApiController@getParticipateInfo'));
 

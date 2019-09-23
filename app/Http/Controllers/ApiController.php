@@ -161,7 +161,8 @@ class ApiController extends Controller
         }catch(\Exception $e){
             $response["errors"]= [
                 "statusCode"=> 501,
-                "errorMessage"=> $e->getMessage(),
+                "errorMessage"=> "Missing or incorrect data, Sorry the requested resource does not exist",
+                // "errorMessage"=> $e->getMessage(),
                 "serverReferenceCode"=> $now,
             ];
 
@@ -645,6 +646,7 @@ class ApiController extends Controller
             $accessinfo = \Request::input('accessinfo');
             $userinfo = \Request::input('userinfo');
 
+
             if( !empty($userinfo) && !empty($accessinfo)){
 
                 $imei_no= isset($accessinfo['imei_no']) ? trim($accessinfo['imei_no']):'';
@@ -704,7 +706,7 @@ class ApiController extends Controller
                         );
 
 
-                        $participate_registration_info=\DB::table('participate_tbl')->where('participate_mobile',$userinfo['participate_mobile'])->update($participate_registration_confirm);
+                        $participate_registration_info=\DB::table('participate_tbl')->where('participate_mobile',$userinfo['participate_mobile'])->update($participate_registration_update);
 
 
                         $login_data['name']=ucwords($userinfo['participate_name']);
@@ -724,7 +726,7 @@ class ApiController extends Controller
                         $login_data_insert=\App\User::where('user_mobile',$participate_mobile)->update($login_data);
 
 
-                        \App\System::ApiEventLogWrite('update, participate_tbl',json_encode($participate_registration_confirm));
+                        \App\System::ApiEventLogWrite('update, participate_tbl',json_encode($participate_registration_update));
                          \App\System::ApiEventLogWrite('update, users',json_encode($login_data));
 
 
