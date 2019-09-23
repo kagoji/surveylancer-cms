@@ -62,15 +62,7 @@ class ApiController extends Controller
                     $data['login_status'] = 0;
                     $data['status'] = 'active';
 
-                        
-                    // $user_info = \App\User::updateOrCreate(
-                    //     ['user_app_key' =>$data['user_app_key']],
-                    //     ['user_mobile' =>$data['user_mobile']],
-                    //     $data
-                    // );
 
-
-                    // $current_user =\DB::table('users')->where('user_mobile', $user_mobile)->first();
                     $current_user =\DB::table('users')->where('user_imei_info', $imei_no)->first();
 
                     if(empty($current_user)){
@@ -115,7 +107,6 @@ class ApiController extends Controller
                         $update_data['user_imei_info'] = !empty($request->input('user_imei_info'))?$request->input('user_imei_info'): $current_user->user_app_key;
                         $update_data['user_profile_image'] = '';
 
-                        // $user_info =\DB::table('users')->where('user_mobile', $user_mobile)->update($update_data);
                         $user_info =\DB::table('users')->where('user_imei_info', $imei_no)->update($update_data);
 
 
@@ -417,7 +408,7 @@ class ApiController extends Controller
 
                         $login_data['name']=ucwords($userinfo['participate_name']);
                         $login_data['name_slug']=$participate_name_slug;
-                        $login_data['user_type']='participate';
+                        $login_data['user_type']='app';
                         $login_data['user_role']='participate';
                         $login_data['email']=$userinfo['participate_email'];
                         $login_data['user_mobile']=$userinfo['participate_mobile'];
@@ -623,8 +614,7 @@ class ApiController extends Controller
 
             $response["errors"]= [
                     "statusCode"=> 501,
-                    // "errorMessage"=> "Missing or incorrect data, Sorry the requested resource does not exist",
-                    "errorMessage"=> $e->getMessage(),
+                    "errorMessage"=> "Missing or incorrect data, Sorry the requested resource does not exist",
                     "serverReferenceCode"=> $now,
                 ];
 
@@ -716,7 +706,7 @@ class ApiController extends Controller
 
                         $login_data['name']=ucwords($userinfo['participate_name']);
                         $login_data['name_slug']=$participate_name_slug;
-                        $login_data['user_type']='participate';
+                        $login_data['user_type']='app';
                         $login_data['user_role']='participate';
                         $login_data['email']=$userinfo['participate_email'];
                         $login_data['user_mobile']=$userinfo['participate_mobile'];
@@ -774,8 +764,7 @@ class ApiController extends Controller
 
             $response["errors"]= [
                     "statusCode"=> 501,
-                    // "errorMessage"=> "Missing or incorrect data, Sorry the requested resource does not exist",
-                    "errorMessage"=> $e->getMessage(),
+                    "errorMessage"=> "Missing or incorrect data, Sorry the requested resource does not exist",
                     "serverReferenceCode"=> $now,
                 ];
 
@@ -790,102 +779,6 @@ class ApiController extends Controller
 
     }
 
-
-
-     /********************************************
-     ## ProfileUpdate 
-     *********************************************/
-
-
-    public function ProfileUpdate(){
-
-        $now=date('Y-m-d H:i:s');
-
-        try{
-
-            $accessinfo = \Request::input('accessinfo');
-            $userinfo = \Request::input('userinfo');
-
-            if(!empty($userinfo)){
-
-                $user_id=$accessinfo['user_id'];
-                $user_info=\DB::table('users')->where('id',$user_id)->first();
-
-                if(!empty($userinfo['name'])){
-                   $name=$userinfo['name'];
-                   $name_slug = explode(' ', strtolower($name));
-                   $name_slug = implode('_', $name_slug);
-                }else{
-                    $name=$user_info->name;
-                    $name_slug=$user_info->name_slug;
-                }
-
-                if(!empty($userinfo['email'])){
-                   $email=$userinfo['email'];
-
-                }else{
-                    $email=$user_info->email;
-                }
-
-                $user_image='';
-
-                $users_update_data=[
-                                "name"=>$name,
-                                "name_slug"=>$name_slug,
-                                "user_profile_image"=>$user_image,
-                                "email"=>$email,
-                                "updated_at"=>$now,
-                            ];
-
-                $response["success"]= [
-                    "statusCode"=> 200,
-                    "successMessage"=> "Successfully updated",
-                    "serverReferenceCode"=>$now
-                ];
-
-
-                $requestlog_update_data=[
-                    "request_response"=>json_encode($response),
-                    "updated_at"=>$now,
-                ];
-                $user_update_info=\DB::table('users')->where('id',$accessinfo['user_id'])->update($users_update_data);
-
-                $update_user_info=\DB::table('users')->where('id',$user_id)->first();
-
-                $response["user_info"]=$update_user_info;
-
-                \App\System::ApiEventLogWrite('update,users',json_encode($users_update_data));
-                \App\Api::ResponseLogWrite('insert,users',json_encode($response));
-                return \Response::json($response);
-
-            }else{
-                 $response["errors"]= [
-                    "statusCode"=> 403,
-                    "errorMessage"=> "IMEI Number or Access Token is invalid",
-                    "serverReferenceCode"=> $now
-                ];
-
-                \App\Api::ResponseLogWrite('IMEI Number or Access Token is invalid',json_encode($response));
-
-                return \Response::json($response);
-            }
-
-        }catch(\Exception $e){
-
-             $response["errors"]= [
-                "statusCode"=> 501,
-                "errorMessage"=>  $e->getMessage(),
-                "serverReferenceCode"=> $now,
-            ];
-
-            $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
-
-            \App\System::ApiErrorLogWrite($message);
-            \App\Api::ResponseLogWrite($message,json_encode($response));
-            return \Response::json($response);
-        }
-
-    }
 
 
     /********************************************
@@ -992,7 +885,7 @@ class ApiController extends Controller
             $access_token= isset($accessinfo['token']) ? trim($accessinfo['token']):'';
 
 
-            if(!empty($userinfo)){
+            if(!empty($accessinfo)){
 
                 $participate_mobile=$userinfo['participate_mobile'];
 
@@ -1000,9 +893,9 @@ class ApiController extends Controller
                     ->where('participate_mobile', $participate_mobile)
                     ->first();
 
-                $campaign_info= \App\Campaign::where('campaign_status',1)->orderBy('id','DESC')->get();
+                $campaign_info= \App\Campaign::where('campaign_status',1)->where('campaign_tbl.campaign_for','!=', 'surveyer')->orderBy('id','DESC')->get();
 
-                if( !empty($participate_info) && !empty($campaign_info)){
+                if( !empty($campaign_info)){
 
                     $response["success"]= [
                         "statusCode"=> 200,
@@ -1034,11 +927,11 @@ class ApiController extends Controller
 
                 $response["errors"]= [
                         "statusCode"=> 403,
-                        "errorMessage"=> "Invalid User Info",
+                        "errorMessage"=> "Invalid User",
                         "serverReferenceCode"=> $now
                     ];
 
-                \App\Api::ResponseLogWrite('Invalid User Info',json_encode($response));
+                \App\Api::ResponseLogWrite('Invalid User',json_encode($response));
 
                 return \Response::json($response);
             }
@@ -1172,7 +1065,7 @@ class ApiController extends Controller
                 $participate_mobile=$userinfo['participate_mobile'];
 
 
-                $campaign_info= \App\Campaign::where('id', $campaign_id)->first();
+                $campaign_info= \App\Campaign::where('id', $campaign_id)->where('campaign_tbl.campaign_for','!=', 'surveyer')->first();
                 $all_content= \App\QuestionAnswer::where('answer_campaign_id', $campaign_id)->where('answer_participate_mobile', $participate_mobile)->orderBy('id','ASC')->get();
 
                 if( !empty($campaign_info) &&  !empty($all_content)){
@@ -1261,7 +1154,7 @@ class ApiController extends Controller
 
                 $participate_mobile=$userinfo['participate_mobile'];                
 
-                $all_content= \App\Campaign::where('campaign_status',1)->orderBy('id','DESC')->get();
+                $all_content= \App\Campaign::where('campaign_status',1)->where('campaign_tbl.campaign_for','!=', 'surveyer')->orderBy('id','DESC')->get();
                 $all_zone=\App\Zone::where('zone_status',1)->get();
                 $all_district=\App\Common::AllDistrict();
 
@@ -1338,13 +1231,10 @@ class ApiController extends Controller
 
                 $campaign_id=$campaigninfo['campaign_id']; 
 
-                // $question_position=$campaigninfo['question_position'];
-
                 $participate_mobile=$userinfo['participate_mobile'];                
 
                 $response['select_campaign_info'] = \DB::table('campaign_tbl')->where('id',$campaign_id)->where('campaign_status','1')->orderby('id','desc')->first();
 
-                // $response['select_question_info'] = \DB::table('question_tbl')->where('question_campaign_id',$campaign_id)->where('question_position',$question_position)->where('question_status','1')->orderby('id','desc')->first();
 
                 $response['all_question_info'] = \DB::table('question_tbl')->where('question_campaign_id',$campaign_id)->where('question_status','1')->orderby('id','desc')->get();
 
@@ -1424,6 +1314,7 @@ class ApiController extends Controller
                 $answer_campaign_id=$campaigninfo['campaign_id'];
 
                 $answer_question_position=$questionanswerinfo['question_position'];
+                $question_position=$questionanswerinfo['question_position'];
 
                 $campaign_participate_mobile=$userinfo['participate_mobile'];
 
@@ -1431,139 +1322,162 @@ class ApiController extends Controller
 
                 $total_question = \DB::table('question_tbl')->where('question_campaign_id',$answer_campaign_id)->where('question_status','1')->select(DB::raw('count(*) as user_count'))->get();
 
-
-                $success = \DB::transaction(function () use($campaign_participate_mobile, $answer_question_position, $current_question_info, $question_position, $total_question, $answer_campaign_id, $now) {
-
-
-                    $select_participate = \DB::table('participate_tbl')->where('participate_mobile',$campaign_participate_mobile)->first();
-
-                    $select_campaign = \DB::table('campaign_tbl')->where('id',$answer_campaign_id)->where('campaign_status','1')->orderby('id','desc')->first();
-
-                    $campaign_participate_info = \DB::table('campaign_participate_tbl')->where('participate_campaign_id',$answer_campaign_id)->where('campaign_participate_mobile',$campaign_participate_mobile)->first();
-
-                    $select_question = \DB::table('question_tbl')->where('question_campaign_id',$answer_campaign_id)->where('question_position',$question_position)->where('question_status','1')->orderby('id','desc')->first();
-
-                    $question_id = $select_question->id;
-
-                    $all_question = \DB::table('question_tbl')->where('question_campaign_id',$answer_campaign_id)->where('question_status','1')->orderby('id','desc')->get();
+                $select_campaign = \DB::table('campaign_tbl')->where('id',$answer_campaign_id)->where('campaign_status','1')->where('campaign_tbl.campaign_for','!=', 'surveyer')->orderby('id','desc')->first();
 
 
-                    if(isset($select_question) && !empty($campaign_participate_info)){
+                if(isset($select_campaign)){
 
-                        $question_id = $select_question->id;
 
-                        $campaign_participate_data['participate_campaign_id']=$answer_campaign_id;
-                        $campaign_participate_data['participate_campaign_name']=$select_campaign->campaign_name;
-                        $campaign_participate_data['campaign_participate_mobile']=$campaign_participate_mobile;
-                        $campaign_participate_data['campaign_participate_occupation']=$select_participate->participate_occupation;
-                        $campaign_participate_data['campaign_participate_age']=$select_participate->participate_age;
-                        $campaign_participate_data['campaign_participate_district']=$select_participate->participate_district;
-                        $campaign_participate_data['campaign_participate_post_code']=$select_participate->participate_post_code;
-                        $campaign_participate_data['campaign_participate_zone']=$select_participate->participate_zone;
-                        $campaign_participate_data['campaign_participate_address']=$select_participate->participate_address;
-                        // $campaign_participate_data['participate_prize_amount']=0;
-                        $campaign_participate_data['campaign_participate_status']=1;
-                        $campaign_participate_data['updated_at']=$now;
+                    $success = \DB::transaction(function () use($campaign_participate_mobile, $answer_question_position, $current_question_info, $question_position, $total_question, $answer_campaign_id, $now, $select_campaign) {
+
+
+                        $select_participate = \DB::table('participate_tbl')->where('participate_mobile',$campaign_participate_mobile)->first();
 
 
                         $campaign_participate_info = \DB::table('campaign_participate_tbl')->where('participate_campaign_id',$answer_campaign_id)->where('campaign_participate_mobile',$campaign_participate_mobile)->first();
 
-                        if(!empty($campaign_participate_info)){
+                        $select_question = \DB::table('question_tbl')->where('question_campaign_id',$answer_campaign_id)->where('question_position',$question_position)->where('question_status','1')->orderby('id','desc')->first();
 
-                            $campaign_participate_insertOrUpdate=\DB::table('campaign_participate_tbl')->where('id',$campaign_participate_info->id)->update($campaign_participate_data);
+                        $question_id = $select_question->id;
+
+                        $all_question = \DB::table('question_tbl')->where('question_campaign_id',$answer_campaign_id)->where('question_status','1')->orderby('id','desc')->get();
+
+
+                        if(isset($select_question) && !empty($campaign_participate_info)){
+
+                            $question_id = $select_question->id;
+
+                            $campaign_participate_data['participate_campaign_id']=$answer_campaign_id;
+                            $campaign_participate_data['participate_campaign_name']=$select_campaign->campaign_name;
+                            $campaign_participate_data['campaign_participate_mobile']=$campaign_participate_mobile;
+                            $campaign_participate_data['campaign_participate_occupation']=$select_participate->participate_occupation;
+                            $campaign_participate_data['campaign_participate_age']=$select_participate->participate_age;
+                            $campaign_participate_data['campaign_participate_district']=$select_participate->participate_district;
+                            $campaign_participate_data['campaign_participate_post_code']=$select_participate->participate_post_code;
+                            $campaign_participate_data['campaign_participate_zone']=$select_participate->participate_zone;
+                            $campaign_participate_data['campaign_participate_address']=$select_participate->participate_address;
+                            // $campaign_participate_data['participate_prize_amount']=0;
+                            $campaign_participate_data['campaign_participate_status']=1;
+                            $campaign_participate_data['updated_at']=$now;
+
+
+                            $campaign_participate_info = \DB::table('campaign_participate_tbl')->where('participate_campaign_id',$answer_campaign_id)->where('campaign_participate_mobile',$campaign_participate_mobile)->first();
+
+                            if(!empty($campaign_participate_info)){
+
+                                $campaign_participate_insertOrUpdate=\DB::table('campaign_participate_tbl')->where('id',$campaign_participate_info->id)->update($campaign_participate_data);
+
+                            }else{
+
+                                $campaign_participate_insertOrUpdate=\DB::table('campaign_participate_tbl')->insert($campaign_participate_data);
+
+                            }
+
+                            if(!$campaign_participate_insertOrUpdate){
+                                $error=1;
+                            }
+
+                            if(!isset($error)){
+                                \App\System::ApiEventLogWrite('insert,campaign_participate_tbl',json_encode($campaign_participate_data));
+                            }
+
+                        }
+
+
+                        $question_answer_data['answer_campaign_id']=$answer_campaign_id;
+                        $question_answer_data['answer_question_id']=$question_id;
+                        $question_answer_data['answer_participate_mobile']=$campaign_participate_mobile;
+                        $question_answer_data['question_answer_type']=$select_question->question_type;
+                        $question_answer_data['question_answer_title']=$questionanswerinfo['question_answer_title'];
+                        $question_answer_data['question_answer_option_1']=$questionanswerinfo['question_option_1'];
+                        $question_answer_data['question_answer_option_2']=$questionanswerinfo['question_option_2'];
+                        $question_answer_data['question_answer_option_3']=$questionanswerinfo['question_option_3'];
+                        $question_answer_data['question_answer_option_4']=$questionanswerinfo['question_option_4'];
+                        $question_answer_data['question_answer_text_value']=$questionanswerinfo['question_option_new'];
+                        $question_answer_data['question_answer_status']=0;
+                        $question_answer_data['updated_at']=$now;
+
+
+                        $question_answer_info = \DB::table('question_answer_tbl')->where('answer_question_id',$question_id)->where('answer_campaign_id',$answer_campaign_id)->where('answer_participate_mobile',$campaign_participate_mobile)->first();
+
+                        if(!empty($question_answer_info)){
+
+                            $question_answer_insertOrUpdate=\DB::table('question_answer_tbl')->where('id',$question_answer_info->id)->update($question_answer_data);
 
                         }else{
 
-                            $campaign_participate_insertOrUpdate=\DB::table('campaign_participate_tbl')->insert($campaign_participate_data);
+                            
+                            
+                            $participate_info = \DB::table('participate_tbl')->where('participate_mobile',$campaign_participate_mobile)->first();
+
+                            if(!empty($participate_info)){
+
+                                $participate_points=($participate_info->participate_total_earn_points)+($select_question->question_points);
+
+                                $participate_point_update = \DB::table('participate_tbl')->where('participate_mobile',$campaign_participate_mobile)->update(array( 'participate_total_earn_points' => $participate_points));
+
+                                if(!$participate_point_update){
+                                    $error=1;
+                                }
+                            }
+
+
+                            $question_answer_insertOrUpdate=\DB::table('question_answer_tbl')->insert($question_answer_data);
 
                         }
 
-                        if(!$campaign_participate_insertOrUpdate){
+                        $last_question_info = \DB::table('question_tbl')->where('question_campaign_id',$answer_campaign_id)->orderby('question_position','desc')->first();
+
+                        if(($last_question_info->id) == ($current_question_info->id)){
+
+                            $campaign_participation_complete = \DB::table('campaign_participate_tbl')->where('participate_campaign_id',$answer_campaign_id)->where('campaign_participate_mobile',$campaign_participate_mobile)->update(array( 'complete_participation' => '1'));
+
+                        }
+
+
+                        if(!$question_answer_insertOrUpdate){
                             $error=1;
                         }
 
+
                         if(!isset($error)){
-                            \App\System::ApiEventLogWrite('insert,campaign_participate_tbl',json_encode($campaign_participate_data));
-                        }
 
-                    }
+                            \App\System::ApiEventLogWrite('insert,question_answer_tbl',json_encode($question_answer_data));
+                            \DB::commit();
 
-
-                    $question_answer_data['answer_campaign_id']=$answer_campaign_id;
-                    $question_answer_data['answer_question_id']=$question_id;
-                    $question_answer_data['answer_participate_mobile']=$campaign_participate_mobile;
-                    $question_answer_data['question_answer_type']=$select_question->question_type;
-                    $question_answer_data['question_answer_title']=$questionanswerinfo['question_answer_title'];
-                    $question_answer_data['question_answer_option_1']=$questionanswerinfo['question_option_1'];
-                    $question_answer_data['question_answer_option_2']=$questionanswerinfo['question_option_2'];
-                    $question_answer_data['question_answer_option_3']=$questionanswerinfo['question_option_3'];
-                    $question_answer_data['question_answer_option_4']=$questionanswerinfo['question_option_4'];
-                    $question_answer_data['question_answer_text_value']=$questionanswerinfo['question_option_new'];
-                    $question_answer_data['question_answer_status']=0;
-                    $question_answer_data['updated_at']=$now;
-
-
-                    $question_answer_info = \DB::table('question_answer_tbl')->where('answer_question_id',$question_id)->where('answer_campaign_id',$answer_campaign_id)->where('answer_participate_mobile',$campaign_participate_mobile)->first();
-
-                    if(!empty($question_answer_info)){
-
-                        $question_answer_insertOrUpdate=\DB::table('question_answer_tbl')->where('id',$question_answer_info->id)->update($question_answer_data);
-
-                    }else{
-
-                        
-                        
-                        $participate_info = \DB::table('participate_tbl')->where('participate_mobile',$campaign_participate_mobile)->first();
-
-                        if(!empty($participate_info)){
-
-                            $participate_points=($participate_info->participate_total_earn_points)+($select_question->question_points);
-
-                            $participate_point_update = \DB::table('participate_tbl')->where('participate_mobile',$campaign_participate_mobile)->update(array( 'participate_total_earn_points' => $participate_points));
-
-                            if(!$participate_point_update){
-                                $error=1;
-                            }
+                            
+                        }else{
+                            \DB::rollback();
+                            throw new Exception("Error Processing Request", 1);
                         }
 
 
-                        $question_answer_insertOrUpdate=\DB::table('question_answer_tbl')->insert($question_answer_data);
 
-                    }
-
-
-                    if(!$question_answer_insertOrUpdate){
-                        $error=1;
-                    }
+                    });
 
 
-                    if(!isset($error)){
-
-                        \App\System::ApiEventLogWrite('insert,question_answer_tbl',json_encode($question_answer_data));
-                        \DB::commit();
-
-                        
-                    }else{
-                        \DB::rollback();
-                        throw new Exception("Error Processing Request", 1);
-                    }
+                    $response["success"]= [
+                        "statusCode"=> 200,
+                        "successMessage"=> "Question answer successfully.",
+                        "serverReferenceCode"=>$now
+                    ];
 
 
+                    \App\Api::ResponseLogWrite('Question answer successfully',json_encode($response));
+                    return \Response::json($response);
 
-                });
+                }else{
 
+                    $response["errors"]= [
+                            "statusCode"=> 403,
+                            "errorMessage"=> "Invalid Campaign Info",
+                            "serverReferenceCode"=> $now
+                        ];
 
-                $response["success"]= [
-                    "statusCode"=> 200,
-                    "successMessage"=> "Question answer successfully.",
-                    "serverReferenceCode"=>$now
-                ];
+                    \App\Api::ResponseLogWrite('Invalid Campaign Info',json_encode($response));
 
-
-                \App\Api::ResponseLogWrite('Question answer successfully',json_encode($response));
-                return \Response::json($response);
-
-
+                    return \Response::json($response);
+                }
 
             }else{
 
@@ -1627,7 +1541,7 @@ class ApiController extends Controller
 
                 $participate_mobile=$userinfo['participate_mobile'];                
 
-                $response['select_campaign'] = \DB::table('campaign_tbl')->where('id',$campaign_id)->where('campaign_status','1')->orderby('id','desc')->first();
+                $response['select_campaign'] = \DB::table('campaign_tbl')->where('id',$campaign_id)->where('campaign_status','1')->where('campaign_tbl.campaign_for','!=', 'surveyer')->orderby('id','desc')->first();
 
                 $response['select_question'] = \DB::table('question_tbl')->where('question_campaign_id',$campaign_id)->where('question_position',$question_position)->where('question_status','1')->orderby('id','desc')->first();
 
@@ -1789,7 +1703,7 @@ class ApiController extends Controller
 
                             $login_data['name']=ucwords($userinfo['surveyer_name']);
                             $login_data['name_slug']=$surveyer_name_slug;
-                            $login_data['user_type']='surveyer';
+                            $login_data['user_type']='app';
                             $login_data['user_role']='surveyer';
                             $login_data['email']=$userinfo['surveyer_email'];
                             $login_data['user_mobile']=$userinfo['surveyer_mobile'];
@@ -2081,13 +1995,12 @@ class ApiController extends Controller
 
                             $login_data['name']=ucwords($userinfo['surveyer_name']);
                             $login_data['name_slug']=$surveyer_name_slug;
-                            $login_data['user_type']='surveyer';
+                            $login_data['user_type']='app';
                             $login_data['user_role']='surveyer';
                             $login_data['email']=$userinfo['surveyer_email'];
                             $login_data['user_mobile']=$userinfo['surveyer_mobile'];
                             $login_data['user_profile_image']=$surveyer_profile_image;
                             $login_data['surveyer_id']=$surveyer_info->id;
-                            $login_data['login_status']='0';
                             $login_data['status']='active';
                             $login_data['password']=bcrypt($userinfo['password']);
                             $login_data['plain_password']=$userinfo['password'];
@@ -2294,9 +2207,6 @@ class ApiController extends Controller
 
                 $surveyer_mobile=$userinfo['surveyer_mobile'];
 
-                $surveyer_mobile="01767679591";
-
-
                 $surveyer_assign_info =  \App\SurveyerAssign::
                     where('surveyer_assign_tbl.assign_surveyer_mobile',$surveyer_mobile)
                     ->orderby('id','desc')
@@ -2307,6 +2217,7 @@ class ApiController extends Controller
 
                     $all_content =  \App\Campaign::orderby('id','desc')
                     ->whereIn('campaign_tbl.id',$surveyer_assign_info)
+                    ->where('campaign_tbl.campaign_for','!=', 'individual')
                     ->get();
 
                 }else{
@@ -2493,9 +2404,6 @@ class ApiController extends Controller
 
 
     }
-
-
-
 
 
 
@@ -2725,6 +2633,7 @@ class ApiController extends Controller
                     if(!empty($data['surveyer_assign_info'])){
 
                         $response['all_campaign'] =  \App\Campaign::orderby('id','desc')
+                        ->where('campaign_tbl.campaign_for','!=', 'individual')
                         ->whereIn('campaign_tbl.id',$surveyer_assign_info)
                         ->get();
                     }
@@ -3099,6 +3008,15 @@ class ApiController extends Controller
                         }
 
 
+                        $last_question_info = \DB::table('question_tbl')->where('question_campaign_id',$campaign_id)->orderby('question_position','desc')->first();
+
+                        if(($last_question_info->id) == ($select_question->id)){
+
+                            $campaign_participation_complete = \DB::table('campaign_participate_tbl')->where('participate_campaign_id',$campaign_id)->where('campaign_participate_mobile',$participate_mobile)->update(array( 'complete_participation' => '1'));
+
+                        }
+
+
 
                         if(!$question_answer_insertOrUpdate){
                             $error=1;
@@ -3211,7 +3129,6 @@ class ApiController extends Controller
 
                 $response['all_district']=\App\Common::AllDistrict();
                 $response['all_zone']=\App\Zone::where('zone_status',1)->get();
-                // $response['campaign_participate_mobile'] = $participate_mobile;
 
 
                 $response["success"]= [
@@ -3286,7 +3203,6 @@ class ApiController extends Controller
  
 
                     $campaign_id=$campaigninfo['campaign_id'];
-                    $campaign_id="1";
 
                     $select_campaign = \DB::table('campaign_tbl')->where('id',$campaign_id)->where('campaign_status','1')->orderby('id','desc')->first();
 
@@ -3298,7 +3214,7 @@ class ApiController extends Controller
                             $participate_mobile=$campaigninfo['participate_mobile'];
                             $surveyer_id=$answerinfo['surveyer_id'];
 
-                            $participate_mobile="01912983496";
+                            /*$participate_mobile="01912983496";
                             $surveyer_id="10";
                             $campaign_id="2";
 
@@ -3316,7 +3232,7 @@ class ApiController extends Controller
                             $answerinfo['participate_religion']="Female";
                             $answerinfo['participate_occupation']="Student";
                             $answerinfo['participate_zone']="Panthapath";
-                            $answerinfo['participate_prize_amount']=0;
+                            $answerinfo['participate_prize_amount']=0;*/
 
 
 
@@ -3612,6 +3528,16 @@ class ApiController extends Controller
                             }
 
 
+                            $last_question_info = \DB::table('question_tbl')->where('question_campaign_id',$campaign_id)->orderby('question_position','desc')->first();
+
+                            if(($last_question_info->id) == ($question_info->id)){
+
+                                $campaign_participation_complete = \DB::table('campaign_participate_tbl')->where('participate_campaign_id',$campaign_id)->where('campaign_participate_mobile',$participate_mobile)->update(array( 'complete_participation' => '1'));
+
+                            }
+
+
+
                             if(!$question_answer_insertOrUpdate){
                                 $error=1;
                             }
@@ -3788,7 +3714,7 @@ class ApiController extends Controller
 
                             $login_data['name']=ucwords($userinfo['requester_name']);
                             $login_data['name_slug']=$requester_name_slug;
-                            $login_data['user_type']='requester';
+                            $login_data['user_type']='app';
                             $login_data['user_role']='requester';
                             $login_data['email']=$userinfo['requester_email'];
                             $login_data['user_mobile']=$userinfo['requester_mobile'];
@@ -4034,7 +3960,7 @@ class ApiController extends Controller
 
                             $login_data['name']=ucwords($userinfo['requester_name']);
                             $login_data['name_slug']=$requester_name_slug;
-                            $login_data['user_type']='requester';
+                            $login_data['user_type']='app';
                             $login_data['user_role']='requester';
                             $login_data['email']=$userinfo['requester_email'];
                             $login_data['user_mobile']=$userinfo['requester_mobile'];
@@ -4490,6 +4416,192 @@ class ApiController extends Controller
                     ];
 
                 \App\Api::ResponseLogWrite('Invalid User or invalid campaign',json_encode($response));
+
+                return \Response::json($response);
+            }
+
+        }catch(\Exception $e){
+
+            $response["errors"]= [
+                    "statusCode"=> 501,
+                    "errorMessage"=> "Missing or incorrect data, Sorry the requested resource does not exist",
+                    "serverReferenceCode"=> $now,
+                ];
+
+
+            $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
+
+            \App\System::ApiErrorLogWrite($message);
+            \App\Api::ResponseLogWrite($message,json_encode($response));
+            return \Response::json($response);
+        }
+
+
+    }
+
+
+
+    /********************************************
+    ## anonymousQuestionAnswerStore
+    *********************************************/
+
+    public function anonymousQuestionAnswerStore(){
+
+        $now=date('Y-m-d H:i:s');
+
+        try{
+
+            $accessinfo = \Request::input('accessinfo');
+            $userinfo = \Request::input('userinfo');
+            $campaigninfo = \Request::input('campaigninfo');
+            $questionanswerinfo = \Request::input('questionanswerinfo');
+
+            $imei_no= isset($accessinfo['imei_no']) ? trim($accessinfo['imei_no']):'';
+            $access_token= isset($accessinfo['token']) ? trim($accessinfo['token']):'';
+
+
+            if( !empty($accessinfo) &&  !empty($campaigninfo) &&  !empty($questionanswerinfo)){
+
+                $campaign_participate_anonymous = isset($accessinfo['imei_no']) ? trim($accessinfo['imei_no']):'';
+                $answer_campaign_id=$campaigninfo['campaign_id'];
+
+                $question_position=$questionanswerinfo['question_position'];
+
+                $current_question_info = \DB::table('question_tbl')->where('question_campaign_id',$answer_campaign_id)->where('question_position',$question_position)->where('question_status','1')->orderby('id','desc')->first();
+
+                $total_question = \DB::table('question_tbl')->where('question_campaign_id',$answer_campaign_id)->where('question_status','1')->select(DB::raw('count(*) as user_count'))->get();
+
+
+                $success = \DB::transaction(function () use($campaign_participate_anonymous, $current_question_info, $question_position, $total_question, $answer_campaign_id, $now) {
+
+
+                    $select_campaign = \DB::table('campaign_tbl')->where('id',$answer_campaign_id)->where('campaign_status','1')->orderby('id','desc')->first();
+
+                    $select_question = \DB::table('question_tbl')->where('question_campaign_id',$answer_campaign_id)->where('question_position',$question_position)->where('question_status','1')->orderby('id','desc')->first();
+
+                    $question_id = $select_question->id;
+
+                    $all_question = \DB::table('question_tbl')->where('question_campaign_id',$answer_campaign_id)->where('question_status','1')->orderby('id','desc')->get();
+
+
+                    if(!empty($select_question)){
+
+                        $question_id = $select_question->id;
+
+                        $campaign_participate_data['participate_campaign_id']=$answer_campaign_id;
+                        $campaign_participate_data['participate_campaign_name']=$select_campaign->campaign_name;
+                        $campaign_participate_data['campaign_participate_anonymous']=$campaign_participate_anonymous;
+                        $campaign_participate_data['campaign_participate_occupation']=$select_participate->participate_occupation;
+                        $campaign_participate_data['campaign_participate_age']=$select_participate->participate_age;
+                        $campaign_participate_data['campaign_participate_district']=$select_participate->participate_district;
+                        $campaign_participate_data['campaign_participate_post_code']=$select_participate->participate_post_code;
+                        $campaign_participate_data['campaign_participate_zone']=$select_participate->participate_zone;
+                        $campaign_participate_data['campaign_participate_address']=$select_participate->participate_address;
+                        $campaign_participate_data['campaign_participate_status']=1;
+                        $campaign_participate_data['updated_at']=$now;
+
+
+                        $campaign_participate_info = \DB::table('campaign_participate_tbl')->where('participate_campaign_id',$answer_campaign_id)->where('campaign_participate_anonymous',$campaign_participate_anonymous)->first();
+
+                        if(!empty($campaign_participate_info)){
+
+                            $campaign_participate_insertOrUpdate=\DB::table('campaign_participate_tbl')->where('id',$campaign_participate_info->id)->update($campaign_participate_data);
+
+                        }else{
+
+                            $campaign_participate_insertOrUpdate=\DB::table('campaign_participate_tbl')->insert($campaign_participate_data);
+
+                        }
+
+                        if(!$campaign_participate_insertOrUpdate){
+                            $error=1;
+                        }
+
+                        if(!isset($error)){
+                            \App\System::ApiEventLogWrite('insert,campaign_participate_tbl',json_encode($campaign_participate_data));
+                        }
+
+
+                        $question_answer_data['answer_campaign_id']=$answer_campaign_id;
+                        $question_answer_data['answer_question_id']=$question_id;
+                        $question_answer_data['campaign_participate_anonymous']=$campaign_participate_anonymous;
+                        $question_answer_data['question_answer_type']=$select_question->question_type;
+                        $question_answer_data['question_answer_title']=$questionanswerinfo['question_answer_title'];
+                        $question_answer_data['question_answer_option_1']=$questionanswerinfo['question_option_1'];
+                        $question_answer_data['question_answer_option_2']=$questionanswerinfo['question_option_2'];
+                        $question_answer_data['question_answer_option_3']=$questionanswerinfo['question_option_3'];
+                        $question_answer_data['question_answer_option_4']=$questionanswerinfo['question_option_4'];
+                        $question_answer_data['question_answer_text_value']=$questionanswerinfo['question_option_new'];
+                        $question_answer_data['question_answer_status']=0;
+                        $question_answer_data['updated_at']=$now;
+
+
+                        $question_answer_info = \DB::table('question_answer_tbl')->where('answer_question_id',$question_id)->where('answer_campaign_id',$answer_campaign_id)->where('campaign_participate_anonymous',$campaign_participate_anonymous)->first();
+
+                        if(!empty($question_answer_info)){
+
+                            $question_answer_insertOrUpdate=\DB::table('question_answer_tbl')->where('id',$question_answer_info->id)->update($question_answer_data);
+
+                        }else{
+
+                            $question_answer_insertOrUpdate=\DB::table('question_answer_tbl')->insert($question_answer_data);
+
+                        }
+
+
+                        $last_question_info = \DB::table('question_tbl')->where('question_campaign_id',$answer_campaign_id)->orderby('question_position','desc')->first();
+
+                        if(($last_question_info->id) == ($select_question->id)){
+
+                            $campaign_participation_complete = \DB::table('campaign_participate_tbl')->where('participate_campaign_id',$answer_campaign_id)->where('campaign_participate_anonymous',$campaign_participate_anonymous)->update(array( 'complete_participation' => '1'));
+
+                        }
+
+
+                        if(!$question_answer_insertOrUpdate){
+                            $error=1;
+                        }
+
+
+                        if(!isset($error)){
+
+                            \App\System::ApiEventLogWrite('insert,question_answer_tbl',json_encode($question_answer_data));
+                            \DB::commit();
+
+                            
+                        }else{
+                            \DB::rollback();
+                            throw new Exception("Error Processing Request", 1);
+                        }
+
+
+                    }
+
+
+                });
+
+
+                $response["success"]= [
+                    "statusCode"=> 200,
+                    "successMessage"=> "Question answer successfully.",
+                    "serverReferenceCode"=>$now
+                ];
+
+
+                \App\Api::ResponseLogWrite('Question answer successfully',json_encode($response));
+                return \Response::json($response);
+
+
+
+            }else{
+
+                $response["errors"]= [
+                        "statusCode"=> 403,
+                        "errorMessage"=> "Invalid User Info",
+                        "serverReferenceCode"=> $now
+                    ];
+
+                \App\Api::ResponseLogWrite('Invalid User Info',json_encode($response));
 
                 return \Response::json($response);
             }

@@ -10,12 +10,13 @@ class QuestionAnswer extends Model
     protected $table='question_answer_tbl';
 
     protected $fillable = [
-        'campaign_id',
-        'question_id',
-        'participate_id',
-        'participate_mobile',
+        'answer_campaign_id',
+        'answer_surveyer_id',
+        'answer_question_id',
+        'answer_participate_mobile',
+        'answer_participate_anonymous',
         'question_answer_type',
-        'question_title',
+        'question_answer_title',
         'question_answer_option_1',
         'question_answer_option_2',
         'question_answer_option_3',

@@ -106,6 +106,10 @@ Route::group(['prefix' => '/v1','middleware' => ['api']], function() {
     	Route::post('/RequesterCampaignList', array('as'=>'Requester Campaign List', 'uses'=>'ApiController@RequesterCampaignList'));
 
 
+        Route::post('/anonymousQuestionAnswerStore', array('as'=>'Anonymous Question Answer Store', 'uses'=>'ApiController@anonymousQuestionAnswerStore'));
+
+
+
     	
 
 	});

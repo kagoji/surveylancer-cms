@@ -31,6 +31,7 @@ class Campaign extends Model
         'campaign_total_num_of_zone',
         'campaign_image',
         'campaign_description',
+        'campaign_for',
         'campaign_published_status',
         'campaign_payment_status',
         'campaign_status',

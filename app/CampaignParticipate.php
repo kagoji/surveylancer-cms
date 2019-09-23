@@ -10,16 +10,21 @@ class CampaignParticipate extends Model
     protected $table='campaign_participate_tbl';
 
     protected $fillable = [
-        'payment_campaign_id',
-        'payment_campaign_name',
-        'payment_requester_id',
-        'payment_date',
-        'payment_type',
-        'payment_amount',
-        'payment_transaction_id',
-        'payment_status',
-        'assign_created_by',
-        'assign_updated_by'
+        'participate_campaign_id',
+        'participate_campaign_name',
+        'campaign_participate_mobile',
+        'campaign_participate_anonymous',
+        'campaign_participate_occupation',
+        'campaign_participate_age',
+        'campaign_participate_district',
+        'campaign_participate_post_code',
+        'campaign_participate_zone',
+        'campaign_participate_address',
+        'participate_prize_amount',
+        'complete_participation',
+        'campaign_participate_status',
+        'campaign_participate_created_by',
+        'campaign_participate_updated_by'
     ];
     
     /**

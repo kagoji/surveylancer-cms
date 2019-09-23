@@ -88,8 +88,7 @@ class CampaignController extends Controller
             'campaign_title' => 'required',
             'campaign_category' => 'required',
             'campaign_requester_id' => 'required',
-            // 'campaign_requester_name' => 'required',
-            // 'campaign_requester_mobile' => 'Required|regex:/^[^0-9]*(88)?0/|max:11',
+            'campaign_for' => 'required',
             'campaign_create_date' => 'required',
             'campaign_start_date' => 'required',
             'campaign_end_date' => 'required',
@@ -138,8 +137,7 @@ class CampaignController extends Controller
                 $data['campaign_title']=$request->input('campaign_title');
                 $data['campaign_category']=$request->input('campaign_category');
                 $data['campaign_requester_id']=$request->input('campaign_requester_id');
-                // $data['campaign_requester_name']=$request->input('campaign_requester_name');
-                // $data['campaign_requester_mobile']=$request->input('campaign_requester_mobile');
+                $data['campaign_for']=$request->input('campaign_for');
                 $data['campaign_requester_name']=$campaign_requester_name;
                 $data['campaign_requester_mobile']=$campaign_requester_mobile;
                 $data['campaign_create_date']=$request->input('campaign_create_date');
@@ -286,8 +284,7 @@ class CampaignController extends Controller
             'campaign_title' => 'required',
             'campaign_category' => 'required',
             'campaign_requester_id' => 'required',
-            // 'campaign_requester_name' => 'required',
-            // 'campaign_requester_mobile' => 'Required|regex:/^[^0-9]*(88)?0/|max:11',
+            'campaign_for' => 'required',
             'campaign_start_date' => 'required',
             'campaign_end_date' => 'required',
             'campaign_num_of_days' => 'required',
@@ -337,8 +334,7 @@ class CampaignController extends Controller
                 $data['campaign_title']=$request->input('campaign_title');
                 $data['campaign_category']=$request->input('campaign_category');
                 $data['campaign_requester_id']=$request->input('campaign_requester_id');
-                // $data['campaign_requester_name']=$request->input('campaign_requester_name');
-                // $data['campaign_requester_mobile']=$request->input('campaign_requester_mobile');
+                $data['campaign_for']=$request->input('campaign_for');
                 $data['campaign_requester_name']=$campaign_requester_name;
                 $data['campaign_requester_mobile']=$campaign_requester_mobile;
                 $data['campaign_start_date']=$request->input('campaign_start_date');

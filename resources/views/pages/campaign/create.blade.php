@@ -165,6 +165,21 @@
                                     </div>
 
 
+                                    <div class="form-group">
+                                        <label class="col-sm-2 control-label">
+                                            <strong>Campaign For</strong>
+                                            <span class="symbol required" aria-required="true"></span>
+                                        </label>
+                                        <div class="col-sm-4">
+                                            <select id="form-field-select-3" class="form-control search-select" name="campaign_for">
+                                                <option value="both">Both</option>
+                                                <option value="surveyer">Surveyer</option>
+                                                <option value="individual">Individual</option>
+                                            </select>
+                                        </div>
+                                    </div>
+
+
                                     <!-- <div class="form-group">
                                         <label class="col-sm-2 control-label">
                                             <strong>Campaign Total Paid Cost</strong>
@@ -223,6 +238,7 @@
                                             <input type="number" class="form-control" name="campaign_total_num_of_zone">
                                         </div>
                                     </div>
+
 
 
 

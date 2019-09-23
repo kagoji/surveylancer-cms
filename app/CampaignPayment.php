@@ -16,8 +16,8 @@ class CampaignPayment extends Model
         'payment_date',
         'payment_type',
         'payment_amount',
-        'earn_date',
         'payment_transaction_id',
+        'payment_description',
         'payment_status',
         'assign_created_by',
         'assign_updated_by'

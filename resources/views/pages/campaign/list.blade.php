@@ -84,6 +84,7 @@
                                             <th>Total Cost</th>
                                             <th>Cost Paid</th>
                                             <th>Total Zone</th>
+                                            <th>Campaign For</th>
                                             <th>Description</th>
                                             <th>Campaign Status</th>
                                             <th>Action</th>
@@ -104,6 +105,7 @@
                                                     <td>{{ $list->campaign_total_cost }}</td>
                                                     <td>{{ $list->campaign_total_cost_paid }}</td>
                                                     <td>{{ $list->campaign_total_num_of_zone }}</td>
+                                                    <td>{{ strtoupper($list->campaign_for) }}</td>
                                                     <td>{{ str_limit($list->campaign_description, 15)  }}</td>
 
                                                     <td>
