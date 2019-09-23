@@ -29,7 +29,7 @@ Route::group(['prefix' => '/v1','middleware' => ['api']], function() {
         echo "Hello API";
     });
 
-	// Route::group(['middleware' => 'jwt-auth'], function () {
+	Route::group(['middleware' => 'jwt-auth'], function () {
         
 
 	   	Route::post('hello',function (){
@@ -108,7 +108,7 @@ Route::group(['prefix' => '/v1','middleware' => ['api']], function() {
 
     	
 
-	// });
+	});
 
 });
 
