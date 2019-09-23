@@ -28,9 +28,9 @@ class Api extends Model
         $request_city = isset($client_location['city']) ? $client_location['city'] : '' ;
         $request_division = isset($client_location['division']) ? $client_location['division'] : '' ;
         $request_country = isset($client_location['country']) ? $client_location['country'] : '' ;
-
     
         $now = date('Y-m-d H:i:s');
+
         /*$request_data = [
                             'request_client_ip' => $client_ip,
                             'request_user_id'   => $user_id,
@@ -76,20 +76,6 @@ class Api extends Model
             $user_id = 'guest';
 
         $now = date('Y-m-d H:i:s');
-
-        /*$response_insert = [
-                              
-                        'response_client_ip' => $client_ip,
-                        'response_user_id'   => $user_id,
-                        'response_request_url' => $page_url,
-                        'response_type'  => $response_type,
-                        'response_data'  => $response_data,
-                        'created_at'  => $now,
-                        'updated_at'  => $now 
-
-                        ];
-
-         \DB::table('response_log')->insert($response_insert);*/
 
 
         /***********Text Log**************************/

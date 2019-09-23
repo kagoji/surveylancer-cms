@@ -98,7 +98,7 @@ class System extends Model
 
         /***********DB Log**************************/
 
-        ///\DB::connection('mysql2')->table('access_log')->insert($access_data);
+        ///\DB::table('access_log')->insert($access_data);
 
         return true;
 
@@ -131,7 +131,7 @@ class System extends Model
 
         ];
 
-       // \DB::connection('mysql2')->table('event_log')->insert($event_insert);
+       // \DB::table('event_log')->insert($event_insert);
 
 
         /***********Text Log**************************/
@@ -139,6 +139,34 @@ class System extends Model
         $message = $client_ip.'|'.$user_id.'|'.$page_url.'|'.$event_type.'|'.$event_data;
 
         \App\System::CustomLogWritter("eventlog","event_log",$message);
+
+        return true;
+
+    }
+
+
+    /********************************************
+    ## ApiEventLogWrite
+     *********************************************/
+    public static function ApiEventLogWrite($event_type,$event_data){
+
+        $page_url   = \Request::fullUrl();
+        $client_ip  = \App\System::get_client_ip();
+
+
+        if(\Auth::check())
+            $user_id = \Auth::user()->id;
+        else
+            $user_id = 'user';
+
+        $now = date('Y-m-d H:i:s');
+
+
+        /***********Text Log**************************/
+
+        $message = $client_ip.'|'.$user_id.'|'.$page_url.'|'.$event_type.'|'.$event_data;
+
+        \App\System::CustomLogWritter("apieventlog","api_event_log",$message);
 
         return true;
 
@@ -170,7 +198,7 @@ class System extends Model
 
         ];
 
-        //\DB::connection('mysql2')->table('error_log')->insert($error_insert);
+        //\DB::table('error_log')->insert($error_insert);
 
 
         /***********Text Log**************************/
@@ -178,6 +206,33 @@ class System extends Model
         $message = $client_ip.'|'.$user_id.'|'.$page_url.'|'.$error_data;
 
         \App\System::CustomLogWritter("errorlog","error_log",$message);
+
+        return true;
+
+    }
+
+
+    /********************************************
+    ## ApiErrorLogWrite
+     *********************************************/
+    public static function ApiErrorLogWrite($error_data){
+
+        $page_url   = \Request::fullUrl();
+        $client_ip  = \App\System::get_client_ip();
+
+
+        if(\Auth::check())
+            $user_id = \Auth::user()->id;
+        else
+            $user_id = 'user';
+
+        $now = date('Y-m-d H:i:s');
+
+        /***********Text Log**************************/
+
+        $message = $client_ip.'|'.$user_id.'|'.$page_url.'|'.$error_data;
+
+        \App\System::CustomLogWritter("apierrorlog","api_error_log",$message);
 
         return true;
 
@@ -230,7 +285,7 @@ class System extends Model
 
         ];
 
-        //\DB::connection('mysql2')->table('auth_log')->insert($auth_insert);
+        //\DB::table('auth_log')->insert($auth_insert);
 
 
         /***********Text Log**************************/
@@ -555,7 +610,7 @@ class System extends Model
 
         ];
 
-        //$request_id=\DB::connection('mysql2')->table('request_log')->insertGetId($request_data);
+        //$request_id=\DB::table('request_log')->insertGetId($request_data);
 
 
         /***********Text Log**************************/
@@ -623,7 +678,7 @@ class System extends Model
 
 
         // ERROR CHECK: Commenting out API log write in db
-        // $request_id=\DB::connection('mysql2')->table('api_log')->insertGetId($request_data);
+        // $request_id=\DB::table('api_log')->insertGetId($request_data);
 
 
         /***********Text Log**************************/
