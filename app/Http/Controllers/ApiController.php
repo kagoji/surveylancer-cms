@@ -553,6 +553,22 @@ class ApiController extends Controller
                     if(\Auth::attempt($credentials)){
 
 
+
+
+                        $requestlog_update_data=[
+                            "request_response"=>json_encode($response),
+                            "updated_at"=>$now,
+                        ];
+
+                        $user_update_data=[
+                            "updated_at"=>$now,
+                        ];
+                                                
+                        $client_registration_update=\DB::table('users')->where('id', $user_info->id)->update($user_update_data);
+
+                        $update_user_info=\DB::table('users')->where('user_mobile',$user_mobile)->where('user_role', $user_role)->select('users.name, users.email,  users.user_mobile, users.district, users.nid, users.user_role')->where('status','active')->first();
+
+                                
                         $response["success"]= [
                             "statusCode"=> 200,
                             "successMessage"=> "Successfully Login.",
@@ -561,15 +577,6 @@ class ApiController extends Controller
 
                         $response["logininfo"]= $user_info;
 
-                        $requestlog_update_data=[
-                            "request_response"=>json_encode($response),
-                            "updated_at"=>$now,
-                        ];
-                        $user_update_data=[
-                            "updated_at"=>$now,
-                        ];
-                                                
-                        $client_registration_update=\DB::table('users')->where('id', $user_info->id)->select('users.name, users.email,  users.user_mobile, users.district, users.nid, users.user_role')->update($user_update_data);
 
                         \App\Api::ResponseLogWrite('Successfully Login.',json_encode($response));
 
