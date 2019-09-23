@@ -569,7 +569,7 @@ class ApiController extends Controller
                             "updated_at"=>$now,
                         ];
                                                 
-                        $client_registration_update=\DB::table('users')->where('id', $user_info->id)->update($user_update_data);
+                        $client_registration_update=\DB::table('users')->where('id', $user_info->id)->select('users.name, users.email,  users.user_mobile, users.district, users.nid, users.user_role')->update($user_update_data);
 
                         \App\Api::ResponseLogWrite('Successfully Login.',json_encode($response));
 
