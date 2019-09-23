@@ -716,10 +716,6 @@ class ApiController extends Controller
                         $login_data['email']=$userinfo['participate_email'];
                         $login_data['user_mobile']=$userinfo['participate_mobile'];
                         $login_data['user_profile_image']=$participate_profile_image;
-                        $login_data['password']=bcrypt($userinfo['password']);
-                        $login_data['plain_password']=$userinfo['password'];
-                        $login_data['login_status']='0';
-                        $login_data['status']='active';
                         $login_data['updated_at']=$now;
 
 
@@ -773,7 +769,8 @@ class ApiController extends Controller
 
             $response["errors"]= [
                     "statusCode"=> 501,
-                    "errorMessage"=> "Missing or incorrect data, Sorry the requested resource does not exist",
+                    // "errorMessage"=> "Missing or incorrect data, Sorry the requested resource does not exist",
+                    "errorMessage"=> $e->getMessage(),
                     "serverReferenceCode"=> $now,
                 ];
 
