@@ -319,7 +319,7 @@ class ApiController extends Controller
                 if(!empty($participate_mobile) && is_numeric($participate_mobile) && strlen($participate_mobile)==11){
 
 
-                    $success = \DB::transaction(function () use($userinfo, $participate_mobile, $accessinfo, $now) {
+                    $success = \DB::transaction(function () use($userinfo, $participate_mobile, $accessinfo, $now, $imei_no) {
 
 
                         $participate_profile_image='';
@@ -410,6 +410,7 @@ class ApiController extends Controller
                         $login_data['name_slug']=$participate_name_slug;
                         $login_data['user_type']='app';
                         $login_data['user_role']='participate';
+                        $login_data['user_imei_info']=$imei_no;
                         $login_data['email']=$userinfo['participate_email'];
                         $login_data['user_mobile']=$userinfo['participate_mobile'];
                         $login_data['user_profile_image']=$participate_profile_image;
@@ -420,9 +421,9 @@ class ApiController extends Controller
                         $login_data['updated_at']=$now;
 
 
-                        $login_data_info=\App\User::where('user_mobile',$participate_mobile)->first();
+                        $login_data_info=\App\User::where('user_imei_info',$imei_no)->first();
                         if(!empty($login_data_info)){
-                            $login_data_insert=\App\User::where('user_mobile',$participate_mobile)->update($login_data);
+                            $login_data_insert=\App\User::where('user_imei_info',$imei_no)->update($login_data);
                         }else{
                             $login_data_insert=\App\User::insert($login_data);
                         }
@@ -1615,22 +1616,6 @@ class ApiController extends Controller
             if( !empty($userinfo) && !empty($accessinfo)){
 
 
-                /*$accessinfo["imei_no"]="534";
-                $userinfo["surveyer_mobile"]="01767679591";
-                $userinfo["surveyer_name"]="Naim Islam Tarik";
-                $userinfo["surveyer_age"]="18";
-                $userinfo["surveyer_gender"]="male";
-                $userinfo["surveyer_religion"]="islam";
-                $userinfo["surveyer_occupation"]="student";
-                $userinfo["surveyer_email"]="naim@gmail.com";
-                $userinfo["surveyer_join_date"]="19-12-2019";
-                $userinfo["surveyer_district"]= "Barishals";
-                $userinfo["surveyer_post_code"]= "8206";
-                $userinfo["surveyer_address"]="Barishalw";
-                $userinfo["surveyer_nid"]="33434";
-                $userinfo['surveyer_zone']="Panthapath";
-                $userinfo["password"]="123456";*/
-
 
 
                 $imei_no= isset($accessinfo['imei_no']) ? trim($accessinfo['imei_no']):'';
@@ -1646,7 +1631,7 @@ class ApiController extends Controller
                         $surveyer_info =\App\Surveyer::where('surveyer_mobile',$surveyer_mobile)->first();
 
 
-                        $success = \DB::transaction(function () use($accessinfo, $userinfo, $surveyer_info, $now, $surveyer_mobile) {
+                        $success = \DB::transaction(function () use($accessinfo, $userinfo, $surveyer_info, $now, $surveyer_mobile, $imei_no) {
 
                             $surveyer_profile_image='';
                             $image_type='surveyer';
@@ -1691,7 +1676,7 @@ class ApiController extends Controller
                             $data['surveyer_nid']=$userinfo['surveyer_nid'];
                             $data['surveyer_zone']=$userinfo['surveyer_zone'];
                             $data['surveyer_profile_image']=$surveyer_profile_image;
-                            $data['surveyer_status']=0;
+                            $data['surveyer_status']=1;
                             $data['created_at']=$now;
                             $data['updated_at']=$now;
                            
@@ -1707,6 +1692,7 @@ class ApiController extends Controller
                             $login_data['name_slug']=$surveyer_name_slug;
                             $login_data['user_type']='app';
                             $login_data['user_role']='surveyer';
+                            $login_data['user_imei_info']=$imei_no;
                             $login_data['email']=$userinfo['surveyer_email'];
                             $login_data['user_mobile']=$userinfo['surveyer_mobile'];
                             $login_data['user_profile_image']=$surveyer_profile_image;
@@ -1718,9 +1704,9 @@ class ApiController extends Controller
                             $login_data['updated_at']=$now;
                             $login_data['created_at']=$now;
 
-                            $login_data_info=\App\User::where('user_mobile',$surveyer_mobile)->first();
+                            $login_data_info=\App\User::where('user_imei_info',$imei_no)->first();
                             if(!empty($login_data_info)){
-                                $login_data_insert=\App\User::where('user_mobile',$surveyer_mobile)->update($login_data);
+                                $login_data_insert=\App\User::where('user_imei_info',$imei_no)->update($login_data);
                             }else{
                                 $login_data_insert=\App\User::insert($login_data);
                             }
@@ -3653,7 +3639,7 @@ class ApiController extends Controller
 
                     if(empty($requester_info)){
 
-                        $success = \DB::transaction(function () use($requester_info, $now, $requester_mobile, $accessinfo, $userinfo) {
+                        $success = \DB::transaction(function () use($requester_info, $now, $requester_mobile, $accessinfo, $userinfo, $imei_no) {
 
                             $requester_profile_image='';
                             $image_type='requester';
@@ -3717,6 +3703,7 @@ class ApiController extends Controller
                             $login_data['name_slug']=$requester_name_slug;
                             $login_data['user_type']='app';
                             $login_data['user_role']='requester';
+                            $login_data['user_imei_info']=$imei_no;
                             $login_data['email']=$userinfo['requester_email'];
                             $login_data['user_mobile']=$userinfo['requester_mobile'];
                             $login_data['user_profile_image']=$requester_profile_image;
@@ -3727,7 +3714,7 @@ class ApiController extends Controller
                             $login_data['plain_password']=$userinfo['password'];
 
 
-                            $login_data_info = \App\User::where('user_mobile',$userinfo['requester_mobile'])->first();
+                            $login_data_info = \App\User::where('user_imei_info',$imei_no)->first();
 
                             if(empty($login_data_info)){
 
@@ -3735,7 +3722,7 @@ class ApiController extends Controller
 
                             }else{
 
-                                $login_data_insert=\DB::table('users')->where('participate_mobile',$userinfo['requester_mobile'])->update($login_data);
+                                $login_data_insert=\DB::table('users')->where('user_imei_info',$imei_no)->update($login_data);
                             }
 
                             $participate_registration_confirm=array(
