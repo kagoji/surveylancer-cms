@@ -29,6 +29,8 @@ Route::group(['prefix' => '/v1','middleware' => ['api']], function() {
         echo "Hello API";
     });
 
+    Route::post('/imageupload', array('as'=>'image upload', 'uses'=>'ApiController@GetPhoto'));
+
 
     Route::get('imagedata',function (){
 
@@ -47,7 +49,7 @@ Route::group(['prefix' => '/v1','middleware' => ['api']], function() {
             $dest = "images/userprofile/surveyer/";
             $dest .= "/".$participate_name_slug."-".$path.".jpg";
 
-            $file_ext   = array('jpg','png','gif','bmp','JPG','jpeg');
+            $file_ext = array('jpg','png','gif','bmp','JPG','jpeg');
 
             $infoPath =pathinfo(public_path($source));
             $extension = $infoPath['extension'];

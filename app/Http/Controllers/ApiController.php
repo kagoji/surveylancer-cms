@@ -345,7 +345,7 @@ class ApiController extends Controller
                 if(!empty($participate_mobile) && is_numeric($participate_mobile) && strlen($participate_mobile)==11){
 
 
-                    $success = \DB::transaction(function () use($request, $userinfo, $participate_mobile, $accessinfo, $now, $imei_no) {
+                    $success = \DB::transaction(function () use($userinfo, $participate_mobile, $accessinfo, $now, $imei_no) {
 
 
                         $participate_profile_image='';
@@ -362,32 +362,10 @@ class ApiController extends Controller
 
                         if(!empty($userinfo['participate_profile_image'])){
 
+                            $file_data = $userinfo['participate_profile_image'];
 
-                            $date =date('Y_m_d_H_is');
-
-                            $file_name =$request->file('participate_profile_image');
-                            $file = $_FILES["participate_profile_image"]['tmp_name'];
-                            $ext = explode('.',$_FILES['participate_profile_image']['name']);
-                            $file_ext   = array('jpg','png','gif','bmp','JPG','jpeg');
-                            $post_ext   = end($ext);
-                            $photo_size = $_FILES['participate_profile_image']['size'];
-                            list($width, $height, $type, $attr)= getimagesize($file_name);
-
-                            if((($width >=600) && ($height >= 600)) && (! in_array($post_ext, $file_ext)) && ($photo_size >= 3145728)){
-                              $participate_profile_image= null;
-                            }else{
-                                if (!file_exists('images/user/userprofile/'))
-                                   mkdir('images/user/userprofile/', 0777, true);
-                                $filename=$participate_name_slug."-".$date;
-                                $photoURL=url('/images/user/userprofile/'.$filename);
-                                $path =$request->file('participate_profile_image')->move(public_path("images/user/userprofile/"), $filename);
-                                $participate_profile_image = $photoURL;
-                            }
-
-                            // $file_data = $userinfo['participate_profile_image'];
-
-                            // $image_path =\App\Admin::AppProfileImageUpload($file_data,$participate_name_slug);
-                            // $participate_profile_image=$image_path;
+                            $image_path =\App\Admin::AppProfileImageUpload($file_data,$participate_name_slug);
+                            $participate_profile_image=$image_path;
 
                         }
                         else{
