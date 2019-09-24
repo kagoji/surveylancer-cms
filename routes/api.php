@@ -37,7 +37,7 @@ Route::group(['prefix' => '/v1','middleware' => ['api']], function() {
             $participate_name_slug="hello";
 
             $source = "https://image.shutterstock.com/image-photo/bright-spring-view-cameo-island-600w-1048185397.jpg"; 
-            // $source = "/home/tarik/Desktop/Ramadan-1.jpg"; 
+            $source = "file:///home/tarik/Desktop/Ramadan-1.jpg"; 
 
             $dest = "images/userprofile/surveyer/";
             if (!file_exists($dest)) {
