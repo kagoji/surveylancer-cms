@@ -2128,7 +2128,7 @@ class ApiController extends Controller
 
                     $response["errors"]= [
                             "statusCode"=> 403,
-                            "errorMessage"=> "Invalid User Info",
+                            "errorMessage"=> "Invalid Surveyer Info",
                             "serverReferenceCode"=> $now
                         ];
 
@@ -3628,9 +3628,7 @@ class ApiController extends Controller
 
             if( !empty($userinfo)){
 
-                /*$requester_mobile=$userinfo['requester_mobile'];
-                $requester_mobile="02222223476";*/
-
+                $requester_mobile=$userinfo['requester_mobile'];
 
                 if(is_numeric($requester_mobile) && strlen($requester_mobile) == 11){
 
@@ -3649,25 +3647,6 @@ class ApiController extends Controller
                             $slug=explode(' ', strtolower($userinfo['requester_name']));
                             $requester_name_slug=implode('-', $slug);
                             $data['requester_name_slug']=$requester_name_slug;
-
-
-
-
-                            /*$userinfo['requester_name']="Amit";
-                            $userinfo['requester_email']="Amit@gmail.com";
-                            $userinfo['requester_mobile']="02222223476";
-                            $userinfo['requester_age']="18-26";
-                            $userinfo['requester_join_date']="19-12-03";
-                            $userinfo['requester_district']="Dhaka";
-                            $userinfo['requester_post_code']="345";
-                            $userinfo['requester_address']="terw";
-                            $userinfo['requester_nid']="4233432";
-                            $userinfo['requester_gender']="Male";
-                            $userinfo['requester_religion']="Female";
-                            $userinfo['requester_occupation']="Student";
-                            $userinfo['requester_zone']="Panthapath";
-                            $userinfo['requester_prize_amount']=0;
-                            $userinfo['password'] ='123456';*/
 
 
 
@@ -3695,6 +3674,9 @@ class ApiController extends Controller
                             $data['requester_nid']=$userinfo['requester_nid'];
                             $data['requester_profile_image']=$requester_profile_image;
                             $data['requester_status']=0;
+                            $data['created_at']=$now;
+                            $data['updated_at']=$now;
+
 
                             $requester_insert=\App\Requester::insertGetId($data);
 
@@ -3876,8 +3858,7 @@ class ApiController extends Controller
 
             if( !empty($userinfo)){
 
-                /*$requester_mobile=$userinfo['requester_mobile'];
-                $requester_mobile="02222223476";*/
+                $requester_mobile=$userinfo['requester_mobile'];
 
 
                 if(is_numeric($requester_mobile) && strlen($requester_mobile) == 11){
@@ -3885,7 +3866,7 @@ class ApiController extends Controller
 
                     $requester_info =\App\Requester::where('requester_mobile',$requester_mobile)->first();
 
-                    if(empty($requester_info)){
+                    if(!empty($requester_info)){
 
 
                             $requester_profile_image='';
@@ -3896,25 +3877,6 @@ class ApiController extends Controller
                             $slug=explode(' ', strtolower($userinfo['requester_name']));
                             $requester_name_slug=implode('-', $slug);
                             $data['requester_name_slug']=$requester_name_slug;
-
-
-
-
-                            /*$userinfo['requester_name']="Amit";
-                            $userinfo['requester_email']="Amit@gmail.com";
-                            $userinfo['requester_mobile']="02222223476";
-                            $userinfo['requester_age']="18-26";
-                            $userinfo['requester_join_date']="19-12-03";
-                            $userinfo['requester_district']="Dhaka";
-                            $userinfo['requester_post_code']="345";
-                            $userinfo['requester_address']="terw";
-                            $userinfo['requester_nid']="4233432";
-                            $userinfo['requester_gender']="Male";
-                            $userinfo['requester_religion']="Female";
-                            $userinfo['requester_occupation']="Student";
-                            $userinfo['requester_zone']="Panthapath";
-                            $userinfo['requester_prize_amount']=0;
-                            $userinfo['password'] ='123456';*/
 
 
 
@@ -3934,16 +3896,15 @@ class ApiController extends Controller
                             $data['requester_name']=$userinfo['requester_name'];
                             $data['requester_name_slug']=$requester_name_slug;
                             $data['requester_email']=$userinfo['requester_email'];
-                            $data['requester_mobile']=$userinfo['requester_mobile'];
-                            $data['requester_join_date']=$userinfo['requester_join_date'];
                             $data['requester_district']=$userinfo['requester_district'];
                             $data['requester_post_code']=$userinfo['requester_post_code'];
                             $data['requester_address']=$userinfo['requester_address'];
                             $data['requester_nid']=$userinfo['requester_nid'];
                             $data['requester_profile_image']=$requester_profile_image;
                             $data['requester_status']=0;
+                            $data['updated_at']=$now;
 
-                            $requester_insert=\App\Requester::insertGetId($data);
+                            $requester_insert=\App\Requester::where('requester_mobile',$userinfo['requester_mobile'])->update($data);
 
 
                             $login_data['name']=ucwords($userinfo['requester_name']);
@@ -3951,29 +3912,23 @@ class ApiController extends Controller
                             $login_data['user_type']='app';
                             $login_data['user_role']='requester';
                             $login_data['email']=$userinfo['requester_email'];
-                            $login_data['user_mobile']=$userinfo['requester_mobile'];
                             $login_data['user_profile_image']=$requester_profile_image;
-                            $login_data['requester_id']=$requester_insert;
-                            $login_data['login_status']='0';
-                            $login_data['status']='active';
-                            $login_data['password']=bcrypt($userinfo['password']);
-                            $login_data['plain_password']=$userinfo['password'];
+                            $login_data['requester_id']=$requester_info->id;
+                            $login_data['updated_at']=$now;
+
 
 
                             $login_data_info = \App\User::where('user_mobile',$userinfo['requester_mobile'])->first();
 
 
-                                $login_data_insert=\DB::table('users')->where('participate_mobile',$userinfo['requester_mobile'])->update($login_data);
+                            $login_data_insert=\DB::table('users')->where('user_mobile',$userinfo['requester_mobile'])->update($login_data);
 
 
                             $participate_registration_confirm=array(
                                 'participate_name' => $userinfo['requester_name'],
                                 'participate_name_slug' => $requester_name_slug,
                                 'participate_email' => $userinfo['requester_email'],
-                                'participate_mobile' =>$userinfo['requester_mobile'],
-                                'participate_status' => 1,
                                 'participate_age' => $userinfo['requester_age'],
-                                'participate_join_date' =>$userinfo['requester_join_date'],
                                 'participate_district' => $userinfo['requester_district'],
                                 'participate_post_code' => $userinfo['requester_post_code'],
                                 'participate_address' =>$userinfo['requester_address'],
@@ -3983,7 +3938,6 @@ class ApiController extends Controller
                                 'participate_occupation' => $userinfo['requester_occupation'],
                                 'participate_zone' => $userinfo['requester_zone'],
                                 'participate_profile_image' => $requester_profile_image,
-                                'participate_updated_by' => $requester_insert,
                                 'updated_at' => $now,
                             );
 
@@ -4012,7 +3966,7 @@ class ApiController extends Controller
                         $response["requester_info"]=$requester_info;
 
 
-                        \App\Api::ResponseLogWrite('Requester Created Successfully',json_encode($response));
+                        \App\Api::ResponseLogWrite('Requester Updated Successfully',json_encode($response));
                         return \Response::json($response);
 
 
@@ -4076,6 +4030,96 @@ class ApiController extends Controller
 
 
     }
+
+
+
+
+    /********************************************
+    ## getRequesterInfo
+    *********************************************/
+
+    public function getRequesterInfo(){
+
+        $now=date('Y-m-d H:i:s');
+
+        try{
+
+            $accessinfo = \Request::input('accessinfo');
+            $userinfo = \Request::input('userinfo');
+
+            $imei_no= isset($accessinfo['imei_no']) ? trim($accessinfo['imei_no']):'';
+            $access_token= isset($accessinfo['token']) ? trim($accessinfo['token']):'';
+
+
+            if( !empty($userinfo)){
+
+                $requester_mobile=$userinfo['requester_mobile'];
+
+                $requester_info=\DB::table('requester_tbl')
+                ->where('requester_mobile', $requester_mobile)
+                ->first();
+
+                if( !empty($requester_info)){
+
+
+                    $response["success"]= [
+                        "statusCode"=> 200,
+                        "successMessage"=> "Get Requester Info Successfully.",
+                        "serverReferenceCode"=>$now
+                    ];
+
+                    $response["requesterinfo"]=$requester_info;
+
+                    \App\System::APILogWrite(\Request::all(),$response);
+                    return \Response::json($response);
+
+                }else{
+
+                    $response["errors"]= [
+                            "statusCode"=> 403,
+                            "errorMessage"=> "Invalid Requester Info",
+                            "serverReferenceCode"=> $now
+                        ];
+
+                    \App\Api::ResponseLogWrite('Invalid Requester Info',json_encode($response));
+
+                    return \Response::json($response);
+                }
+
+
+
+            }else{
+
+                $response["errors"]= [
+                        "statusCode"=> 403,
+                        "errorMessage"=> "Invalid User Info",
+                        "serverReferenceCode"=> $now
+                    ];
+
+                \App\Api::ResponseLogWrite('Invalid User Info',json_encode($response));
+
+                return \Response::json($response);
+            }
+
+        }catch(\Exception $e){
+
+            $response["errors"]= [
+                    "statusCode"=> 501,
+                    "errorMessage"=> "Missing or incorrect data, Sorry the requested resource does not exist",
+                    "serverReferenceCode"=> $now,
+                ];
+
+
+            $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
+
+            \App\System::ApiErrorLogWrite($message);
+            \App\Api::ResponseLogWrite($message,json_encode($response));
+            return \Response::json($response);
+        }
+
+
+    }
+
 
 
 

@@ -97,6 +97,10 @@ Route::group(['prefix' => '/v1','middleware' => ['api']], function() {
 
         Route::post('/requesterRegistration', array('as'=>'Requester Registration', 'uses'=>'ApiController@requesterRegistration'));
 
+        Route::post('/requesterUpdate', array('as'=>'Requester Registration', 'uses'=>'ApiController@requesterUpdate'));
+
+        Route::post('/getRequesterInfo', array('as'=>'Requester Info', 'uses'=>'ApiController@getRequesterInfo'));
+
     	Route::post('/requesterAllContentCountdown', array('as'=>'Requester All Content Countdown', 'uses'=>'ApiController@requesterAllContentCountdown'));
 
     	Route::post('/getRequesterAllSingleQuestionAnswer', array('as'=>'Requester All Single Question Answer', 'uses'=>'ApiController@getRequesterAllSingleQuestionAnswer'));
