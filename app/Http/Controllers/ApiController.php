@@ -114,7 +114,6 @@ class ApiController extends Controller
                         // $data['user_mobile'] = $user_mobile;
                         // $data['user_imei_info'] = $current_user->user_imei_info;
                         $data['password']=$current_user->plain_password;
-                        // $data['password']='1234';
                         $response["success"]= [
                                 "statusCode"=> 200,
                                 "errorMessage"=> "Already Register User",
@@ -894,7 +893,11 @@ class ApiController extends Controller
                     ->where('participate_mobile', $participate_mobile)
                     ->first();
 
-                $campaign_info= \App\Campaign::where('campaign_status',1)->where('campaign_tbl.campaign_for','!=', 'surveyer')->orderBy('id','DESC')->get();
+                $campaign_info= \App\Campaign::where('campaign_status',1)
+                    ->where('campaign_tbl.campaign_for','!=', 'surveyer')
+                    ->select('campaign_category','campaign_title','campaign_name','campaign_requester_name','campaign_start_date','campaign_end_date','campaign_image','campaign_description','campaign_target_user','campaign_for')
+                    ->orderBy('id','DESC')
+                    ->get();
 
                 if( !empty($campaign_info)){
 
@@ -1145,24 +1148,23 @@ class ApiController extends Controller
 
             $accessinfo = \Request::input('accessinfo');
             $userinfo = \Request::input('userinfo');
-            $campaigninfo = \Request::input('campaigninfo');
 
-            $imei_no= isset($accessinfo['imei_no']) ? trim($accessinfo['imei_no']):'';
-            $access_token= isset($accessinfo['token']) ? trim($accessinfo['token']):'';
+            if(!empty($accessinfo)){
 
+                $imei_no= isset($accessinfo['imei_no']) ? trim($accessinfo['imei_no']):'';
+                $access_token= isset($accessinfo['token']) ? trim($accessinfo['token']):'';
 
-            if( !empty($userinfo)){
-
-                $participate_mobile=$userinfo['participate_mobile'];                
-
-                $all_content= \App\Campaign::where('campaign_status',1)->where('campaign_tbl.campaign_for','!=', 'surveyer')->orderBy('id','DESC')->get();
+                $all_content= \App\Campaign::where('campaign_status',1)
+                ->where('campaign_tbl.campaign_for','!=', 'surveyer')
+                ->select('campaign_category','campaign_title','campaign_name','campaign_requester_name','campaign_start_date','campaign_end_date','campaign_image','campaign_description','campaign_target_user','campaign_for')
+                ->orderBy('id','DESC')->get();
                 $all_zone=\App\Zone::where('zone_status',1)->get();
                 $all_district=\App\Common::AllDistrict();
 
 
                 $response["success"]= [
                     "statusCode"=> 200,
-                    "successMessage"=> "Get campaign details info successfully.",
+                    "successMessage"=> "Get all campaign successfully",
                     "serverReferenceCode"=>$now
                 ];
 
@@ -1171,7 +1173,7 @@ class ApiController extends Controller
                 $response["district_info"]=$all_district;
 
 
-                \App\Api::ResponseLogWrite('Get campaign details info successfully',json_encode($response));
+                \App\Api::ResponseLogWrite('Get all campaign successfully',json_encode($response));
                 return \Response::json($response);
 
 
@@ -2804,7 +2806,7 @@ class ApiController extends Controller
 
                 if(!empty($next_question)){
 
-                    $success = \DB::transaction(function () use($userinfo, $campaigninfo, $answerinfo, $accessinfo, $next_question, $campaign_id, $question_position, $now) {
+                    $success = \DB::transaction(function () use($userinfo, $campaigninfo, $answerinfo, $accessinfo, $next_question, $campaign_id, $question_position, $now, $imei_no) {
 
                         $surveyer_mobile=$userinfo['surveyer_mobile'];
                         $participate_mobile=$campaigninfo['participate_mobile'];
@@ -2849,7 +2851,7 @@ class ApiController extends Controller
 
                         $participate_info = \App\Participate::where('participate_mobile', $participate_mobile)->first();
 
-                        if(empty($participate_info)){
+                        if(!empty($participate_mobile) && empty($participate_info)){
 
                             $participate_profile_image='';
                             $image_type='participate';
@@ -2915,6 +2917,7 @@ class ApiController extends Controller
                             $campaign_participate_data['participate_campaign_name']=$select_campaign->campaign_name;
 
                             $campaign_participate_data['campaign_participate_mobile']=$answerinfo['participate_mobile'];
+                            $campaign_participate_data['campaign_participate_anonymous']=$imei_no;
                             $campaign_participate_data['campaign_participate_occupation']=$answerinfo['participate_occupation'];
                             $campaign_participate_data['campaign_participate_age']=$answerinfo['participate_age'];
                             $campaign_participate_data['campaign_participate_district']=$answerinfo['participate_district'];
@@ -2999,7 +3002,15 @@ class ApiController extends Controller
 
                         if(($last_question_info->id) == ($select_question->id)){
 
-                            $campaign_participation_complete = \DB::table('campaign_participate_tbl')->where('participate_campaign_id',$campaign_id)->where('campaign_participate_mobile',$participate_mobile)->update(array( 'complete_participation' => '1'));
+                            if(!empty($participate_mobile)){
+
+                                $campaign_participation_complete = \DB::table('campaign_participate_tbl')->where('participate_campaign_id',$campaign_id)->where('campaign_participate_mobile',$participate_mobile)->update(array( 'complete_participation' => '1'));
+
+                            }elseif(!empty($imei_no)){
+
+                                $campaign_participation_complete = \DB::table('campaign_participate_tbl')->where('participate_campaign_id',$campaign_id)->where('campaign_participate_anonymous',$imei_no)->update(array( 'complete_participation' => '1'));
+                            }
+
 
                         }
 
@@ -3195,7 +3206,7 @@ class ApiController extends Controller
 
                     if(!empty($select_campaign)){
 
-                        $success = \DB::transaction(function () use($userinfo, $campaigninfo, $answerinfo, $accessinfo, $campaign_id, $select_campaign, $now) {
+                        $success = \DB::transaction(function () use($userinfo, $campaigninfo, $answerinfo, $accessinfo, $campaign_id, $select_campaign, $now, $imei_no) {
 
                             $surveyer_mobile=$userinfo['surveyer_mobile'];
                             $participate_mobile=$campaigninfo['participate_mobile'];
@@ -3225,7 +3236,7 @@ class ApiController extends Controller
 
                             $participate_info = \App\Participate::where('participate_mobile', $participate_mobile)->first();
 
-                            if(empty($participate_info)){
+                            if(!empty($participate_mobile) && empty($participate_info)){
 
                                 $participate_profile_image='';
                                 $image_type='participate';
@@ -3291,6 +3302,7 @@ class ApiController extends Controller
                                 $campaign_participate_data['participate_campaign_name']=$select_campaign->campaign_name;
 
                                 $campaign_participate_data['campaign_participate_mobile']=$answerinfo['participate_mobile'];
+                                $campaign_participate_data['campaign_participate_anonymous'] = $imei_no;
                                 $campaign_participate_data['campaign_participate_occupation']=$answerinfo['participate_occupation'];
                                 $campaign_participate_data['campaign_participate_age']=$answerinfo['participate_age'];
                                 $campaign_participate_data['campaign_participate_district']=$answerinfo['participate_district'];
@@ -3402,6 +3414,7 @@ class ApiController extends Controller
     *********************************************/
 
     public function QuestionAnswerStore(){
+
         $now=date('Y-m-d H:i:s');
 
         try{
@@ -3443,7 +3456,7 @@ class ApiController extends Controller
 
                     $participate_mobile = $campaigninfo['participate_mobile'];
 
-                    $success = \DB::transaction(function () use($total_question, $participate_mobile, $campaigninfo, $answerinfo, $userinfo, $accessinfo, $question_info, $now) {
+                    $success = \DB::transaction(function () use($total_question, $participate_mobile, $campaigninfo, $answerinfo, $userinfo, $accessinfo, $question_info, $now, $imei_no) {
 
                         $surveyer_id = $answerinfo['answer_surveyer_id'];
                         $campaign_id = $answerinfo['answer_campaign_id'];
@@ -3519,7 +3532,16 @@ class ApiController extends Controller
 
                             if(($last_question_info->id) == ($question_info->id)){
 
-                                $campaign_participation_complete = \DB::table('campaign_participate_tbl')->where('participate_campaign_id',$campaign_id)->where('campaign_participate_mobile',$participate_mobile)->update(array( 'complete_participation' => '1'));
+
+                                if(!empty($participate_mobile)){
+
+                                    $campaign_participation_complete = \DB::table('campaign_participate_tbl')->where('participate_campaign_id',$campaign_id)->where('campaign_participate_mobile',$participate_mobile)->update(array( 'complete_participation' => '1'));
+
+                                }elseif(!empty($imei_no)){
+                                    
+                                    $campaign_participation_complete = \DB::table('campaign_participate_tbl')->where('participate_campaign_id',$campaign_id)->where('campaign_participate_anonymous',$imei_no)->update(array( 'complete_participation' => '1'));
+                                }
+
 
                             }
 
