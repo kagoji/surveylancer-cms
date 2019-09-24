@@ -1692,6 +1692,8 @@ class ApiController extends Controller
                             $data['surveyer_zone']=$userinfo['surveyer_zone'];
                             $data['surveyer_profile_image']=$surveyer_profile_image;
                             $data['surveyer_status']=0;
+                            $data['created_at']=$now;
+                            $data['updated_at']=$now;
                            
                             if(!empty($surveyer_info)){
                                 $surveyer_insert=\App\Surveyer::where('surveyer_mobile', $surveyer_info->surveyer_mobile)->update($data);
@@ -1714,6 +1716,7 @@ class ApiController extends Controller
                             $login_data['password']=bcrypt($userinfo['password']);
                             $login_data['plain_password']=$userinfo['password'];
                             $login_data['updated_at']=$now;
+                            $login_data['created_at']=$now;
 
                             $login_data_info=\App\User::where('user_mobile',$surveyer_mobile)->first();
                             if(!empty($login_data_info)){
@@ -1955,14 +1958,16 @@ class ApiController extends Controller
                             $data['surveyer_name_slug']=$surveyer_name_slug;
                             $data['surveyer_email']=$userinfo['surveyer_email'];
                             $data['surveyer_mobile']=$userinfo['surveyer_mobile'];
-                            $data['surveyer_join_date']=$userinfo['surveyer_join_date'];
                             $data['surveyer_district']=$userinfo['surveyer_district'];
                             $data['surveyer_post_code']=$userinfo['surveyer_post_code'];
                             $data['surveyer_address']=$userinfo['surveyer_address'];
                             $data['surveyer_nid']=$userinfo['surveyer_nid'];
                             $data['surveyer_zone']=$userinfo['surveyer_zone'];
                             $data['surveyer_profile_image']=$surveyer_profile_image;
-                            $data['surveyer_status']=0;
+                            $data['surveyer_updated_by']=$surveyer_info->id;
+                            $data['updated_at']=$now;
+
+
                            
                             $surveyer_update=\App\Surveyer::where('surveyer_mobile', $surveyer_info->surveyer_mobile)->update($data);
 
@@ -1974,7 +1979,6 @@ class ApiController extends Controller
                                 'participate_email' => $userinfo['surveyer_email'],
                                 'participate_mobile' =>$userinfo['surveyer_mobile'],
                                 'participate_age' => $userinfo['surveyer_age'],
-                                'participate_join_date' =>$userinfo['surveyer_join_date'],
                                 'participate_district' => $userinfo['surveyer_district'],
                                 'participate_post_code' => $userinfo['surveyer_post_code'],
                                 'participate_address' =>$userinfo['surveyer_address'],
@@ -2001,9 +2005,6 @@ class ApiController extends Controller
                             $login_data['user_mobile']=$userinfo['surveyer_mobile'];
                             $login_data['user_profile_image']=$surveyer_profile_image;
                             $login_data['surveyer_id']=$surveyer_info->id;
-                            $login_data['status']='active';
-                            $login_data['password']=bcrypt($userinfo['password']);
-                            $login_data['plain_password']=$userinfo['password'];
                             $login_data['updated_at']=$now;
 
 
