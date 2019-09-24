@@ -29,6 +29,54 @@ Route::group(['prefix' => '/v1','middleware' => ['api']], function() {
         echo "Hello API";
     });
 
+
+    Route::get('imagedata',function (){
+
+            $path =date('Y_m_d_H_is');
+
+            $participate_name_slug="hello";
+
+            // $source = "https://image.shutterstock.com/image-photo/bright-spring-view-cameo-island-600w-1048185397.jpg"; 
+            $source = "/home/tarik/Desktop/Ramadan-1.jpg"; 
+
+            $dest = "images/userprofile/surveyer/";
+            if (!file_exists($dest)) {
+                mkdir($dest, 0777, true);
+            }
+
+            $dest = "images/userprofile/surveyer/";
+            $dest .= "/".$participate_name_slug."-".$path.".jpg";
+
+            $file_ext   = array('jpg','png','gif','bmp','JPG','jpeg');
+
+            $infoPath =pathinfo(public_path($source));
+            $extension = $infoPath['extension'];
+            $size = getimagesize($source);
+            list($width, $height, $type, $attr)= getimagesize($source);
+
+            if(! in_array($extension, $file_ext) ){
+              return null;
+            }
+
+            if(($width >=600) &&($height >=600) ){
+              return null;
+            }
+
+
+            // var_dump($width);
+            // var_dump($height);
+            // var_dump($type);
+            // var_dump($attr);
+            // var_dump($size);
+            // exit;
+
+
+            copy($source, $dest);
+
+        return $dest;
+    });
+    
+
 	Route::group(['middleware' => 'jwt-auth'], function () {
         
 
