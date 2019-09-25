@@ -13,6 +13,7 @@ class CampaignParticipate extends Model
         'participate_campaign_id',
         'participate_campaign_name',
         'campaign_participate_mobile',
+        'campaign_participate_surveyer_mobile',
         'campaign_participate_anonymous',
         'campaign_participate_occupation',
         'campaign_participate_age',
