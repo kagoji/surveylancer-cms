@@ -99,7 +99,28 @@ Route::group(['prefix' => '/v1','middleware' => ['api']], function() {
 
     	Route::post('/getParticipateInfo', array('as'=>'Get Participate Info', 'uses'=>'ApiController@getParticipateInfo'));
 
-    	Route::post('/getCampaignInfo', array('as'=>'Get Campaign Info', 'uses'=>'ApiController@getCampaignInfo'));
+
+    	Route::post('/getCampaignInfo', array('as'=>'Get Campaign Info', 'uses'=>'ApiController@getCampaignInfo'));//
+
+        Route::post('/getCampaignDetails', array('as'=>'Get Campaign Details', 'uses'=>'ApiController@getCampaignDetails'));
+
+        Route::post('/participateQuestionInfo', array('as'=>'Get Participate Question Info', 'uses'=>'ApiController@participateQuestionInfo')); //
+
+        Route::post('/getParticipateQuestionInfo', array('as'=>'Get Participate Question Info', 'uses'=>'ApiController@getParticipateQuestionInfo')); //
+
+        Route::post('/getCampaignQuestionInfo', array('as'=>'Get Campaign Question Info', 'uses'=>'ApiController@getCampaignQuestionInfo'));
+
+        Route::post('/participateQuestionAnswerStore', array('as'=>'Participate Question Answer Store', 'uses'=>'ApiController@participateQuestionAnswerStore'));
+
+        Route::post('/getCampaignParticipateInfo', array('as'=>'Get Campaign Participate Info', 'uses'=>'ApiController@getCampaignParticipateInfo'));
+
+        Route::post('/getParticipateQuestionAnswerInfo', array('as'=>'Get Participate Question Answer Info', 'uses'=>'ApiController@getParticipateQuestionAnswerInfo'));
+
+
+
+
+
+
 
         Route::post('/surveyerRegistration', array('as'=>'Surveyer Registration', 'uses'=>'ApiController@surveyerRegistration'));
 
@@ -108,18 +129,13 @@ Route::group(['prefix' => '/v1','middleware' => ['api']], function() {
         Route::post('/getSurveyerInfo', array('as'=>'Get Surveyer Info', 'uses'=>'ApiController@getSurveyerInfo'));
 
         Route::post('/getSurveyerCampaignInfo', array('as'=>'Get Surveyer Campaign Info', 'uses'=>'ApiController@getSurveyerCampaignInfo'));
-
-        Route::post('/getCampaignDetails', array('as'=>'Get Campaign Details', 'uses'=>'ApiController@getCampaignDetails'));
         
-        Route::post('/getParticipateQuestionInfo', array('as'=>'Get Participate Question Info', 'uses'=>'ApiController@getParticipateQuestionInfo'));
+        Route::post('/surveyerParticipateAddAndAssign', array('as'=>'Surveyer Participate Add And Assign', 'uses'=>'ApiController@surveyerParticipateAddAndAssign'));
 
-    	Route::post('/getCampaignParticipateInfo', array('as'=>'Get Campaign Participate Info', 'uses'=>'ApiController@getCampaignParticipateInfo'));
+        Route::post('/QuestionAnswerStore', array('as'=>'Question Answer Store', 'uses'=>'ApiController@QuestionAnswerStore'));
 
-    	Route::post('/getQuestionAnswerInfo', array('as'=>'Get Question Answer Info', 'uses'=>'ApiController@getQuestionAnswerInfo'));
+        Route::post('/getSurveyerPaymentInfo', array('as'=>'Get Surveyer Payment Info', 'uses'=>'ApiController@getSurveyerPaymentInfo'));
 
-        Route::post('/participateQuestionInfo', array('as'=>'Get Participate Question Info', 'uses'=>'ApiController@participateQuestionInfo'));
-
-    	Route::post('/participateQuestionAnswerStore', array('as'=>'Participate Question Answer Store', 'uses'=>'ApiController@participateQuestionAnswerStore'));
 
 
 
@@ -130,17 +146,11 @@ Route::group(['prefix' => '/v1','middleware' => ['api']], function() {
 
         Route::post('/getSurveyerQuestionAnswerList', array('as'=>'Get Surveyer Question Answer List', 'uses'=>'ApiController@getSurveyerQuestionAnswerList'));
 
-        Route::post('/getCampaignFirstQuestionInfo', array('as'=>'Get Campaign First Question Info', 'uses'=>'ApiController@getCampaignFirstQuestionInfo'));
+        Route::post('/getCampaignFirstQuestionInfo', array('as'=>'Get Campaign First Question Info', 'uses'=>'ApiController@getCampaignFirstQuestionInfo')); //
 
-        Route::post('/getCampaignQuestionInfo', array('as'=>'Get Campaign Question Info', 'uses'=>'ApiController@getCampaignQuestionInfo'));
+    	Route::post('/mainQuestionAnswerStore', array('as'=>'Main Question Answer Store', 'uses'=>'ApiController@mainQuestionAnswerStore')); //
 
-        Route::post('/getSurveyerPaymentInfo', array('as'=>'Get Surveyer Payment Info', 'uses'=>'ApiController@getSurveyerPaymentInfo'));
 
-    	Route::post('/mainQuestionAnswerStore', array('as'=>'Main Question Answer Store', 'uses'=>'ApiController@mainQuestionAnswerStore'));
-
-    	Route::post('/QuestionAnswerStore', array('as'=>'Question Answer Store', 'uses'=>'ApiController@QuestionAnswerStore'));
-
-        Route::post('/surveyerParticipateAddAndAssign', array('as'=>'Surveyer Participate Add And Assign', 'uses'=>'ApiController@surveyerParticipateAddAndAssign'));
 
 
 
