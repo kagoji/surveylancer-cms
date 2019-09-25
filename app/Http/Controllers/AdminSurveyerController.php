@@ -245,11 +245,38 @@ class AdminSurveyerController extends Controller
             $data['total_participate'] = $total_participate;
 
 
-            $numberOfQuestions = \DB::table('question_answer_tbl')->where('answer_campaign_id', $_GET['search_campaign_id'])->select('answer_question_id','question_answer_title',DB::raw('count(*) as num'))->groupBy('answer_question_id','question_answer_title')->get();
-            $data['numberOfQuestions'] = $numberOfQuestions;
+            $total_valid_participate =  \App\CampaignParticipate::where(function($query){
+                if(isset($_GET['search_campaign_id'])){
+                    $query->where(function ($q){
+                        $q->where('participate_campaign_id', $_GET['search_campaign_id']);
+                    });
+                }
+            })
+                ->where('campaign_participate_surveyer_mobile', \Auth::user()->user_mobile)
+                ->where('complete_participation', "1")
+                ->count();
+
+            $data['total_valid_participate'] = $total_valid_participate;
 
 
-            $all_content =  \App\QuestionAnswer::where(function($query){
+            $numberOfQuestions = \DB::table('question_answer_tbl')
+                ->where(function($query){
+                    if(isset($_GET['search_campaign_id'])){
+                        $query->where(function ($q){
+                            $q->where('answer_campaign_id', $_GET['search_campaign_id']);
+                        });
+                    }
+                })
+                // ->where('answer_campaign_id',$_GET['search_campaign_id'])
+                ->where('answer_surveyer_id', \Auth::user()->surveyer_id)
+                ->select('answer_question_id','question_answer_title',DB::raw('count(*) as num'))
+                ->groupBy('answer_question_id','question_answer_title')
+                ->get();
+
+            $response["numberOfQuestions"]=$numberOfQuestions;
+
+
+            /*$all_content =  \App\QuestionAnswer::where(function($query){
                 if(isset($_GET['search_campaign_id'])){
                     $query->where(function ($q){
                         $q->where('answer_campaign_id', $_GET['search_campaign_id']);
@@ -259,6 +286,22 @@ class AdminSurveyerController extends Controller
                 ->where('answer_surveyer_id', \Auth::user()->surveyer_id)
                 ->join('campaign_tbl', 'campaign_tbl.id', '=', 'question_answer_tbl.answer_campaign_id')
                 ->join('question_tbl', 'question_tbl.id', '=', 'question_answer_tbl.answer_question_id')
+                ->orderBy('question_answer_tbl.id','DESC')
+                ->select('question_answer_tbl.id AS question_answer_id', 'campaign_tbl.*' , 'question_tbl.*', 'question_answer_tbl.*')
+                ->paginate(20);*/
+
+
+            $all_content =  \App\QuestionAnswer::where(function($query){
+                    if(isset($_GET['search_campaign_id'])){
+                        $query->where(function ($q){
+                            $q->where('answer_campaign_id', $_GET['search_campaign_id']);
+                        });
+                    }
+                })
+                ->join('surveyer_assign_tbl', 'surveyer_assign_tbl.assign_surveyer_id', '=', 'question_answer_tbl.answer_surveyer_id')
+                ->join('campaign_tbl', 'campaign_tbl.id', '=', 'question_answer_tbl.answer_campaign_id')
+                ->join('question_tbl', 'question_tbl.id', '=', 'question_answer_tbl.answer_question_id')
+                ->where('surveyer_assign_tbl.assign_surveyer_mobile', \Auth::user()->user_mobile)
                 ->orderBy('question_answer_tbl.id','DESC')
                 ->select('question_answer_tbl.id AS question_answer_id', 'campaign_tbl.*' , 'question_tbl.*', 'question_answer_tbl.*')
                 ->paginate(20);

@@ -33,14 +33,14 @@ class SystemAuthController extends Controller
     public function authLogin()
     {
         if (\Auth::check()) {
-            if (!empty(\Auth::user()->user_type)) {
-                if (\Auth::user()->user_type == "admin") {
+            if (!empty(\Auth::user()->user_role)) {
+                if (\Auth::user()->user_role == "admin") {
                     \App\User::LogInStatusUpdate("login");
                     return redirect('/admin/dashboard');
-                }else if (\Auth::user()->user_type == "surveyer") {
+                }else if (\Auth::user()->user_role == "surveyer") {
                     \App\User::LogInStatusUpdate("login");
                     return redirect('/surveyer/dashboard');
-                }else if (\Auth::user()->user_type == "requester") {
+                }else if (\Auth::user()->user_role == "requester") {
                     \App\User::LogInStatusUpdate("login");
                     return redirect('/requester/dashboard');
                 } else {
@@ -99,17 +99,17 @@ class SystemAuthController extends Controller
                 \Session::forget('pre_login_url');
                 return redirect($url);
 
-            } else if(\Auth::user()->user_type == "admin") {
+            } else if(\Auth::user()->user_role == "admin") {
 
                 \App\User::LogInStatusUpdate("login");
                 return redirect('/admin/dashboard');
 
-            } else if(\Auth::user()->user_type=="surveyer") {
+            } else if(\Auth::user()->user_role=="surveyer") {
 
                 \App\User::LogInStatusUpdate("login");
                 return redirect('/surveyer/dashboard');
 
-            } else if(\Auth::user()->user_type=="requester") {
+            } else if(\Auth::user()->user_role=="requester") {
 
                 \App\User::LogInStatusUpdate("login");
                 return redirect('/requester/dashboard');

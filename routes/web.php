@@ -16,6 +16,9 @@
 });*/
 
 
+      Route::get('all/logout',function (){
+        \Auth::logout();
+      });
 
       Route::get('/login',array('as'=>'LogIn' , 'uses' =>'SystemAuthController@authLogin'));
 

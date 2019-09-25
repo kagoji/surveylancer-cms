@@ -41,26 +41,26 @@ class SystemController extends Controller
 
         if(\Auth::check()){
 
-            if(!empty(\Auth::user()->user_type)){
+            if(!empty(\Auth::user()->user_role)){
 
                 \App\User::LogInStatusUpdate("login");
                 
                 return \Redirect::to('/dashboard/'.\Auth::user()->user_role.'/'.\Auth::user()->name_slug);
 
-                if(\Auth::user()->user_type=="admin"){
+                if(\Auth::user()->user_role=="admin"){
 
                     \App\User::LogInStatusUpdate("login");
                     return \Redirect::to('/dashboard/admin/'.\Auth::user()->name_slug);
 
                 }
-                elseif(\Auth::user()->user_type=="account"){
+                elseif(\Auth::user()->user_role=="account"){
 
                     \App\User::LogInStatusUpdate("login");
                     return \Redirect::to('/dashboard/account/'.\Auth::user()->name_slug);
 
                 }
 
-                elseif(\Auth::user()->user_type=="inventory"){
+                elseif(\Auth::user()->user_role=="inventory"){
 
                     \App\User::LogInStatusUpdate("login");
                     return \Redirect::to('/dashboard/inventory/'.\Auth::user()->name_slug);
@@ -117,19 +117,19 @@ class SystemController extends Controller
                    return \Redirect::to($url);
                 }
 
-                elseif(\Auth::user()->user_type=="admin"){
+                elseif(\Auth::user()->user_role=="admin"){
 
                     \App\User::LogInStatusUpdate("login");
                     return \Redirect::to('/dashboard/admin/'.\Auth::user()->name_slug);
 
                 }
-                elseif(\Auth::user()->user_type=="account"){
+                elseif(\Auth::user()->user_role=="account"){
 
                     \App\User::LogInStatusUpdate("login");
                     return \Redirect::to('/dashboard/account/'.\Auth::user()->name_slug);
 
                 }
-                elseif(\Auth::user()->user_type=="inventory"){
+                elseif(\Auth::user()->user_role=="inventory"){
 
                     \App\User::LogInStatusUpdate("login");
                     return \Redirect::to('/dashboard/inventory/'.\Auth::user()->name_slug);

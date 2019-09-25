@@ -2136,7 +2136,9 @@ class ApiController extends Controller
                 $surveyer_mobile=$userinfo['surveyer_mobile'];
 
                 $surveyer_info=\DB::table('surveyer_tbl')
-                ->where('surveyer_mobile', $surveyer_mobile)
+                ->where('surveyer_tbl.surveyer_mobile', $surveyer_mobile)
+                ->join('participate_tbl', 'participate_tbl.participate_mobile', '=', 'surveyer_tbl.surveyer_mobile')
+                ->select('surveyer_tbl.*','participate_tbl.participate_age','participate_tbl.participate_gender','participate_tbl.participate_religion','participate_tbl.participate_occupation')
                 ->first();
 
                 if( !empty($surveyer_info)){

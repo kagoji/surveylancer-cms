@@ -213,7 +213,7 @@ class AdminController extends Controller
      */
     public function UserManagement()
     {
-        if ((\Auth::user()->user_type=="admin")) {
+        if ((\Auth::user()->user_role=="admin")) {
             $data['page_title'] = $this->page_title;
             if (isset($_REQUEST['tab']) && !empty($_REQUEST['tab'])) {
                 $tab = $_REQUEST['tab'];
@@ -224,7 +224,7 @@ class AdminController extends Controller
             $data['user_info'] = \DB::table('users')->get();
             $data['block_users'] = \DB::table('users')->where('status','deactivate')->get();
             $data['admins'] = \DB::table('users')
-                // ->where('user_type','admin')
+                // ->where('user_role','admin')
                 ->get();
             return view('pages.admin.user-management',$data);
         } else {
@@ -240,7 +240,7 @@ class AdminController extends Controller
      */
     public function CreateUser(Request $request)
     {
-        if ((\Auth::user()->user_type=="admin")) {
+        if ((\Auth::user()->user_role=="admin")) {
             $v = Validator::make($request->all(), [
                 'name' => 'required',
                 'email' => 'required|email|unique:users',
