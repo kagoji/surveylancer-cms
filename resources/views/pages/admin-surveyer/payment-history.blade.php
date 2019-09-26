@@ -70,7 +70,7 @@
 				</div>
 
 
-                <div class="col-md-3">
+                <!-- <div class="col-md-3">
                     <div class="report_view reprt_color_1 cursor dashborad_menus centered">
                         <p class="report_name"> 
                             <a href="#">Success Participate</a>
@@ -79,7 +79,7 @@
                             <a href="#">{{isset($surveyer_info->surveyer_total_success_participate)? $surveyer_info->surveyer_total_success_participate : '0'}}</a>
                         </p>
                     </div>
-                </div>
+                </div> -->
 
 
 

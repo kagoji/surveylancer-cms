@@ -232,6 +232,11 @@ class AdminSurveyerController extends Controller
     {
         if(isset($_GET['search_campaign_id'])){
 
+            $data['surveyer_target_info'] =  \App\SurveyerAssign::
+                where('assign_surveyer_id',\Auth::user()->surveyer_id)
+                ->where('assign_campaign_id',$_GET['search_campaign_id'])
+                ->first();
+
             $total_participate =  \App\CampaignParticipate::where(function($query){
                 if(isset($_GET['search_campaign_id'])){
                     $query->where(function ($q){
@@ -267,13 +272,12 @@ class AdminSurveyerController extends Controller
                         });
                     }
                 })
-                // ->where('answer_campaign_id',$_GET['search_campaign_id'])
                 ->where('answer_surveyer_id', \Auth::user()->surveyer_id)
                 ->select('answer_question_id','question_answer_title',DB::raw('count(*) as num'))
                 ->groupBy('answer_question_id','question_answer_title')
                 ->get();
 
-            $response["numberOfQuestions"]=$numberOfQuestions;
+            $data["numberOfQuestions"]=$numberOfQuestions;
 
 
             /*$all_content =  \App\QuestionAnswer::where(function($query){
@@ -662,6 +666,8 @@ class AdminSurveyerController extends Controller
                         $campaign_participate_data['participate_campaign_id']=$campaign_id;
                         $campaign_participate_data['participate_campaign_name']=$select_campaign->campaign_name;
                         $campaign_participate_data['campaign_participate_mobile']=$request->input('participate_mobile');
+                        $campaign_participate_data['campaign_participate_surveyer_mobile']=\Auth::user()->user_mobile;
+                        $campaign_participate_data['campaign_participate_anonymous']=isset($request->input('participate_mobile'))? '' :'anonymous';
                         $campaign_participate_data['campaign_participate_occupation']=$request->input('participate_occupation');
                         $campaign_participate_data['campaign_participate_age']=$request->input('participate_age');
                         $campaign_participate_data['campaign_participate_district']=$request->input('participate_district');
@@ -711,6 +717,7 @@ class AdminSurveyerController extends Controller
                     $question_answer_data['answer_campaign_id']=$campaign_id;
                     $question_answer_data['answer_question_id']=$question_id;
                     $question_answer_data['answer_participate_mobile']=$request->input('participate_mobile');
+                    $question_answer_data['answer_participate_anonymous']=isset($request->input('participate_mobile'))? '' :'anonymous';
                     $question_answer_data['question_answer_type']=$select_question->question_type;
                     $question_answer_data['question_answer_title']=$request->input('question_answer_title');
                     $question_answer_data['question_answer_option_1']=$request->input('question_option_1');

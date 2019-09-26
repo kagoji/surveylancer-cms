@@ -544,7 +544,7 @@ class ApiController extends Controller
         try{
 
             $accessinfo = \Request::input('accessinfo');
-            $logininfo = \Request::input('logininfo');
+            $logininfo = \Request::input('userinfo');
             $imei_no= isset($accessinfo['imei_no']) ? trim($accessinfo['imei_no']):'';
             $access_token= isset($accessinfo['token']) ? trim($accessinfo['token']):'';
 
@@ -554,9 +554,9 @@ class ApiController extends Controller
                     $password = $logininfo['password'];
                     $user_role = $logininfo['user_role'];
 
-                    $user_info=\DB::table('users')->where('user_mobile',$user_mobile)->where('user_role', $user_role)->where('status','active')->first();
+                    $current_user_info=\DB::table('users')->where('user_mobile',$user_mobile)->where('user_role', $user_role)->where('status','active')->first();
 
-                if(!empty($user_info)){
+                if(!empty($current_user_info)){
 
 
                     $credentials = [
@@ -573,7 +573,7 @@ class ApiController extends Controller
                             "updated_at"=>$now,
                         ];
                                                 
-                        $client_registration_update=\DB::table('users')->where('id', $user_info->id)->update($user_update_data);
+                        $client_registration_update=\DB::table('users')->where('id', $current_user_info->id)->update($user_update_data);
 
                         $update_user_info=\DB::table('users')->where('user_mobile',$user_mobile)->where('user_role', $user_role)->select('users.name', 'users.email',  'users.user_mobile', 'users.district', 'users.nid', 'users.user_role')->where('status','active')->first();
 

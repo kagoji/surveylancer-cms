@@ -66,106 +66,118 @@
         </div>
     </div>
 
+    @if(isset($_GET['search_campaign_id']) && !empty($_GET['search_campaign_id']))
+
+    	<div class="row page_row">
+    		<div class="col-md-12 alert alert-success dash_pad_0">
+    			<div class="row page_row_dash">
+
+                    <div class="col-md-12 text-center" style="color: #000000;"><strong>Surveyer Target : {{isset($surveyer_target_info->assign_target)? $surveyer_target_info->assign_target : ''}}<strong></div>
+
+    				<div class="col-md-2" style="margin-top: 20px; padding-left: 30px;">
+    					<div class="report_view reprt_color_1 cursor dashborad_menus centered">
+    						<p class="report_name">	
+    							<a href="#">Total Participate</a>
+    						</p><br>
+    						<p class="report_name">	
+    							<a href="#">{{isset($total_participate)? $total_participate : '0'}}</a>
+    						</p>
+    					</div>
+    				</div>
+
+                    <div class="col-md-2" style="margin-top: 20px; padding-left: 30px;">
+                        <div class="report_view reprt_color_1 cursor dashborad_menus centered">
+                            <p class="report_name"> 
+                                <a href="#">Total Valid Participate</a>
+                            </p><br>
+                            <p class="report_name"> 
+                                <a href="#">{{isset($total_valid_participate)? $total_valid_participate : '0'}}</a>
+                            </p>
+                        </div>
+                    </div>
+
+    				@if(!empty($numberOfQuestions))
+    				@foreach($numberOfQuestions as $key => $list)
+
+    					<div class="col-md-2" style="margin-top: 20px; padding-left: 30px;">
+    						<div class="report_view reprt_color_1 cursor dashborad_menus centered">
+
+    							<p class="report_name">	
+    								<a href="{{url('/surveyer/participate/question-'.$list->answer_question_id)}}">{{$list->question_answer_title}} </a>
+    							</p><br>
+
+    							<p class="report_name">	
+    								<a href="#">{{$list->num}}</a>
+    							</p>
+    						</div>
+    					</div>
+
+    				@endforeach
+    				@endif
 
 
-	<div class="row page_row">
-		<div class="col-md-12 alert alert-success dash_pad_0">
-			<div class="row page_row_dash">
+    			</div>
+    				
 
-				<div class="col-md-3" style="margin-top: 20px; padding-left: 50px;">
-					<div class="report_view reprt_color_1 cursor dashborad_menus centered">
-						<p class="report_name">	
-							<a href="#">Total Participate</a>
-						</p><br>
-						<p class="report_name">	
-							<a href="#">{{isset($total_participate)? $total_participate : '0'}}</a>
-						</p>
-					</div>
-				</div>
-
-				@if(!empty($numberOfQuestions))
-				@foreach($numberOfQuestions as $key => $list)
-
-					<div class="col-md-3" style="margin-top: 20px; padding-left: 50px;">
-						<div class="report_view reprt_color_1 cursor dashborad_menus centered">
-
-							<p class="report_name">	
-								<a href="{{url('/surveyer/participate/question-'.$list->answer_question_id)}}">{{$list->question_answer_title}} </a>
-							</p><br>
-
-							<p class="report_name">	
-								<a href="#">{{$list->num}}</a>
-							</p>
-						</div>
-					</div>
-
-				@endforeach
-				@endif
+    		</div>
+    	</div>
 
 
 
-			</div>
-				
-
-		</div>
-	</div>
-
-
-
-    <div class="row">
-        <div class="col-md-12">
-            <div style="min-height:100px;overflow-x:auto;">
-                <table class="table table-bordered table-hover" id="sample-table-1">
-                    <thead>
-	                    <tr>
-	                        <th>#</th>
-	                        <th>Campaign Name</th>
-	                        <th>Participate Number</th>
-	                        <th>Question Title</th>
-	                        <th>Option 1</th>
-	                        <th>Option 2</th>
-	                        <th>Option 3</th>
-	                        <th>Option 4</th>
-	                        <th>Optional Option</th>
-	                    </tr>
-                    </thead>
-                    <tbody>
-                    @if (isset($all_content)&& count($all_content)>0)
-                        <?php $page=isset($_GET['page'])? ($_GET['page']-1):0;?>
-                        @foreach ($all_content as $key => $list)
+        <div class="row">
+            <div class="col-md-12">
+                <div style="min-height:100px;overflow-x:auto;">
+                    <table class="table table-bordered table-hover" id="sample-table-1">
+                        <thead>
+    	                    <tr>
+    	                        <th>#</th>
+    	                        <th>Campaign Name</th>
+    	                        <th>Participate Number</th>
+    	                        <th>Question Title</th>
+    	                        <th>Option 1</th>
+    	                        <th>Option 2</th>
+    	                        <th>Option 3</th>
+    	                        <th>Option 4</th>
+    	                        <th>Optional Option</th>
+    	                    </tr>
+                        </thead>
+                        <tbody>
+                        @if (isset($all_content)&& count($all_content)>0)
+                            <?php $page=isset($_GET['page'])? ($_GET['page']-1):0;?>
+                            @foreach ($all_content as $key => $list)
+                                <tr>
+                                    <td>{{($key+1+($perPage*$page))}}</td>
+                                    <td>{{ $list->campaign_name }}</td>
+                                    <td>{{ $list->answer_participate_mobile }}</td>
+                                    <td>{{ $list->question_title }}</td>
+                                    <td>{{ $list->question_answer_option_1 }}</td>
+                                    <td>{{ $list->question_answer_option_2 }}</td>
+                                    <td>{{ $list->question_answer_option_3 }}</td>
+                                    <td>{{ $list->question_answer_option_4 }}</td>
+                                    <td>{{ $list->question_answer_text_value }}</td>
+                                </tr>
+                            @endforeach
+                        @else
                             <tr>
-                                <td>{{($key+1+($perPage*$page))}}</td>
-                                <td>{{ $list->campaign_name }}</td>
-                                <td>{{ $list->answer_participate_mobile }}</td>
-                                <td>{{ $list->question_title }}</td>
-                                <td>{{ $list->question_answer_option_1 }}</td>
-                                <td>{{ $list->question_answer_option_2 }}</td>
-                                <td>{{ $list->question_answer_option_3 }}</td>
-                                <td>{{ $list->question_answer_option_4 }}</td>
-                                <td>{{ $list->question_answer_text_value }}</td>
+                                <td colspan="9">
+                                    <div class="alert alert-success" role="alert">
+                                        <h4>No Data Available !</h4>
+                                    </div>
+                                </td>
                             </tr>
-                        @endforeach
-                    @else
-                        <tr>
-                            <td colspan="9">
-                                <div class="alert alert-success" role="alert">
-                                    <h4>No Data Available !</h4>
-                                </div>
-                            </td>
-                        </tr>
-                    @endif
-                    </tbody>
-                </table>
+                        @endif
+                        </tbody>
+                    </table>
+                </div>
+                {{isset($pagination)?$pagination:''}}
             </div>
-            {{isset($pagination)?$pagination:''}}
-        </div>
 
-        <!-- END PANEL FOR Album LIST -->
-        {{--<div class="text-center">
-            {!!$content_all->links()!!}
-        </div>--}}
+            <!-- END PANEL FOR Album LIST -->
+            {{--<div class="text-center">
+                {!!$content_all->links()!!}
+            </div>--}}
 
-
+    @endif
 
 @endsection
 @section('JScript')
