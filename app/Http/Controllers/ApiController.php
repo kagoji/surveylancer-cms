@@ -1181,7 +1181,7 @@ class ApiController extends Controller
 
                 $all_content= \App\Campaign::where('campaign_status',1)
                 ->where('campaign_tbl.campaign_for','!=', 'surveyer')
-                ->select('campaign_category','campaign_title','campaign_name','campaign_requester_name','campaign_start_date','campaign_end_date','campaign_image','campaign_description','campaign_target_user','campaign_for')
+                ->select('id AS campaign_id','campaign_category','campaign_title','campaign_name','campaign_requester_name','campaign_start_date','campaign_end_date','campaign_image','campaign_description','campaign_target_user','campaign_for')
                 ->orderBy('id','DESC')->get();
                 $all_zone=\App\Zone::where('zone_status',1)->get();
                 $all_district=\App\Common::AllDistrict();
