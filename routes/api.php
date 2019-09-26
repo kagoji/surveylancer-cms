@@ -32,13 +32,25 @@ Route::group(['prefix' => '/v1','middleware' => ['api']], function() {
     Route::post('/imageupload', array('as'=>'image upload', 'uses'=>'ApiController@GetPhoto'));
 
 
-    Route::get('imagedata',function (){
+    Route::post('imagedata',function (){
 
-            $path =date('Y_m_d_H_is');
+
+            $path =date('Y_m_d_H_is').".jpg";
+            $requesinfo = \Request::input('requestinfo');
+            $image = $requesinfo['user_profile_image'];
+
+            $actualpath = url('/images/user/userprofile/').$path;
+            $ifp = fopen('$actualpath', 'wb' );
+        
+            $effect = file_put_contents($path,base64_decode($image));
+            fclose( $ifp ); 
+            echo "Successfully Uploaded";
+
+            /*$path =date('Y_m_d_H_is');
 
             $participate_name_slug="hello";
 
-            // $source = "https://image.shutterstock.com/image-photo/bright-spring-view-cameo-island-600w-1048185397.jpg"; 
+            $source = "https://image.shutterstock.com/image-photo/bright-spring-view-cameo-island-600w-1048185397.jpg"; 
             $source = "http://localhost/home/tarik/Desktop/Ramadan-1.jpg"; 
 
             $dest = "images/userprofile/surveyer/";
@@ -64,18 +76,9 @@ Route::group(['prefix' => '/v1','middleware' => ['api']], function() {
               return null;
             }
 
-
-            // var_dump($width);
-            // var_dump($height);
-            // var_dump($type);
-            // var_dump($attr);
-            // var_dump($size);
-            // exit;
-
-
             copy($source, $dest);
 
-        return $dest;
+        return $dest;*/
     });
 
 

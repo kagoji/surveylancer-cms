@@ -74,7 +74,7 @@
 
                     <div class="col-md-12 text-center" style="color: #000000;"><strong>Surveyer Target : {{isset($surveyer_target_info->assign_target)? $surveyer_target_info->assign_target : ''}}<strong></div>
 
-    				<div class="col-md-2" style="margin-top: 20px; padding-left: 30px;">
+    				<div class="col-md-3" style="margin-top: 20px; padding-left: 50px;">
     					<div class="report_view reprt_color_1 cursor dashborad_menus centered">
     						<p class="report_name">	
     							<a href="#">Total Participate</a>
@@ -85,7 +85,7 @@
     					</div>
     				</div>
 
-                    <div class="col-md-2" style="margin-top: 20px; padding-left: 30px;">
+                    <div class="col-md-3" style="margin-top: 20px; padding-left: 50px;">
                         <div class="report_view reprt_color_1 cursor dashborad_menus centered">
                             <p class="report_name"> 
                                 <a href="#">Total Valid Participate</a>
@@ -99,7 +99,7 @@
     				@if(!empty($numberOfQuestions))
     				@foreach($numberOfQuestions as $key => $list)
 
-    					<div class="col-md-2" style="margin-top: 20px; padding-left: 30px;">
+    					<div class="col-md-3" style="margin-top: 20px; padding-left: 50px;">
     						<div class="report_view reprt_color_1 cursor dashborad_menus centered">
 
     							<p class="report_name">	

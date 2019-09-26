@@ -318,27 +318,6 @@ class AdminSurveyerController extends Controller
             $data['perPage'] = $all_content->perPage();
             $data['all_content'] = $all_content;
 
-        } else{
-
-            /*$total_participate =  \App\CampaignParticipate::orderBy('id','DESC')->count();
-            $data['total_participate'] = $total_participate;
-
-            $numberOfQuestions = \DB::table('question_answer_tbl')->select('answer_question_id','question_answer_title',DB::raw('count(*) as num'))->groupBy('answer_question_id','question_answer_title')->get();
-            $data['numberOfQuestions'] = $numberOfQuestions;
-
-
-            $all_content= \DB::table('question_answer_tbl')
-                ->join('campaign_tbl', 'campaign_tbl.id', '=', 'question_answer_tbl.answer_campaign_id')
-                ->join('question_tbl', 'question_tbl.id', '=', 'question_answer_tbl.answer_question_id')
-                ->orderBy('question_answer_tbl.id','DESC')
-                ->select('question_answer_tbl.id AS question_answer_id', 'campaign_tbl.*' , 'question_tbl.*', 'question_answer_tbl.*')
-                ->paginate(20);
-            $all_content->setPath(url('/campaign/participate/countdown'));
-            $pagination = $all_content->render();
-            $data['perPage'] = $all_content->perPage();
-            $data['pagination'] = $pagination;
-            $data['all_content'] = $all_content;*/
-
         }
 
         $data['surveyer_assign_info'] =  \App\SurveyerAssign::
@@ -587,14 +566,14 @@ class AdminSurveyerController extends Controller
         $v = \Validator::make($request->all(), [
             'participate_name' => 'required',
             'participate_mobile' => 'Required|regex:/^[^0-9]*(88)?0/|max:11',
-            'participate_age' => 'required',
-            'participate_join_date' => 'required',
-            'participate_district' => 'required',
-            'participate_address' => 'required',
-            'participate_nid' => 'required',
-            'participate_gender' => 'required',
-            'participate_religion' => 'required',
-            'participate_occupation' => 'required',
+            // 'participate_age' => 'required',
+            // 'participate_join_date' => 'required',
+            // 'participate_district' => 'required',
+            // 'participate_address' => 'required',
+            // 'participate_nid' => 'required',
+            // 'participate_gender' => 'required',
+            // 'participate_religion' => 'required',
+            // 'participate_occupation' => 'required',
         ]);
 
 
@@ -667,7 +646,7 @@ class AdminSurveyerController extends Controller
                         $campaign_participate_data['participate_campaign_name']=$select_campaign->campaign_name;
                         $campaign_participate_data['campaign_participate_mobile']=$request->input('participate_mobile');
                         $campaign_participate_data['campaign_participate_surveyer_mobile']=\Auth::user()->user_mobile;
-                        $campaign_participate_data['campaign_participate_anonymous']=isset($request->input('participate_mobile'))? '' :'anonymous';
+                        $campaign_participate_data['campaign_participate_anonymous']=($request->input('participate_mobile'))? '' :'anonymous';
                         $campaign_participate_data['campaign_participate_occupation']=$request->input('participate_occupation');
                         $campaign_participate_data['campaign_participate_age']=$request->input('participate_age');
                         $campaign_participate_data['campaign_participate_district']=$request->input('participate_district');
@@ -701,23 +680,13 @@ class AdminSurveyerController extends Controller
 
                         }
 
-
-                        /*$campaign_participate_insert = \App\CampaignParticipate::updateOrCreate (
-                            [
-                                'participate_campaign_id' => $campaign_id,
-                                'campaign_participate_mobile' => $data['participate_mobile'],
-
-                            ],
-                            $campaign_participate_data
-                        );*/
-
                     }
 
                     $question_answer_data['answer_surveyer_id']=$surveyer_id;
                     $question_answer_data['answer_campaign_id']=$campaign_id;
-                    $question_answer_data['answer_question_id']=$question_id;
+                    $question_answer_data['answer_question_id']=$select_question->id;
                     $question_answer_data['answer_participate_mobile']=$request->input('participate_mobile');
-                    $question_answer_data['answer_participate_anonymous']=isset($request->input('participate_mobile'))? '' :'anonymous';
+                    $question_answer_data['answer_participate_anonymous']=($request->input('participate_mobile'))? '' :'anonymous';
                     $question_answer_data['question_answer_type']=$select_question->question_type;
                     $question_answer_data['question_answer_title']=$request->input('question_answer_title');
                     $question_answer_data['question_answer_option_1']=$request->input('question_option_1');
@@ -729,7 +698,7 @@ class AdminSurveyerController extends Controller
                     $question_answer_data['question_answer_created_by'] = \Auth::user()->id;
                     $question_answer_data['question_answer_updated_by'] = \Auth::user()->id;
 
-                    $question_answer_info = \DB::table('question_answer_tbl')->where('answer_question_id',$question_id)->where('answer_campaign_id',$campaign_id)->where('answer_participate_mobile',$request->input('participate_mobile'))->first();
+                    $question_answer_info = \DB::table('question_answer_tbl')->where('answer_question_id',$select_question->id)->where('answer_campaign_id',$campaign_id)->where('answer_participate_mobile',$request->input('participate_mobile'))->first();
 
                     if(!empty($question_answer_info)){
 
@@ -754,15 +723,19 @@ class AdminSurveyerController extends Controller
 
                     }
 
-                   
-                    // $question_answer_insert = \App\QuestionAnswer::updateOrCreate(
-                    //     [
-                    //         'answer_participate_mobile' => $question_answer_data['answer_participate_mobile'],
-                    //         'answer_question_id' => $question_id,
-                    //     ],
-                    //     $question_answer_data
-                    // );
 
+                    $last_question_info = \DB::table('question_tbl')->where('question_campaign_id',$campaign_id)->orderby('question_position','desc')->first();
+
+                    if(($last_question_info->id) == ($select_question->id)){
+
+
+                        if(!empty($participate_mobile)){
+
+                            $campaign_participation_complete = \DB::table('campaign_participate_tbl')->where('participate_campaign_id',$campaign_id)->where('campaign_participate_mobile',$participate_mobile)->update(array( 'complete_participation' => '1'));
+
+                        }
+
+                    }
 
 
                     if(!$participate_insertOrUpdate || !$campaign_participate_insertOrUpdate || !$question_answer_insertOrUpdate){
@@ -824,109 +797,122 @@ class AdminSurveyerController extends Controller
                 $question_next_position = $question_position + 1;
                 $next_question = \DB::table('question_tbl')->where('question_campaign_id',$campaign_id)->where('question_position',$question_next_position)->where('question_status','1')->first();
 
-                if(!empty($next_question)){
-
-                }
 
                 $total_question = \DB::table('question_tbl')->where('question_campaign_id',$campaign_id)->where('question_status','1')->select(DB::raw('count(*) as user_count'))->get();
 
                 $participate_mobile = $request->input('campaign_participate_mobile');
 
-                $success = \DB::transaction(function () use($request) {
 
-                    $surveyer_id = $request->input('answer_surveyer_id');
-                    $campaign_id = $request->input('answer_campaign_id');
-                    $question_position = $request->input('answer_question_position');
-                    $participate_mobile = $request->input('campaign_participate_mobile');
+                $participate_info = \DB::table('participate_tbl')->where('participate_mobile',$participate_mobile)->first();
+                $campaign_participate_info = \DB::table('campaign_participate_tbl')->where('campaign_participate_mobile',$participate_mobile)->where('participate_campaign_id',$campaign_id)->first();
 
-                    $select_surveyer = \DB::table('surveyer_tbl')->where('id',$surveyer_id)->where('surveyer_status','1')->orderby('id','desc')->first();
-                    $select_campaign = \DB::table('campaign_tbl')->where('id',$campaign_id)->where('campaign_status','1')->orderby('id','desc')->first();
-                    $select_question = \DB::table('question_tbl')->where('question_campaign_id',$campaign_id)->where('question_position',$question_position)->where('question_status','1')->orderby('id','desc')->first();
-                    $all_question = \DB::table('question_tbl')->where('question_campaign_id',$campaign_id)->where('question_status','1')->orderby('id','desc')->get();
+                if(!empty($participate_info) && !empty($campaign_participate_info)){
 
-                    $question_id = $select_question->id;
+                    $success = \DB::transaction(function () use($request) {
 
+                        $surveyer_id = $request->input('answer_surveyer_id');
+                        $campaign_id = $request->input('answer_campaign_id');
+                        $question_position = $request->input('answer_question_position');
+                        $participate_mobile = $request->input('campaign_participate_mobile');
 
-                    if($question_position != 1){
+                        $select_surveyer = \DB::table('surveyer_tbl')->where('id',$surveyer_id)->where('surveyer_status','1')->orderby('id','desc')->first();
+                        $select_campaign = \DB::table('campaign_tbl')->where('id',$campaign_id)->where('campaign_status','1')->orderby('id','desc')->first();
+                        $select_question = \DB::table('question_tbl')->where('question_campaign_id',$campaign_id)->where('question_position',$question_position)->where('question_status','1')->orderby('id','desc')->first();
+                        $all_question = \DB::table('question_tbl')->where('question_campaign_id',$campaign_id)->where('question_status','1')->orderby('id','desc')->get();
 
-
-                        $question_answer_data['answer_campaign_id']=$campaign_id;
-                        $question_answer_data['answer_surveyer_id']=$surveyer_id;
-                        $question_answer_data['answer_question_id']=$question_id;
-                        $question_answer_data['answer_participate_mobile']=$request->input('campaign_participate_mobile');
-                        $question_answer_data['question_answer_type']=$select_question->question_type;
-                        $question_answer_data['question_answer_title']=$request->input('question_answer_title');
-                        $question_answer_data['question_answer_option_1']=$request->input('question_option_1');
-                        $question_answer_data['question_answer_option_2']=$request->input('question_option_2');
-                        $question_answer_data['question_answer_option_3']=$request->input('question_option_3');
-                        $question_answer_data['question_answer_option_4']=$request->input('question_option_4');
-                        $question_answer_data['question_answer_text_value']=$request->input('question_option_new');
-                        $question_answer_data['question_answer_status']=0;
-                        $question_answer_data['question_answer_created_by'] = \Auth::user()->id;
-                        $question_answer_data['question_answer_updated_by'] = \Auth::user()->id;
-
-                        $question_answer_info = \DB::table('question_answer_tbl')->where('answer_question_id',$question_id)->where('answer_campaign_id',$campaign_id)->where('answer_participate_mobile',$participate_mobile)->first();
-                        
-                        if(!empty($question_answer_info)){
-
-                            $question_answer_insertOrUpdate=\DB::table('question_answer_tbl')->where('id',$question_answer_info->id)->update($question_answer_data);
-
-                        }else{
+                        $question_id = $select_question->id;
 
 
-                            $participate_info = \DB::table('participate_tbl')->where('participate_mobile',$participate_mobile)->first();
+                        if($question_position != 1){
 
-                            if(!empty($participate_info)){
 
-                                $participate_points=($participate_info->participate_total_earn_points)+($select_question->question_points);
+                            $question_answer_data['answer_campaign_id']=$campaign_id;
+                            $question_answer_data['answer_surveyer_id']=$surveyer_id;
+                            $question_answer_data['answer_question_id']=$question_id;
+                            $question_answer_data['answer_participate_mobile']=$request->input('campaign_participate_mobile');
+                            $question_answer_data['question_answer_type']=$select_question->question_type;
+                            $question_answer_data['question_answer_title']=$request->input('question_answer_title');
+                            $question_answer_data['question_answer_option_1']=$request->input('question_option_1');
+                            $question_answer_data['question_answer_option_2']=$request->input('question_option_2');
+                            $question_answer_data['question_answer_option_3']=$request->input('question_option_3');
+                            $question_answer_data['question_answer_option_4']=$request->input('question_option_4');
+                            $question_answer_data['question_answer_text_value']=$request->input('question_option_new');
+                            $question_answer_data['question_answer_status']=0;
+                            $question_answer_data['question_answer_created_by'] = \Auth::user()->id;
+                            $question_answer_data['question_answer_updated_by'] = \Auth::user()->id;
 
-                                $participate_point_update = \DB::table('participate_tbl')->where('participate_mobile',$participate_mobile)->update(array( 'participate_total_earn_points' => $participate_points));
+                            $question_answer_info = \DB::table('question_answer_tbl')->where('answer_question_id',$question_id)->where('answer_campaign_id',$campaign_id)->where('answer_participate_mobile',$participate_mobile)->first();
+                            
+                            if(!empty($question_answer_info)){
 
-                                if(!$participate_point_update){
-                                    $error=1;
+                                $question_answer_insertOrUpdate=\DB::table('question_answer_tbl')->where('id',$question_answer_info->id)->update($question_answer_data);
+
+                            }else{
+
+
+                                $participate_info = \DB::table('participate_tbl')->where('participate_mobile',$participate_mobile)->first();
+
+                                if(!empty($participate_info)){
+
+                                    $participate_points=($participate_info->participate_total_earn_points)+($select_question->question_points);
+
+                                    $participate_point_update = \DB::table('participate_tbl')->where('participate_mobile',$participate_mobile)->update(array( 'participate_total_earn_points' => $participate_points));
+
+                                    if(!$participate_point_update){
+                                        $error=1;
+                                    }
                                 }
+
+                                $question_answer_insertOrUpdate=\DB::table('question_answer_tbl')->insert($question_answer_data);
+
                             }
 
-                            $question_answer_insertOrUpdate=\DB::table('question_answer_tbl')->insert($question_answer_data);
 
-                        }
+                            $last_question_info = \DB::table('question_tbl')->where('question_campaign_id',$campaign_id)->orderby('question_position','desc')->first();
 
-                       
-                        // $question_answer_insert = \App\QuestionAnswer::updateOrCreate(
-                        //     [
-                        //         'answer_participate_mobile' => $question_answer_data['answer_participate_mobile'],
-                        //         'answer_question_id' => $question_id,
-                        //     ],
-                        //     $question_answer_data
-                        // );
+                            if(($last_question_info->id) == ($select_question->id)){
 
 
-                        if(!$question_answer_insertOrUpdate){
-                            $error=1;
-                        }
+                                if(!empty($participate_mobile)){
 
-                        if(!isset($error)){
-                            \App\System::EventLogWrite('insert,question_answer_tbl',json_encode($question_answer_data));
-                            \DB::commit();
-                            
+                                    $campaign_participation_complete = \DB::table('campaign_participate_tbl')->where('participate_campaign_id',$campaign_id)->where('campaign_participate_mobile',$participate_mobile)->update(array( 'complete_participation' => '1'));
+
+                                }
+
+                            }
+
+
+                            if(!$question_answer_insertOrUpdate){
+                                $error=1;
+                            }
+
+                            if(!isset($error)){
+                                \App\System::EventLogWrite('insert,question_answer_tbl',json_encode($question_answer_data));
+                                \DB::commit();
+                                
+                            }else{
+                                \DB::rollback();
+                                throw new Exception("Error Processing Request", 1);
+                            }
+
+
                         }else{
-                            \DB::rollback();
-                            throw new Exception("Error Processing Request", 1);
-                        }
+                            return redirect()->to('/surveyer/question/answer/'.$surveyer_id.'/'.$campaign_id.'/1')->with('message','First Question Answer');
+                         }
 
+                    });
 
+                    // if(!empty($next_question) && ($total_question >= $question_next_position)){
+                    if(!empty($next_question)){
+                        return redirect()->to('/surveyer/all/question/answer/'.$participate_mobile.'/'.$surveyer_id.'/'.$campaign_id.'/'. $question_next_position)->with('message','Question Answer Successfully');
                     }else{
-                        return redirect()->to('/surveyer/question/answer/'.$surveyer_id.'/'.$campaign_id.'/1')->with('message','First Question Answer');
-                     }
+                        return redirect()->to('/surveyer/participate/campaign/list/')->with('message','Camapaign Participate Successfully');
+                    }
 
-                });
-
-                // if(!empty($next_question) && ($total_question >= $question_next_position)){
-                if(!empty($next_question)){
-                    return redirect()->to('/surveyer/all/question/answer/'.$participate_mobile.'/'.$surveyer_id.'/'.$campaign_id.'/'. $question_next_position)->with('message','Question Answer Successfully');
                 }else{
-                    return redirect()->to('/surveyer/participate/campaign/list/')->with('message','Camapaign Participate Successfully');
+                    return redirect()->back()->with('errormessage','Please registration participate and also assign to campaign.');
                 }
+
 
             }catch (\Exception $e){
                 $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
