@@ -143,6 +143,8 @@ Route::group(['prefix' => '/v1','middleware' => ['api']], function() {
 
 
 
+
+
     	Route::post('/getAllSingleQuestionAnswer', array('as'=>'Get All Single Question Answer', 'uses'=>'ApiController@getAllSingleQuestionAnswer')); //
 
         Route::post('/getCampaignFirstQuestionInfo', array('as'=>'Get Campaign First Question Info', 'uses'=>'ApiController@getCampaignFirstQuestionInfo')); //

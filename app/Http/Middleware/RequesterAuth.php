@@ -16,7 +16,7 @@ class RequesterAuth
     public function handle($request, Closure $next)
     {
 
-        if(!(\Auth::check()) || (\Auth::user()->user_type != "requester"))
+        if(!(\Auth::check()) || (\Auth::user()->user_role != "requester"))
         {
             if ($request->ajax())
             {

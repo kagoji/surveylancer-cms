@@ -132,7 +132,7 @@
 										<tbody>
 											<tr>
 												<td>Position</td>
-												<td>{{isset($user_info->user_type) ? ucfirst($user_info->user_type) : ''}}</td>
+												<td>{{isset($user_info->user_role) ? ucfirst($user_info->user_role) : ''}}</td>
 												<td><a href="" class="show-tab"></a></td>
 											</tr>
 										</tbody>

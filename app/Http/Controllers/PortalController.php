@@ -303,10 +303,10 @@ class PortalController extends Controller
                 $url = \Session::get('pre_login_url');
                 \Session::forget('pre_login_url');
                 return redirect($url);
-            } else if(\Auth::user()->user_type=="surveyer") {
+            } else if(\Auth::user()->user_role=="surveyer") {
                 \App\User::LogInStatusUpdate("login");
                 return redirect('/participate/home');
-            } else if(\Auth::user()->user_type=="participate") {
+            } else if(\Auth::user()->user_role=="participate") {
                 \App\User::LogInStatusUpdate("login");
                 return redirect('/participate/home');
             } else {

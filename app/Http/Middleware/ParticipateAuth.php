@@ -16,7 +16,7 @@ class ParticipateAuth
     public function handle($request, Closure $next)
     {
         
-        if(!(\Auth::check()) || (\Auth::user()->user_type != "participate"))
+        if(!(\Auth::check()) || (\Auth::user()->user_role != "participate"))
         {
             if ($request->ajax())
             {
