@@ -22,24 +22,50 @@ class ApiController extends Controller
 
         $date =date('Y_m_d_H_is');
 
-        $file_name =$request->file('photo');
-        $file = $_FILES["photo"]['tmp_name'];
-        $ext = explode('.',$_FILES['photo']['name']);
-        $file_ext   = array('jpg','png','gif','bmp','JPG','jpeg');
-        $post_ext   = end($ext);
-        $photo_size = $_FILES['photo']['size'];
-        list($width, $height, $type, $attr)= getimagesize($file_name);
 
-        if((($width >=600) && ($height >= 600)) && (! in_array($post_ext, $file_ext)) && ($photo_size >= 3145728)){
-          return null;
-        }else{
-            if (!file_exists('images/user/userprofile/'))
-               mkdir('images/user/userprofile/', 0777, true);
-            $filename="user_image".$date.'.jpg';
-            $photoURL=url('/images/user/userprofile/'.$filename);
-            $path =$request->file('photo')->move(public_path("images/user/userprofile/"), $filename);
-            return $photoURL;
+        $accessinfo = \Request::input('accessinfo');
+        $questionanswerinfo = \Request::input('questionanswerinfo');
+
+        $imei_no= isset($accessinfo['imei_no']) ? trim($accessinfo['imei_no']):'';
+        $access_token= isset($accessinfo['token']) ? trim($accessinfo['token']):'';
+
+        
+        $file_name =$request->file('user_image');
+        $mobile =$request->input('mobile');
+
+        if(!empty($file_name) && !empty($mobile)){
+
+            $file = $_FILES["user_image"]['tmp_name'];
+            $ext = explode('.',$_FILES['user_image']['name']);
+            $file_ext   = array('jpg','png','gif','bmp','JPG','jpeg');
+            $post_ext   = end($ext);
+            $photo_size = $_FILES['user_image']['size'];
+            list($width, $height, $type, $attr)= getimagesize($file_name);
+
+            if((($width >=600) && ($height >= 600)) && (! in_array($post_ext, $file_ext)) && ($photo_size >= 3145728)){
+              return null;
+            }else{
+                if (!file_exists('images/user/userprofile/'))
+                   mkdir('images/user/userprofile/', 0777, true);
+                $filename="user_image".$date.'.jpg';
+                $photoURL=url('/images/user/userprofile/'.$filename);
+                $path =$request->file('user_image')->move(public_path("images/user/userprofile/"), $filename);
+
+                // return $photoURL;
+            }
+
+            $response["success"]= [
+                "statusCode"=> 200,
+                "photoURL"=> $photoURL,
+                "mobile"=>$mobile
+            ];
+
+            return \Response::json($response);
+
         }
+
+        return \Response::json("Something wrong in photo");
+
 
 
     }
@@ -4650,6 +4676,158 @@ class ApiController extends Controller
 
 
     }
+
+
+
+
+
+
+    /********************************************
+    ## userImageUpload
+    *********************************************/
+    public function userImageUpload(Request $request){
+
+
+        $now=date('Y-m-d H:i:s');
+
+        try{
+
+            $accessinfo = \Request::input('accessinfo');
+
+            $imei_no= isset($accessinfo['imei_no']) ? trim($accessinfo['imei_no']):'';
+            $access_token= isset($accessinfo['token']) ? trim($accessinfo['token']):'';
+
+
+            $file_name =$request->file('user_image');
+            $user_mobile =$request->input('mobile');
+
+            $user_info=\DB::table('users')->where('user_mobile',$user_mobile)->first();
+
+
+            if(!empty($file_name) &&  !empty($user_mobile) && !empty($user_info)){
+
+                $date =date('Y_m_d_H_is');
+
+                $file_name =$request->file('user_image');
+                $mobile =$request->input('mobile');
+
+                $file = $_FILES["user_image"]['tmp_name'];
+                $ext = explode('.',$_FILES['user_image']['name']);
+                $file_ext   = array('jpg','png','gif','bmp','JPG','jpeg');
+                $post_ext   = end($ext);
+                $photo_size = $_FILES['user_image']['size'];
+                list($width, $height, $type, $attr)= getimagesize($file_name);
+
+                if((($width >=600) && ($height >= 600)) && (! in_array($post_ext, $file_ext)) && ($photo_size >= 3145728)){
+                  return null;
+                }else{
+                    if (!file_exists('images/user/userprofile/'))
+                       mkdir('images/user/userprofile/', 0777, true);
+                    $filename="user_image_".$date.'.jpg';
+                    $photoURL=url('/images/user/userprofile/'.$filename);
+                    $path =$request->file('user_image')->move(public_path("images/user/userprofile/"), $filename);
+                    // return $photoURL;
+                }
+
+
+                if(!empty($photoURL)){
+
+                    $user_image_update_data=array(
+                        'user_profile_image' => $photoURL,
+                        'updated_at' => $now,
+                    );
+
+                    $user_image_update = \DB::table('users')->where('user_mobile',$user_mobile)->update($user_image_update_data);
+
+
+                    $participate_image_update_data=array(
+                        'participate_profile_image' => $photoURL,
+                        'updated_at' => $now,
+                    );
+                    $participate_image_update = \DB::table('participate_tbl')->where('participate_mobile',$user_mobile)->update($participate_image_update_data);
+
+                    if(($user_info->user_role) == "surveyer"){
+
+                        $surveyer_image_update_data=array(
+                            'surveyer_profile_image' => $photoURL,
+                            'updated_at' => $now,
+                        );
+                        $surveyer_image_update = \DB::table('surveyer_tbl')->where('surveyer_mobile',$user_mobile)->update($surveyer_image_update_data);
+                    }
+
+                    if(($user_info->user_role) == "requester"){
+
+                        $requester_image_update_data=array(
+                            'requester_profile_image' => $photoURL,
+                            'updated_at' => $now,
+                        );
+
+                        $requester_image_update = \DB::table('requester_tbl')->where('requester_mobile',$user_mobile)->update($requester_image_update_data);
+                    }
+
+                    $response['image_url']=\DB::table('users')->where('user_mobile',$user_mobile)->select('users.user_profile_image')->first();
+
+                    $response["success"]= [
+                        "statusCode"=> 200,
+                        "successMessage"=> "Image Upload successfully.",
+                        "serverReferenceCode"=>$now
+                    ];
+
+
+                    \App\Api::ResponseLogWrite('Image Upload successfully.',json_encode($response));
+                    return \Response::json($response);
+
+
+                }else{
+
+                    $response["errors"]= [
+                            "statusCode"=> 403,
+                            "errorMessage"=> "Invalid image info.",
+                            "serverReferenceCode"=> $now
+                        ];
+
+                    \App\Api::ResponseLogWrite('Invalid image info.',json_encode($response));
+
+                    return \Response::json($response);
+                }
+
+
+            }else{
+
+                $response["errors"]= [
+                        "statusCode"=> 403,
+                        "errorMessage"=> "Please provide valid mobile no and upload image.",
+                        "serverReferenceCode"=> $now
+                    ];
+
+                \App\Api::ResponseLogWrite('Please provide valid mobile no and upload image.',json_encode($response));
+
+                return \Response::json($response);
+            }
+
+        }catch(\Exception $e){
+
+            $response["errors"]= [
+                    "statusCode"=> 501,
+                    "errorMessage"=> "Missing or incorrect data, Sorry the requested resource does not exist",
+                    "serverReferenceCode"=> $now,
+                ];
+
+
+            $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
+
+            \App\System::ApiErrorLogWrite($message);
+            \App\Api::ResponseLogWrite($message,json_encode($response));
+            return \Response::json($response);
+        }
+
+    }
+
+
+
+
+
+
 
 
 

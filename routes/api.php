@@ -32,56 +32,6 @@ Route::group(['prefix' => '/v1','middleware' => ['api']], function() {
     Route::post('/imageupload', array('as'=>'image upload', 'uses'=>'ApiController@GetPhoto'));
 
 
-    Route::post('imagedata',function (){
-
-
-            $path =date('Y_m_d_H_is').".jpg";
-            $requesinfo = \Request::input('requestinfo');
-            $image = $requesinfo['user_profile_image'];
-
-            $actualpath = url('/images/user/userprofile/').$path;
-            $ifp = fopen('$actualpath', 'wb' );
-        
-            $effect = file_put_contents($path,base64_decode($image));
-            fclose( $ifp ); 
-            echo "Successfully Uploaded";
-
-            /*$path =date('Y_m_d_H_is');
-
-            $participate_name_slug="hello";
-
-            $source = "https://image.shutterstock.com/image-photo/bright-spring-view-cameo-island-600w-1048185397.jpg"; 
-            $source = "http://localhost/home/tarik/Desktop/Ramadan-1.jpg"; 
-
-            $dest = "images/userprofile/surveyer/";
-            if (!file_exists($dest)) {
-                mkdir($dest, 0777, true);
-            }
-
-            $dest = "images/userprofile/surveyer/";
-            $dest .= "/".$participate_name_slug."-".$path.".jpg";
-
-            $file_ext = array('jpg','png','gif','bmp','JPG','jpeg');
-
-            $infoPath =pathinfo(public_path($source));
-            $extension = $infoPath['extension'];
-            $size = getimagesize($source);
-            list($width, $height, $type, $attr)= getimagesize($source);
-
-            if(! in_array($extension, $file_ext) ){
-              return null;
-            }
-
-            if(($width >=600) &&($height >=600) ){
-              return null;
-            }
-
-            copy($source, $dest);
-
-        return $dest;*/
-    });
-
-
 	Route::group(['middleware' => 'jwt-auth'], function () {
         
 
@@ -174,6 +124,8 @@ Route::group(['prefix' => '/v1','middleware' => ['api']], function() {
         Route::post('/anonymousQuestionAnswerStore', array('as'=>'Anonymous Question Answer Store', 'uses'=>'ApiController@anonymousQuestionAnswerStore'));
 
 
+
+        Route::post('/userImageUpload', array('as'=>'User Image Upload', 'uses'=>'ApiController@userImageUpload'));
 
     	
 
