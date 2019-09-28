@@ -58,7 +58,7 @@ class Admin extends Model
         if (!file_exists('images/question/small/')) {
             mkdir('images/question/small/', 0777, true);
         }
-        $path2 = 'images/question/small/' . $filename;
+        $path2 = 'images/question/small/'.$filename;
         Image::make($img_location)->save($path2);
         return $path2;
     }
