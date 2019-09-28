@@ -54,7 +54,7 @@ class Admin extends Model
      */
     public static function QuestionImageUpload($img_location, $img_ext_wide, $question_title_slug)
     {
-        $filename  = $question_title_slug.'-'.time().'-'.rand(1111111,9999999);
+        $filename  = $question_title_slug.'-'.time().'-'.rand(1111111,9999999).'.jpg';
         if (!file_exists('images/question/small/')) {
             mkdir('images/question/small/', 0777, true);
         }
