@@ -1,0 +1,201 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use Illuminate\Http\Request;
+
+class PushNotifyController extends Controller
+{
+
+    public function __construct()
+    {
+        $this->page_title = \Request::route()->getName();
+        $description = \Request::route()->getAction();
+        $this->page_desc = isset($description['desc']) ?  $description['desc']:$this->page_title;
+        \App\System::AccessLogWrite();
+
+    }
+
+
+    /********************************************
+    ## CreatePushNotification
+     *********************************************/
+    public function CreatePushNotification()
+    {
+        $data['page_title'] = $this->page_title;
+        $data['page_desc'] = $this->page_desc;
+        return view('sports-push.create-push',$data);
+    }
+
+    /********************************************
+    ## SendPushNotification
+     *********************************************/
+    public function SendPushNotification(Request $request)
+    {
+        $now = date('Y-m-d H:i:s');
+        $v = \Validator::make($request->all(), [
+            'content_title'      => 'required',
+            'send_push_type' => 'required',
+            'content_desc'        => 'required',
+            'content_filepath'  => 'image|mimes:jpeg,png,jpg,gif,svg',
+        ]);
+
+        if($v->passes()){
+
+            try{
+
+                #PushImage
+                if (!empty($request->file('content_filepath'))){
+
+                    $image = $request->file('content_filepath');
+                    $img_location=$image->getRealPath();
+                    $img_ext=$image->getClientOriginalExtension();
+                    $image_mobile=\App\PushNotify::CustomPushImage($img_location,$request->input('send_push_type'),$img_ext);
+                    $content_filepath =$image_mobile;
+
+                }else $content_filepath ='';
+
+                if($request->input('send_push_type') == "quiz"){
+                    if(empty($request->input('content_site_url'))){
+                        return redirect()->back()->with('errormessage','Site URL must not be empty!!');
+                    }
+                    $content_site_url = !empty($request->input('content_site_url'))?$request->input('content_site_url'):'';
+                    $content_site_url = $content_site_url."?channel=app&msisdn=";
+                } else{
+                    $content_site_url = !empty($request->input('content_site_url'))?$request->input('content_site_url'):'';
+                }
+
+                $content_filepath = empty($content_filepath)? $request->input('content_image_url'):$content_filepath;
+
+                $push_operator = ['robi','airtel'];
+
+                foreach ($push_operator as $key => $operator){
+
+                    $push_data =[
+                        'type' => !empty($request->input('send_push_type'))?$request->input('send_push_type'):'',
+                        'title' => !empty($request->input('content_title'))?$request->input('content_title'):'',
+                        'message' => !empty($request->input('content_desc'))?$request->input('content_desc'):'',
+                        'url' => $content_site_url,
+                        'big_image' =>  empty($content_filepath)? '':$content_filepath,
+                    ];
+
+                    #PushAlert
+                    $data = ['to'=>'/topics/global','data' =>$push_data];
+
+                    $push_alert_send = \App\PushNotify::FireBugPushData($data,$request->input('send_push_type'));
+
+                    #PushInsert
+                    $result = json_decode($push_alert_send, false, 512, JSON_BIGINT_AS_STRING);
+                    $push_table_data['push_message_id'] = isset($result->message_id)?$result->message_id:0;
+
+                    if($push_table_data['push_message_id']==0)
+                        throw new \Exception('Notification Send Failed');
+
+                    $push_table_data['push_type'] = !empty($request->input('send_push_type'))?$request->input('send_push_type'):'';
+                    $push_table_data['push_key'] = $this->app_push_key;
+                    $push_table_data['push_status'] = !empty($push_table_data['push_message_id'])? 1:0;
+                    $push_table_data['push_content_detail'] = !empty($data)? json_encode($data):'';
+
+
+                    $push_table_data_insert = \App\PushNotify::firstorCreate(
+                        [
+                            'push_message_id'=>$push_table_data['push_message_id']
+                        ],
+                        $push_table_data
+                    );
+
+                    \App\System::EventLogWrite('insert,push_notification_tbl',json_encode($push_table_data_insert));
+                }
+
+                return redirect()->back()->with('message','Push Alert Successfully Send.');
+
+
+            }catch (\Exception $e){
+
+                $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
+                \App\System::ErrorLogWrite($message);
+                return redirect()->back()->with('errormessage','Something wrong happend Push Alert');
+            }
+
+        }else return redirect()->back()->withErrors($v)->withInput();
+
+
+    }
+
+
+    /********************************************
+    ## CampaignPushNotificationSend
+     *********************************************/
+    public function CampaignPushNotificationSend($campaign_id)
+    {
+        $now = date('Y-m-d H:i:s');
+
+        try{
+            $campaign_info = \App\Campaign::where('id',$campaign_id)->first();
+
+            if(!empty($campaign_info)){
+
+                $host_url = ['survey'=>'http://surveylancer.com'];
+
+                $send_push_type='campaign';
+
+                    $push_data =[
+                        'campaign_id' => $campaign_id,
+                        'type' => $send_push_type,
+                        'title' => (isset($campaign_info->campaign_name)&&!empty($campaign_info->campaign_name))? $campaign_info->campaign_name:'',
+                        'message' => (isset($campaign_info->campaign_description)&&!empty($campaign_info->campaign_description))? $campaign_info->campaign_description:'',
+                        'big_image' => (isset($campaign_info->campaign_image)&&!empty($campaign_info->campaign_image))? $campaign_info->campaign_image:'',
+                        // 'url' => (isset($campaign_info->id)&&!empty($campaign_info->id))? $campaign_info->id:'',
+                    ];
+
+                    #PushAlert
+                    $data = ['to'=>'/topics/global','data' =>$push_data];
+
+                    $push_alert_send = \App\PushNotify::FireBugPushData($data,$send_push_type);
+
+                    #PushInsert
+                    $result = json_decode($push_alert_send, false, 512, JSON_BIGINT_AS_STRING);
+                    $push_table_data['push_message_id'] = isset($result->message_id)?$result->message_id:0;
+
+                    if($push_table_data['push_message_id']==0)
+                        throw new \Exception('Notification Send Failed');
+
+                    $push_table_data['push_type'] = $send_push_type;
+                    $push_table_data['push_service'] = $service_name;
+                    $push_table_data['push_key'] = $service_name;
+                    $push_table_data['push_status'] = !empty($push_table_data['push_message_id'])? 1:0;
+                    $push_table_data['push_content_detail'] = !empty($data)? json_encode($data):'';
+
+
+                    $push_table_data_insert = \App\PushNotify::firstorCreate(
+                        [
+                            'push_message_id'=>$push_table_data['push_message_id']
+                        ],
+                        $push_table_data
+                    );
+
+
+                    \App\System::EventLogWrite('insert,push_notification_tbl',json_encode($push_table_data_insert));
+
+
+                if($push_table_data['push_status']==1)
+                    echo 'Push Alert Successfully Send.';
+                else echo 'Push Alert Sending Failed.';
+
+            }else echo 'Invalid Camapign Push';
+
+        }catch (\Exception $e){
+
+            $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
+            \App\System::ErrorLogWrite($message);
+            echo $e->getMessage();
+        }
+
+    }
+
+
+
+
+
+
+}

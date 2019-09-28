@@ -224,7 +224,7 @@ class AdminController extends Controller
             $data['user_info'] = \DB::table('users')->get();
             $data['block_users'] = \DB::table('users')->where('status','deactivate')->get();
             $data['admins'] = \DB::table('users')
-                // ->where('user_role','admin')
+                ->whereNotIn('user_role',array('app','participate',''))
                 ->get();
             return view('pages.admin.user-management',$data);
         } else {

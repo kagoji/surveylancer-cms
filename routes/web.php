@@ -423,6 +423,12 @@ Route::group(['middleware' => ['admin_auth']], function () {
 
 
 
+
+      #Campaign Push
+      Route::get('/campaign-push/{campaign_id}/send', array('as' => 'Campaign Push Notification', 'desc'=>'Campaign Push Notification','uses' => 'PushNotifyController@CampaignPushNotificationSend'));
+
+
+
 });
 
 

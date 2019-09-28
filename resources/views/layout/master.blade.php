@@ -103,7 +103,7 @@
 <!-- start: FOOTER -->
 <div class="footer clearfix">
     <div class="footer-inner">
-        &copy; Copyright 2018 by Survey CMS.All Rights Reserved.Powered by <a href="http://www.live-technologies.net/" target="_blank"> Technologies.</a>
+        &copy; Copyright 2019 by Survey CMS.All Rights Reserved.Powered by <a href="http://www.live-technologies.net/" target="_blank"> Technologies.</a>
     </div>
     <div class="footer-items">
         <span class="go-top"><i class="clip-chevron-up"></i></span>

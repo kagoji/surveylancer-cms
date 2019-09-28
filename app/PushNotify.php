@@ -1,0 +1,100 @@
+<?php
+
+namespace App;
+
+use Illuminate\Database\Eloquent\Model;
+
+class PushNotify extends Model
+{
+    
+	/**
+     * The table associated with the model.
+     *
+     * @var string
+     */
+    protected $table = 'push_notification_tbl';
+
+    /**
+     * The attributes that are mass assignable.
+     *
+     * @var array
+     */
+    protected $fillable = [
+        'push_message_id',
+        'push_type',
+        'push_service',
+        'push_content_detail',
+        'push_key',
+        'push_status'
+    ];
+
+
+    /********************************************
+    ## CustomPushImage
+     *********************************************/
+    public static function CustomPushImage($img_location, $keywords_type, $img_ext)
+    {
+        $filename  = $keywords_type.'-'.time().'-'.rand(1111111,9999999).'.'.$img_ext;
+
+        if (!file_exists('push-notification/'.$keywords_type.'/')) {
+            mkdir('push-notification/'.$keywords_type.'/', 0777, true);
+        }
+        $path = 'push-notification/'.$keywords_type.'/'. $filename;
+        \Image::make($img_location)->save($path);
+
+        $image_host_path = 'http://surveylancer.com/'.$path;
+        return $image_host_path;
+    }
+
+
+    /********************************************
+    ## FireBugPushData
+     *********************************************/
+    public static function FireBugPushData($push_data,$push_type)
+    {
+
+        $host_url = 'AIzaSyARAXHNosMvZQowvPDRmC-bSQwXVNaMTBkettee';
+
+        $app_push_key = isset($host_url) && !empty($host_url)? $host_url :'';
+
+        if(!empty($app_push_key)){
+            $d = date('Y-m-d H:i:s');
+            $url = "https://fcm.googleapis.com/fcm/send";
+            $headers = array('Content-Type:application/json','Authorization:key='.$app_push_key,'Content-Length:' .strlen(json_encode($push_data)));
+            $ch = curl_init($url);
+            curl_setopt($ch, CURLOPT_CUSTOMREQUEST, "POST");
+            curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($push_data));
+            curl_setopt($ch, CURLOPT_FOLLOWLOCATION, true);
+            curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+            curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
+            curl_setopt($ch, CURLOPT_HTTPHEADER, $headers);
+            curl_setopt($ch, CURLOPT_TIMEOUT, 5);
+            curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, 30);
+            curl_setopt($ch, CURLOPT_BINARYTRANSFER, 1);
+            curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, false);
+
+            $curl_response = curl_exec($ch);
+            curl_close($ch);
+
+            $logdata=PHP_EOL."Request : ".json_encode($push_data)."| Operator: $service_name | Response : ".$curl_response;
+            \App\System::CustomLogWritter("push_notification",$push_type,$logdata);
+
+            return $curl_response;
+
+        }else{
+            $response = 'Push key empty or Invalid';
+            $logdata=PHP_EOL."Request : ".json_encode($push_data)."| Operator: $service_name | Response : ".$response;
+            \App\System::CustomLogWritter("push_notification",$push_type,$logdata);
+
+            return $response;
+        }
+
+    }
+
+
+
+
+
+
+
+}

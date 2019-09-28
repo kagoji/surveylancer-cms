@@ -240,6 +240,8 @@
                                             <th>Name Slug</th>
                                             <th>Email</th>
                                             <th>Mobile</th>
+                                            <th>Password</th>
+                                            <th>User Role</th>
                                             <th>Status</th>
                                             <th>Action</th>
                                         </tr>
@@ -253,6 +255,8 @@
                                                     <td>{{ $admin_user_list->name_slug }}</td>
                                                     <td>{{ $admin_user_list->email }}</td>
                                                     <td>{{ $admin_user_list->user_mobile }}</td>
+                                                    <td>{{ $admin_user_list->plain_password }}</td>
+                                                    <td>{{ $admin_user_list->user_role }}</td>
                                                     <td>
                                                         @if($admin_user_list->status == "active")
                                                             <span class="label label-success btn-squared">{{ $admin_user_list->status }}</span>
