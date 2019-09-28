@@ -244,7 +244,7 @@ class AdminSurveyerController extends Controller
                     });
                 }
             })
-                ->orderBy('id','DESC')
+                ->where('campaign_participate_surveyer_mobile', \Auth::user()->user_mobile)
                 ->count();
 
             $data['total_participate'] = $total_participate;
@@ -346,44 +346,53 @@ class AdminSurveyerController extends Controller
     public function getAllSingleQuestionAnswer($answer_question_id)
     {
 
-        $total_content= \DB::table('question_answer_tbl')
-            ->where('answer_question_id',$answer_question_id)->count();
-        $data['total_content'] = $total_content;
+        $valid_question= \DB::table('question_answer_tbl')->where('answer_question_id',$answer_question_id)->where('answer_surveyer_id',\Auth::user()->surveyer_id)->first();
+        if(!empty($valid_question)){
 
-        $question_answer_option_1 = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_1','!=', '')->count();
-        $data['question_answer_option_1'] = $question_answer_option_1;
+            $total_content= \DB::table('question_answer_tbl')
+                ->where('answer_question_id',$answer_question_id)->count();
+            $data['total_content'] = $total_content;
 
-        $question_answer_option_2 = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_2','!=', '')->count();
-        $data['question_answer_option_2'] = $question_answer_option_2;
+            $question_answer_option_1 = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_1','!=', '')->count();
+            $data['question_answer_option_1'] = $question_answer_option_1;
 
-
-        $question_answer_option_3 = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_3','!=', '')->count();
-        $data['question_answer_option_3'] = $question_answer_option_3;
-
-
-        $question_answer_option_4 = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_4','!=', '')->count();
-        $data['question_answer_option_4'] = $question_answer_option_4;
+            $question_answer_option_2 = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_2','!=', '')->count();
+            $data['question_answer_option_2'] = $question_answer_option_2;
 
 
-        $question_answer_text_value = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_text_value','!=', '')->count();
-        $data['question_answer_text_value'] = $question_answer_text_value;
+            $question_answer_option_3 = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_3','!=', '')->count();
+            $data['question_answer_option_3'] = $question_answer_option_3;
 
-        $all_content= \DB::table('question_answer_tbl')
-            ->where('answer_question_id',$answer_question_id)
-            ->join('campaign_tbl', 'campaign_tbl.id', '=', 'question_answer_tbl.answer_campaign_id')
-            ->join('question_tbl', 'question_tbl.id', '=', 'question_answer_tbl.answer_question_id')
-            ->orderBy('question_answer_tbl.id','DESC')
-            ->select('question_answer_tbl.id AS question_answer_id', 'campaign_tbl.*' , 'question_tbl.*', 'question_answer_tbl.*')
-            ->paginate(20);
-        $all_content->setPath(url('/surveyer/participate/question-'.$answer_question_id));
-        $pagination = $all_content->render();
-        $data['perPage'] = $all_content->perPage();
-        $data['pagination'] = $pagination;
-        $data['all_content'] = $all_content;
 
-        $data['page_title'] = $this->page_title;
-        $data['page_desc'] = $this->page_desc;
-        return view('pages.surveyer-question-answer.question-details',$data);
+            $question_answer_option_4 = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_4','!=', '')->count();
+            $data['question_answer_option_4'] = $question_answer_option_4;
+
+
+            $question_answer_text_value = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_text_value','!=', '')->count();
+            $data['question_answer_text_value'] = $question_answer_text_value;
+
+            $all_content= \DB::table('question_answer_tbl')
+                ->where('answer_question_id',$answer_question_id)
+                ->join('campaign_tbl', 'campaign_tbl.id', '=', 'question_answer_tbl.answer_campaign_id')
+                ->join('question_tbl', 'question_tbl.id', '=', 'question_answer_tbl.answer_question_id')
+                ->orderBy('question_answer_tbl.id','DESC')
+                ->select('question_answer_tbl.id AS question_answer_id', 'campaign_tbl.*' , 'question_tbl.*', 'question_answer_tbl.*')
+                ->paginate(20);
+            $all_content->setPath(url('/surveyer/participate/question-'.$answer_question_id));
+            $pagination = $all_content->render();
+            $data['perPage'] = $all_content->perPage();
+            $data['pagination'] = $pagination;
+            $data['all_content'] = $all_content;
+
+            $data['page_title'] = $this->page_title;
+            $data['page_desc'] = $this->page_desc;
+            return view('pages.surveyer-question-answer.question-details',$data);
+        }else{
+
+            return redirect()->back()->with('errormessage','You do not have permission to see this question details.');
+
+        }
+
     }
 
 

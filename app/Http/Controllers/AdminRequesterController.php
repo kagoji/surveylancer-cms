@@ -204,30 +204,63 @@ class AdminRequesterController extends Controller
     {
         if(isset($_GET['search_campaign_id'])){
 
-        	$total_participate =  \App\CampaignParticipate::where(function($query){
+            $data['target_info'] =  \App\Campaign::where('id',$_GET['search_campaign_id'])->where('campaign_requester_mobile', \Auth::user()->user_mobile)->first();
+
+            $total_assign_surveyer =  $total_assign_surveyer =  \App\SurveyerAssign::where('assign_campaign_id', $_GET['search_campaign_id'])->count();
+
+            $data['total_assign_surveyer'] = $total_assign_surveyer;
+
+
+            $total_participate =  \App\CampaignParticipate::where(function($query){
                 if(isset($_GET['search_campaign_id'])){
                     $query->where(function ($q){
                         $q->where('participate_campaign_id', $_GET['search_campaign_id']);
                     });
                 }
             })
-                ->orderBy('id','DESC')
                 ->count();
 
             $data['total_participate'] = $total_participate;
 
 
-            $numberOfQuestions = \DB::table('question_answer_tbl')->where('answer_campaign_id', $_GET['search_campaign_id'])->select('answer_question_id','question_answer_title',DB::raw('count(*) as num'))->groupBy('answer_question_id','question_answer_title')->get();
-            $data['numberOfQuestions'] = $numberOfQuestions;
-
-
-            $all_content =  \App\QuestionAnswer::where(function($query){
+            $total_valid_participate =  \App\CampaignParticipate::where(function($query){
                 if(isset($_GET['search_campaign_id'])){
                     $query->where(function ($q){
-                        $q->where('answer_campaign_id', $_GET['search_campaign_id']);
+                        $q->where('participate_campaign_id', $_GET['search_campaign_id']);
                     });
                 }
             })
+                ->where('complete_participation', "1")
+                ->count();
+
+            $data['total_valid_participate'] = $total_valid_participate;
+
+
+            $numberOfQuestions = \DB::table('question_answer_tbl')
+                ->where(function($query){
+                    if(isset($_GET['search_campaign_id'])){
+                        $query->where(function ($q){
+                            $q->where('answer_campaign_id', $_GET['search_campaign_id']);
+                        });
+                    }
+                })
+                ->select('answer_question_id','question_answer_title',DB::raw('count(*) as num'))
+                ->groupBy('answer_question_id','question_answer_title')
+                ->get();
+
+            $data["numberOfQuestions"]=$numberOfQuestions;
+
+
+
+
+            $all_content =  \App\QuestionAnswer::where(function($query){
+                    if(isset($_GET['search_campaign_id'])){
+                        $query->where(function ($q){
+                            $q->where('answer_campaign_id', $_GET['search_campaign_id']);
+                        });
+                    }
+                })
+                ->join('surveyer_assign_tbl', 'surveyer_assign_tbl.assign_surveyer_id', '=', 'question_answer_tbl.answer_surveyer_id')
                 ->join('campaign_tbl', 'campaign_tbl.id', '=', 'question_answer_tbl.answer_campaign_id')
                 ->join('question_tbl', 'question_tbl.id', '=', 'question_answer_tbl.answer_question_id')
                 ->orderBy('question_answer_tbl.id','DESC')
@@ -242,26 +275,6 @@ class AdminRequesterController extends Controller
             $data['perPage'] = $all_content->perPage();
             $data['all_content'] = $all_content;
 
-        } else{
-
-        	/*$total_participate =  \App\CampaignParticipate::orderBy('id','DESC')->count();
-            $data['total_participate'] = $total_participate;
-
-            $numberOfQuestions = \DB::table('question_answer_tbl')->select('answer_question_id','question_answer_title',DB::raw('count(*) as num'))->groupBy('answer_question_id','question_answer_title')->get();
-            $data['numberOfQuestions'] = $numberOfQuestions;
-
-
-            $all_content= \DB::table('question_answer_tbl')
-                ->join('campaign_tbl', 'campaign_tbl.id', '=', 'question_answer_tbl.answer_campaign_id')
-                ->join('question_tbl', 'question_tbl.id', '=', 'question_answer_tbl.answer_question_id')
-                ->orderBy('question_answer_tbl.id','DESC')
-                ->select('question_answer_tbl.id AS question_answer_id', 'campaign_tbl.*' , 'question_tbl.*', 'question_answer_tbl.*')
-            	->paginate(20);
-            $all_content->setPath(url('/campaign/participate/countdown'));
-            $pagination = $all_content->render();
-            $data['perPage'] = $all_content->perPage();
-            $data['pagination'] = $pagination;
-            $data['all_content'] = $all_content;*/
 
         }
 
@@ -280,44 +293,59 @@ class AdminRequesterController extends Controller
     public function getAllSingleQuestionAnswer($answer_question_id)
     {
 
-        $total_content= \DB::table('question_answer_tbl')
-        	->where('answer_question_id',$answer_question_id)->count();
-        $data['total_content'] = $total_content;
 
-        $question_answer_option_1 = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_1','!=', '')->count();
-        $data['question_answer_option_1'] = $question_answer_option_1;
-
-        $question_answer_option_2 = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_2','!=', '')->count();
-        $data['question_answer_option_2'] = $question_answer_option_2;
-
-
-        $question_answer_option_3 = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_3','!=', '')->count();
-        $data['question_answer_option_3'] = $question_answer_option_3;
-
-
-        $question_answer_option_4 = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_4','!=', '')->count();
-        $data['question_answer_option_4'] = $question_answer_option_4;
-
-
-        $question_answer_text_value = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_text_value','!=', '')->count();
-        $data['question_answer_text_value'] = $question_answer_text_value;
-
-        $all_content= \DB::table('question_answer_tbl')
-        	->where('answer_question_id',$answer_question_id)
+        $valid_question= \DB::table('question_answer_tbl')
             ->join('campaign_tbl', 'campaign_tbl.id', '=', 'question_answer_tbl.answer_campaign_id')
-            ->join('question_tbl', 'question_tbl.id', '=', 'question_answer_tbl.answer_question_id')
-            ->orderBy('question_answer_tbl.id','DESC')
-            ->select('question_answer_tbl.id AS question_answer_id', 'campaign_tbl.*' , 'question_tbl.*', 'question_answer_tbl.*')
-        	->paginate(20);
-        $all_content->setPath(url('/campaign/participate/question-'.$answer_question_id));
-        $pagination = $all_content->render();
-        $data['perPage'] = $all_content->perPage();
-        $data['pagination'] = $pagination;
-        $data['all_content'] = $all_content;
+            ->where('question_answer_tbl.answer_question_id',$answer_question_id)
+            ->where('campaign_tbl.campaign_requester_id',\Auth::user()->requester_id)
+            ->first();
 
-        $data['page_title'] = $this->page_title;
-        $data['page_desc'] = $this->page_desc;
-        return view('pages.requester-campaign.question-details',$data);
+        if(!empty($valid_question)){
+
+            $total_content= \DB::table('question_answer_tbl')
+            	->where('answer_question_id',$answer_question_id)->count();
+            $data['total_content'] = $total_content;
+
+            $question_answer_option_1 = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_1','!=', '')->count();
+            $data['question_answer_option_1'] = $question_answer_option_1;
+
+            $question_answer_option_2 = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_2','!=', '')->count();
+            $data['question_answer_option_2'] = $question_answer_option_2;
+
+
+            $question_answer_option_3 = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_3','!=', '')->count();
+            $data['question_answer_option_3'] = $question_answer_option_3;
+
+
+            $question_answer_option_4 = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_4','!=', '')->count();
+            $data['question_answer_option_4'] = $question_answer_option_4;
+
+
+            $question_answer_text_value = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_text_value','!=', '')->count();
+            $data['question_answer_text_value'] = $question_answer_text_value;
+
+            $all_content= \DB::table('question_answer_tbl')
+            	->where('answer_question_id',$answer_question_id)
+                ->join('campaign_tbl', 'campaign_tbl.id', '=', 'question_answer_tbl.answer_campaign_id')
+                ->join('question_tbl', 'question_tbl.id', '=', 'question_answer_tbl.answer_question_id')
+                ->orderBy('question_answer_tbl.id','DESC')
+                ->select('question_answer_tbl.id AS question_answer_id', 'campaign_tbl.*' , 'question_tbl.*', 'question_answer_tbl.*')
+            	->paginate(20);
+            $all_content->setPath(url('/campaign/participate/question-'.$answer_question_id));
+            $pagination = $all_content->render();
+            $data['perPage'] = $all_content->perPage();
+            $data['pagination'] = $pagination;
+            $data['all_content'] = $all_content;
+
+            $data['page_title'] = $this->page_title;
+            $data['page_desc'] = $this->page_desc;
+            return view('pages.requester-campaign.question-details',$data);
+
+        }else{
+
+            return redirect()->back()->with('errormessage','You do not have permission to see this question details.');
+        }
+
     }
 
 
@@ -335,6 +363,7 @@ class AdminRequesterController extends Controller
                     });
                 }
             })
+                ->where('payment_requester_id',\Auth::user()->requester_id)
                 ->orderBy('id','DESC')
                 ->paginate(20);
 
@@ -347,7 +376,7 @@ class AdminRequesterController extends Controller
             $data['all_content'] = $all_content;
 
         } else{
-            $all_content= \App\CampaignPayment::orderBy('id','DESC')->paginate(20);
+            $all_content= \App\CampaignPayment::orderBy('id','DESC')->where('payment_requester_id',\Auth::user()->requester_id)->paginate(20);
             $all_content->setPath(url('/requester/payment/list'));
             $pagination = $all_content->render();
             $data['perPage'] = $all_content->perPage();
@@ -356,7 +385,7 @@ class AdminRequesterController extends Controller
 
         }
 
-        $data['all_data'] =  \App\CampaignPayment::orderby('id','desc')->get();
+        $data['all_data'] =  \App\CampaignPayment::orderby('id','desc')->where('payment_requester_id',\Auth::user()->requester_id)->get();
         $data['requester_info'] =  \App\Requester::where('id', \Auth::user()->requester_id)->orderby('id','desc')->first();
         $data['page_title'] = $this->page_title;
         $data['page_desc'] = $this->page_desc;
@@ -624,10 +653,10 @@ class AdminRequesterController extends Controller
         $delete =  \App\Campaign::where('id',$id)->where('campaign_requester_id',\Auth::user()->requester_id)
             ->delete();
         if($delete) {
-            // \App\System::EventLogWrite('delete,campaign_tbl|Content deleted successfully.',$id);
+            \App\System::EventLogWrite('delete,campaign_tbl|Content deleted successfully.',$id);
             echo 'Content deleted successfully.';
         } else {
-            // \App\System::EventLogWrite('delete,campaign_tbl|Content did not delete.',$id);
+            \App\System::EventLogWrite('delete,campaign_tbl|Content did not delete.',$id);
             echo 'Content did not delete successfully.';
         }
     }
@@ -699,7 +728,7 @@ class AdminRequesterController extends Controller
      *********************************************/
     public function QuestionCreate()
     {
-        $data['all_campaign'] = \DB::table('campaign_tbl')->where('campaign_status','!=', '1')->where('campaign_requester_id',\Auth::user()->requester_id)->orderby('id','desc')->get();
+        $data['all_campaign'] = \DB::table('campaign_tbl')->whereNotIn('campaign_status', array('1','5'))->where('campaign_requester_id',\Auth::user()->requester_id)->orderby('id','desc')->get();
         $data['page_title'] = $this->page_title;
         $data['page_desc'] = $this->page_desc;
         return view('pages.requester-question.create',$data);

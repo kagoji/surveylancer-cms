@@ -221,6 +221,8 @@ class CampaignController extends Controller
 
                     if($status=='1'){
                         $data['campaign_status']=1;
+                    } else if($status=='5'){
+                        $data['campaign_status']=5;
                     } else{
                         $data['campaign_status']=0;
                     }

@@ -32,6 +32,16 @@ class QuestionAnswerController extends Controller
     {
         if(isset($_GET['search_campaign_id'])){
 
+
+
+
+            $data['target_info'] =  \App\Campaign::where('id',$_GET['search_campaign_id'])->first();
+
+            $total_assign_surveyer =  $total_assign_surveyer =  \App\SurveyerAssign::where('assign_campaign_id', $_GET['search_campaign_id'])->count();
+
+            $data['total_assign_surveyer'] = $total_assign_surveyer;
+
+
             $total_participate =  \App\CampaignParticipate::where(function($query){
                 if(isset($_GET['search_campaign_id'])){
                     $query->where(function ($q){
@@ -39,23 +49,49 @@ class QuestionAnswerController extends Controller
                     });
                 }
             })
-                ->orderBy('id','DESC')
                 ->count();
 
             $data['total_participate'] = $total_participate;
 
 
-            $numberOfQuestions = \DB::table('question_answer_tbl')->where('answer_campaign_id', $_GET['search_campaign_id'])->select('answer_question_id','question_answer_title',DB::raw('count(*) as num'))->groupBy('answer_question_id','question_answer_title')->get();
-            $data['numberOfQuestions'] = $numberOfQuestions;
-
-
-            $all_content =  \App\QuestionAnswer::where(function($query){
+            $total_valid_participate =  \App\CampaignParticipate::where(function($query){
                 if(isset($_GET['search_campaign_id'])){
                     $query->where(function ($q){
-                        $q->where('answer_campaign_id', $_GET['search_campaign_id']);
+                        $q->where('participate_campaign_id', $_GET['search_campaign_id']);
                     });
                 }
             })
+                ->where('complete_participation', "1")
+                ->count();
+
+            $data['total_valid_participate'] = $total_valid_participate;
+
+
+            $numberOfQuestions = \DB::table('question_answer_tbl')
+                ->where(function($query){
+                    if(isset($_GET['search_campaign_id'])){
+                        $query->where(function ($q){
+                            $q->where('answer_campaign_id', $_GET['search_campaign_id']);
+                        });
+                    }
+                })
+                ->select('answer_question_id','question_answer_title',DB::raw('count(*) as num'))
+                ->groupBy('answer_question_id','question_answer_title')
+                ->get();
+
+            $data["numberOfQuestions"]=$numberOfQuestions;
+
+
+
+
+            $all_content =  \App\QuestionAnswer::where(function($query){
+                    if(isset($_GET['search_campaign_id'])){
+                        $query->where(function ($q){
+                            $q->where('answer_campaign_id', $_GET['search_campaign_id']);
+                        });
+                    }
+                })
+                ->join('surveyer_assign_tbl', 'surveyer_assign_tbl.assign_surveyer_id', '=', 'question_answer_tbl.answer_surveyer_id')
                 ->join('campaign_tbl', 'campaign_tbl.id', '=', 'question_answer_tbl.answer_campaign_id')
                 ->join('question_tbl', 'question_tbl.id', '=', 'question_answer_tbl.answer_question_id')
                 ->orderBy('question_answer_tbl.id','DESC')
@@ -65,31 +101,10 @@ class QuestionAnswerController extends Controller
             $search_campaign_id = isset($_GET['search_campaign_id'])? $_GET['search_campaign_id']:0;
 
             $all_content->setPath(url('/admin/campaign/participate/countdown'));
-            $pagination = $all_content->appends(['answer_campaign_id' => $search_campaign_id])->render();
+            $pagination = $all_content->appends(['search_campaign_id' => $search_campaign_id])->render();
             $data['pagination'] = $pagination;
             $data['perPage'] = $all_content->perPage();
             $data['all_content'] = $all_content;
-
-        } else{
-
-            /*$total_participate =  \App\CampaignParticipate::orderBy('id','DESC')->count();
-            $data['total_participate'] = $total_participate;
-
-            $numberOfQuestions = \DB::table('question_answer_tbl')->select('answer_question_id','question_answer_title',DB::raw('count(*) as num'))->groupBy('answer_question_id','question_answer_title')->get();
-            $data['numberOfQuestions'] = $numberOfQuestions;
-
-
-            $all_content= \DB::table('question_answer_tbl')
-                ->join('campaign_tbl', 'campaign_tbl.id', '=', 'question_answer_tbl.answer_campaign_id')
-                ->join('question_tbl', 'question_tbl.id', '=', 'question_answer_tbl.answer_question_id')
-                ->orderBy('question_answer_tbl.id','DESC')
-                ->select('question_answer_tbl.id AS question_answer_id', 'campaign_tbl.*' , 'question_tbl.*', 'question_answer_tbl.*')
-                ->paginate(20);
-            $all_content->setPath(url('/campaign/participate/countdown'));
-            $pagination = $all_content->render();
-            $data['perPage'] = $all_content->perPage();
-            $data['pagination'] = $pagination;
-            $data['all_content'] = $all_content;*/
 
         }
 

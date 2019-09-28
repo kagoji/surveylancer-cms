@@ -100,7 +100,7 @@
 
                                                         @if(!empty($all_surveyer))
                                                         @foreach($all_surveyer as $key =>$list)
-                                                            <option value="{{$list->id}}">{{$list->surveyer_name}}</option>
+                                                            <option value="{{$list->id}}">{{$list->surveyer_name}} {{$list->surveyer_mobile}}</option>
                                                             <!-- <input type="hidden" class="form-control" name="assign_surveyer_name" value="{{$list->surveyer_name}}"> -->
                                                             <!-- <input type="hidden" class="form-control" name="assign_surveyer_mobile" value="{{$list->surveyer_mobile}}"> -->
                                                             

@@ -111,6 +111,8 @@
                                                     <td>
                                                         @if($list->campaign_status == 1)
                                                             <span class="label label-success btn-squared">Published</span>
+                                                        @elseif($list->campaign_status == 5)
+                                                            <span class="label label-success btn-squared">Complete</span>
                                                         @else
                                                             <span class="label label-danger btn-squared">Unpublished</span>
                                                         @endif
@@ -123,10 +125,16 @@
                                                                         <i class="fa fa-pencil"></i> Edit
                                                                     </a>
                                                                 </li>
+
                                                                 <li>
+
                                                                     @if($list->campaign_status == 1)
                                                                         <a class="status-change" data-campaign-publish-status="0" data-campaign-id="{{ $list->id}}" title="Click for unpublish">
                                                                             <i class="fa fa-lock"></i> Unpublish
+                                                                        </a>
+                                                                    @elseif($list->campaign_status == 5)
+                                                                        <a class="status-change" data-campaign-publish-status="1" data-campaign-id="{{ $list->id}}" title="Click for unpublish">
+                                                                            <i class="fa fa-lock"></i> Republish
                                                                         </a>
                                                                     @else
                                                                         <a class="status-change " title="Click for publish" data-campaign-publish-status="1" data-campaign-id="{{ $list->id}}">
@@ -134,6 +142,19 @@
                                                                         </a>
                                                                     @endif
                                                                 </li>
+
+
+                                                                <li>
+                                                                    @if($list->campaign_status == 1)
+                                                                        <a class="status-change" data-campaign-publish-status="5" data-campaign-id="{{ $list->id}}" title="Click for unpublish">
+                                                                            <i class="fa fa-lock"></i> Complete
+                                                                        </a>
+                                                                    @endif
+                                                                </li>
+
+
+
+
 
                                                                 <!-- <li>
                                                                     <a href="{{url('/question/answer/1/'.$list->id.'/1')}}">
@@ -186,10 +207,45 @@
             $('.status-change').on('click', function (e) {
                 e.preventDefault();
                 var campaign_publish_status = $(this).data('campaign-publish-status');
+                alert(campaign_publish_status);
                 var id = $(this).data('campaign-id');
                 if(campaign_publish_status == 0) {
                     bootbox.dialog({
                         message: "Are you sure you want to unpublish ?",
+                        title: "<i class='glyphicon glyphicon-eye-close'></i> Unpublish !",
+                        buttons: {
+                            danger: {
+                                label: "No!",
+                                className: "btn-danger btn-squared",
+                                callback: function() {
+                                    $('.bootbox').modal('hide');
+                                }
+                            },
+                            success: {
+                                label: "Yes!",
+                                className: "btn-success btn-squared",
+                                callback: function() {
+                                    $.ajax({
+                                        type: 'GET',
+                                        url: site_url+'/campaign/change/status/'+id+'/'+campaign_publish_status
+                                    }).done(function(response){
+                                        bootbox.alert(response,
+                                            function(){
+                                                location.reload(true);
+                                            }
+                                        );
+
+                                    }).fail(function(response){
+                                        bootbox.alert(response);
+                                    })
+                                }
+                            }
+                        }
+                    });
+
+                } else if(campaign_publish_status == 5) {
+                    bootbox.dialog({
+                        message: "Are you sure you want to complete ?",
                         title: "<i class='glyphicon glyphicon-eye-close'></i> Unpublish !",
                         buttons: {
                             danger: {
