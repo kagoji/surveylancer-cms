@@ -4424,7 +4424,7 @@ class ApiController extends Controller
     ## RequesterCampaignList
     *********************************************/
 
-    public function RequesterCampaignAndPaymentList(){
+    public function RequesterCampaignList(){
 
         $now=date('Y-m-d H:i:s');
 
