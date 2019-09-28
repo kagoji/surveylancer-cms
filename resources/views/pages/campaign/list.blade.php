@@ -88,6 +88,7 @@
                                             <th>Description</th>
                                             <th>Campaign Status</th>
                                             <th>Action</th>
+                                            <th>Push</th>
                                         </tr>
                                         </thead>
                                         <tbody>
@@ -117,6 +118,7 @@
                                                             <span class="label label-danger btn-squared">Unpublished</span>
                                                         @endif
                                                     </td>
+
                                                     <td style="width:14%">
                                                         <div class="btn-group">
                                                             <button type="button" class="btn btn-purple"><i class="fa fa-wrench"></i> Action</button><button data-toggle="dropdown" class="btn btn-purple dropdown-toggle"><span class="caret"></span></button><ul class="dropdown-menu" role="menu">
@@ -171,11 +173,19 @@
                                                             </ul>
                                                         </div>
                                                     </td>
+
+                                                    <td style="width:14%">
+                
+                                                        <a class="campaign-push btn btn-purple" data-campaign-id="{{ $list->id}}">
+                                                            <i class="clip-paperplane" aria-hidden="true"></i> Push
+                                                        </a>
+
+                                                    </td>
                                                 </tr>
                                             @endforeach
                                         @else
                                             <tr>
-                                                <td colspan="13">
+                                                <td colspan="15">
                                                     <div class="alert alert-success" role="alert">
                                                         <h4>No Data Available !</h4>
                                                     </div>
@@ -348,6 +358,49 @@
                     }
                 });
             });
+
+
+            // campaign Push
+            $('.campaign-push').on('click', function (e) {
+                e.preventDefault();
+                var campaign_id = $(this).data('campaign-id');
+                bootbox.dialog({
+                    message: "Are you sure you want to send Campaign Push Notification ?",
+                    title: "<i class='clip-paperplane'></i> Send Push !",
+                    buttons: {
+                        success: {
+                            label: "No",
+                            className: "btn-success btn-squared",
+                            callback: function() {
+                                $('.bootbox').modal('hide');
+                            }
+                        },
+                        danger: {
+                            label: " Send!",
+                            className: "btn-danger btn-squared",
+                            callback: function() {
+                                $.ajax({
+                                    type: 'GET',
+                                    url: site_url+'/campaign-push/'+campaign_id+'/send',
+                                }).done(function(response){
+                                    bootbox.alert(response,
+                                        function(){
+                                            location.reload(true);
+                                        }
+                                    );
+                                }).fail(function(response){
+                                    bootbox.alert(response);
+                                })
+                            }
+                        }
+                    }
+                });
+            });
+
+
+
+
+
             
         })
     </script>

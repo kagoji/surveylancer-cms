@@ -386,16 +386,12 @@ class ApiController extends Controller
                         $participate_info=\DB::table('participate_tbl')->where('participate_mobile',$userinfo['participate_mobile'])->first();
 
 
-                        if(!empty($userinfo['participate_profile_image'])){
+                        if(!empty($participate_info)){
 
-                            $file_data = $userinfo['participate_profile_image'];
-
-                            $image_path =\App\Admin::AppProfileImageUpload($file_data,$participate_name_slug);
-                            $participate_profile_image=$image_path;
-
+                            $participate_profile_image= isset($participate_info->participate_profile_image)?$participate_info->participate_profile_image : '';
                         }
                         else{
-                            $participate_profile_image= isset($participate_info->participate_profile_image)?$participate_info->participate_profile_image : '';
+                            $participate_profile_image='';
                         }
 
 
@@ -707,7 +703,6 @@ class ApiController extends Controller
 
                 if(!empty($user_data_info) && !empty($participate_info)){
 
-                        $participate_profile_image='';
                         $image_type='participate';
 
                         $participate_name=$userinfo['participate_name'];
@@ -719,17 +714,16 @@ class ApiController extends Controller
                         $participate_info=\DB::table('participate_tbl')->where('participate_mobile',$userinfo['participate_mobile'])->first();
 
 
-                        if(!empty($userinfo['participate_profile_image'])){
+                        /*if(!empty($userinfo['participate_profile_image'])){
 
                             $file_data = $userinfo['participate_profile_image'];
 
                             $image_path =\App\Admin::AppProfileImageUpload($file_data,$participate_name_slug);
                             $participate_profile_image=$image_path;
 
-                        }
-                        else{
-                            $participate_profile_image= isset($participate_info->participate_profile_image)?$participate_info->participate_profile_image : '';
-                        }
+                        }*/
+
+                        $participate_profile_image= isset($participate_info->participate_profile_image)?$participate_info->participate_profile_image : '';
 
 
 
@@ -1699,25 +1693,13 @@ class ApiController extends Controller
                             $surveyer_name_slug=implode('-', $slug);
                             $data['surveyer_name_slug']=$surveyer_name_slug;
 
-                            /*if($request->file('surveyer_profile_image')!=null){
-                                #Image
-                                $image = $request->file('surveyer_profile_image');
-                                $img_location=$image->getRealPath();
-                                $img_ext=$image->getClientOriginalExtension();
-                                $surveyer_profile_image=\App\Admin::CommonImageUpload($img_location,$img_ext,$image_type,$surveyer_name);
-                            }*/
 
+                            if(!empty($surveyer_info)){
 
-                            if(!empty($userinfo['surveyer_profile_image'])){
-
-                                $file_data = $userinfo['surveyer_profile_image'];
-
-                                $image_path =\App\Admin::AppProfileImageUpload($file_data,$surveyer_name_slug);
-                                $surveyer_profile_image=$image_path;
-
+                                $surveyer_profile_image= isset($surveyer_info->surveyer_profile_image)?$surveyer_info->surveyer_profile_image : '';
                             }
                             else{
-                                $surveyer_profile_image= isset($surveyer_info->surveyer_profile_image)?$surveyer_info->surveyer_profile_image : '';
+                                $surveyer_profile_image= '';
                             }
 
 
@@ -1974,26 +1956,8 @@ class ApiController extends Controller
                             $surveyer_name_slug=implode('-', $slug);
                             $data['surveyer_name_slug']=$surveyer_name_slug;
 
-                            /*if($request->file('surveyer_profile_image')!=null){
-                                #Image
-                                $image = $request->file('surveyer_profile_image');
-                                $img_location=$image->getRealPath();
-                                $img_ext=$image->getClientOriginalExtension();
-                                $surveyer_profile_image=\App\Admin::CommonImageUpload($img_location,$img_ext,$image_type,$surveyer_name);
-                            }*/
 
-
-                            if(!empty($userinfo['surveyer_profile_image'])){
-
-                                $file_data = $userinfo['surveyer_profile_image'];
-
-                                $image_path =\App\Admin::AppProfileImageUpload($file_data,$surveyer_name_slug);
-                                $surveyer_profile_image=$image_path;
-
-                            }
-                            else{
-                                $surveyer_profile_image= isset($surveyer_info->surveyer_profile_image)?$surveyer_info->surveyer_profile_image : '';
-                            }
+                            $surveyer_profile_image= isset($surveyer_info->surveyer_profile_image)?$surveyer_info->surveyer_profile_image : '';
 
 
                             $data['surveyer_name']=$userinfo['surveyer_name'];
@@ -3741,16 +3705,13 @@ class ApiController extends Controller
 
 
 
-                            if(!empty($userinfo['requester_profile_image'])){
+                            if(!empty($requester_info)){
 
-                                $file_data = $userinfo['requester_profile_image'];
-
-                                $image_path =\App\Admin::AppProfileImageUpload($file_data,$participate_name_slug);
-                                $requester_profile_image=$image_path;
+                                $requester_profile_image= isset($requester_info->requester_profile_image)?$requester_info->requester_profile_image : '';
 
                             }
                             else{
-                                $requester_profile_image= isset($requester_info->requester_profile_image)?$requester_info->requester_profile_image : '';
+                                $requester_profile_image='';
                             }
 
 
@@ -3960,7 +3921,6 @@ class ApiController extends Controller
                     if(!empty($requester_info)){
 
 
-                            $requester_profile_image='';
                             $image_type='requester';
 
                             $requester_name=$userinfo['requester_name'];
@@ -3970,18 +3930,7 @@ class ApiController extends Controller
                             $data['requester_name_slug']=$requester_name_slug;
 
 
-
-                            if(!empty($userinfo['requester_profile_image'])){
-
-                                $file_data = $userinfo['requester_profile_image'];
-
-                                $image_path =\App\Admin::AppProfileImageUpload($file_data,$participate_name_slug);
-                                $requester_profile_image=$image_path;
-
-                            }
-                            else{
-                                $requester_profile_image= isset($requester_info->requester_profile_image)?$requester_info->requester_profile_image : '';
-                            }
+                            $requester_profile_image= isset($requester_info->requester_profile_image)?$requester_info->requester_profile_image : '';
 
 
                             $data['requester_name']=$userinfo['requester_name'];
