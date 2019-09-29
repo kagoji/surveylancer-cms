@@ -217,7 +217,6 @@
             $('.status-change').on('click', function (e) {
                 e.preventDefault();
                 var campaign_publish_status = $(this).data('campaign-publish-status');
-                alert(campaign_publish_status);
                 var id = $(this).data('campaign-id');
                 if(campaign_publish_status == 0) {
                     bootbox.dialog({

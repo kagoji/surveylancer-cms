@@ -58,7 +58,6 @@
                         <div class="form-group">
                             <label class="col-sm-2 control-label">
                                 <strong>Campaign Title</strong>
-                                <span class="symbol required" aria-required="true"></span>
                             </label>
                             <div class="col-sm-8">
                                 <input type="text" class="form-control" name="campaign_title" value="{{isset($edit->campaign_title)? $edit->campaign_title:''}}">
@@ -162,35 +161,6 @@
                             </div>
                         </div>
 
-                        <!-- <div class="form-group">
-                            <label class="col-sm-2 control-label">
-                                <strong>Campaign Total Paid Cost</strong>
-                                <span class="symbol required" aria-required="true"></span>
-                            </label>
-                            <div class="col-sm-4">
-                                <input type="number" class="form-control" name="campaign_total_cost_paid" value="{{isset($edit->campaign_total_cost_paid)? $edit->campaign_total_cost_paid:''}}">
-                            </div>
-                        </div> -->
-
-                        <!-- <div class="form-group">
-                            <label class="col-sm-2 control-label">
-                                <strong>Campaign Surveyer Cost</strong>
-                            </label>
-                            <div class="col-sm-4">
-                                <input type="number" class="form-control" value="{{isset($edit->campaign_cost_for_surveyer)? $edit->campaign_cost_for_surveyer:''}}" name="campaign_cost_for_surveyer">
-                            </div>
-                        </div>
-
-
-                        <div class="form-group">
-                            <label class="col-sm-2 control-label">
-                                <strong>Campaign Prize Amount</strong>
-                            </label>
-                            <div class="col-sm-4">
-                                <input type="number" class="form-control" name="campaign_prize_amount" value="{{isset($edit->campaign_prize_amount)? $edit->campaign_prize_amount:''}}">
-                            </div>
-                        </div> -->
-
 
                         <div class="form-group">
                             <label class="col-sm-2 control-label">
@@ -292,9 +262,6 @@
             $('#campaign').validate({
                 rules: {
                     campaign_name: {
-                        required: true
-                    },
-                    campaign_title: {
                         required: true
                     },
                     campaign_category: {

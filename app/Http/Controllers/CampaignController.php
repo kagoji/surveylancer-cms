@@ -85,7 +85,6 @@ class CampaignController extends Controller
     {
         $v = \Validator::make($request->all(), [
             'campaign_name' => 'required',
-            'campaign_title' => 'required',
             'campaign_category' => 'required',
             'campaign_requester_id' => 'required',
             'campaign_for' => 'required',
@@ -94,6 +93,7 @@ class CampaignController extends Controller
             'campaign_end_date' => 'required',
             'campaign_num_of_days' => 'required',
             'campaign_total_cost' => 'required',
+            // 'campaign_title' => 'required',
             // 'campaign_cost_for_surveyer' => 'required',
             // 'campaign_zone' => 'required',
             // 'campaign_total_num_of_zone' => 'required',
@@ -283,7 +283,6 @@ class CampaignController extends Controller
     {
         $v = \Validator::make($request->all(), [
             'campaign_name' => 'required',
-            'campaign_title' => 'required',
             'campaign_category' => 'required',
             'campaign_requester_id' => 'required',
             'campaign_for' => 'required',
@@ -291,6 +290,7 @@ class CampaignController extends Controller
             'campaign_end_date' => 'required',
             'campaign_num_of_days' => 'required',
             'campaign_total_cost' => 'required',
+            // 'campaign_title' => 'required',
             // 'campaign_cost_for_surveyer' => 'required',
             // 'campaign_zone' => 'required',
             // 'campaign_total_num_of_zone' => 'required',

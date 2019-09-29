@@ -213,11 +213,26 @@ class QuestionController extends Controller
      *********************************************/
     public function Edit($id)
     {
-        $data['edit'] = \DB::table('question_tbl')->where('id', $id)->first();
-        $data['all_campaign'] = \DB::table('campaign_tbl')->where('campaign_status','1')->orderby('id','desc')->get();
-        $data['page_title'] = $this->page_title;
-        $data['page_desc'] = $this->page_desc;
-        return view('pages.question.edit',$data);
+
+        $select_campaign_info =  \DB::table('question_tbl')
+            ->join('campaign_tbl', 'campaign_tbl.id', '=', 'question_tbl.question_campaign_id')
+            ->where('question_tbl.id', $id)
+            ->whereIn('campaign_tbl.campaign_status', array('1','5'))
+            ->orderby('campaign_tbl.id','desc')
+            ->first();
+
+        if(empty($select_campaign_info)){
+
+            $data['edit'] = \DB::table('question_tbl')->where('id', $id)->first();
+            $data['all_campaign'] = \DB::table('campaign_tbl')->whereNotIn('campaign_status', array('1','5'))->orderby('id','desc')->get();
+            $data['page_title'] = $this->page_title;
+            $data['page_desc'] = $this->page_desc;
+            return view('pages.question.edit',$data);
+
+        }else{
+            return redirect()->back()->with('errormessage','You do not have permission');
+        }
+
     }
 
     /********************************************
@@ -307,16 +322,33 @@ class QuestionController extends Controller
      *********************************************/
     public function Delete($id)
     {
-        $delete = \DB::table('question_tbl')
-            ->where('id',$id)
-            ->delete();
-        if($delete) {
-            \App\System::EventLogWrite('delete,question_tbl|Content deleted successfully.',$id);
-            echo 'Content deleted successfully.';
-        } else {
-            \App\System::EventLogWrite('delete,question_tbl|Content did not delete.',$id);
-            echo 'Content did not delete successfully.';
+
+        $select_campaign_info =  \DB::table('question_tbl')
+            ->join('campaign_tbl', 'campaign_tbl.id', '=', 'question_tbl.question_campaign_id')
+            ->where('question_tbl.id', $id)
+            ->whereIn('campaign_tbl.campaign_status', array('1','5'))
+            ->orderby('campaign_tbl.id','desc')
+            ->first();
+
+        if(empty($select_campaign_info)){
+
+            $delete = \DB::table('question_tbl')
+                ->where('id',$id)
+                ->delete();
+            if($delete) {
+                \App\System::EventLogWrite('delete,question_tbl|Content deleted successfully.',$id);
+                echo 'Content deleted successfully.';
+            } else {
+                \App\System::EventLogWrite('delete,question_tbl|Content did not delete.',$id);
+                echo 'Content did not delete successfully.';
+            }
+
+        }else{
+
+            echo 'You do not have permission';
+
         }
+
     }
 
 
