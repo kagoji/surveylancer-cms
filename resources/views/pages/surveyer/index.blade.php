@@ -111,6 +111,8 @@
                                 <th>District</th>
                                 <th>NID</th>
                                 <th>Zone</th>
+                                <th>Earn</th>
+                                <th>Paid</th>
                                 <th>Address</th>
                                 <th>Status</th>
                                 <th>Action</th>
@@ -129,8 +131,9 @@
                                         <td>{{$surveyer->surveyer_district}}</td>
                                         <td>{{$surveyer->surveyer_nid}}</td>
                                         <td>{{$surveyer->surveyer_zone}}</td>
+                                        <td>{{$surveyer->surveyer_total_earn}}</td>
+                                        <td>{{$surveyer->surveyer_total_paid}}</td>
                                         <td>{{ str_limit($surveyer->surveyer_address, 15) }}</td>
-                                        
                                         <td>
                                             @if($surveyer->surveyer_status == 1)
                                                 <span class="label label-success">

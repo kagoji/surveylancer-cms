@@ -17,6 +17,7 @@ class PushNotifyController extends Controller
     }
 
 
+
     /********************************************
     ## CreatePushNotification
      *********************************************/
@@ -24,13 +25,34 @@ class PushNotifyController extends Controller
     {
         $data['page_title'] = $this->page_title;
         $data['page_desc'] = $this->page_desc;
-        return view('sports-push.create-push',$data);
+        return view('pages.push.custom-push',$data);
     }
 
+
     /********************************************
-    ## SendPushNotification
+    ## PushNotificationList
      *********************************************/
-    public function SendPushNotification(Request $request)
+    public function PushNotificationList()
+    {
+
+        $all_content =  \App\PushNotify::orderBy('id','DESC')->paginate(20);
+
+        $all_content->setPath(url('/push/list'));
+        $pagination = $all_content->render();
+        $data['pagination'] = $pagination;
+        $data['perPage'] = $all_content->perPage();
+        $data['all_content'] = $all_content;
+
+        $data['page_title'] = $this->page_title;
+        $data['page_desc'] = $this->page_desc;
+        return view('pages.push.push-list',$data);
+    }
+
+
+    /********************************************
+    ## CustomPushNotificationSend
+     *********************************************/
+    public function CustomPushNotificationSend(Request $request)
     {
         $now = date('Y-m-d H:i:s');
         $v = \Validator::make($request->all(), [
@@ -44,6 +66,8 @@ class PushNotifyController extends Controller
 
             try{
 
+                $service_name='survey';
+
                 #PushImage
                 if (!empty($request->file('content_filepath'))){
 
@@ -55,57 +79,42 @@ class PushNotifyController extends Controller
 
                 }else $content_filepath ='';
 
-                if($request->input('send_push_type') == "quiz"){
-                    if(empty($request->input('content_site_url'))){
-                        return redirect()->back()->with('errormessage','Site URL must not be empty!!');
-                    }
-                    $content_site_url = !empty($request->input('content_site_url'))?$request->input('content_site_url'):'';
-                    $content_site_url = $content_site_url."?channel=app&msisdn=";
-                } else{
-                    $content_site_url = !empty($request->input('content_site_url'))?$request->input('content_site_url'):'';
-                }
-
                 $content_filepath = empty($content_filepath)? $request->input('content_image_url'):$content_filepath;
 
-                $push_operator = ['robi','airtel'];
+                $push_data =[
+                    'type' => !empty($request->input('send_push_type'))?$request->input('send_push_type'):'',
+                    'title' => !empty($request->input('content_title'))?$request->input('content_title'):'',
+                    'message' => !empty($request->input('content_desc'))?$request->input('content_desc'):'',
+                    'big_image' =>  empty($content_filepath)? '':$content_filepath,
+                ];
 
-                foreach ($push_operator as $key => $operator){
+                #PushAlert
+                $data = ['to'=>'/topics/global','data' =>$push_data];
 
-                    $push_data =[
-                        'type' => !empty($request->input('send_push_type'))?$request->input('send_push_type'):'',
-                        'title' => !empty($request->input('content_title'))?$request->input('content_title'):'',
-                        'message' => !empty($request->input('content_desc'))?$request->input('content_desc'):'',
-                        'url' => $content_site_url,
-                        'big_image' =>  empty($content_filepath)? '':$content_filepath,
-                    ];
+                $push_alert_send = \App\PushNotify::FireBugPushData($data,$request->input('send_push_type'));
 
-                    #PushAlert
-                    $data = ['to'=>'/topics/global','data' =>$push_data];
+                #PushInsert
+                $result = json_decode($push_alert_send, false, 512, JSON_BIGINT_AS_STRING);
+                $push_table_data['push_message_id'] = isset($result->message_id)?$result->message_id:0;
 
-                    $push_alert_send = \App\PushNotify::FireBugPushData($data,$request->input('send_push_type'));
+                if($push_table_data['push_message_id']==0)
+                    throw new \Exception('Notification Send Failed');
 
-                    #PushInsert
-                    $result = json_decode($push_alert_send, false, 512, JSON_BIGINT_AS_STRING);
-                    $push_table_data['push_message_id'] = isset($result->message_id)?$result->message_id:0;
-
-                    if($push_table_data['push_message_id']==0)
-                        throw new \Exception('Notification Send Failed');
-
-                    $push_table_data['push_type'] = !empty($request->input('send_push_type'))?$request->input('send_push_type'):'';
-                    $push_table_data['push_key'] = $this->app_push_key;
-                    $push_table_data['push_status'] = !empty($push_table_data['push_message_id'])? 1:0;
-                    $push_table_data['push_content_detail'] = !empty($data)? json_encode($data):'';
+                $push_table_data['push_type'] = !empty($request->input('send_push_type'))?$request->input('send_push_type'):'';
+                $push_table_data['push_service'] = $service_name;
+                $push_table_data['push_key'] = $service_name;
+                $push_table_data['push_status'] = !empty($push_table_data['push_message_id'])? 1:0;
+                $push_table_data['push_content_detail'] = !empty($data)? json_encode($data):'';
 
 
-                    $push_table_data_insert = \App\PushNotify::firstorCreate(
-                        [
-                            'push_message_id'=>$push_table_data['push_message_id']
-                        ],
-                        $push_table_data
-                    );
+                $push_table_data_insert = \App\PushNotify::firstorCreate(
+                    [
+                        'push_message_id'=>$push_table_data['push_message_id']
+                    ],
+                    $push_table_data
+                );
 
-                    \App\System::EventLogWrite('insert,push_notification_tbl',json_encode($push_table_data_insert));
-                }
+                \App\System::EventLogWrite('insert,push_notification_tbl',json_encode($push_table_data_insert));
 
                 return redirect()->back()->with('message','Push Alert Successfully Send.');
 
@@ -138,6 +147,7 @@ class PushNotifyController extends Controller
                 $host_url = ['survey'=>'http://surveylancer.com'];
 
                 $send_push_type='campaign';
+                $service_name='survey';
 
                     $push_data =[
                         'campaign_id' => $campaign_id,

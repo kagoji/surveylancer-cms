@@ -36,10 +36,10 @@ class PushNotify extends Model
     {
         $filename  = $keywords_type.'-'.time().'-'.rand(1111111,9999999).'.'.$img_ext;
 
-        if (!file_exists('push-notification/'.$keywords_type.'/')) {
-            mkdir('push-notification/'.$keywords_type.'/', 0777, true);
+        if (!file_exists('images/push-notification/'.$keywords_type.'/')) {
+            mkdir('images/push-notification/'.$keywords_type.'/', 0777, true);
         }
-        $path = 'push-notification/'.$keywords_type.'/'. $filename;
+        $path = 'images/push-notification/'.$keywords_type.'/'. $filename;
         \Image::make($img_location)->save($path);
 
         $image_host_path = 'http://surveylancer.com/'.$path;
@@ -53,8 +53,8 @@ class PushNotify extends Model
     public static function FireBugPushData($push_data,$push_type)
     {
 
+        $service_name='survey';
         $host_url = 'AIzaSyARAXHNosMvZQowvPDRmC-bSQwXVNaMTBkettee';
-
         $app_push_key = isset($host_url) && !empty($host_url)? $host_url :'';
 
         if(!empty($app_push_key)){

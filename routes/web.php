@@ -427,6 +427,16 @@ Route::group(['middleware' => ['admin_auth']], function () {
       #Campaign Push
       Route::get('/campaign-push/{campaign_id}/send', array('as' => 'Campaign Push Notification', 'desc'=>'Campaign Push Notification','uses' => 'PushNotifyController@CampaignPushNotificationSend'));
 
+      #Custom Push Create
+      Route::get('/custom/push/create', array('as' => 'Custom Push Create', 'desc'=>'Custom Push Create','uses' => 'PushNotifyController@CreatePushNotification'));
+
+      #Custom Push Send
+      Route::post('/custom/push/send', array('as' => 'Custom Push Send', 'desc'=>'Custom Push Send','uses' => 'PushNotifyController@CustomPushNotificationSend'));
+
+      #Push List
+      Route::get('/push/list', array('as' => 'Push list', 'desc'=>'Push Notification List','uses' => 'PushNotifyController@PushNotificationList'));
+
+
 
 
 });

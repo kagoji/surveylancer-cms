@@ -91,6 +91,8 @@
                                 <th>Join date</th>
                                 <th>District</th>
                                 <th>NID</th>
+                                <th>Cost</th>
+                                <th>Paid</th>
                                 <th>Address</th>
                                 <th>Status</th>
                                 <th>Action</th>
@@ -108,6 +110,8 @@
                                         <td>{{$Requester->requester_join_date}}</td>
                                         <td>{{$Requester->requester_district}}</td>
                                         <td>{{$Requester->requester_nid}}</td>
+                                        <td>{{$Requester->requester_total_invest}}</td>
+                                        <td>{{$Requester->requester_total_paid}}</td>
                                         <td>{{ str_limit($Requester->requester_address, 15) }}</td>
 
                                         <td>
@@ -150,7 +154,7 @@
                                 @endforeach
                             @else
                                 <tr class="text-center">
-                                    <td colspan="10">No Data available</td>
+                                    <td colspan="12">No Data available</td>
                                 </tr>
                             @endif
                             </tbody>

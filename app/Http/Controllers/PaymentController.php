@@ -89,7 +89,7 @@ class PaymentController extends Controller
             'payment_requester_id' => 'required',*/
             'payment_date' => 'required',
             'payment_type' => 'required',
-            'payment_amount' => 'required',
+            'payment_amount' => 'required|numeric',
             'payment_transaction_id' => 'required',
         ]);
 

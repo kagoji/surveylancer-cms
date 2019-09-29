@@ -111,7 +111,7 @@ class EarnPaidController extends Controller
             'earn_paid_participate_mobile' => 'required',*/
             'earn_paid_date' => 'required',
             'earn_paid_payment_type' => 'required',
-            'earn_paid_amount' => 'required',
+            'earn_paid_amount' => 'required|numeric',
             'payment_transaction_id' => 'required',
         ]);
 
@@ -222,7 +222,7 @@ class EarnPaidController extends Controller
             }catch (\Exception $e){
                 $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
                 \App\System::ErrorLogWrite($message);
-                return redirect()->back()->with('errormessage','Something wrong happend in campaign Upload');
+                return redirect()->back()->with('errormessage','Something wrong happend in earn paid');
             }
 
         } else{
