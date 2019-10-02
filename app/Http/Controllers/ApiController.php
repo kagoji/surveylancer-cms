@@ -3223,7 +3223,7 @@ class ApiController extends Controller
                                 $data['participate_name']=$answerinfo['participate_name'];
                                 $data['participate_name_slug']=$participate_name_slug;
                                 $data['participate_email']=$answerinfo['participate_email'];
-                                $data['participate_mobile']=$answerinfo['participate_mobile'];
+                                $data['participate_mobile']=$campaigninfo['participate_mobile'];
                                 $data['participate_age']=$answerinfo['participate_age'];
                                 $data['participate_join_date']=$answerinfo['participate_join_date'];
                                 $data['participate_district']=$answerinfo['participate_district'];
@@ -3284,7 +3284,7 @@ class ApiController extends Controller
 
 
 
-                                $campaign_participate_info = \DB::table('campaign_participate_tbl')->where('participate_campaign_id',$campaign_id)->where('campaign_participate_mobile',$answerinfo['participate_mobile'])->first();
+                                $campaign_participate_info = \DB::table('campaign_participate_tbl')->where('participate_campaign_id',$campaign_id)->where('campaign_participate_mobile',$campaigninfo['participate_mobile'])->first();
 
                                 if(!empty($campaign_participate_info)){
 
