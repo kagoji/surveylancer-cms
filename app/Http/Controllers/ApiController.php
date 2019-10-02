@@ -597,7 +597,7 @@ class ApiController extends Controller
                                                 
                         $client_registration_update=\DB::table('users')->where('id', $current_user_info->id)->update($user_update_data);
 
-                        $update_user_info=\DB::table('users')->where('user_mobile',$user_mobile)->where('user_role', $user_role)->select('users.name', 'users.email',  'users.user_mobile', 'users.district', 'users.nid', 'users.user_role')->where('status','active')->first();
+                        $update_user_info=\DB::table('users')->where('user_mobile',$user_mobile)->where('user_role', $user_role)->select('users.id','users.name', 'users.email',  'users.user_mobile', 'users.district', 'users.nid', 'users.user_role', 'users.surveyer_id', 'users.requester_id')->where('status','active')->first();
 
                                 
                         $response["success"]= [
@@ -3197,6 +3197,8 @@ class ApiController extends Controller
 
                     if(!empty($select_campaign)){
 
+                        $participate_mobile_no=$campaigninfo['participate_mobile'];
+
                         $success = \DB::transaction(function () use($userinfo, $campaigninfo, $answerinfo, $accessinfo, $campaign_id, $select_campaign, $now, $imei_no) {
 
                             $surveyer_mobile=$userinfo['surveyer_mobile'];
@@ -3316,6 +3318,7 @@ class ApiController extends Controller
 
                         });
 
+                        $response["participate_mobile"]= $participate_mobile_no;
 
                         $response["success"]= [
                             "statusCode"=> 200,
@@ -3416,15 +3419,20 @@ class ApiController extends Controller
 
                     $participate_mobile = $campaigninfo['participate_mobile'];
 
-                    $success = \DB::transaction(function () use($total_question, $participate_mobile, $campaigninfo, $answerinfo, $userinfo, $accessinfo, $question_info, $now, $imei_no) {
+                    $success = \DB::transaction(function () use($total_question, $participate_mobile, $campaigninfo, $answerinfo, $userinfo, $accessinfo, $question_info, $now, $imei_no, $surveyer_mobile) {
 
-                        $surveyer_id = $answerinfo['answer_surveyer_id'];
                         $campaign_id = $answerinfo['answer_campaign_id'];
                         $question_position = $answerinfo['answer_question_position'];
-                        $participate_mobile = $answerinfo['campaign_participate_mobile'];
 
 
-                            $select_surveyer = \DB::table('surveyer_tbl')->where('id',$surveyer_id)->where('surveyer_status','1')->orderby('id','desc')->first();
+                            $select_surveyer = \DB::table('surveyer_tbl')
+                                ->where('surveyer_tbl.surveyer_mobile',$surveyer_mobile)
+                                ->join('users', 'users.surveyer_id', '=', 'surveyer_tbl.id')
+                                ->select('surveyer_tbl.*', 'users.id AS user_id')
+                                ->first();
+                            $surveyer_id = isset($select_surveyer->id)? $select_surveyer->id : '';
+                            $user_id = isset($select_surveyer->user_id)? $select_surveyer->user_id : '';
+
                             $select_campaign = \DB::table('campaign_tbl')->where('id',$campaign_id)->where('campaign_status','1')->orderby('id','desc')->first();
                             $select_question = \DB::table('question_tbl')->where('question_campaign_id',$campaign_id)->where('question_position',$question_position)->where('question_status','1')->orderby('id','desc')->first();
                             $all_question = \DB::table('question_tbl')->where('question_campaign_id',$campaign_id)->where('question_status','1')->orderby('question_position','asc')->get();
@@ -3435,7 +3443,7 @@ class ApiController extends Controller
                             $question_answer_data['answer_surveyer_id']=$surveyer_id;
                             $question_answer_data['answer_question_id']=$question_id;
 
-                            $question_answer_data['answer_participate_mobile'] = $answerinfo['campaign_participate_mobile'];
+                            $question_answer_data['answer_participate_mobile'] = $participate_mobile;
                             $question_answer_data['question_answer_type'] = $select_question->question_type;
                             $question_answer_data['question_answer_title']= $select_question->question_title;
                             // $question_answer_data['question_answer_title'] = $answerinfo['question_answer_title'];
@@ -3445,7 +3453,7 @@ class ApiController extends Controller
                             $question_answer_data['question_answer_option_4'] = $answerinfo['question_option_4'];
                             $question_answer_data['question_answer_text_value'] = $answerinfo['question_option_new'];
                             $question_answer_data['question_answer_status'] = 0;
-                            $question_answer_data['question_answer_updated_by']=$surveyer_id;
+                            $question_answer_data['question_answer_updated_by']=$user_id;
                             $question_answer_data['updated_at']=$now;
 
                             $question_answer_info = \DB::table('question_answer_tbl')->where('answer_question_id',$question_id)->where('answer_campaign_id',$campaign_id)->where('answer_participate_mobile',$participate_mobile)->first();
@@ -3523,12 +3531,18 @@ class ApiController extends Controller
 
                     $participate_mobile = $campaigninfo['participate_mobile'];
 
-                    $success = \DB::transaction(function () use($total_question, $participate_mobile, $campaigninfo, $answerinfo, $userinfo, $accessinfo, $question_info, $now, $imei_no) {
+                    $success = \DB::transaction(function () use($total_question, $participate_mobile, $campaigninfo, $answerinfo, $userinfo, $accessinfo, $question_info, $now, $imei_no, $surveyer_mobile) {
 
-                        $surveyer_id = $answerinfo['answer_surveyer_id'];
                         $campaign_id = $answerinfo['answer_campaign_id'];
                         $question_position = $answerinfo['answer_question_position'];
-                        $participate_mobile = $answerinfo['campaign_participate_mobile'];
+
+                            $select_surveyer = \DB::table('surveyer_tbl')
+                                ->where('surveyer_tbl.surveyer_mobile',$surveyer_mobile)
+                                ->join('users', 'users.surveyer_id', '=', 'surveyer_tbl.id')
+                                ->select('surveyer_tbl.*', 'users.id AS user_id')
+                                ->first();
+                            $surveyer_id = isset($select_surveyer->id)? $select_surveyer->id : '';
+                            $user_id = isset($select_surveyer->user_id)? $select_surveyer->user_id : '';
 
 
                             $select_surveyer = \DB::table('surveyer_tbl')->where('id',$surveyer_id)->where('surveyer_status','1')->orderby('id','desc')->first();
@@ -3542,7 +3556,7 @@ class ApiController extends Controller
                             $question_answer_data['answer_surveyer_id']=$surveyer_id;
                             $question_answer_data['answer_question_id']=$question_id;
 
-                            $question_answer_data['answer_participate_mobile'] = $answerinfo['campaign_participate_mobile'];
+                            $question_answer_data['answer_participate_mobile'] = $participate_mobile;
                             $question_answer_data['answer_participate_anonymous'] = $imei_no.date('Y-m-d H');
                             $question_answer_data['question_answer_type'] = $select_question->question_type;
                             $question_answer_data['question_answer_title']= $select_question->question_title;
@@ -3553,7 +3567,7 @@ class ApiController extends Controller
                             $question_answer_data['question_answer_option_4'] = $answerinfo['question_option_4'];
                             $question_answer_data['question_answer_text_value'] = $answerinfo['question_option_new'];
                             $question_answer_data['question_answer_status'] = 0;
-                            $question_answer_data['question_answer_updated_by']=$surveyer_id;
+                            $question_answer_data['question_answer_updated_by']=$user_id;
                             $question_answer_data['updated_at']=$now;
 
                             $question_answer_info = \DB::table('question_answer_tbl')->where('answer_question_id',$question_id)->where('answer_campaign_id',$campaign_id)->where('answer_participate_anonymous',$imei_no.date('Y-m-d H'))->first();

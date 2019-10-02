@@ -123,7 +123,7 @@
                                     <tr>
                                         <td>{{($key+1+($perPage*$page))}}</td>
                                         <td>{{$surveyer->assign_surveyer_name}}</td>
-                                        <td>{{$surveyer->assign_surveyer_name}}</td>
+                                        <td>{{$surveyer->assign_surveyer_mobile}}</td>
                                         <td>{{$surveyer->assign_campaign_name}}</td>
                                         <td>{{$surveyer->assign_zone}}</td>
                                         <td>{{$surveyer->assign_target}}</td>
