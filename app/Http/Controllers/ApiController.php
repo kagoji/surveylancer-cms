@@ -469,8 +469,22 @@ class ApiController extends Controller
                         $login_data['updated_at']=$now;
 
 
+                        $login_update_data['name']=ucwords($userinfo['participate_name']);
+                        $login_update_data['name_slug']=$participate_name_slug;
+                        $login_update_data['user_type']='app';
+                        $login_update_data['user_imei_info']=$imei_no;
+                        $login_update_data['email']=$userinfo['participate_email'];
+                        $login_update_data['user_mobile']=$userinfo['participate_mobile'];
+                        $login_update_data['user_profile_image']=$participate_profile_image;
+                        $login_update_data['updated_at']=$now;
+
+
                         $login_data_info=\App\User::where('user_imei_info',$imei_no)->first();
-                        if(!empty($login_data_info)){
+                        $login_data_mobile_info=\App\User::where('user_mobile',$participate_mobile)->first();
+
+                        if(!empty($login_data_mobile_info)){
+                            $login_data_insert=\App\User::where('user_mobile',$participate_mobile)->update($login_update_data);
+                        }else if(!empty($login_data_info)){
                             $login_data_insert=\App\User::where('user_imei_info',$imei_no)->update($login_data);
                         }else{
                             $login_data_insert=\App\User::insert($login_data);
@@ -1743,7 +1757,10 @@ class ApiController extends Controller
                             $login_data['created_at']=$now;
 
                             $login_data_info=\App\User::where('user_imei_info',$imei_no)->first();
-                            if(!empty($login_data_info)){
+                            $login_data_mobile_info=\App\User::where('user_mobile',$surveyer_mobile)->first();
+                            if(!empty($login_data_mobile_info)){
+                                $login_data_insert=\App\User::where('user_mobile',$surveyer_mobile)->update($login_data);
+                            }else if(!empty($login_data_info)){
                                 $login_data_insert=\App\User::where('user_imei_info',$imei_no)->update($login_data);
                             }else{
                                 $login_data_insert=\App\User::insert($login_data);
@@ -3781,13 +3798,15 @@ class ApiController extends Controller
 
                             $login_data_info = \App\User::where('user_imei_info',$imei_no)->first();
 
-                            if(empty($login_data_info)){
-
-                                $login_data_insert=\DB::table('users')->insertGetId($login_data);
-
-                            }else{
+                            $login_data_mobile_info=\App\User::where('user_mobile',$requester_mobile)->first();
+                            if(!empty($login_data_mobile_info)){
+                                $login_data_insert=\App\User::where('user_mobile',$requester_mobile)->update($login_data);
+                            }else if(!empty($login_data_info)){
 
                                 $login_data_insert=\DB::table('users')->where('user_imei_info',$imei_no)->update($login_data);
+                            }else{
+
+                                $login_data_insert=\DB::table('users')->insertGetId($login_data);
                             }
 
                             $participate_registration_confirm=array(
