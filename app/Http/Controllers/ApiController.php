@@ -371,145 +371,150 @@ class ApiController extends Controller
                 if(!empty($participate_mobile) && is_numeric($participate_mobile) && strlen($participate_mobile)==11){
 
 
-                    $success = \DB::transaction(function () use($userinfo, $participate_mobile, $accessinfo, $now, $imei_no) {
+                    $existing_participate_info=\DB::table('participate_tbl')->where('participate_mobile', $participate_mobile)->first();
+
+                    if(empty($existing_participate_info)){
 
 
-                        $participate_profile_image='';
-                        $image_type='participate';
-
-                        $participate_name=$userinfo['participate_name'];
-                        $participate_email=$userinfo['participate_email'];
-                        $slug=explode(' ', strtolower($userinfo['participate_name']));
-                        $participate_name_slug=implode('-', $slug);
+                        $success = \DB::transaction(function () use($userinfo, $participate_mobile, $accessinfo, $now, $imei_no) {
 
 
-                        $participate_info=\DB::table('participate_tbl')->where('participate_mobile',$userinfo['participate_mobile'])->first();
-
-
-                        if(!empty($participate_info)){
-
-                            $participate_profile_image= isset($participate_info->participate_profile_image)?$participate_info->participate_profile_image : '';
-                        }
-                        else{
                             $participate_profile_image='';
-                        }
+                            $image_type='participate';
+
+                            $participate_name=$userinfo['participate_name'];
+                            $participate_email=$userinfo['participate_email'];
+                            $slug=explode(' ', strtolower($userinfo['participate_name']));
+                            $participate_name_slug=implode('-', $slug);
 
 
-                        $participate_registration_confirm=array(
-                            'participate_name' => $userinfo['participate_name'],
-                            'participate_name_slug' => $participate_name_slug,
-                            'participate_email' => $userinfo['participate_email'],
-                            'participate_mobile' =>$userinfo['participate_mobile'],
-                            'participate_status' => 1,
-                            'participate_age' => $userinfo['participate_age'],
-                            'participate_join_date' =>$userinfo['participate_join_date'],
-                            'participate_district' => $userinfo['participate_district'],
-                            'participate_post_code' => $userinfo['participate_post_code'],
-                            'participate_address' =>$userinfo['participate_address'],
-                            'participate_nid' => $userinfo['participate_nid'],
-                            'participate_gender' => $userinfo['participate_gender'],
-                            'participate_religion' => $userinfo['participate_religion'],
-                            'participate_occupation' => $userinfo['participate_occupation'],
-                            'participate_zone' => $userinfo['participate_zone'],
-                            'agreed_user' =>'0',
-                            'participate_profile_image' => $participate_profile_image,
-                            'created_at' => $now,
-                            'updated_at' => $now,
-                        );
+                            $participate_info=\DB::table('participate_tbl')->where('participate_mobile',$userinfo['participate_mobile'])->first();
 
 
+                            if(!empty($participate_info)){
 
-                        $participate_registration_update=array(
-                            'participate_name' => $userinfo['participate_name'],
-                            'participate_name_slug' => $participate_name_slug,
-                            'participate_email' => $userinfo['participate_email'],
-                            'participate_mobile' =>$userinfo['participate_mobile'],
-                            'participate_age' => $userinfo['participate_age'],
-                            'participate_join_date' =>$userinfo['participate_join_date'],
-                            'participate_district' => $userinfo['participate_district'],
-                            'participate_post_code' => $userinfo['participate_post_code'],
-                            'participate_address' =>$userinfo['participate_address'],
-                            'participate_nid' => $userinfo['participate_nid'],
-                            'participate_gender' => $userinfo['participate_gender'],
-                            'participate_religion' => $userinfo['participate_religion'],
-                            'participate_occupation' => $userinfo['participate_occupation'],
-                            'participate_zone' => $userinfo['participate_zone'],
-                            'participate_profile_image' => $participate_profile_image,
-                            'updated_at' => $now,
-                        );
+                                $participate_profile_image= isset($participate_info->participate_profile_image)?$participate_info->participate_profile_image : '';
+                            }
+                            else{
+                                $participate_profile_image='';
+                            }
 
 
-                        if(empty($participate_info)){
-
-                            $participate_registration_info=\DB::table('participate_tbl')->insertGetId($participate_registration_confirm);
-                            \App\System::ApiEventLogWrite('insert,participate_tbl',json_encode($participate_registration_confirm));
-
-
-                        }else{
-
-                            $participate_registration_info=\DB::table('participate_tbl')->where('participate_mobile',$userinfo['participate_mobile'])->update($participate_registration_confirm);
-                            \App\System::ApiEventLogWrite('update,participate_tbl',json_encode($participate_registration_confirm));
-
-
-                        }
-
-
-                        $login_data['name']=ucwords($userinfo['participate_name']);
-                        $login_data['name_slug']=$participate_name_slug;
-                        $login_data['user_type']='app';
-                        $login_data['user_role']='participate';
-                        $login_data['user_imei_info']=$imei_no;
-                        $login_data['email']=$userinfo['participate_email'];
-                        $login_data['user_mobile']=$userinfo['participate_mobile'];
-                        $login_data['user_profile_image']=$participate_profile_image;
-                        $login_data['password']=bcrypt($userinfo['password']);
-                        $login_data['plain_password']=$userinfo['password'];
-                        $login_data['login_status']='0';
-                        $login_data['status']='active';
-                        $login_data['updated_at']=$now;
-
-
-                        $login_update_data['name']=ucwords($userinfo['participate_name']);
-                        $login_update_data['name_slug']=$participate_name_slug;
-                        $login_update_data['user_type']='app';
-                        $login_update_data['user_imei_info']=$imei_no;
-                        $login_update_data['email']=$userinfo['participate_email'];
-                        $login_update_data['user_mobile']=$userinfo['participate_mobile'];
-                        $login_update_data['user_profile_image']=$participate_profile_image;
-                        $login_update_data['updated_at']=$now;
-
-
-                        $login_data_info=\App\User::where('user_imei_info',$imei_no)->first();
-                        $login_data_mobile_info=\App\User::where('user_mobile',$participate_mobile)->first();
-
-                        if(!empty($login_data_mobile_info)){
-                            $login_data_insert=\App\User::where('user_mobile',$participate_mobile)->update($login_update_data);
-                        }else if(!empty($login_data_info)){
-                            $login_data_insert=\App\User::where('user_imei_info',$imei_no)->update($login_data);
-                        }else{
-                            $login_data_insert=\App\User::insert($login_data);
-                        }
-
-
-                        if(!$participate_registration_info || !$login_data_insert){
-                            $error=1;
-                        }
-
-
-                        if(!isset($error)){
-
-                            \App\System::ApiEventLogWrite('updateOrCreate, participate_tbl',json_encode($participate_registration_confirm));
-                            \DB::commit();
-
-                            
-                        }else{
-                            \DB::rollback();
-                            throw new Exception("Error Processing Request", 1);
-                        }
+                            $participate_registration_confirm=array(
+                                'participate_name' => $userinfo['participate_name'],
+                                'participate_name_slug' => $participate_name_slug,
+                                'participate_email' => $userinfo['participate_email'],
+                                'participate_mobile' =>$userinfo['participate_mobile'],
+                                'participate_status' => 1,
+                                'participate_age' => $userinfo['participate_age'],
+                                'participate_join_date' =>$userinfo['participate_join_date'],
+                                'participate_district' => $userinfo['participate_district'],
+                                'participate_post_code' => $userinfo['participate_post_code'],
+                                'participate_address' =>$userinfo['participate_address'],
+                                'participate_nid' => $userinfo['participate_nid'],
+                                'participate_gender' => $userinfo['participate_gender'],
+                                'participate_religion' => $userinfo['participate_religion'],
+                                'participate_occupation' => $userinfo['participate_occupation'],
+                                'participate_zone' => $userinfo['participate_zone'],
+                                'agreed_user' =>'0',
+                                'participate_profile_image' => $participate_profile_image,
+                                'created_at' => $now,
+                                'updated_at' => $now,
+                            );
 
 
 
-                    });
+                            $participate_registration_update=array(
+                                'participate_name' => $userinfo['participate_name'],
+                                'participate_name_slug' => $participate_name_slug,
+                                'participate_email' => $userinfo['participate_email'],
+                                'participate_mobile' =>$userinfo['participate_mobile'],
+                                'participate_age' => $userinfo['participate_age'],
+                                'participate_join_date' =>$userinfo['participate_join_date'],
+                                'participate_district' => $userinfo['participate_district'],
+                                'participate_post_code' => $userinfo['participate_post_code'],
+                                'participate_address' =>$userinfo['participate_address'],
+                                'participate_nid' => $userinfo['participate_nid'],
+                                'participate_gender' => $userinfo['participate_gender'],
+                                'participate_religion' => $userinfo['participate_religion'],
+                                'participate_occupation' => $userinfo['participate_occupation'],
+                                'participate_zone' => $userinfo['participate_zone'],
+                                'participate_profile_image' => $participate_profile_image,
+                                'updated_at' => $now,
+                            );
+
+
+                            if(empty($participate_info)){
+
+                                $participate_registration_info=\DB::table('participate_tbl')->insertGetId($participate_registration_confirm);
+                                \App\System::ApiEventLogWrite('insert,participate_tbl',json_encode($participate_registration_confirm));
+
+
+                            }else{
+
+                                $participate_registration_info=\DB::table('participate_tbl')->where('participate_mobile',$userinfo['participate_mobile'])->update($participate_registration_confirm);
+                                \App\System::ApiEventLogWrite('update,participate_tbl',json_encode($participate_registration_confirm));
+
+
+                            }
+
+
+                            $login_data['name']=ucwords($userinfo['participate_name']);
+                            $login_data['name_slug']=$participate_name_slug;
+                            $login_data['user_type']='app';
+                            $login_data['user_role']='participate';
+                            $login_data['user_imei_info']=$imei_no;
+                            $login_data['email']=$userinfo['participate_email'];
+                            $login_data['user_mobile']=$userinfo['participate_mobile'];
+                            $login_data['user_profile_image']=$participate_profile_image;
+                            $login_data['password']=bcrypt($userinfo['password']);
+                            $login_data['plain_password']=$userinfo['password'];
+                            $login_data['login_status']='0';
+                            $login_data['status']='active';
+                            $login_data['updated_at']=$now;
+
+
+                            $login_update_data['name']=ucwords($userinfo['participate_name']);
+                            $login_update_data['name_slug']=$participate_name_slug;
+                            $login_update_data['user_type']='app';
+                            $login_update_data['user_imei_info']=$imei_no;
+                            $login_update_data['email']=$userinfo['participate_email'];
+                            $login_update_data['user_mobile']=$userinfo['participate_mobile'];
+                            $login_update_data['user_profile_image']=$participate_profile_image;
+                            $login_update_data['updated_at']=$now;
+
+
+                            $login_data_info=\App\User::where('user_imei_info',$imei_no)->first();
+                            $login_data_mobile_info=\App\User::where('user_mobile',$participate_mobile)->first();
+
+                            if(!empty($login_data_mobile_info)){
+                                $login_data_insert=\App\User::where('user_mobile',$participate_mobile)->update($login_update_data);
+                            }else if(!empty($login_data_info)){
+                                $login_data_insert=\App\User::where('user_imei_info',$imei_no)->update($login_data);
+                            }else{
+                                $login_data_insert=\App\User::insert($login_data);
+                            }
+
+
+                            if(!$participate_registration_info || !$login_data_insert){
+                                $error=1;
+                            }
+
+
+                            if(!isset($error)){
+
+                                \App\System::ApiEventLogWrite('updateOrCreate, participate_tbl',json_encode($participate_registration_confirm));
+                                \DB::commit();
+
+                                
+                            }else{
+                                \DB::rollback();
+                                throw new Exception("Error Processing Request", 1);
+                            }
+
+
+
+                        });
 
 
                         $response["success"]= [
@@ -522,6 +527,22 @@ class ApiController extends Controller
 
                         \App\Api::ResponseLogWrite('Registration Successfully',json_encode($response));
                         return \Response::json($response);
+
+
+                        
+                    }else{
+
+                        $response["errors"]= [
+                                "statusCode"=> 403,
+                                "errorMessage"=> "Participate already registerd.",
+                                "serverReferenceCode"=> $now
+                            ];
+
+                        \App\Api::ResponseLogWrite('Participate already registerd.',json_encode($response));
+
+                        return \Response::json($response);
+                    }
+                    
 
 
                 }else{
@@ -1694,6 +1715,8 @@ class ApiController extends Controller
 
                         $surveyer_info =\App\Surveyer::where('surveyer_mobile',$surveyer_mobile)->first();
 
+                    if(empty($surveyer_info)){
+
 
                         $success = \DB::transaction(function () use($accessinfo, $userinfo, $surveyer_info, $now, $surveyer_mobile, $imei_no) {
 
@@ -1856,6 +1879,21 @@ class ApiController extends Controller
 
                         \App\Api::ResponseLogWrite('Surveyer Created Successfully',json_encode($response));
                         return \Response::json($response);
+
+
+
+                    }else{
+
+                        $response["errors"]= [
+                            "statusCode"=> 403,
+                            "errorMessage"=> "Already registered surveyer.",
+                            "serverReferenceCode"=> $now
+                        ];
+
+                        \App\Api::ResponseLogWrite('Already registered surveyer.',json_encode($response));
+
+                        return \Response::json($response);
+                    }
 
 
 
