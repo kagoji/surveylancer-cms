@@ -1786,7 +1786,6 @@ class ApiController extends Controller
                             $login_data['password']=bcrypt($userinfo['password']);
                             $login_data['plain_password']=$userinfo['password'];
                             $login_data['updated_at']=$now;
-                            $login_data['created_at']=$now;
 
                             $login_data_info=\App\User::where('user_imei_info',$imei_no)->first();
                             $login_data_mobile_info=\App\User::where('user_mobile',$surveyer_mobile)->first();
