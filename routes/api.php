@@ -127,6 +127,8 @@ Route::group(['prefix' => '/v1','middleware' => ['api']], function() {
 
         Route::post('/userImageUpload', array('as'=>'User Image Upload', 'uses'=>'ApiController@userImageUpload'));
 
+        Route::post('/userIndentify', array('as'=>'User Identify', 'uses'=>'ApiController@userIndentify'));
+
     	
 
 	});

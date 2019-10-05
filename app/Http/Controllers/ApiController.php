@@ -674,7 +674,7 @@ class ApiController extends Controller
                         "serverReferenceCode"=> $now
                     ];
 
-                    \App\Api::ResponseLogWrite('Invalid user.',json_encode($response));
+                    \App\Api::ResponseLogWrite('Invalid user or block user.',json_encode($response));
 
                     return \Response::json($response);
                 }
@@ -687,7 +687,7 @@ class ApiController extends Controller
                         "serverReferenceCode"=> $now
                     ];
 
-                \App\Api::ResponseLogWrite('IMEI Number or Access Token is invalid',json_encode($response));
+                \App\Api::ResponseLogWrite('Please provide user mobile and password.',json_encode($response));
 
                 return \Response::json($response);
             }
@@ -4857,6 +4857,86 @@ class ApiController extends Controller
             \App\Api::ResponseLogWrite($message,json_encode($response));
             return \Response::json($response);
         }
+
+    }
+
+
+
+    /********************************************
+    ## userIndentify
+    *********************************************/
+    public function userIndentify(){
+
+        $now=date('Y-m-d H:i:s');
+        try{
+
+            $accessinfo = \Request::input('accessinfo');
+            $logininfo = \Request::input('userinfo');
+            $imei_no= isset($accessinfo['imei_no']) ? trim($accessinfo['imei_no']):'';
+            $access_token= isset($accessinfo['token']) ? trim($accessinfo['token']):'';
+
+            if( !empty($logininfo)){
+
+                $user_mobile = $logininfo['user_mobile'];
+
+                $current_user_info=\DB::table('users')->where('user_mobile',$user_mobile)->select('users.id','users.name', 'users.email',  'users.user_mobile', 'users.district', 'users.nid', 'users.user_role', 'users.surveyer_id', 'users.requester_id')->first();
+
+                if(!empty($current_user_info)){
+
+                        $response["success"]= [
+                            "statusCode"=> 200,
+                            "successMessage"=> "User found successfully.",
+                            "serverReferenceCode"=>$now
+                        ];
+
+                        $response["logininfo"]= $current_user_info;
+
+
+                        \App\Api::ResponseLogWrite('User found successfully.',json_encode($response));
+
+                        return \Response::json($response);
+
+
+                }else{
+                    $response["errors"]= [
+                        "statusCode"=> 403,
+                        "errorMessage"=> "Invalid user.",
+                        "serverReferenceCode"=> $now
+                    ];
+
+                    \App\Api::ResponseLogWrite('Invalid user.',json_encode($response));
+
+                    return \Response::json($response);
+                }
+
+            }else{
+
+                $response["errors"]= [
+                        "statusCode"=> 403,
+                        "errorMessage"=> "Please provide user mobile.",
+                        "serverReferenceCode"=> $now
+                    ];
+
+                \App\Api::ResponseLogWrite('Please provide user mobile',json_encode($response));
+
+                return \Response::json($response);
+            }
+
+        }catch(\Exception $e){
+
+            $response["errors"]= [
+                    "statusCode"=> 501,
+                    "errorMessage"=> "Missing or incorrect data, Sorry the requested resource does not exist",
+                    "serverReferenceCode"=> $now,
+                ];
+
+            $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
+
+            \App\System::ApiErrorLogWrite($message);
+            \App\Api::ResponseLogWrite($message,json_encode($response));
+            return \Response::json($response);
+        }
+
 
     }
 
