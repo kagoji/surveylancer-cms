@@ -609,9 +609,13 @@ class ApiController extends Controller
 
                     $user_mobile = $logininfo['user_mobile'];
                     $password = $logininfo['password'];
-                    $user_role = $logininfo['user_role'];
+                    // $user_role = $logininfo['user_role'];
 
-                    $current_user_info=\DB::table('users')->where('user_mobile',$user_mobile)->where('user_role', $user_role)->where('status','active')->first();
+                    $current_user_info=\DB::table('users')
+                        ->where('user_mobile',$user_mobile)
+                        // ->where('user_role', $user_role)
+                        ->where('status','active')
+                        ->first();
 
                 if(!empty($current_user_info)){
 
@@ -632,7 +636,12 @@ class ApiController extends Controller
                                                 
                         $client_registration_update=\DB::table('users')->where('id', $current_user_info->id)->update($user_update_data);
 
-                        $update_user_info=\DB::table('users')->where('user_mobile',$user_mobile)->where('user_role', $user_role)->select('users.id','users.name', 'users.email',  'users.user_mobile', 'users.district', 'users.nid', 'users.user_role', 'users.surveyer_id', 'users.requester_id')->where('status','active')->first();
+                        $update_user_info=\DB::table('users')
+                            ->where('user_mobile',$user_mobile)
+                            // ->where('user_role', $user_role)
+                            ->select('users.id','users.name', 'users.email',  'users.user_mobile', 'users.district', 'users.nid', 'users.user_role', 'users.surveyer_id', 'users.requester_id')
+                            ->where('status','active')
+                            ->first();
 
                                 
                         $response["success"]= [
