@@ -367,13 +367,16 @@ class ApiController extends Controller
 
                     $client_otp=mt_rand(1000, 9999);
 
+                    $otp_send=\App\OTP::SendSMS($user_mobile,$client_otp);
+
+
                     $client_otp_data_info=array(
                         'msisdn' =>$user_mobile,
                         'operator' => '',
                         'secret_key' =>$client_otp,
                         'send_time' =>$now,
                         'expired_time' =>date('Y-m-d'),
-                        'verify_status' =>1,
+                        'verify_status' =>$otp_send,
                         'created_at' => $now,
                         'updated_at' => $now,
                         );
@@ -381,11 +384,10 @@ class ApiController extends Controller
 
                     $client_otp_send =\DB::table('otp_tbl')->insert($client_otp_data_info);
 
-                    $otp_send=\App\OTP::SendSMSForRegistration($user_mobile,$client_otp);
 
                     $response["success"]= [
                         "statusCode"=> 200,
-                        "successMessage"=> "Code Send Successfully, Now submit confirmation code for varify your mobile number",
+                        "successMessage"=> "Code Send Successfully, Now submit confirmation code for varify your mobile number ".$otp_send,
                         "serverReferenceCode"=>$now
                     ];
 

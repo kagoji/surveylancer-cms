@@ -41,7 +41,8 @@ class OTP extends Model
 		//echo $htmlText;
 		curl_close($ch);
 
-		return true;
+		return $htmlText;
+		// return true;
 	}
 	
 	/********************************************
@@ -79,9 +80,10 @@ class OTP extends Model
     public static function SendSMSForRegistration($customer_mobile,$client_otp){
 
     	$message= "Your verification code is ".$client_otp.", Please submit this code for verify your mobile number.";
-        \App\OTP::SendSMS($customer_mobile, $message);
+        $a=\App\OTP::SendSMS($customer_mobile, $message);
 
-    	return true;
+    	return $a;
+    	// return true;
     }
 
 
