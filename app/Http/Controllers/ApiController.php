@@ -381,7 +381,7 @@ class ApiController extends Controller
 
                     $client_otp_send =\DB::table('otp_tbl')->insert($client_otp_data_info);
 
-                    $otp_send=\App\OTP::SendSMS($user_mobile,$client_otp);
+                    $otp_send=\App\OTP::SendSMSForRegistration($user_mobile,$client_otp);
 
                     $response["success"]= [
                         "statusCode"=> 200,
