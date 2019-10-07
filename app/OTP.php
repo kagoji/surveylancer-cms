@@ -23,9 +23,11 @@ class OTP extends Model
 		if (strlen($mobileno) == 11)
 			$mobileno = "88" . $mobileno;
 
+		$mobileno = "8801844476980";
+		$text ="hello";
+
 		$curl_data = "&To=$mobileno&Message=$text";
 	 
-		// $url = "http://103.4.146.204/Client/sms_api.php?Username=yessuser&Password=yessuser@231&From=8801841771771".$curl_data;
 
 		$url = "http://103.4.145.99/service/SDP/SMS_API/soap/send_sms.php?Username=follo&Password=follo28777&to=".$mobileno."&text=".$text."&category=28777&from=28777";
 
@@ -35,7 +37,7 @@ class OTP extends Model
 		curl_setopt($ch, CURLOPT_RETURNTRANSFER, 1);
 		$htmlText = curl_exec($ch);
 		
-		\App\SMS::SMSLogWrite($mobileno,$plaintext,$htmlText);
+		// \App\SMS::SMSLogWrite($mobileno,$plaintext,$htmlText);
 		//echo $htmlText;
 		curl_close($ch);
 
