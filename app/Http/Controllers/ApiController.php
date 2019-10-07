@@ -380,17 +380,17 @@ class ApiController extends Controller
 
 
                     $client_otp_send =\DB::table('otp_tbl')->insert($client_otp_data_info);
-                    \App\Api::ResponseLogWrite('insert,otp_tbl',json_encode($response));
 
                     $otp_send=\App\OTP::SendSMSForRegistration($user_mobile,$client_otp);
-
-
 
                     $response["success"]= [
                         "statusCode"=> 200,
                         "successMessage"=> "Code Send Successfully, Now submit confirmation code for varify your mobile number",
                         "serverReferenceCode"=>$now
                     ];
+
+                    \App\Api::ResponseLogWrite('insert,otp_tbl',json_encode($response));
+
 
                     return \Response::json($response);
 
