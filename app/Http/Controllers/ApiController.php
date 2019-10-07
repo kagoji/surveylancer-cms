@@ -344,6 +344,101 @@ class ApiController extends Controller
 
     }
 
+
+
+
+    /********************************************
+    ## otpSend 
+    *********************************************/
+    public function otpSend(){
+        $now=date('Y-m-d H:i:s');
+        try{
+
+            $accessinfo = \Request::input('accessinfo');
+            $userinfo = \Request::input('userinfo');
+            $imei_no= isset($accessinfo['imei_no']) ? trim($accessinfo['imei_no']):'';
+            $access_token= isset($accessinfo['access_token']) ? trim($accessinfo['access_token']):'';
+
+            // if(!empty($accessinfo) && !empty($userinfo)){
+
+                $user_mobile = $userinfo['user_mobile'];
+
+                if(is_numeric($user_mobile) && strlen($user_mobile)==11){
+
+                    $client_otp=mt_rand(1000, 9999);
+
+                    $client_otp_data_info=array(
+                        'msisdn' =>$user_mobile,
+                        'operator' => '',
+                        'secret_key' =>$client_otp,
+                        'send_time' =>$now,
+                        'expired_time' =>date('Y-m-d'),
+                        'verify_status' =>1,
+                        'created_at' => $now,
+                        'updated_at' => $now,
+                        );
+
+
+                    $response["success"]= [
+                        "statusCode"=> 200,
+                        "successMessage"=> "Code Send Successfully, Now submit confirmation code for varify your mobile number",
+                        "serverReferenceCode"=>$now
+                    ];
+
+
+                    $client_registration_save=\DB::table('tbl_user_meta')->insert($client_meta_data_info);
+                    \App\Api::ResponseLogWrite('insert,tbl_user_meta',json_encode($response));
+
+                    $otp_send=\App\OTP::SendSMSForRegistration($user_mobile,$client_otp);
+
+                    return \Response::json($response);
+
+                }else{
+
+                    $response["errors"]= [
+                        "statusCode"=> 403,
+                        "errorMessage"=> "Invalid Mobile No",
+                        "serverReferenceCode"=> $now
+                    ];
+
+                    \App\Api::ResponseLogWrite('Invalid Mobile No',json_encode($response));
+
+                    return \Response::json($response);
+                }
+
+            /*}else{
+
+                $response["errors"]= [
+                        "statusCode"=> 403,
+                        "errorMessage"=> "IMEI Number or Access Token is invalid",
+                        "serverReferenceCode"=> $now
+                    ];
+
+                \App\Api::ResponseLogWrite('IMEI Number or Access Token is invalid',json_encode($response));
+
+                return \Response::json($response);
+            }*/
+
+        }catch(\Exception $e){
+
+            $response["errors"]= [
+                    "statusCode"=> 501,
+                    "errorMessage"=> "Missing or incorrect data, Sorry the requested resource does not exist",
+                    "serverReferenceCode"=> $now,
+                ];
+
+            $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
+
+            \App\System::ApiErrorLogWrite($message);
+            \App\Api::ResponseLogWrite($message,json_encode($response));
+            return \Response::json($response);
+        }
+
+
+    }
+
+
+
     
 
     /********************************************

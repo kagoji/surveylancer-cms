@@ -47,6 +47,8 @@ Route::group(['prefix' => '/v1','middleware' => ['api']], function() {
 
         Route::post('/surveyLogin', array('as'=>'Surveyer Or Requester Login', 'uses'=>'ApiController@surveyLogin'));
 
+        Route::post('/otpSend', array('as'=>'OTP Send', 'uses'=>'ApiController@otpSend'));
+
         Route::post('/participateRegistration', array('as'=>'Participate Registration', 'uses'=>'ApiController@participateRegistration'));
 
     	Route::post('/participateProfileUpdate', array('as'=>'Participate Update', 'uses'=>'ApiController@participateProfileUpdate'));
