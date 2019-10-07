@@ -27,7 +27,7 @@ class OTP extends Model
 	 
 		// $url = "http://103.4.146.204/Client/sms_api.php?Username=yessuser&Password=yessuser@231&From=8801841771771".$curl_data;
 
-		$url = 'http://103.4.145.99/service/SDP/SMS_API/soap/send_sms.php?Username=follo&Password=follo28777&to='.$mobileno.'&text='.$text.'&category=28777&from=28777';
+		$url = "http://103.4.145.99/service/SDP/SMS_API/soap/send_sms.php?Username=follo&Password=follo28777&to=".$mobileno."&text=".$text."&category=28777&from=28777";
 
 		$ch = curl_init($url);
  
