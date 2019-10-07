@@ -31,8 +31,6 @@ Route::group(['prefix' => '/v1','middleware' => ['api']], function() {
 
     Route::post('/imageupload', array('as'=>'image upload', 'uses'=>'ApiController@GetPhoto'));
 
-        Route::post('/otpSend', array('as'=>'OTP Send', 'uses'=>'ApiController@otpSend'));
-
 	Route::group(['middleware' => 'jwt-auth'], function () {
         
 
@@ -48,6 +46,7 @@ Route::group(['prefix' => '/v1','middleware' => ['api']], function() {
 
         Route::post('/surveyLogin', array('as'=>'Surveyer Or Requester Login', 'uses'=>'ApiController@surveyLogin'));
 
+        Route::post('/otpSend', array('as'=>'OTP Send', 'uses'=>'ApiController@otpSend'));
 
         Route::post('/participateRegistration', array('as'=>'Participate Registration', 'uses'=>'ApiController@participateRegistration'));
 

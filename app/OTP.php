@@ -23,8 +23,8 @@ class OTP extends Model
 		if (strlen($mobileno) == 11)
 			$mobileno = "88" . $mobileno;
 
-		$mobileno = "8801844476980";
-		$text ="hello";
+		// $mobileno = "8801880195677";
+		// $text ="hello";
 
 		$curl_data = "&To=$mobileno&Message=$text";
 	 
@@ -37,9 +37,10 @@ class OTP extends Model
 		curl_setopt($ch, CURLOPT_RETURNTRANSFER, 1);
 		$htmlText = curl_exec($ch);
 		
-		// \App\SMS::SMSLogWrite($mobileno,$plaintext,$htmlText);
-		//echo $htmlText;
+		\App\OTP::SMSLogWrite($mobileno,$plaintext,$htmlText);
 		curl_close($ch);
+		
+		//echo $htmlText;
 
 		return $htmlText;
 		// return true;
@@ -80,9 +81,9 @@ class OTP extends Model
     public static function SendSMSForRegistration($customer_mobile,$client_otp){
 
     	$message= "Your verification code is ".$client_otp.", Please submit this code for verify your mobile number.";
-        $a=\App\OTP::SendSMS($customer_mobile, $message);
+        $response =\App\OTP::SendSMS($customer_mobile, $message);
 
-    	return $a;
+    	return $response;
     	// return true;
     }
 

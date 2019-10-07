@@ -359,7 +359,7 @@ class ApiController extends Controller
             $imei_no= isset($accessinfo['imei_no']) ? trim($accessinfo['imei_no']):'';
             $access_token= isset($accessinfo['access_token']) ? trim($accessinfo['access_token']):'';
 
-            // if(!empty($accessinfo) && !empty($userinfo)){
+            if(!empty($accessinfo) && !empty($userinfo)){
 
                 $user_mobile = $userinfo['user_mobile'];
 
@@ -367,7 +367,7 @@ class ApiController extends Controller
 
                     $client_otp=mt_rand(1000, 9999);
 
-                    $otp_send=\App\OTP::SendSMS($user_mobile,$client_otp);
+                    $otp_send=\App\OTP::SendSMSForRegistration($user_mobile,$client_otp);
 
 
                     $client_otp_data_info=array(
@@ -409,7 +409,7 @@ class ApiController extends Controller
                     return \Response::json($response);
                 }
 
-            /*}else{
+            }else{
 
                 $response["errors"]= [
                         "statusCode"=> 403,
@@ -420,7 +420,7 @@ class ApiController extends Controller
                 \App\Api::ResponseLogWrite('IMEI Number or Access Token is invalid',json_encode($response));
 
                 return \Response::json($response);
-            }*/
+            }
 
         }catch(\Exception $e){
 
