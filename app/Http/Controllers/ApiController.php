@@ -2385,9 +2385,12 @@ class ApiController extends Controller
 
                 if(!empty($surveyer_assign_info)){
 
-                    $all_content =  \App\Campaign::orderby('id','desc')
+                    $all_content =  \App\Campaign::orderby('campaign_tbl.id','desc')
+                    ->join('surveyer_assign_tbl', 'surveyer_assign_tbl.assign_campaign_id', '=', 'campaign_tbl.id')
                     ->whereIn('campaign_tbl.id',$surveyer_assign_info)
+                    ->where('surveyer_assign_tbl.assign_surveyer_mobile',$surveyer_mobile)
                     ->where('campaign_tbl.campaign_for','!=', 'individual')
+                    ->select('surveyer_assign_tbl.id AS surveyer_assign_id', 'campaign_tbl.*' , 'surveyer_assign_tbl.*')
                     ->get();
 
                 }else{
