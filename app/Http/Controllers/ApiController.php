@@ -2390,7 +2390,7 @@ class ApiController extends Controller
                     ->whereIn('campaign_tbl.id',$surveyer_assign_info)
                     ->where('surveyer_assign_tbl.assign_surveyer_mobile',$surveyer_mobile)
                     ->where('campaign_tbl.campaign_for','!=', 'individual')
-                    ->select('surveyer_assign_tbl.id AS surveyer_assign_id', 'campaign_tbl.*' , 'surveyer_assign_tbl.*')
+                    ->select('surveyer_assign_tbl.id AS surveyer_assign_id', 'campaign_tbl.*', 'surveyer_assign_tbl.assign_surveyer_name', 'surveyer_assign_tbl.assign_surveyer_mobile', 'surveyer_assign_tbl.assign_zone', 'surveyer_assign_tbl.assign_target', 'surveyer_assign_tbl.surveyer_prize_amount', 'surveyer_assign_tbl.validate_refference', 'surveyer_assign_tbl.success_status', 'surveyer_assign_tbl.assign_status', 'surveyer_assign_tbl.assign_campaign_complain')
                     ->get();
 
                 }else{
