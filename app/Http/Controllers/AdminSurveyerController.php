@@ -327,13 +327,15 @@ class AdminSurveyerController extends Controller
 
         }
 
+        $surveyer_id = \Auth::user()->surveyer_id;
+
         $data['surveyer_assign_info'] =  \App\SurveyerAssign::
-        where('surveyer_assign_tbl.assign_surveyer_id',\Auth::user()->surveyer_id)
+        where('surveyer_assign_tbl.assign_surveyer_id',$surveyer_id)
         ->orderby('surveyer_assign_tbl.id','desc')
         ->select('surveyer_assign_tbl.assign_campaign_id')
         ->get()->toArray();
 
-        var_dump(\Auth::user()->surveyer_id);
+        var_dump($surveyer_id);
         var_dump($data['surveyer_assign_info'] );
 
         if(!empty($data['surveyer_assign_info'])){
