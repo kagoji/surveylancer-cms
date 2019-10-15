@@ -2496,7 +2496,39 @@ class ApiController extends Controller
                         ->join('question_tbl', 'question_tbl.id', '=', 'question_answer_tbl.answer_question_id')
                         ->where('surveyer_assign_tbl.assign_surveyer_mobile',$surveyer_mobile)
                         ->orderBy('question_answer_tbl.id','DESC')
-                        ->select('question_answer_tbl.id AS question_answer_id', 'campaign_tbl.*' , 'question_tbl.*', 'question_answer_tbl.*')
+                        // ->select('question_answer_tbl.id AS question_answer_id', 'campaign_tbl.*' , 'question_tbl.*', 'question_answer_tbl.*')
+                        ->select('question_answer_tbl.id AS question_answer_id',
+                         'campaign_tbl.campaign_name' , 
+                         'campaign_tbl.campaign_category' , 
+                         'campaign_tbl.campaign_title' , 
+                         'campaign_tbl.campaign_requester_name' , 
+                         'campaign_tbl.campaign_start_date' , 
+                         'campaign_tbl.campaign_end_date' , 
+                         'campaign_tbl.campaign_cost_for_surveyer' , 
+                         'campaign_tbl.campaign_prize_amount' , 
+                         'campaign_tbl.campaign_physical_prize' , 
+                         'campaign_tbl.campaign_total_num_of_zone' , 
+                         'campaign_tbl.campaign_description' , 
+                         'campaign_tbl.campaign_for' , 
+                         'campaign_tbl.campaign_published_status' , 
+                         'campaign_tbl.campaign_payment_status' , 
+                         'campaign_tbl.campaign_status' , 
+                         'question_tbl.question_campaign_id', 
+                         'question_tbl.question_type', 
+                         'question_tbl.question_position', 
+                         'question_tbl.question_title', 
+                         'question_tbl.question_option_1', 
+                         'question_tbl.question_option_2', 
+                         'question_tbl.question_option_3', 
+                         'question_tbl.question_option_4', 
+                         'question_tbl.question_option_new', 
+                         'question_tbl.question_image', 
+                         'question_tbl.question_special', 
+                         'question_tbl.question_points', 
+                         'question_tbl.question_published_date', 
+                         'question_tbl.question_published_status', 
+                         'question_tbl.question_status', 
+                         'question_answer_tbl.*')
                         ->get();
 
 
@@ -4405,7 +4437,39 @@ class ApiController extends Controller
                         ->join('campaign_tbl', 'campaign_tbl.id', '=', 'question_answer_tbl.answer_campaign_id')
                         ->join('question_tbl', 'question_tbl.id', '=', 'question_answer_tbl.answer_question_id')
                         ->orderBy('question_answer_tbl.id','DESC')
-                        ->select('question_answer_tbl.id AS question_answer_id', 'campaign_tbl.*' , 'question_tbl.*', 'question_answer_tbl.*')
+                        // ->select('question_answer_tbl.id AS question_answer_id', 'campaign_tbl.*' , 'question_tbl.*', 'question_answer_tbl.*')
+                        ->select('question_answer_tbl.id AS question_answer_id',
+                         'campaign_tbl.campaign_name' , 
+                         'campaign_tbl.campaign_category' , 
+                         'campaign_tbl.campaign_title' , 
+                         'campaign_tbl.campaign_requester_name' , 
+                         'campaign_tbl.campaign_start_date' , 
+                         'campaign_tbl.campaign_end_date' , 
+                         'campaign_tbl.campaign_cost_for_surveyer' , 
+                         'campaign_tbl.campaign_prize_amount' , 
+                         'campaign_tbl.campaign_physical_prize' , 
+                         'campaign_tbl.campaign_total_num_of_zone' , 
+                         'campaign_tbl.campaign_description' , 
+                         'campaign_tbl.campaign_for' , 
+                         'campaign_tbl.campaign_published_status' , 
+                         'campaign_tbl.campaign_payment_status' , 
+                         'campaign_tbl.campaign_status' , 
+                         'question_tbl.question_campaign_id', 
+                         'question_tbl.question_type', 
+                         'question_tbl.question_position', 
+                         'question_tbl.question_title', 
+                         'question_tbl.question_option_1', 
+                         'question_tbl.question_option_2', 
+                         'question_tbl.question_option_3', 
+                         'question_tbl.question_option_4', 
+                         'question_tbl.question_option_new', 
+                         'question_tbl.question_image', 
+                         'question_tbl.question_special', 
+                         'question_tbl.question_points', 
+                         'question_tbl.question_published_date', 
+                         'question_tbl.question_published_status', 
+                         'question_tbl.question_status', 
+                         'question_answer_tbl.*')
                         ->get();
 
                     $response["total_assign_surveyer"]=$total_assign_surveyer;
