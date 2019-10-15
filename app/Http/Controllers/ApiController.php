@@ -2528,6 +2528,7 @@ class ApiController extends Controller
                          'question_tbl.question_published_date', 
                          'question_tbl.question_published_status', 
                          'question_tbl.question_status', 
+                         'surveyer_assign_tbl.assign_surveyer_mobile', 
                          'question_answer_tbl.*')
                         ->get();
 
