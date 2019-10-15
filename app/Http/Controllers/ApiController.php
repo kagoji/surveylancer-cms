@@ -2495,6 +2495,7 @@ class ApiController extends Controller
                         ->join('campaign_tbl', 'campaign_tbl.id', '=', 'question_answer_tbl.answer_campaign_id')
                         ->join('question_tbl', 'question_tbl.id', '=', 'question_answer_tbl.answer_question_id')
                         ->where('surveyer_assign_tbl.assign_surveyer_mobile',$surveyer_mobile)
+                        ->where('surveyer_assign_tbl.assign_campaign_id',$campaign_id)
                         ->orderBy('question_answer_tbl.id','DESC')
                         // ->select('question_answer_tbl.id AS question_answer_id', 'campaign_tbl.*' , 'question_tbl.*', 'question_answer_tbl.*')
                         ->select('question_answer_tbl.id AS question_answer_id',
@@ -4434,7 +4435,7 @@ class ApiController extends Controller
 
 
                     $all_content =  \App\QuestionAnswer::where('question_answer_tbl.answer_campaign_id', $campaign_id)
-                        ->join('surveyer_assign_tbl', 'surveyer_assign_tbl.assign_surveyer_id', '=', 'question_answer_tbl.answer_surveyer_id')
+                        // ->join('surveyer_assign_tbl', 'surveyer_assign_tbl.assign_surveyer_id', '=', 'question_answer_tbl.answer_surveyer_id')
                         ->join('campaign_tbl', 'campaign_tbl.id', '=', 'question_answer_tbl.answer_campaign_id')
                         ->join('question_tbl', 'question_tbl.id', '=', 'question_answer_tbl.answer_question_id')
                         ->orderBy('question_answer_tbl.id','DESC')
