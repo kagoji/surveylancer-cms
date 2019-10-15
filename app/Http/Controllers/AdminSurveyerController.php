@@ -306,6 +306,13 @@ class AdminSurveyerController extends Controller
                 ->join('campaign_tbl', 'campaign_tbl.id', '=', 'question_answer_tbl.answer_campaign_id')
                 ->join('question_tbl', 'question_tbl.id', '=', 'question_answer_tbl.answer_question_id')
                 ->where('surveyer_assign_tbl.assign_surveyer_mobile', \Auth::user()->user_mobile)
+                ->where(function($query){
+                    if(isset($_GET['search_campaign_id'])){
+                        $query->where(function ($q){
+                            $q->where('surveyer_assign_tbl.assign_campaign_id', $_GET['search_campaign_id']);
+                        });
+                    }
+                })
                 ->orderBy('question_answer_tbl.id','DESC')
                 ->select('question_answer_tbl.id AS question_answer_id', 'campaign_tbl.*' , 'question_tbl.*', 'question_answer_tbl.*')
                 ->paginate(20);
@@ -323,7 +330,7 @@ class AdminSurveyerController extends Controller
         $data['surveyer_assign_info'] =  \App\SurveyerAssign::
         where('surveyer_assign_tbl.assign_surveyer_id',\Auth::user()->surveyer_id)
         ->orderby('id','desc')
-        ->select('surveyer_assign_tbl.id')
+        ->select('surveyer_assign_tbl.assign_campaign_id')
         ->get()->toArray();
 
         if(!empty($data['surveyer_assign_info'])){
