@@ -335,16 +335,12 @@ class AdminSurveyerController extends Controller
         ->select('surveyer_assign_tbl.assign_campaign_id')
         ->get()->toArray();
 
-        var_dump($surveyer_id);
-        var_dump($data['surveyer_assign_info'] );
 
         if(!empty($data['surveyer_assign_info'])){
 
             $data['all_campaign'] =  \App\Campaign::orderby('id','desc')
             ->whereIn('campaign_tbl.id',$data['surveyer_assign_info'])
             ->get();
-
-        var_dump($data['all_campaign']);
 
         }
 
