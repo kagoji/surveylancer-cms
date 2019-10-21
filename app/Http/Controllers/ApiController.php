@@ -1082,7 +1082,7 @@ class ApiController extends Controller
 
                 $campaign_info= \App\Campaign::where('campaign_status',1)
                     ->where('campaign_tbl.campaign_for','!=', 'surveyer')
-                    ->select('campaign_category','campaign_title','campaign_name','campaign_requester_name','campaign_start_date','campaign_end_date','campaign_image','campaign_description','campaign_target_user','campaign_for')
+                    ->select('campaign_category','campaign_title','campaign_name','campaign_requester_name','campaign_start_date','campaign_end_date','campaign_image','campaign_description','campaign_target_user','campaign_for','campaign_status')
                     ->orderBy('id','DESC')
                     ->get();
 
