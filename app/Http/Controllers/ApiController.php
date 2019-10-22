@@ -3933,7 +3933,6 @@ class ApiController extends Controller
                             $data['requester_name_slug']=$requester_name_slug;
 
 
-
                             if(!empty($requester_info)){
 
                                 $requester_profile_image= isset($requester_info->requester_profile_image)?$requester_info->requester_profile_image : '';
@@ -3982,9 +3981,9 @@ class ApiController extends Controller
                             $login_data_mobile_info=\App\User::where('user_mobile',$requester_mobile)->first();
                             if(!empty($login_data_mobile_info)){
                                 $login_data_insert=\App\User::where('user_mobile',$requester_mobile)->update($login_data);
-                            }else if(!empty($login_data_info)){
+                            /*}else if(!empty($login_data_info)){
 
-                                $login_data_insert=\DB::table('users')->where('user_imei_info',$imei_no)->update($login_data);
+                                $login_data_insert=\DB::table('users')->where('user_imei_info',$imei_no)->update($login_data);*/
                             }else{
 
                                 $login_data_insert=\DB::table('users')->insertGetId($login_data);
