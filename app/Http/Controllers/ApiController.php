@@ -893,8 +893,8 @@ class ApiController extends Controller
 
                         $login_data['name']=ucwords($userinfo['participate_name']);
                         $login_data['name_slug']=$participate_name_slug;
-                        $login_data['user_type']='app';
-                        $login_data['user_role']='participate';
+                        // $login_data['user_type']='app';
+                        // $login_data['user_role']='participate';
                         $login_data['email']=$userinfo['participate_email'];
                         $login_data['user_mobile']=$userinfo['participate_mobile'];
                         $login_data['user_profile_image']=$participate_profile_image;
@@ -2166,8 +2166,8 @@ class ApiController extends Controller
 
                             $login_data['name']=ucwords($userinfo['surveyer_name']);
                             $login_data['name_slug']=$surveyer_name_slug;
-                            $login_data['user_type']='app';
-                            $login_data['user_role']='surveyer';
+                            // $login_data['user_type']='app';
+                            // $login_data['user_role']='surveyer';
                             $login_data['email']=$userinfo['surveyer_email'];
                             $login_data['user_mobile']=$userinfo['surveyer_mobile'];
                             $login_data['user_profile_image']=$surveyer_profile_image;
@@ -4179,8 +4179,8 @@ class ApiController extends Controller
 
                             $login_data['name']=ucwords($userinfo['requester_name']);
                             $login_data['name_slug']=$requester_name_slug;
-                            $login_data['user_type']='app';
-                            $login_data['user_role']='requester';
+                            // $login_data['user_type']='app';
+                            // $login_data['user_role']='requester';
                             $login_data['email']=$userinfo['requester_email'];
                             $login_data['user_profile_image']=$requester_profile_image;
                             $login_data['requester_id']=$requester_info->id;
