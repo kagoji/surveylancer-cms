@@ -161,7 +161,7 @@
                             </div>
                         </div>
 
-                        
+
                         <div class="form-group">
                             <label class="col-sm-2 control-label">
                                 <strong>Campaign Target User</strong>
@@ -289,6 +289,9 @@
                         required: true
                     },
                     campaign_num_of_days:{
+                        required: true
+                    },
+                    campaign_target_user:{
                         required: true
                     },
                     campaign_total_cost:{

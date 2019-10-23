@@ -301,6 +301,9 @@
                     campaign_end_date:{
                         required: true
                     },
+                    campaign_target_user:{
+                        required: true
+                    },
                     campaign_num_of_days:{
                         required: true
                     },
