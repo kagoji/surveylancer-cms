@@ -154,6 +154,18 @@
                                     </div>
 
 
+
+                                    <div class="form-group">
+                                        <label class="col-sm-2 control-label">
+                                            <strong>Campaign Target User</strong>
+                                            <span class="symbol required" aria-required="true"></span>
+                                        </label>
+                                        <div class="col-sm-4">
+                                            <input type="number" class="form-control" name="campaign_target_user">
+                                        </div>
+                                    </div>
+
+
                                     <div class="form-group">
                                         <label class="col-sm-2 control-label">
                                             <strong>Campaign Total Cost</strong>
@@ -299,6 +311,9 @@
                         required: true
                     },
                     campaign_requester_id:{
+                        required: true
+                    },
+                    campaign_target_user:{
                         required: true
                     },
                     campaign_start_date:{

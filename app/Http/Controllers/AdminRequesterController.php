@@ -469,6 +469,7 @@ class AdminRequesterController extends Controller
             'campaign_end_date' => 'required',
             'campaign_num_of_days' => 'required',
             'campaign_total_cost' => 'required',
+            'campaign_target_user' => 'required',
             // 'campaign_cost_for_surveyer' => 'required',
             // 'campaign_zone' => 'required',
             // 'campaign_total_num_of_zone' => 'required',
@@ -508,6 +509,7 @@ class AdminRequesterController extends Controller
                 $data['campaign_end_date']=$request->input('campaign_end_date');
                 $data['campaign_num_of_days']=$request->input('campaign_num_of_days');
                 $data['campaign_unique_code']= time().'-'.mt_rand();
+                $data['campaign_target_user']=$request->input('campaign_target_user');
                 $data['campaign_total_cost']=$request->input('campaign_total_cost');
                 $data['campaign_total_cost_paid']=0;
                 $data['campaign_cost_for_surveyer']=$request->input('campaign_cost_for_surveyer');
@@ -580,6 +582,7 @@ class AdminRequesterController extends Controller
             'campaign_end_date' => 'required',
             'campaign_num_of_days' => 'required',
             'campaign_total_cost' => 'required',
+            'campaign_target_user' => 'required',
             // 'campaign_cost_for_surveyer' => 'required',
             // 'campaign_zone' => 'required',
             // 'campaign_total_num_of_zone' => 'required',
@@ -618,6 +621,7 @@ class AdminRequesterController extends Controller
                 $data['campaign_start_date']=$request->input('campaign_start_date');
                 $data['campaign_end_date']=$request->input('campaign_end_date');
                 $data['campaign_num_of_days']=$request->input('campaign_num_of_days');
+                $data['campaign_target_user']=$request->input('campaign_target_user');
                 $data['campaign_total_cost']=$request->input('campaign_total_cost');
                 $data['campaign_total_cost_paid']=0;
                 $data['campaign_cost_for_surveyer']=$request->input('campaign_cost_for_surveyer');
