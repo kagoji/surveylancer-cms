@@ -181,20 +181,22 @@
 
                                     <div class="form-group">
                                         <label class="col-sm-2 control-label">
-                                            <strong>Campaign Physical Prize</strong>
+                                            <strong>Campaign Target User</strong>
+                                            <span class="symbol required" aria-required="true"></span>
                                         </label>
                                         <div class="col-sm-4">
-                                            <input type="text" class="form-control" name="campaign_physical_prize">
+                                            <input type="number" class="form-control" name="campaign_target_user">
                                         </div>
                                     </div>
 
 
+
                                     <div class="form-group">
                                         <label class="col-sm-2 control-label">
-                                            <strong>Campaign Target User</strong>
+                                            <strong>Campaign Physical Prize</strong>
                                         </label>
                                         <div class="col-sm-4">
-                                            <input type="number" class="form-control" name="campaign_target_user">
+                                            <input type="text" class="form-control" name="campaign_physical_prize">
                                         </div>
                                     </div>
 
