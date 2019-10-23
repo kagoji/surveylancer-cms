@@ -93,6 +93,7 @@ class CampaignController extends Controller
             'campaign_end_date' => 'required',
             'campaign_num_of_days' => 'required',
             'campaign_total_cost' => 'required',
+            'campaign_target_user' => 'required',
             // 'campaign_title' => 'required',
             // 'campaign_cost_for_surveyer' => 'required',
             // 'campaign_zone' => 'required',
@@ -147,6 +148,7 @@ class CampaignController extends Controller
                 $data['campaign_unique_code']= time().'-'.mt_rand();
                 $data['campaign_total_cost']=$request->input('campaign_total_cost');
                 $data['campaign_total_cost_paid']=0;
+                $data['campaign_target_user']=$request->input('campaign_target_user');
                 $data['campaign_cost_for_surveyer']=$request->input('campaign_cost_for_surveyer');
                 $data['campaign_prize_amount']=$request->input('campaign_prize_amount');
                 $data['campaign_physical_prize']=$request->input('campaign_physical_prize');
@@ -290,6 +292,7 @@ class CampaignController extends Controller
             'campaign_end_date' => 'required',
             'campaign_num_of_days' => 'required',
             'campaign_total_cost' => 'required',
+            'campaign_target_user' => 'required',
             // 'campaign_title' => 'required',
             // 'campaign_cost_for_surveyer' => 'required',
             // 'campaign_zone' => 'required',
@@ -344,6 +347,7 @@ class CampaignController extends Controller
                 $data['campaign_num_of_days']=$request->input('campaign_num_of_days');
                 $data['campaign_total_cost']=$request->input('campaign_total_cost');
                 $data['campaign_total_cost_paid']=0;
+                $data['campaign_target_user']=$request->input('campaign_target_user');
                 $data['campaign_cost_for_surveyer']=$request->input('campaign_cost_for_surveyer');
                 $data['campaign_prize_amount']=$request->input('campaign_prize_amount');
                 $data['campaign_physical_prize']=$request->input('campaign_physical_prize');

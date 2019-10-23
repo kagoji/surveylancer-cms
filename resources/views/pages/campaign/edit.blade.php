@@ -174,6 +174,16 @@
 
                         <div class="form-group">
                             <label class="col-sm-2 control-label">
+                                <strong>Campaign Target User</strong>
+                            </label>
+                            <div class="col-sm-4">
+                                <input type="number" class="form-control" value="{{isset($edit->campaign_target_user)? $edit->campaign_target_user:''}}"  name="campaign_target_user">
+                            </div>
+                        </div>
+
+
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label">
                                 <strong>Campaign Zone Dertails</strong>
                             </label>
                             <div class="col-sm-4">

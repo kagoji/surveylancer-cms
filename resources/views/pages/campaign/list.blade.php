@@ -83,6 +83,7 @@
                                             <th>Total Days</th>
                                             <th>Total Cost</th>
                                             <th>Cost Paid</th>
+                                            <th>Target User</th>
                                             <th>Total Zone</th>
                                             <th>Campaign For</th>
                                             <th>Description</th>
@@ -105,6 +106,7 @@
                                                     <td>{{ $list->campaign_num_of_days }}</td>
                                                     <td>{{ $list->campaign_total_cost }}</td>
                                                     <td>{{ $list->campaign_total_cost_paid }}</td>
+                                                    <td>{{ $list->campaign_target_user }}</td>
                                                     <td>{{ $list->campaign_total_num_of_zone }}</td>
                                                     <td>{{ strtoupper($list->campaign_for) }}</td>
                                                     <td>{{ str_limit($list->campaign_description, 15)  }}</td>
@@ -185,7 +187,7 @@
                                             @endforeach
                                         @else
                                             <tr>
-                                                <td colspan="15">
+                                                <td colspan="16">
                                                     <div class="alert alert-success" role="alert">
                                                         <h4>No Data Available !</h4>
                                                     </div>
