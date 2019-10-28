@@ -29,7 +29,6 @@ Route::group(['prefix' => '/v1','middleware' => ['api']], function() {
         echo "Hello API";
     });
 
-    Route::post('/imageupload', array('as'=>'image upload', 'uses'=>'ApiController@GetPhoto'));
 
 	Route::group(['middleware' => 'jwt-auth'], function () {
         
@@ -37,12 +36,6 @@ Route::group(['prefix' => '/v1','middleware' => ['api']], function() {
 	   	Route::post('hello',function (){
 	        echo "Hello All";
 	    });
-
-	   	Route::post('getdata',function (){
-	        echo "Hello API";
-	    });
-
-
 
         Route::post('/surveyLogin', array('as'=>'Surveyer Or Requester Login', 'uses'=>'ApiController@surveyLogin'));
 
@@ -54,13 +47,17 @@ Route::group(['prefix' => '/v1','middleware' => ['api']], function() {
 
     	Route::post('/getParticipateInfo', array('as'=>'Get Participate Info', 'uses'=>'ApiController@getParticipateInfo'));
 
-    	Route::post('/getCampaignInfo', array('as'=>'Get Campaign Info', 'uses'=>'ApiController@getCampaignInfo'));//
-
         Route::post('/getCampaignDetails', array('as'=>'Get Campaign Details', 'uses'=>'ApiController@getCampaignDetails'));
+
+
+
+        Route::post('/getCampaignInfo', array('as'=>'Get Campaign Info', 'uses'=>'ApiController@getCampaignInfo'));//
 
         Route::post('/participateQuestionInfo', array('as'=>'Get Participate Question Info', 'uses'=>'ApiController@participateQuestionInfo')); //
 
         Route::post('/getParticipateQuestionInfo', array('as'=>'Get Participate Question Info', 'uses'=>'ApiController@getParticipateQuestionInfo')); //
+
+
 
         Route::post('/getCampaignQuestionInfo', array('as'=>'Get Campaign Question Info', 'uses'=>'ApiController@getCampaignQuestionInfo'));
 
@@ -69,8 +66,6 @@ Route::group(['prefix' => '/v1','middleware' => ['api']], function() {
         Route::post('/getCampaignParticipateInfo', array('as'=>'Get Campaign Participate Info', 'uses'=>'ApiController@getCampaignParticipateInfo'));
 
         Route::post('/getParticipateQuestionAnswerInfo', array('as'=>'Get Participate Question Answer Info', 'uses'=>'ApiController@getParticipateQuestionAnswerInfo'));
-
-
 
 
 
@@ -97,15 +92,11 @@ Route::group(['prefix' => '/v1','middleware' => ['api']], function() {
 
 
 
-
-
     	Route::post('/getAllSingleQuestionAnswer', array('as'=>'Get All Single Question Answer', 'uses'=>'ApiController@getAllSingleQuestionAnswer')); //
 
         Route::post('/getCampaignFirstQuestionInfo', array('as'=>'Get Campaign First Question Info', 'uses'=>'ApiController@getCampaignFirstQuestionInfo')); //
 
     	Route::post('/mainQuestionAnswerStore', array('as'=>'Main Question Answer Store', 'uses'=>'ApiController@mainQuestionAnswerStore')); //
-
-
 
 
 

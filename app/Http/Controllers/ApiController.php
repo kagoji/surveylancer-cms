@@ -18,59 +18,6 @@ class ApiController extends Controller
     }
 
 
-    public function GetPhoto(Request $request){
-
-        $date =date('Y_m_d_H_is');
-
-
-        $accessinfo = \Request::input('accessinfo');
-        $questionanswerinfo = \Request::input('questionanswerinfo');
-
-        $imei_no= isset($accessinfo['imei_no']) ? trim($accessinfo['imei_no']):'';
-        $access_token= isset($accessinfo['token']) ? trim($accessinfo['token']):'';
-
-        
-        $file_name =$request->file('user_image');
-        $mobile =$request->input('mobile');
-
-        if(!empty($file_name) && !empty($mobile)){
-
-            $file = $_FILES["user_image"]['tmp_name'];
-            $ext = explode('.',$_FILES['user_image']['name']);
-            $file_ext   = array('jpg','png','gif','bmp','JPG','jpeg');
-            $post_ext   = end($ext);
-            $photo_size = $_FILES['user_image']['size'];
-            list($width, $height, $type, $attr)= getimagesize($file_name);
-
-            if((($width >=600) && ($height >= 600)) && (! in_array($post_ext, $file_ext)) && ($photo_size >= 3145728)){
-              return null;
-            }else{
-                if (!file_exists('images/user/userprofile/'))
-                   mkdir('images/user/userprofile/', 0777, true);
-                $filename="user_image".$date.'.jpg';
-                $photoURL=url('/images/user/userprofile/'.$filename);
-                $path =$request->file('user_image')->move(public_path("images/user/userprofile/"), $filename);
-
-                // return $photoURL;
-            }
-
-            $response["success"]= [
-                "statusCode"=> 200,
-                "photoURL"=> $photoURL,
-                "mobile"=>$mobile
-            ];
-
-            return \Response::json($response);
-
-        }
-
-        return \Response::json("Something wrong in photo");
-
-
-
-    }
-
-
     /********************************************
     ## GetAccessToken
      *********************************************/
@@ -5220,7 +5167,7 @@ class ApiController extends Controller
                     $response["num_of_campaign"]=isset($participate_campaign_info)? count($participate_campaign_info) : 0;
 
                     $response["participate_info"]=$participate_info;
-                    
+
                     $response["all_point_details_info"]=$all_point_details_info;
 
                     $response["participate_campaign_info"]=$participate_campaign_info;
