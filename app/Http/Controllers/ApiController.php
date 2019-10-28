@@ -5132,58 +5132,97 @@ class ApiController extends Controller
             $imei_no= isset($accessinfo['imei_no']) ? trim($accessinfo['imei_no']):'';
             $access_token= isset($accessinfo['token']) ? trim($accessinfo['token']):'';
 
+            $all_point_details_info = array();
 
             if( !empty($userinfo)){
 
-                $campaign_id=$userinfo['campaign_id'];                
                 $participate_mobile=$userinfo['participate_mobile'];
 
-                $campaign_info= \App\Campaign::where('id', $campaign_id)->first();
-
-                $campaign_point_info_query = \DB::table('question_tbl')
-                    ->join('campaign_tbl', 'campaign_tbl.id', '=', 'question_tbl.question_campaign_id')
-                    ->where('question_tbl.question_campaign_id',$campaign_id)
-                    ->select('question_tbl.*','campaign_tbl.campaign_name');
-
-                $campaign_point_info = $campaign_point_info_query->get();
-
-
-                $campaign_earn_point_info_query = \DB::table('question_tbl')
-                    ->join('campaign_tbl', 'campaign_tbl.id', '=', 'question_tbl.question_campaign_id')
-                    ->join('question_answer_tbl', 'question_answer_tbl.answer_question_id', '=', 'question_tbl.id')
-                    ->where('question_tbl.question_campaign_id',$campaign_id)
-                    ->where('question_answer_tbl.answer_campaign_id',$campaign_id)
-                    ->where('question_answer_tbl.answer_participate_mobile',$participate_mobile)
+                $participate_info=\DB::table('participate_tbl')
+                    ->where('participate_mobile', $participate_mobile)
                     ->select(
-                        'campaign_tbl.campaign_name',
-                        'question_tbl.*',
-                        'question_answer_tbl.answer_participate_mobile',
-                        'question_answer_tbl.answer_participate_anonymous',
-                        'question_answer_tbl.question_answer_option_1',
-                        'question_answer_tbl.question_answer_option_2',
-                        'question_answer_tbl.question_answer_option_3',
-                        'question_answer_tbl.question_answer_option_4',
-                        'question_answer_tbl.question_answer_text_value'
-                    );
+                        'participate_tbl.participate_name',
+                        'participate_tbl.participate_email',
+                        'participate_tbl.participate_mobile',
+                        'participate_tbl.participate_total_earn_points',
+                        'participate_tbl.participate_total_paid_points',
+                        'participate_tbl.participate_district',
+                        'participate_tbl.participate_post_code',
+                        'participate_tbl.participate_gender',
+                        'participate_tbl.participate_religion',
+                        'participate_tbl.participate_occupation',
+                        'participate_tbl.participate_address'
+                    )
+                    ->first();
 
-                $campaign_earn_point_info = $campaign_earn_point_info_query->get();
 
-                if( !empty($campaign_info)){
+                $participate_campaign_info_query= \DB::table('campaign_participate_tbl')
+                    ->join('campaign_tbl', 'campaign_tbl.id', '=', 'campaign_participate_tbl.participate_campaign_id')
+                    ->where('campaign_participate_tbl.campaign_participate_mobile',$participate_mobile)
+                    ->select('campaign_tbl.*','campaign_participate_tbl.campaign_participate_mobile')
+                    ->orderby('campaign_tbl.id', 'ASC');
+
+                $participate_campaign_info=$participate_campaign_info_query->get();
+
+                if(!empty($participate_campaign_info) && !empty($participate_info)){
+
+
+                    if(!empty($participate_campaign_info) && count($participate_campaign_info) > 0){
+
+                        foreach ($participate_campaign_info as $key => $campaign) {
+
+                            $total_campaign_question_point = \DB::table('question_tbl')
+                                ->join('campaign_tbl', 'campaign_tbl.id', '=', 'question_tbl.question_campaign_id')
+                                ->where('question_tbl.question_campaign_id',$campaign->id)
+                                ->select('question_tbl.*','campaign_tbl.campaign_name')
+                                ->sum('question_tbl.question_points');
+
+                            $total_campaign_question_earn_point = \DB::table('question_tbl')
+                                ->join('campaign_tbl', 'campaign_tbl.id', '=', 'question_tbl.question_campaign_id')
+                                ->join('question_answer_tbl', 'question_answer_tbl.answer_question_id', '=', 'question_tbl.id')
+                                ->where('question_tbl.question_campaign_id',$campaign->id)
+                                ->where('question_answer_tbl.answer_campaign_id',$campaign->id)
+                                ->where('question_answer_tbl.answer_participate_mobile',$participate_mobile)
+                                ->select(
+                                    'campaign_tbl.campaign_name',
+                                    'question_tbl.*',
+                                    'question_answer_tbl.answer_participate_mobile',
+                                    'question_answer_tbl.answer_participate_anonymous',
+                                    'question_answer_tbl.question_answer_option_1',
+                                    'question_answer_tbl.question_answer_option_2',
+                                    'question_answer_tbl.question_answer_option_3',
+                                    'question_answer_tbl.question_answer_option_4',
+                                    'question_answer_tbl.question_answer_text_value'
+                                )
+                                ->sum('question_tbl.question_points');
+
+
+                            $point_details_info= array(
+                                'campaign_id' => isset($campaign->id)? $campaign->id : '',  
+                                'campaign_name' => isset($campaign->campaign_name)? $campaign->campaign_name : '', 
+                                'total_campaign_question_point' => $total_campaign_question_point, 
+                                'total_campaign_question_earn_point' => $total_campaign_question_earn_point, 
+                            );
+
+                            $all_point_details_info[] = $point_details_info;
+
+                        }
+                    }
 
 
                     $response["success"]= [
                         "statusCode"=> 200,
-                        "successMessage"=> "Get campaign point info successfully.",
+                        "successMessage"=> "Get all campaign point info successfully.",
                         "serverReferenceCode"=>$now
                     ];
 
-                    $response["total_campaign_point"]=isset($campaign_point_info)?  $campaign_point_info_query->sum('question_tbl.question_points') : 0;
 
-                    $response["total_campaign_earn_point"]=isset($campaign_earn_point_info)? $campaign_earn_point_info_query->sum('question_tbl.question_points') : 0;
+                    $response["num_of_campaign"]=isset($participate_campaign_info)? count($participate_campaign_info) : 0;
 
-                    $response["campaign_point_info"]=$campaign_point_info;
+                    $response["all_point_details_info"]=$all_point_details_info;
 
-                    $response["campaign_earn_point_info"]=$campaign_earn_point_info;
+                    $response["participate_campaign_info"]=$participate_campaign_info;
+
 
                     \App\Api::ResponseLogWrite('Get campaign point info successfully.',json_encode($response));
                     return \Response::json($response);
@@ -5193,11 +5232,11 @@ class ApiController extends Controller
 
                     $response["errors"]= [
                             "statusCode"=> 403,
-                            "errorMessage"=> "Invalid Camapign or empty question info",
+                            "errorMessage"=> "Invalid Participate Or Camapign Info",
                             "serverReferenceCode"=> $now
                         ];
 
-                    \App\Api::ResponseLogWrite('Invalid Camapign or empty question info',json_encode($response));
+                    \App\Api::ResponseLogWrite('Invalid Participate Or Camapign Info',json_encode($response));
 
                     return \Response::json($response);
                 }
