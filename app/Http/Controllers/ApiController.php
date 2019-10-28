@@ -5219,6 +5219,8 @@ class ApiController extends Controller
 
                     $response["num_of_campaign"]=isset($participate_campaign_info)? count($participate_campaign_info) : 0;
 
+                    $response["participate_info"]=$participate_info;
+                    
                     $response["all_point_details_info"]=$all_point_details_info;
 
                     $response["participate_campaign_info"]=$participate_campaign_info;
