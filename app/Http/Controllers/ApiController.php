@@ -373,6 +373,7 @@ class ApiController extends Controller
                     $client_otp_data_info=array(
                         'msisdn' =>$user_mobile,
                         'operator' => '',
+                        'otp_for' => 'registration',
                         'secret_key' =>$client_otp,
                         'send_time' =>$now,
                         'expired_time' =>date('Y-m-d'),
@@ -1284,7 +1285,7 @@ class ApiController extends Controller
                             "serverReferenceCode"=> $now
                         ];
 
-                    \App\Api::ResponseLogWrite('Invalid User Info',json_encode($response));
+                    \App\Api::ResponseLogWrite('Invalid Camapign or empty question info',json_encode($response));
 
                     return \Response::json($response);
                 }
@@ -5113,6 +5114,126 @@ class ApiController extends Controller
 
 
     }
+
+
+
+    /********************************************
+    ## getCampaignQuestionPointByParticipate
+    *********************************************/
+
+    public function getCampaignQuestionPointByParticipate(){
+        $now=date('Y-m-d H:i:s');
+
+        try{
+
+            $accessinfo = \Request::input('accessinfo');
+            $userinfo = \Request::input('userinfo');
+
+            $imei_no= isset($accessinfo['imei_no']) ? trim($accessinfo['imei_no']):'';
+            $access_token= isset($accessinfo['token']) ? trim($accessinfo['token']):'';
+
+
+            if( !empty($userinfo)){
+
+                $campaign_id=$userinfo['campaign_id'];                
+                $participate_mobile=$userinfo['participate_mobile'];
+
+                $campaign_info= \App\Campaign::where('id', $campaign_id)->first();
+
+                $campaign_point_info_query = \DB::table('question_tbl')
+                    ->join('campaign_tbl', 'campaign_tbl.id', '=', 'question_tbl.question_campaign_id')
+                    ->where('question_tbl.question_campaign_id',$campaign_id)
+                    ->select('question_tbl.*','campaign_tbl.campaign_name');
+
+                $campaign_point_info = $campaign_point_info_query->get();
+
+
+                $campaign_earn_point_info_query = \DB::table('question_tbl')
+                    ->join('campaign_tbl', 'campaign_tbl.id', '=', 'question_tbl.question_campaign_id')
+                    ->join('question_answer_tbl', 'question_answer_tbl.answer_question_id', '=', 'question_tbl.id')
+                    ->where('question_tbl.question_campaign_id',$campaign_id)
+                    ->where('question_answer_tbl.answer_campaign_id',$campaign_id)
+                    ->where('question_answer_tbl.answer_participate_mobile',$participate_mobile)
+                    ->select(
+                        'campaign_tbl.campaign_name',
+                        'question_tbl.*',
+                        'question_answer_tbl.answer_participate_mobile',
+                        'question_answer_tbl.answer_participate_anonymous',
+                        'question_answer_tbl.question_answer_option_1',
+                        'question_answer_tbl.question_answer_option_2',
+                        'question_answer_tbl.question_answer_option_3',
+                        'question_answer_tbl.question_answer_option_4',
+                        'question_answer_tbl.question_answer_text_value'
+                    );
+
+                $campaign_earn_point_info = $campaign_earn_point_info_query->get();
+
+                if( !empty($campaign_info)){
+
+
+                    $response["success"]= [
+                        "statusCode"=> 200,
+                        "successMessage"=> "Get campaign point info successfully.",
+                        "serverReferenceCode"=>$now
+                    ];
+
+                    $response["total_campaign_point"]=isset($campaign_point_info)?  $campaign_point_info_query->sum('question_tbl.question_points') : 0;
+
+                    $response["total_campaign_earn_point"]=isset($campaign_earn_point_info)? $campaign_earn_point_info_query->sum('question_tbl.question_points') : 0;
+
+                    $response["campaign_point_info"]=$campaign_point_info;
+
+                    $response["campaign_earn_point_info"]=$campaign_earn_point_info;
+
+                    \App\Api::ResponseLogWrite('Get campaign point info successfully.',json_encode($response));
+                    return \Response::json($response);
+
+
+                }else{
+
+                    $response["errors"]= [
+                            "statusCode"=> 403,
+                            "errorMessage"=> "Invalid Camapign or empty question info",
+                            "serverReferenceCode"=> $now
+                        ];
+
+                    \App\Api::ResponseLogWrite('Invalid Camapign or empty question info',json_encode($response));
+
+                    return \Response::json($response);
+                }
+
+            }else{
+
+                $response["errors"]= [
+                        "statusCode"=> 403,
+                        "errorMessage"=> "Invalid User Info",
+                        "serverReferenceCode"=> $now
+                    ];
+
+                \App\Api::ResponseLogWrite('Invalid User Info',json_encode($response));
+
+                return \Response::json($response);
+            }
+
+        }catch(\Exception $e){
+
+            $response["errors"]= [
+                    "statusCode"=> 501,
+                    "errorMessage"=> "Missing or incorrect data, Sorry the requested resource does not exist",
+                    "serverReferenceCode"=> $now,
+                ];
+
+
+            $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
+
+            \App\System::ApiErrorLogWrite($message);
+            \App\Api::ResponseLogWrite($message,json_encode($response));
+            return \Response::json($response);
+        }
+
+
+    }
+
 
 
 

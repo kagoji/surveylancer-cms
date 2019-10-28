@@ -130,6 +130,8 @@ Route::group(['prefix' => '/v1','middleware' => ['api']], function() {
 
         Route::post('/userIndentify', array('as'=>'User Identify', 'uses'=>'ApiController@userIndentify'));
 
+        Route::post('/getCampaignQuestionPointByParticipate', array('as'=>'Campaign Question Point By Participate', 'uses'=>'ApiController@getCampaignQuestionPointByParticipate'));
+
     	
 
 	});
