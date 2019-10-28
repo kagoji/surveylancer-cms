@@ -5322,7 +5322,7 @@ class ApiController extends Controller
 
                     $response["total_participate_question"]=$total_participate_question;
 
-                    $response["participate_level"] = round($total_participate_question/$participate_level_by);
+                    $response["participate_level"] = (int)($total_participate_question/$participate_level_by);
 
                     $response["new_level_percent"] = ($total_participate_question%$participate_level_by)*$participate_level_by;
 
