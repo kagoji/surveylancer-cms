@@ -96,6 +96,7 @@ class QuestionController extends Controller
             'question_option_2' => 'required',
             'question_option_3' => 'required',
             'question_points' => 'required',
+            'question_description' => 'max:190',
         ]);
 
 
@@ -241,6 +242,7 @@ class QuestionController extends Controller
             'question_option_2' => 'required',
             'question_option_3' => 'required',
             'question_points' => 'required',
+            'question_description' => 'max:190',
         ]);
 
         if($v->passes()){
