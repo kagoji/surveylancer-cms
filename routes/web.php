@@ -370,6 +370,9 @@ Route::group(['middleware' => ['admin_auth']], function () {
       #Delete
       Route::get('/question/delete/id-{id}',array('as'=>'Question Delete' , 'desc'=>'entry & edit', 'uses' =>'QuestionController@Delete'));
 
+      #ChangeDescriptionStatus
+      Route::get('/question/change/description/status/{id}/{status}',array('as'=>'Question Description Status Change' , 'desc'=>'entry & edit', 'uses' =>'QuestionController@ChangeDescriptionStatus'));
+
 
  
 

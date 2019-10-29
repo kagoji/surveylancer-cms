@@ -676,7 +676,7 @@ class AdminRequesterController extends Controller
         if(isset($_GET['question_status'])){
             $all_content =  \DB::table('question_tbl')->where(function($query){
                 
-                if(isset($_GET['question_status'])){
+                if(isset($_GET['question_status']) && ($_GET['question_status'] != 3)){
                     $query->where(function ($q){
                         $q->where('question_status', $_GET['question_status']);
                     });
@@ -688,7 +688,7 @@ class AdminRequesterController extends Controller
                     });
                 }
             })
-            	->where('question_created_by',\Auth::user()->id)
+                // ->where('question_campaign_id',\Auth::user()->id)
                 ->join('campaign_tbl', 'campaign_tbl.id', '=', 'question_tbl.question_campaign_id')
                 ->select('campaign_tbl.id AS campaign_id', 'campaign_tbl.*', 'question_tbl.*')
                 ->orderBy('question_tbl.id','DESC')
@@ -703,22 +703,11 @@ class AdminRequesterController extends Controller
             $data['pagination'] = $pagination;
             $data['perPage'] = $all_content->perPage();
             $data['all_content'] = $all_content;
-
-        } else{
-            $all_content=\DB::table('question_tbl')->orderBy('question_tbl.id','DESC')
-            ->where('question_created_by',\Auth::user()->id)
-            ->join('campaign_tbl', 'campaign_tbl.id', '=', 'question_tbl.question_campaign_id')
-            ->select('campaign_tbl.id AS campaign_id', 'campaign_tbl.*', 'question_tbl.*')
-            ->paginate(20);
-            $all_content->setPath(url('/requester/question/list'));
-            $pagination = $all_content->render();
-            $data['perPage'] = $all_content->perPage();
-            $data['pagination'] = $pagination;
-            $data['all_content'] = $all_content;
+            $data['question_status'] = $question_status;
 
         }
 
-        $data['all_campaign'] =  \App\Campaign::orderby('id','desc')->where('campaign_requester_id',\Auth::user()->requester_id)->get();
+        $data['all_campaign'] =  \App\Campaign::orderby('id','desc')->where('campaign_requester_mobile',\Auth::user()->user_mobile)->get();
         $data['all_data'] = \DB::table('question_tbl')
         		->where('question_created_by',\Auth::user()->id)->orderby('id','desc')
         		->get();
@@ -732,7 +721,7 @@ class AdminRequesterController extends Controller
      *********************************************/
     public function QuestionCreate()
     {
-        $data['all_campaign'] = \DB::table('campaign_tbl')->whereNotIn('campaign_status', array('1','5'))->where('campaign_requester_id',\Auth::user()->requester_id)->orderby('id','desc')->get();
+        $data['all_campaign'] = \DB::table('campaign_tbl')->whereNotIn('campaign_status', array('1','5'))->where('campaign_requester_mobile',\Auth::user()->user_mobile)->orderby('id','desc')->get();
         $data['page_title'] = $this->page_title;
         $data['page_desc'] = $this->page_desc;
         return view('pages.requester-question.create',$data);
@@ -743,13 +732,13 @@ class AdminRequesterController extends Controller
      *********************************************/
     public function QuestionStore(Request $request)
     {
+        $now = date('Y-m-d H:i:s');
         $v = \Validator::make($request->all(), [
             'question_title' => 'required',
             'question_type' => 'required',
             'question_campaign_name' => 'required',
             'question_campaign_id' => 'required',
             'question_position' => 'required',
-            'question_special' => 'required',
             'question_option_1' => 'required',
             'question_option_2' => 'required',
             'question_option_3' => 'required',
@@ -774,7 +763,7 @@ class AdminRequesterController extends Controller
                 $data['question_option_4']=$request->input('question_option_4');
                 $data['question_option_new']=$request->input('question_option_new');
                 $data['question_points']=$request->input('question_points');
-                // $data['question_published_date']='';
+                $data['question_description']=$request->input('question_description');
                 $data['question_published_status']=0;
                 $data['question_status']=1;
                 $data['question_created_by'] = \Auth::user()->id;
@@ -869,7 +858,6 @@ class AdminRequesterController extends Controller
             'question_campaign_name' => 'required',
             'question_campaign_id' => 'required',
             'question_position' => 'required',
-            'question_special' => 'required',
             'question_option_1' => 'required',
             'question_option_2' => 'required',
             'question_option_3' => 'required',
@@ -895,7 +883,7 @@ class AdminRequesterController extends Controller
                 $data['question_option_4']=$request->input('question_option_4');
                 $data['question_option_new']=$request->input('question_option_new');
                 $data['question_points']=$request->input('question_points');
-                // $data['question_published_date']='';
+                $data['question_description']=$request->input('question_description');
                 $data['question_updated_by'] = \Auth::user()->id;
 
                 $update=\DB::table('question_tbl')->where('id', $id)->update($data);

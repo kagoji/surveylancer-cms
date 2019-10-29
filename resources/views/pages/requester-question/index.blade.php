@@ -52,14 +52,18 @@
                                         <div class="col-md-12">
 
                                             <form method="get"  action="{{url('/requester/question/list')}}">
+
                                                 <div class="col-md-3">
                                                     <div class="form-group has-feedback ">
                                                         <label for="search_from">
                                                             <strong>Search by status : </strong>
                                                         </label>
                                                         <select class="form-control search-select" name="question_status">
+
+                                                            <option {{(isset($question_status) && ($question_status ==3)) ? 'selected' : ''}} value="3">All</option>
                                                             <option {{(isset($_GET['question_status']) && ($_GET['question_status']==1)) ? 'selected' : ''}} value="1">Publish</option>
                                                             <option {{(isset($_GET['question_status']) && ($_GET['question_status']==0)) ? 'selected' : ''}} value="0">Unpublish</option>
+
                                                         </select>
                                                     </div>
                                                 </div>
@@ -87,6 +91,7 @@
                                                         <input type="submit" class="btn btn-primary btn-squared" value="Search">
                                                     </div>
                                                 </div>
+
                                             </form>
                                             
                                         </div>
@@ -110,7 +115,6 @@
                                 <th>Option 3</th>
                                 <th>Option 4</th>
                                 <th>Special</th>
-                                <!-- <th>Points</th> -->
                                 <th>Publish Status</th>
                                 <th>Status</th>
                                 <th>Action</th>
@@ -131,7 +135,6 @@
                                         <td>{{$question->question_option_3}}</td>
                                         <td>{{$question->question_option_4}}</td>
                                         <td>{{$question->question_special}}</td>
-                                        <!-- <td>{{$question->question_points}}</td> -->
                                         <td>{{$question->question_published_status}}</td>
                                         <td>
                                             @if($question->question_status == 1)
@@ -183,7 +186,7 @@
                                 @endforeach
                             @else
                                 <tr class="text-center">
-                                    <td colspan="11">No Data available</td>
+                                    <td colspan="13">No Data available</td>
                                 </tr>
                             @endif
                             </tbody>

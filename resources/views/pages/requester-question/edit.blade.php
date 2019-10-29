@@ -186,6 +186,16 @@
                             </div>
                         </div>
 
+                                                
+                        <div class="form-group">
+                            <label class="col-sm-3 control-label">
+                                <strong>Question Description</strong>
+                            </label>
+                            <div class="col-sm-6">
+                                <textarea name="question_description" class="form-control" cols="10" rows="7">{{(isset($edit->question_description) && !empty($edit->question_description))? $edit->question_description:''}}</textarea>
+                            </div>
+                        </div>
+
                         <div class="form-group">
                             <div class="col-sm-4">
                             </div>

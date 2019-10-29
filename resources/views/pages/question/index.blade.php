@@ -161,6 +161,23 @@
                                                             </a>
                                                         @endif
                                                     </li>
+
+
+                                                    <li>
+                                                        @if($question->description_status == 1)
+                                                            <a class="description-status-change"
+                                                               data-publish-description-status="0" data-question-id="{{ $question->id}}" title="Click for unpublish">
+                                                                <i class="fa fa-unlock"></i> Description UnPublish
+                                                            </a>
+                                                        @else
+                                                            <a class="description-status-change " title="Click for publish"
+                                                               data-publish-description-status="1" data-question-id="{{ $question->id}}">
+                                                                <i class="fa fa-lock"></i> Description Publish
+                                                            </a>
+                                                        @endif
+                                                    </li>
+
+
                                                     <li>
                                                         <a class="question-delete" data-question-id="{{ $question->id}}">
                                                             <i class="fa fa-trash-o" aria-hidden="true"></i> Delete
@@ -271,6 +288,82 @@
                     });
                 }
             });
+
+
+            //publish and unpublish description status
+            $('.description-status-change').on('click', function (e) {
+                e.preventDefault();
+                var status = $(this).data('publish-description-status');
+                var id = $(this).data('question-id');
+                if(status == 0) {
+                    bootbox.dialog({
+                        message: "Are you sure you want to unpublish this question description?",
+                        title: "<i class='glyphicon glyphicon-eye-close'></i> Unpublish !",
+                        buttons: {
+                            danger: {
+                                label: "No!",
+                                className: "btn-danger btn-squared",
+                                callback: function() {
+                                    $('.bootbox').modal('hide');
+                                }
+                            },
+                            success: {
+                                label: "Yes!",
+                                className: "btn-success btn-squared",
+                                callback: function() {
+                                    $.ajax({
+                                        type: 'GET',
+                                        url: site_url+'/question/change/description/status/'+id+'/'+status
+                                    }).done(function(response){
+                                        bootbox.alert(response,
+                                            function(){
+                                                location.reload(true);
+                                            }
+                                        );
+
+                                    }).fail(function(response){
+                                        bootbox.alert(response);
+                                    })
+                                }
+                            }
+                        }
+                    });
+                } else {
+                    bootbox.dialog({
+                        message: "Are you sure you want to publish this question description ?",
+                        title: "<i class='glyphicon glyphicon-eye-open'></i> Publish !",
+                        buttons: {
+                            danger: {
+                                label: "No!",
+                                className: "btn-danger btn-squared",
+                                callback: function() {
+                                    $('.bootbox').modal('hide');
+                                }
+                            },
+                            success: {
+                                label: "Yes!",
+                                className: "btn-success btn-squared",
+                                callback: function() {
+                                    $.ajax({
+                                        type: 'GET',
+                                        url: site_url+'/question/change/description/status/'+id+'/'+status
+                                    }).done(function(response){
+                                        bootbox.alert(response,
+                                            function(){
+                                                location.reload(true);
+                                            }
+                                        );
+                                    }).fail(function(response){
+                                        bootbox.alert(response);
+                                    })
+                                }
+                            }
+                        }
+                    });
+                }
+            });
+
+
             // question delete
             $('.question-delete').on('click', function (e) {
                 e.preventDefault();
