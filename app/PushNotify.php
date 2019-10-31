@@ -54,7 +54,7 @@ class PushNotify extends Model
     {
 
         $service_name='survey';
-        $host_url = 'AIzaSyARAXHNosMvZQowvPDRmC-bSQwXVNaMTBkettee';
+        $host_url = 'AIzaSyBwi80ouuH-5egj3cWb0CWjG35tMnG2Wao';
         $app_push_key = isset($host_url) && !empty($host_url)? $host_url :'';
 
         if(!empty($app_push_key)){
@@ -76,14 +76,14 @@ class PushNotify extends Model
             $curl_response = curl_exec($ch);
             curl_close($ch);
 
-            $logdata=PHP_EOL."Request : ".json_encode($push_data)."| Operator: $service_name | Response : ".$curl_response;
+            $logdata=PHP_EOL."Request : ".json_encode($push_data)."| Response : ".$curl_response;
             \App\System::CustomLogWritter("push_notification",$push_type,$logdata);
 
             return $curl_response;
 
         }else{
             $response = 'Push key empty or Invalid';
-            $logdata=PHP_EOL."Request : ".json_encode($push_data)."| Operator: $service_name | Response : ".$response;
+            $logdata=PHP_EOL."Request : ".json_encode($push_data)."| Response : ".$response;
             \App\System::CustomLogWritter("push_notification",$push_type,$logdata);
 
             return $response;
