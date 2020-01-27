@@ -157,7 +157,7 @@ class SurveyerController extends Controller
                     $login_data['email']=$request->input('surveyer_email');
                     $login_data['user_mobile']=$request->input('surveyer_mobile');
                     $login_data['user_profile_image']=$surveyer_profile_image;
-                    $login_data['requester_id']=$surveyer_insert;
+                    $login_data['surveyer_id']=$surveyer_insert;
                     $login_data['login_status']='0';
                     $login_data['status']='active';
                     $login_data['password']=bcrypt($request->input('password'));

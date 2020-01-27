@@ -71,6 +71,45 @@
                                 <input type="text" class="form-control" name="category_name" value="{{isset($edit)? $edit->category_name :''}}">
                             </div>
                         </div>
+
+                                            
+                        <div class="form-group">
+                            <label class="col-sm-3 control-label">
+                                <strong>Category Image</strong>(Ratio: 150x150)
+                            </label>
+                            <div class="col-sm-9">
+                                <div class="fileupload fileupload-new" data-provides="fileupload">
+                                    <?php
+                                    if ($edit->category_image != '') {
+                                        $category_image = $edit->category_image;
+                                    } else {
+                                        $category_image = '/assets/images/default.jpg';
+                                    }
+                                    ?>
+                                    <div class="fileupload-new thumbnail" style="width: 150px; height: 150px;">
+                                        <img width="150px" height="150px" src="{{asset($category_image)}}" alt="">
+                                    </div>
+                                    <div class="fileupload-preview fileupload-exists"
+                                         style="max-width: 150px; max-height: 150px; line-height: 20px;">
+                                    </div>
+                                    <div class="user-edit-image-buttons">
+                                        <span class="btn btn-light-grey btn-file">
+                                            <span class="fileupload-new"><i class="fa fa-picture"></i>
+                                                Select image
+                                            </span>
+                                            <span class="fileupload-exists"><i class="fa fa-picture"></i>
+                                                Change
+                                            </span>
+                                            <input type="file" name="category_image" value="{{ $edit->category_image }}">
+                                        </span>
+                                        <a href="#" class="btn fileupload-exists btn-light-grey" data-dismiss="fileupload">
+                                            <i class="fa fa-times"></i> Remove
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                       
                        
 
                         <div class="form-group">

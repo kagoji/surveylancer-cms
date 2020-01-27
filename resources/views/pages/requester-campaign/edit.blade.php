@@ -251,8 +251,8 @@
                             <div class="col-sm-9">
                                 <div class="fileupload fileupload-new" data-provides="fileupload">
                                     <?php
-                                    if ($edit->campaign_banner_image != '') {
-                                        $campaign_image = $edit->campaign_banner_image;
+                                    if ($edit->campaign_image != '') {
+                                        $campaign_image = $edit->campaign_image;
                                     } else {
                                         $campaign_image = '/images/default.jpg';
                                     }
@@ -271,7 +271,7 @@
                                             <span class="fileupload-exists"><i class="fa fa-picture"></i>
                                                 Change
                                             </span>
-                                            <input type="file" name="campaign_banner_image" value="{{ $edit->campaign_banner_image }}">
+                                            <input type="file" name="campaign_image" value="{{ $edit->campaign_image }}">
                                         </span>
                                         <a href="#" class="btn fileupload-exists btn-light-grey" data-dismiss="fileupload">
                                             <i class="fa fa-times"></i> Remove

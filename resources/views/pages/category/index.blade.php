@@ -86,6 +86,7 @@
                             <tr>
                                 <th>#</th>
                                 <th>Category Name</th>
+                                <th>Image</th>
                                 <th>Status</th>
                                 <th>Action</th>
                             </tr>
@@ -97,6 +98,16 @@
                                     <tr>
                                         <td>{{($key+1+($perPage*$page))}}</td>
                                         <td>{{$category->category_name}}</td>
+                                        <?php
+                                            if (isset($category->category_image) && ($category->category_image != '')) {
+                                                $category_image = $category->category_image;
+                                            } else {
+                                                $category_image = '/assets/images/default.jpg';
+                                            }
+                                        ?>
+                                        <td>
+                                            <img width="50px" height="50px" src="{{asset($category_image)}}" alt="Image">
+                                        </td>
                                         <td>
                                             @if($category->category_status == 1)
                                                 <span class="label label-success">
@@ -137,7 +148,7 @@
                                 @endforeach
                             @else
                                 <tr class="text-center">
-                                    <td colspan="4">No Data available</td>
+                                    <td colspan="5">No Data available</td>
                                 </tr>
                             @endif
                             </tbody>

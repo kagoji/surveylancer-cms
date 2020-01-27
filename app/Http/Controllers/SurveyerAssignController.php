@@ -109,6 +109,15 @@ class SurveyerAssignController extends Controller
                 $campaign_info = \App\Campaign::where('id',$assign_campaign_id)->first();
                 $surveyer_info = \App\Surveyer::where('id',$assign_surveyer_id)->first();
 
+                $surveyer_campaign_assign_info=\DB::table('surveyer_assign_tbl')
+                ->where('assign_surveyer_mobile', $surveyer_info->surveyer_mobile)
+                ->where('assign_campaign_id', $assign_campaign_id)
+                ->first();
+                if(!empty($surveyer_campaign_assign_info)){
+                    return redirect()->back()->with('errormessage','Campaign Assign Already exist.');
+                }
+
+
                 $data['assign_surveyer_id']=$request->input('assign_surveyer_id');
                 $data['assign_surveyer_name']=$surveyer_info->surveyer_name;
                 $data['assign_surveyer_mobile']=$surveyer_info->surveyer_mobile;
@@ -123,10 +132,9 @@ class SurveyerAssignController extends Controller
                 $data['assign_updated_by'] = \Auth::user()->id;
 
                 $insert=\DB::table('surveyer_assign_tbl')->insert($data);
-                // $update=\DB::table('campaign_tbl')->where('id', $data['payment_campaign_id'])->update($data);
 
                 \App\System::EventLogWrite('insert,surveyer_assign_tbl',json_encode($data));
-                return redirect()->back()->with('message','Campaign Created Successfully');
+                return redirect()->back()->with('message','Campaign Assign Successfully');
 
 
             }catch (\Exception $e){

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use File;
 
 class CategoryController extends Controller
 {
@@ -78,6 +79,7 @@ class CategoryController extends Controller
     {
         $v = \Validator::make($request->all(), [
             'category_name' => 'required',
+            // 'category_image' => 'required|image|mimes:jpeg,png,jpg,gif,svg|dimensions:width=480,height=270|max:1024',
 
         ]);
 
@@ -92,7 +94,20 @@ class CategoryController extends Controller
                 $category_name_slug=implode('-', $slug);
                 $data['category_name_slug']=$category_name_slug;
 
+                $category_image="";
+                $image_type="category";
+
+                if($request->file('category_image')!=null){
+                    #ImageUpload
+                    $image_wide = $request->file('category_image');
+                    $img_location_wide=$image_wide->getRealPath();
+                    $img_ext_wide=$image_wide->getClientOriginalExtension();
+                    $category_image=\App\Admin::CategoryImageUpload($img_location_wide,$img_ext_wide,$image_type,$category_name);
+
+                }
+
                 $data['category_name']=$request->input('category_name');
+                $data['category_image']=$category_image;
 
                 $data['category_status']=0;
                 $data['category_created_by']=\Auth::user()->id;
@@ -174,12 +189,13 @@ class CategoryController extends Controller
     {
         $v = \Validator::make($request->all(), [
             'category_name' => 'required',
+            // 'category_image' => 'required|image|mimes:jpeg,png,jpg,gif,svg|dimensions:width=480,height=270|max:1024',
+
         ]);
 
         if($v->passes()){
 
-            try
-            {
+            try{
 
                 $current_data= \App\Category::where('id', $id)->first();
 
@@ -188,8 +204,26 @@ class CategoryController extends Controller
 	                $category_name=$request->input('category_name');
 	                $slug=explode(' ', strtolower($request->input('category_name')));
 	                $category_name_slug=implode('-', $slug);
+
+                    $category_image="";
+                    $image_type="category";
+
+                    if($request->file('category_image')!=null){
+                        #PosterImageLong
+                        $image_wide = $request->file('category_image');
+                        $img_location_wide=$image_wide->getRealPath();
+                        $img_ext_wide=$image_wide->getClientOriginalExtension();
+                        $category_image=\App\Admin::CategoryImageUpload($img_location_wide,$img_ext_wide,$image_type,$category_name);
+                        if(File::exists($current_data->category_image))
+                        {
+                            unlink($current_data->category_image);
+                        }
+                    } else{
+                        $category_image = $current_data->category_image;
+                    }
+
 	                
-	                $data['category_name_slug']=$category_name_slug;
+	                $data['category_image']=$category_image;
 	                $data['category_name']=$request->input('category_name');
 	                $data['category_name_slug']=$category_name_slug;
 	                $data['category_updated_by']=\Auth::user()->id;

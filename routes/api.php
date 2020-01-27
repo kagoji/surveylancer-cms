@@ -131,3 +131,120 @@ Route::group(['prefix' => '/v1','middleware' => ['api']], function() {
 
 });
 
+
+
+Route::group(['prefix' => '/v2','middleware' => ['api']], function() {
+
+
+    #Token
+    Route::get('/getAccessToken', array('as'=>'GetToken', 'uses'=>'ApiControllerV2@GetAccessToken'));
+    #MSISDN CHECK
+    Route::get('/getMSISDN', array('as'=>'getMSISDN', 'uses'=>'ApiControllerV2@GetMSISDN'));
+
+    Route::get('getdata',function (){
+        echo "Hello API";
+    });
+
+
+    Route::group(['middleware' => 'jwt-auth'], function () {
+        
+
+        Route::post('hello',function (){
+            echo "Hello All";
+        });
+
+        Route::post('/surveyLogin', array('as'=>'Surveyer Or Requester Login', 'uses'=>'ApiControllerV2@surveyLogin'));
+
+        Route::post('/otpSend', array('as'=>'OTP Send', 'uses'=>'ApiControllerV2@otpSend'));
+
+        Route::post('/participateRegistration', array('as'=>'Participate Registration', 'uses'=>'ApiControllerV2@participateRegistration'));
+
+        Route::post('/participateProfileUpdate', array('as'=>'Participate Update', 'uses'=>'ApiControllerV2@participateProfileUpdate'));
+
+        Route::post('/getParticipateInfo', array('as'=>'Get Participate Info', 'uses'=>'ApiControllerV2@getParticipateInfo'));
+
+        Route::post('/getCampaignDetails', array('as'=>'Get Campaign Details', 'uses'=>'ApiControllerV2@getCampaignDetails'));
+
+
+
+        Route::post('/getCampaignInfo', array('as'=>'Get Campaign Info', 'uses'=>'ApiControllerV2@getCampaignInfo'));//
+
+        Route::post('/participateQuestionInfo', array('as'=>'Get Participate Question Info', 'uses'=>'ApiControllerV2@participateQuestionInfo')); //
+
+        Route::post('/getParticipateQuestionInfo', array('as'=>'Get Participate Question Info', 'uses'=>'ApiControllerV2@getParticipateQuestionInfo')); //
+
+
+
+        Route::post('/getCampaignQuestionInfo', array('as'=>'Get Campaign Question Info', 'uses'=>'ApiControllerV2@getCampaignQuestionInfo'));
+
+        Route::post('/participateQuestionAnswerStore', array('as'=>'Participate Question Answer Store', 'uses'=>'ApiControllerV2@participateQuestionAnswerStore'));
+
+        Route::post('/getCampaignParticipateInfo', array('as'=>'Get Campaign Participate Info', 'uses'=>'ApiControllerV2@getCampaignParticipateInfo'));
+
+        Route::post('/getParticipateQuestionAnswerInfo', array('as'=>'Get Participate Question Answer Info', 'uses'=>'ApiControllerV2@getParticipateQuestionAnswerInfo'));
+
+
+
+
+
+        Route::post('/surveyerRegistration', array('as'=>'Surveyer Registration', 'uses'=>'ApiControllerV2@surveyerRegistration'));
+
+        Route::post('/surveyerUpdate', array('as'=>'Surveyer Update', 'uses'=>'ApiControllerV2@surveyerUpdate'));
+
+        Route::post('/getSurveyerInfo', array('as'=>'Get Surveyer Info', 'uses'=>'ApiControllerV2@getSurveyerInfo'));
+
+        Route::post('/getSurveyerCampaignInfo', array('as'=>'Get Surveyer Campaign Info', 'uses'=>'ApiControllerV2@getSurveyerCampaignInfo'));
+        
+        Route::post('/surveyerParticipateAddAndAssign', array('as'=>'Surveyer Participate Add And Assign', 'uses'=>'ApiControllerV2@surveyerParticipateAddAndAssign'));
+
+        Route::post('/QuestionAnswerStore', array('as'=>'Question Answer Store', 'uses'=>'ApiControllerV2@QuestionAnswerStore'));
+
+        Route::post('/getSurveyerPaymentInfo', array('as'=>'Get Surveyer Payment Info', 'uses'=>'ApiControllerV2@getSurveyerPaymentInfo'));
+
+        Route::post('/getSurveyerAllContentCountdown', array('as'=>'Get Surveyer All Contenrt Countdown', 'uses'=>'ApiControllerV2@getSurveyerAllContentCountdown'));
+
+        Route::post('/getSurveyerQuestionAnswerList', array('as'=>'Get Surveyer Question Answer List', 'uses'=>'ApiControllerV2@getSurveyerQuestionAnswerList'));
+
+
+
+
+        Route::post('/getAllSingleQuestionAnswer', array('as'=>'Get All Single Question Answer', 'uses'=>'ApiControllerV2@getAllSingleQuestionAnswer')); //
+
+        Route::post('/getCampaignFirstQuestionInfo', array('as'=>'Get Campaign First Question Info', 'uses'=>'ApiControllerV2@getCampaignFirstQuestionInfo')); //
+
+        Route::post('/mainQuestionAnswerStore', array('as'=>'Main Question Answer Store', 'uses'=>'ApiControllerV2@mainQuestionAnswerStore')); //
+
+
+
+
+        Route::post('/requesterRegistration', array('as'=>'Requester Registration', 'uses'=>'ApiControllerV2@requesterRegistration'));
+
+        Route::post('/requesterUpdate', array('as'=>'Requester Registration', 'uses'=>'ApiControllerV2@requesterUpdate'));
+
+        Route::post('/getRequesterInfo', array('as'=>'Requester Info', 'uses'=>'ApiControllerV2@getRequesterInfo'));
+
+        Route::post('/RequesterCampaignList', array('as'=>'Requester Campaign And Payment List', 'uses'=>'ApiControllerV2@RequesterCampaignList'));
+
+        Route::post('/requesterAllContentCountdown', array('as'=>'Requester All Content Countdown', 'uses'=>'ApiControllerV2@requesterAllContentCountdown'));
+
+        Route::post('/getRequesterAllSingleQuestionAnswer', array('as'=>'Requester All Single Question Answer', 'uses'=>'ApiControllerV2@getRequesterAllSingleQuestionAnswer')); //
+
+        Route::post('/anonymousQuestionAnswerStore', array('as'=>'Anonymous Question Answer Store', 'uses'=>'ApiControllerV2@anonymousQuestionAnswerStore'));
+
+
+
+        Route::post('/userImageUpload', array('as'=>'User Image Upload', 'uses'=>'ApiControllerV2@userImageUpload'));
+
+        Route::post('/userIndentify', array('as'=>'User Identify', 'uses'=>'ApiControllerV2@userIndentify'));
+
+        Route::post('/getCampaignQuestionPointByParticipate', array('as'=>'Campaign Question Point By Participate', 'uses'=>'ApiControllerV2@getCampaignQuestionPointByParticipate'));
+
+        Route::post('/getParticipateLevel', array('as'=>'Participate Level', 'uses'=>'ApiControllerV2@getParticipateLevel'));
+
+        
+
+    });
+
+});
+
+
