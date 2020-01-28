@@ -833,6 +833,14 @@ class ApiControllerV2 extends Controller
                             'participate_occupation' => $userinfo['participate_occupation'],
                             'participate_zone' => $userinfo['participate_zone'],
                             'participate_profile_image' => $participate_profile_image,
+                            'participate_date_of_birth' => $userinfo['participate_date_of_birth'],
+                            'participate_school' => $userinfo['participate_school'],
+                            'participate_collage' => $userinfo['participate_collage'],
+                            'participate_university' => $userinfo['participate_university'],
+                            'participate_company' => $userinfo['participate_company'],
+                            'participate_designation' => $userinfo['participate_designation'],
+                            'participate_family_member' => $userinfo['participate_family_member'],
+                            'participate_family_details' => $userinfo['participate_family_details'],
                             'updated_at' => $now,
                         );
 
@@ -2349,7 +2357,7 @@ class ApiControllerV2 extends Controller
 
                 $response["success"]= [
                     "statusCode"=> 200,
-                    "successMessage"=> "Get Surveyer Info Successfully.",
+                    "successMessage"=> "Get Surveyer Campaign Info Successfully.",
                     "serverReferenceCode"=>$now
                 ];
 
@@ -5381,7 +5389,232 @@ class ApiControllerV2 extends Controller
 
 
 
+    /********************************************
+    ## getCategoryInfo
+    *********************************************/
+    public function getCategoryInfo(){
 
+        $now=date('Y-m-d H:i:s');
+        try{
+
+            $accessinfo = \Request::input('accessinfo');
+            $imei_no= isset($accessinfo['imei_no']) ? trim($accessinfo['imei_no']):'';
+            $access_token= isset($accessinfo['token']) ? trim($accessinfo['token']):'';
+            $category_details_info = array();
+
+            if( !empty($accessinfo)){
+
+                $category_info=\App\Category::where('category_status', '1')->get();
+
+                if(!empty($category_info)){
+                	foreach ($category_info as $key => $value) {
+
+                		$total_campaign =\App\Campaign::where('campaign_tbl.campaign_category', $value->id)->count();
+                		$total_active_campaign =\App\Campaign::where('campaign_status',1)->where('campaign_tbl.campaign_category', $value->id)->count();
+
+                		$category_details_info[] = array(
+                			'id' => $value->id,
+                			'category_name' => $value->category_name,
+                			'category_image' => $value->category_image,
+                			'total_campaign' => $total_campaign,
+                			'total_active_campaign' => $total_active_campaign
+                		);
+
+                	}
+                }
+
+                $response["success"]= [
+                    "statusCode"=> 200,
+                    "successMessage"=> "Category found successfully.",
+                    "serverReferenceCode"=>$now
+                ];
+
+                $response["categoryinfo"]= $category_details_info;
+
+
+                \App\Api::ResponseLogWrite('Category found successfully.',json_encode($response));
+
+                return \Response::json($response);
+
+            }else{
+
+                $response["errors"]= [
+                        "statusCode"=> 403,
+                        "errorMessage"=> "Please provide accessinfo.",
+                        "serverReferenceCode"=> $now
+                    ];
+
+                \App\Api::ResponseLogWrite('Please provide accessinfo',json_encode($response));
+
+                return \Response::json($response);
+            }
+
+        }catch(\Exception $e){
+
+            $response["errors"]= [
+                    "statusCode"=> 501,
+                    "errorMessage"=> "Missing or incorrect data, Sorry the requested resource does not exist",
+                    "serverReferenceCode"=> $now,
+                ];
+
+            $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
+
+            \App\System::ApiErrorLogWrite($message);
+            \App\Api::ResponseLogWrite($message,json_encode($response));
+            return \Response::json($response);
+        }
+
+
+    }
+
+
+    /********************************************
+    ## getCategoryCampaignInfo
+    *********************************************/
+
+    public function getCategoryCampaignInfo(){
+        $now=date('Y-m-d H:i:s');
+
+        try{
+
+            $accessinfo = \Request::input('accessinfo');
+            $categoryinfo = \Request::input('categoryinfo');
+
+            if(!empty($accessinfo)){
+
+                $imei_no= isset($accessinfo['imei_no']) ? trim($accessinfo['imei_no']):'';
+                $access_token= isset($accessinfo['token']) ? trim($accessinfo['token']):'';
+                $category_id= $categoryinfo['category_id'];
+
+                $all_content= \App\Campaign::where('campaign_status',1)
+                ->where('campaign_tbl.campaign_category', $category_id)
+                ->where('campaign_tbl.campaign_for','!=', 'surveyer')
+                ->select('id AS campaign_id','campaign_category','campaign_title','campaign_name','campaign_requester_name','campaign_start_date','campaign_end_date','campaign_image','campaign_description','campaign_target_user','campaign_for','campaign_status')
+                ->orderBy('id','DESC')->get();
+
+                $all_zone=\App\Zone::where('zone_status',1)->get();
+                $all_district=\App\Common::AllDistrict();
+
+                $response["success"]= [
+                    "statusCode"=> 200,
+                    "successMessage"=> "Get all campaign successfully",
+                    "serverReferenceCode"=>$now
+                ];
+
+                $response["campaign_info"]=$all_content;
+                $response["zone_info"]=$all_zone;
+                $response["district_info"]=$all_district;
+
+
+                \App\Api::ResponseLogWrite('Get all campaign successfully',json_encode($response));
+                return \Response::json($response);
+
+
+
+            }else{
+
+                $response["errors"]= [
+                        "statusCode"=> 403,
+                        "errorMessage"=> "Invalid User Info",
+                        "serverReferenceCode"=> $now
+                    ];
+
+                \App\Api::ResponseLogWrite('Invalid User Info',json_encode($response));
+
+                return \Response::json($response);
+            }
+
+        }catch(\Exception $e){
+
+            $response["errors"]= [
+                    "statusCode"=> 501,
+                    "errorMessage"=> "Missing or incorrect data, Sorry the requested resource does not exist",
+                    "serverReferenceCode"=> $now,
+                ];
+
+
+            $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
+
+            \App\System::ApiErrorLogWrite($message);
+            \App\Api::ResponseLogWrite($message,json_encode($response));
+            return \Response::json($response);
+        }
+
+
+    }
+
+
+
+    /********************************************
+    ## getCampaignSliderInfo
+    *********************************************/
+
+    public function getCampaignSliderInfo(){
+        $now=date('Y-m-d H:i:s');
+
+        try{
+
+            $accessinfo = \Request::input('accessinfo');
+
+            if(!empty($accessinfo)){
+
+                $imei_no= isset($accessinfo['imei_no']) ? trim($accessinfo['imei_no']):'';
+                $access_token= isset($accessinfo['token']) ? trim($accessinfo['token']):'';
+
+                $all_content= \App\Campaign::where('campaign_status',1)
+                ->where('campaign_tbl.campaign_for','!=', 'surveyer')
+                ->select('id AS campaign_id','campaign_category','campaign_title','campaign_name','campaign_image')
+                ->orderBy('id','DESC')
+                ->take(5)
+                ->get();
+
+                $response["success"]= [
+                    "statusCode"=> 200,
+                    "successMessage"=> "Get all active campaign successfully",
+                    "serverReferenceCode"=>$now
+                ];
+
+                $response["campaign_info"]=$all_content;
+                $response["zone_info"]=$all_zone;
+                $response["district_info"]=$all_district;
+
+
+                \App\Api::ResponseLogWrite('Get all campaign successfully',json_encode($response));
+                return \Response::json($response);
+
+
+
+            }else{
+
+                $response["errors"]= [
+                        "statusCode"=> 403,
+                        "errorMessage"=> "Invalid User Info",
+                        "serverReferenceCode"=> $now
+                    ];
+
+                \App\Api::ResponseLogWrite('Invalid User Info',json_encode($response));
+
+                return \Response::json($response);
+            }
+
+        }catch(\Exception $e){
+
+            $response["errors"]= [
+                    "statusCode"=> 501,
+                    "errorMessage"=> "Missing or incorrect data, Sorry the requested resource does not exist",
+                    "serverReferenceCode"=> $now,
+                ];
+
+
+            $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
+
+            \App\System::ApiErrorLogWrite($message);
+            \App\Api::ResponseLogWrite($message,json_encode($response));
+            return \Response::json($response);
+        }
+
+
+    }
 
 
 

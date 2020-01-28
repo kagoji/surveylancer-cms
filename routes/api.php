@@ -241,6 +241,16 @@ Route::group(['prefix' => '/v2','middleware' => ['api']], function() {
 
         Route::post('/getParticipateLevel', array('as'=>'Participate Level', 'uses'=>'ApiControllerV2@getParticipateLevel'));
 
+
+
+
+
+        Route::post('/getCategoryInfo', array('as'=>'Get Category Info', 'uses'=>'ApiControllerV2@getCategoryInfo'));
+
+        Route::post('/getCategoryCampaignInfo', array('as'=>'Get Category Campaign Info', 'uses'=>'ApiControllerV2@getCategoryCampaignInfo'));
+
+        Route::post('/getCampaignSliderInfo', array('as'=>'Get Campaign Slider Info', 'uses'=>'ApiControllerV2@getCampaignSliderInfo'));
+
         
 
     });

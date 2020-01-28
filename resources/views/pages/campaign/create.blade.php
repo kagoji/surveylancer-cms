@@ -57,7 +57,7 @@
                                             <strong>Campaign Name</strong>
                                             <span class="symbol required" aria-required="true"></span>
                                         </label>
-                                        <div class="col-sm-8">
+                                        <div class="col-sm-6">
                                             <input type="text" class="form-control" name="campaign_name">
                                         </div>
                                     </div>
@@ -67,7 +67,7 @@
                                         <label class="col-sm-2 control-label">
                                             <strong>Campaign Title</strong>
                                         </label>
-                                        <div class="col-sm-8">
+                                        <div class="col-sm-6">
                                             <input type="text" class="form-control" name="campaign_title">
                                         </div>
                                     </div>
@@ -77,7 +77,7 @@
                                             <strong>Requster Select</strong>
                                             <span class="symbol required" aria-required="true"></span>
                                         </label>
-                                        <div class="col-sm-8">
+                                        <div class="col-sm-6">
                                             <select id="form-field-select-3" class="form-control search-select" name="campaign_requester_id">
                                                 <option value="">&nbsp;Please Select a Requster</option>
 
@@ -104,7 +104,7 @@
                                                 <option value="">&nbsp;Please Select a Type</option>
                                                 @if(!empty($all_category))
                                                 @foreach($all_category as $key =>$value)
-                                                    <option value="{{$value->category_name}}">{{$value->category_name}}</option>
+                                                    <option value="{{$value->id}}">{{$value->category_name}}</option>
                                                 @endforeach
                                                 @endif
                                             </select>
@@ -238,7 +238,7 @@
                                         </label>
                                         <div class="col-sm-9">
                                             <div class="fileupload fileupload-new" data-provides="fileupload">
-                                                <div class="fileupload-new thumbnail" style="width: 170px; height: 100px;">
+                                                <div class="fileupload-new thumbnail" style="width: 150px; height: 150px;">
                                                     <img src="{{asset('images/default.jpg')}}" alt="">
                                                 </div>
                                                 <div class="fileupload-preview fileupload-exists"
