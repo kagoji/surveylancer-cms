@@ -45,6 +45,23 @@ class Admin extends Model
     }
 
 
+    /**
+     * Upload campaign image.
+     *
+     * @param string $img_location, $slug, $img_ext
+     * @return user profile image.
+     */
+    public static function campaignImageUpload($img_location, $img_ext_wide, $image_type, $name)
+    {
+        $filename  = $name.'-'.time().'-'.rand(1111111,9999999);
+        if (!file_exists('images/survey/'.$image_type.'/small/')) {
+            mkdir('images/survey/'.$image_type.'/small/', 0777, true);
+        }
+        $path2 = 'images/survey/'.$image_type.'/small/' . $filename;
+        Image::make($img_location)->resize(480, 270)->save($path2);
+        return $path2;
+    }
+
 
     /**
      * Upload category image.

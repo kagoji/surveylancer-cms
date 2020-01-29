@@ -17,5 +17,18 @@ class Category extends Model
         'category_created_by',
         'category_updated_by'
     ];
+
+    /**
+     * get all active content.
+     *
+     * @return mixed
+     */
+    public static function getAllActiveContent()
+    {
+        $data = Category::where('category_status',1)
+            ->orderBy('id','desc')
+            ->get();
+        return $data;
+    }
     
 }

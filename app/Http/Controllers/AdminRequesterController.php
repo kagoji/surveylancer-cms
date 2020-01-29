@@ -490,7 +490,7 @@ class AdminRequesterController extends Controller
                     $image_wide = $request->file('campaign_image');
                     $img_location_wide=$image_wide->getRealPath();
                     $img_ext_wide=$image_wide->getClientOriginalExtension();
-                    $campaign_image=\App\Admin::CommonImageUpload($img_location_wide,$img_ext_wide,$image_type,$campaign_name);
+                    $campaign_image=\App\Admin::campaignImageUpload($img_location_wide,$img_ext_wide,$image_type,$campaign_name);
 
                 }
 
@@ -603,7 +603,7 @@ class AdminRequesterController extends Controller
                     $image_wide = $request->file('campaign_image');
                     $img_location_wide=$image_wide->getRealPath();
                     $img_ext_wide=$image_wide->getClientOriginalExtension();
-                    $campaign_image=\App\Admin::CommonImageUpload($img_location_wide,$img_ext_wide,$image_type,$campaign_name);
+                    $campaign_image=\App\Admin::campaignImageUpload($img_location_wide,$img_ext_wide,$image_type,$campaign_name);
                 } else{
                     $campaign_image = $campaign_data->campaign_image;
                 }

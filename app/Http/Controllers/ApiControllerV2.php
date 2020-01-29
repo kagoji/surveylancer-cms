@@ -804,26 +804,19 @@ class ApiControllerV2 extends Controller
 
                         $participate_info=\DB::table('participate_tbl')->where('participate_mobile',$userinfo['participate_mobile'])->first();
 
-
-                        /*if(!empty($userinfo['participate_profile_image'])){
-
-                            $file_data = $userinfo['participate_profile_image'];
-
-                            $image_path =\App\Admin::AppProfileImageUpload($file_data,$participate_name_slug);
-                            $participate_profile_image=$image_path;
-
-                        }*/
-
                         $participate_profile_image= isset($participate_info->participate_profile_image)?$participate_info->participate_profile_image : '';
-
-
+                        $participate_date_of_birth = (isset($userinfo['participate_date_of_birth']) && !empty($userinfo['participate_date_of_birth']))?  date("Y-m-d", strtotime($userinfo['participate_date_of_birth'])) : NULL;
+                        if(!empty($participate_date_of_birth)){
+                            $participate_age = \App\Common::ageCalculate($participate_date_of_birth);
+                        }else{
+                            $participate_age = "";
+                        }
 
                         $participate_registration_update=array(
                             'participate_name' => $userinfo['participate_name'],
                             'participate_name_slug' => $participate_name_slug,
                             'participate_email' => $userinfo['participate_email'],
                             'participate_mobile' =>$userinfo['participate_mobile'],
-                            'participate_age' => $userinfo['participate_age'],
                             'participate_district' => $userinfo['participate_district'],
                             'participate_post_code' => $userinfo['participate_post_code'],
                             'participate_address' =>$userinfo['participate_address'],
@@ -833,7 +826,8 @@ class ApiControllerV2 extends Controller
                             'participate_occupation' => $userinfo['participate_occupation'],
                             'participate_zone' => $userinfo['participate_zone'],
                             'participate_profile_image' => $participate_profile_image,
-                            'participate_date_of_birth' => $userinfo['participate_date_of_birth'],
+                            'participate_date_of_birth' => $participate_date_of_birth,
+                            'participate_age' => $participate_age,
                             'participate_school' => $userinfo['participate_school'],
                             'participate_collage' => $userinfo['participate_collage'],
                             'participate_university' => $userinfo['participate_university'],
@@ -850,8 +844,6 @@ class ApiControllerV2 extends Controller
 
                         $login_data['name']=ucwords($userinfo['participate_name']);
                         $login_data['name_slug']=$participate_name_slug;
-                        // $login_data['user_type']='app';
-                        // $login_data['user_role']='participate';
                         $login_data['email']=$userinfo['participate_email'];
                         $login_data['user_mobile']=$userinfo['participate_mobile'];
                         $login_data['user_profile_image']=$participate_profile_image;
@@ -5486,30 +5478,45 @@ class ApiControllerV2 extends Controller
                 $access_token= isset($accessinfo['token']) ? trim($accessinfo['token']):'';
                 $category_id= $categoryinfo['category_id'];
 
-                $all_content= \App\Campaign::where('campaign_status',1)
-                ->where('campaign_tbl.campaign_category', $category_id)
-                ->where('campaign_tbl.campaign_for','!=', 'surveyer')
-                ->select('id AS campaign_id','campaign_category','campaign_title','campaign_name','campaign_requester_name','campaign_start_date','campaign_end_date','campaign_image','campaign_description','campaign_target_user','campaign_for','campaign_status')
-                ->orderBy('id','DESC')->get();
-
-                $all_zone=\App\Zone::where('zone_status',1)->get();
-                $all_district=\App\Common::AllDistrict();
-
-                $response["success"]= [
-                    "statusCode"=> 200,
-                    "successMessage"=> "Get all campaign successfully",
-                    "serverReferenceCode"=>$now
-                ];
-
-                $response["campaign_info"]=$all_content;
-                $response["zone_info"]=$all_zone;
-                $response["district_info"]=$all_district;
+	            if(!empty($category_id)){
 
 
-                \App\Api::ResponseLogWrite('Get all campaign successfully',json_encode($response));
-                return \Response::json($response);
+	                $all_content= \App\Campaign::where('campaign_status',1)
+	                ->where('campaign_tbl.campaign_category', $category_id)
+	                ->where('campaign_tbl.campaign_for','!=', 'surveyer')
+	                ->select('id AS campaign_id','campaign_category','campaign_title','campaign_name','campaign_requester_name','campaign_start_date','campaign_end_date','campaign_image','campaign_description','campaign_target_user','campaign_for','campaign_status')
+	                ->orderBy('id','DESC')->get();
+
+	                $all_zone=\App\Zone::where('zone_status',1)->get();
+	                $all_district=\App\Common::AllDistrict();
+
+	                $response["success"]= [
+	                    "statusCode"=> 200,
+	                    "successMessage"=> "Get all campaign successfully",
+	                    "serverReferenceCode"=>$now
+	                ];
+
+	                $response["campaign_info"]=$all_content;
+	                $response["zone_info"]=$all_zone;
+	                $response["district_info"]=$all_district;
 
 
+	                \App\Api::ResponseLogWrite('Get all campaign successfully',json_encode($response));
+	                return \Response::json($response);
+
+
+	            }else{
+
+	                $response["errors"]= [
+	                        "statusCode"=> 403,
+	                        "errorMessage"=> "Category Id Required",
+	                        "serverReferenceCode"=> $now
+	                    ];
+
+	                \App\Api::ResponseLogWrite('Category Id Required',json_encode($response));
+
+	                return \Response::json($response);
+	            }
 
             }else{
 
@@ -5575,13 +5582,9 @@ class ApiControllerV2 extends Controller
                 ];
 
                 $response["campaign_info"]=$all_content;
-                $response["zone_info"]=$all_zone;
-                $response["district_info"]=$all_district;
-
 
                 \App\Api::ResponseLogWrite('Get all campaign successfully',json_encode($response));
                 return \Response::json($response);
-
 
 
             }else{

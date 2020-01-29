@@ -134,5 +134,30 @@ class Common extends Model
         return $string ? implode(', ', $string) . ' ago' : 'just now'*/;
     }
 
+    /**
+     * Age Calculate.
+     *
+     * @param 
+     * @return string
+     */
+    public static function ageCalculate($date)
+    {
+        $age = (date('Y') - date('Y',strtotime($date)));
+        if($age > 50){
+            $range = "51-100";
+        } elseif ($age > 35){
+            $range = "36-50";
+        } elseif ($age > 25){
+            $range = "26-35";
+        } elseif ($age > 18){
+            $range = "19-25";
+        } else {
+            $range = "0-18";
+        }
+        return $range;
+    }
+
+
+
 
 }
