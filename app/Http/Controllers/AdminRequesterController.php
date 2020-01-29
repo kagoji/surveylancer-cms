@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use App\Requester;
 use App\Campaign;
 use DB;
+use File;
 
 class AdminRequesterController extends Controller
 {

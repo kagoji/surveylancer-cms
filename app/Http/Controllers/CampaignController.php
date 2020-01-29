@@ -7,6 +7,7 @@ use App\Requester;
 use App\Campaign;
 use Exception;
 use Db;
+use File;
 
 class CampaignController extends Controller
 {
