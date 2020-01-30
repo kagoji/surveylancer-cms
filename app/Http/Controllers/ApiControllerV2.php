@@ -794,26 +794,95 @@ class ApiControllerV2 extends Controller
 
                 if(!empty($user_data_info) && !empty($participate_info)){
 
-                        $image_type='participate';
-
-                        $participate_name=$userinfo['participate_name'];
-                        $participate_email=$userinfo['participate_email'];
-                        $slug=explode(' ', strtolower($userinfo['participate_name']));
-                        $participate_name_slug=implode('-', $slug);
 
 
-                        $participate_info=\DB::table('participate_tbl')->where('participate_mobile',$userinfo['participate_mobile'])->first();
+                        $participate_registration_update['participate_mobile']=$userinfo['participate_mobile'];
 
-                        $participate_profile_image= isset($participate_info->participate_profile_image)?$participate_info->participate_profile_image : '';
-                        $participate_date_of_birth = (isset($userinfo['participate_date_of_birth']) && !empty($userinfo['participate_date_of_birth']))?  date("Y-m-d", strtotime($userinfo['participate_date_of_birth'])) : NULL;
-                        if(!empty($participate_date_of_birth)){
-                            $participate_age = \App\Common::ageCalculate($participate_date_of_birth);
-                        }else{
-                            $participate_age = "";
+                        if(!empty($userinfo['participate_name'])){
+
+                            $participate_name=$userinfo['participate_name'];
+                            $participate_email=$userinfo['participate_email'];
+                            $slug=explode(' ', strtolower($userinfo['participate_name']));
+                            $participate_name_slug=implode('-', $slug);
+                                                    
+                            $participate_registration_update['participate_name']=$userinfo['participate_name'];
+                            $participate_registration_update['participate_name_slug']=$participate_name_slug;
+
+                            $login_data['name']=ucwords($userinfo['participate_name']);
+                            $login_data['name_slug']=$participate_name_slug;
+
+                        }
+                        if(!empty($userinfo['participate_name'])){
+                            $participate_registration_update['participate_email']=$userinfo['participate_email'];
+                            $login_data['email']=$userinfo['participate_email'];
+                        }
+                        if(!empty($userinfo['participate_name'])){
+                            $participate_registration_update['participate_district']=$userinfo['participate_district'];
+                        }
+                        if(!empty($userinfo['participate_name'])){
+                            $participate_registration_update['participate_post_code']=$userinfo['participate_post_code'];
+                        }
+                        if(!empty($userinfo['participate_name'])){
+                            $participate_registration_update['participate_address']=$userinfo['participate_address'];
+                        }
+                        if(!empty($userinfo['participate_name'])){
+                            $participate_registration_update['participate_nid']=$userinfo['participate_nid'];
+                        }
+                        if(!empty($userinfo['participate_name'])){
+                            $participate_registration_update['participate_gender']=$userinfo['participate_gender'];
+                        }
+                        if(!empty($userinfo['participate_name'])){
+                            $participate_registration_update['participate_religion']=$userinfo['participate_religion'];
+                        }
+                        if(!empty($userinfo['participate_name'])){
+                            $participate_registration_update['participate_occupation']=$userinfo['participate_occupation'];
+                        }
+                        if(!empty($userinfo['participate_name'])){
+                            $participate_registration_update['participate_zone']=$userinfo['participate_zone'];
+                        }
+                        if(!empty($userinfo['participate_name'])){
+
+                            $participate_date_of_birth = (isset($userinfo['participate_date_of_birth']) && !empty($userinfo['participate_date_of_birth']))?  date("Y-m-d", strtotime($userinfo['participate_date_of_birth'])) : NULL;
+                            if(!empty($participate_date_of_birth)){
+                                $participate_age = \App\Common::ageCalculate($participate_date_of_birth);
+                            }else{
+                                $participate_age = "";
+                            }
+
+                            $participate_registration_update['participate_date_of_birth']=$userinfo['participate_date_of_birth'];
+                            $participate_registration_update['participate_age']=$participate_age;
+                        }
+                        if(!empty($userinfo['participate_name'])){
+                            $participate_registration_update['participate_school']=$userinfo['participate_school'];
+                        }
+                        if(!empty($userinfo['participate_name'])){
+                            $participate_registration_update['participate_collage']=$userinfo['participate_collage'];
+                        }
+                        if(!empty($userinfo['participate_name'])){
+                            $participate_registration_update['participate_university']=$userinfo['participate_university'];
+                        }
+                        if(!empty($userinfo['participate_name'])){
+                            $participate_registration_update['participate_company']=$userinfo['participate_company'];
+                        }
+                        if(!empty($userinfo['participate_name'])){
+                            $participate_registration_update['participate_designation']=$userinfo['participate_designation'];
+                        }
+                        if(!empty($userinfo['participate_name'])){
+                            $participate_registration_update['participate_family_member']=$userinfo['participate_family_member'];
+                        }                    
+                        if(!empty($userinfo['participate_name'])){
+                            $participate_registration_update['participate_family_details']=$userinfo['participate_family_details'];
                         }
 
-                        $participate_registration_update=array(
-                            'participate_name' => $userinfo['participate_name'],
+                        $participate_registration_update['updated_at']=$now;
+
+
+                        /*$participate_info=\DB::table('participate_tbl')->where('participate_mobile',$userinfo['participate_mobile'])->first();
+                        $image_type='participate';
+                        $participate_profile_image= isset($participate_info->participate_profile_image)?$participate_info->participate_profile_image : '';*/
+
+                        /*$participate_registration_update=array(
+                            'participate_registration_update' => $userinfo['participate_name'],
                             'participate_name_slug' => $participate_name_slug,
                             'participate_email' => $userinfo['participate_email'],
                             'participate_mobile' =>$userinfo['participate_mobile'],
@@ -836,17 +905,17 @@ class ApiControllerV2 extends Controller
                             'participate_family_member' => $userinfo['participate_family_member'],
                             'participate_family_details' => $userinfo['participate_family_details'],
                             'updated_at' => $now,
-                        );
+                        );*/
 
 
                         $participate_registration_info=\DB::table('participate_tbl')->where('participate_mobile',$userinfo['participate_mobile'])->update($participate_registration_update);
 
 
-                        $login_data['name']=ucwords($userinfo['participate_name']);
+                        /*$login_data['name']=ucwords($userinfo['participate_name']);
                         $login_data['name_slug']=$participate_name_slug;
                         $login_data['email']=$userinfo['participate_email'];
+                        $login_data['user_profile_image']=$participate_profile_image;*/
                         $login_data['user_mobile']=$userinfo['participate_mobile'];
-                        $login_data['user_profile_image']=$participate_profile_image;
                         $login_data['updated_at']=$now;
 
 
