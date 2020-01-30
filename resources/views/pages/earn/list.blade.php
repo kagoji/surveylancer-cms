@@ -116,7 +116,9 @@
                                                     <td>{{ $list->participate_paid_points }}</td>
                                                     <td>
                                                         @if(!empty($list->request_gift_id))
-                                                            $gift_info = \APP\Gift::getSingleContent($list->request_gift_id);
+                                                            @php
+                                                                $gift_info = \APP\Gift::getSingleContent($list->request_gift_id);
+                                                            @endphp
                                                             {{ isset($gift_info->gift_name)? $gift_info->gift_name : '' }}
                                                         @else
                                                             -
