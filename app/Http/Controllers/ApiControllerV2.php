@@ -5718,7 +5718,7 @@ class ApiControllerV2 extends Controller
                     "serverReferenceCode"=>$now
                 ];
 
-                $response["campaign_info"]=$all_content;
+                $response["gift_info"]=$all_content;
 
                 \App\Api::ResponseLogWrite('Get all gift successfully',json_encode($response));
                 return \Response::json($response);
@@ -5795,7 +5795,7 @@ class ApiControllerV2 extends Controller
                         "serverReferenceCode"=>$now
                     ];
 
-                    $response["campaign_info"]=$all_content;
+                    $response["gift_history_info"]=$all_content;
 
                     \App\Api::ResponseLogWrite('Get all gift history successfully',json_encode($response));
                     return \Response::json($response);
