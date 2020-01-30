@@ -33,4 +33,18 @@ class Gift extends Model
             ->get();
         return $data;
     }
+
+    /**
+     * @param  $id
+     * get single content.
+     *
+     * @return mixed
+     */
+    public static function getSingleContent($id)
+    {
+        $data = Gift::where('gift_status',1)
+            ->where('id',$id)
+            ->first();
+        return $data;
+    }
 }

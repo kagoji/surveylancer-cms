@@ -94,6 +94,7 @@
                                             <th>Paid Date</th>
                                             <th>Payment Type</th>
                                             <th>Payment Points</th>
+                                            <th>Gift</th>
                                             <th>Payment Amount</th>
                                             <th>Transaction Id</th>
                                             <th>Description</th>
@@ -105,7 +106,7 @@
                                         @if (isset($all_content)&& count($all_content)>0)
                                             <?php $page=isset($_GET['page'])? ($_GET['page']-1):0;?>
                                             @foreach ($all_content as $key => $list)
-                                                <tr>
+                                                <tr class="text-center">
                                                     <td>{{($key+1+($perPage*$page))}}</td>
                                                     <td>{{ $list->earn_paid_user_type }}</td>
                                                     <td>{{ $list->earn_paid_surveyer_mobile }}</td>
@@ -113,6 +114,14 @@
                                                     <td>{{ $list->earn_paid_date }}</td>
                                                     <td>{{ $list->earn_paid_payment_type }}</td>
                                                     <td>{{ $list->participate_paid_points }}</td>
+                                                    <td>
+                                                        @if(!empty($list->request_gift_id))
+                                                            $gift_info = \APP\Gift::getSingleContent($list->request_gift_id);
+                                                            {{ isset($gift_info->gift_name)? $gift_info->gift_name : '' }}
+                                                        @else
+                                                            -
+                                                        @endif
+                                                    </td>
                                                     <td>{{ $list->earn_paid_amount }}</td>
                                                     <td>{{ $list->payment_transaction_id }}</td>
                                                     <td>{{ str_limit($list->earn_paid_description, 15)  }}</td>
@@ -156,7 +165,7 @@
                                             @endforeach
                                         @else
                                             <tr>
-                                                <td colspan="12" class="text-center">
+                                                <td colspan="13" class="text-center">
                                                     <div class="alert alert-success" role="alert">
                                                         No Data Available !
                                                     </div>

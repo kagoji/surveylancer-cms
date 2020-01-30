@@ -41,7 +41,7 @@ class EarnPaidController extends Controller
                     });
                 }
             })
-                ->orderBy('id','DESC')
+                ->orderBy('earn_paid_tbl.id','DESC')
                 ->paginate(20);
 
             $earn_paid_status = isset($_GET['earn_paid_status'])? $_GET['earn_paid_status']:0;
@@ -54,7 +54,9 @@ class EarnPaidController extends Controller
             $data['all_content'] = $all_content;
 
         } else{
-            $all_content=\DB::table('earn_paid_tbl')->orderBy('id','DESC')->paginate(20);
+            $all_content=\DB::table('earn_paid_tbl')
+                        ->orderBy('earn_paid_tbl.id','DESC')
+                        ->paginate(20);
             $all_content->setPath(url('/campaign/payment/list'));
             $pagination = $all_content->render();
             $data['perPage'] = $all_content->perPage();
@@ -63,7 +65,9 @@ class EarnPaidController extends Controller
 
         }
 
-        $data['all_data'] = \DB::table('earn_paid_tbl')->orderby('id','desc')->get();
+        $data['all_data'] = \DB::table('earn_paid_tbl')
+                        ->orderby('earn_paid_tbl.id','desc')
+                        ->get();
         $data['page_title'] = $this->page_title;
         $data['page_desc'] = $this->page_desc;
         return view('pages.earn.list',$data);

@@ -156,6 +156,26 @@ Route::group(['middleware' => ['admin_auth']], function () {
       Route::get('/category/delete/id-{id}',array('as'=>'Category Delete' , 'desc'=>'entry & edit', 'uses' =>'CategoryController@Delete'));
 
 
+      /*################
+      ## Gift Settings
+      #################*/
+
+      #getAllContent
+      Route::get('/gift/list',array('as'=>'Gift List' , 'desc'=>'entry & Edit', 'uses' =>'GiftController@getAllContent'));
+      #Create
+      Route::get('/gift/create',array('as'=>'Gift Create' , 'desc'=>'entry & edit', 'uses' =>'GiftController@Create'));
+      #Store
+      Route::post('/gift/save',array('as'=>'Gift Save' , 'desc'=>'entry & edit', 'uses' =>'GiftController@Store'));
+      #ChangeStatus
+      Route::get('/gift/change/status/{id}/{status}',array('as'=>'Gift Status Change' , 'desc'=>'entry & edit', 'uses' =>'GiftController@ChangePublishStatus'));
+      #Edit
+      Route::get('/gift/edit/id-{id}',array('as'=>'Gift Edit' , 'desc'=>'entry & edit', 'uses' =>'GiftController@Edit'));
+      #Update
+      Route::post('/gift/update/id-{id}',array('as'=>'Gift Update' , 'desc'=>'entry & edit', 'uses' =>'GiftController@Update'));
+      #Delete
+      Route::get('/gift/delete/id-{id}',array('as'=>'Gift Delete' , 'desc'=>'entry & edit', 'uses' =>'GiftController@Delete'));
+
+
 
 
       /*################

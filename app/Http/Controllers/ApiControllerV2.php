@@ -5690,4 +5690,162 @@ class ApiControllerV2 extends Controller
 
 
 
+    /********************************************
+    ## getGiftInfo
+    *********************************************/
+
+    public function getGiftInfo(){
+        $now=date('Y-m-d H:i:s');
+
+        try{
+
+            $accessinfo = \Request::input('accessinfo');
+
+            if(!empty($accessinfo)){
+
+                $imei_no= isset($accessinfo['imei_no']) ? trim($accessinfo['imei_no']):'';
+                $access_token= isset($accessinfo['token']) ? trim($accessinfo['token']):'';
+
+                $all_content= \App\Gift::where('gift_status',1)
+                ->select('id AS gift_id','gift_name','gift_points','gift_amount','gift_image','gift_details')
+                ->orderBy('id','DESC')
+                ->take(5)
+                ->get();
+
+                $response["success"]= [
+                    "statusCode"=> 200,
+                    "successMessage"=> "Get all gift successfully",
+                    "serverReferenceCode"=>$now
+                ];
+
+                $response["campaign_info"]=$all_content;
+
+                \App\Api::ResponseLogWrite('Get all gift successfully',json_encode($response));
+                return \Response::json($response);
+
+
+            }else{
+
+                $response["errors"]= [
+                        "statusCode"=> 403,
+                        "errorMessage"=> "Invalid User Info",
+                        "serverReferenceCode"=> $now
+                    ];
+
+                \App\Api::ResponseLogWrite('Invalid User Info',json_encode($response));
+
+                return \Response::json($response);
+            }
+
+        }catch(\Exception $e){
+
+            $response["errors"]= [
+                    "statusCode"=> 501,
+                    "errorMessage"=> "Missing or incorrect data, Sorry the requested resource does not exist",
+                    "serverReferenceCode"=> $now,
+                ];
+
+
+            $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
+
+            \App\System::ApiErrorLogWrite($message);
+            \App\Api::ResponseLogWrite($message,json_encode($response));
+            return \Response::json($response);
+        }
+
+    }
+
+
+
+
+    /********************************************
+    ## getParticipateGiftHistory
+    *********************************************/
+
+    public function getParticipateGiftHistory(){
+        $now=date('Y-m-d H:i:s');
+
+        try{
+
+            $accessinfo = \Request::input('accessinfo');
+            $userinfo = \Request::input('userinfo');
+
+            if(!empty($accessinfo)){
+
+                $imei_no= isset($accessinfo['imei_no']) ? trim($accessinfo['imei_no']):'';
+                $access_token= isset($accessinfo['token']) ? trim($accessinfo['token']):'';
+                $participate_mobile= $userinfo['participate_mobile'];
+
+                $existing_participate_info=\DB::table('participate_tbl')->where('participate_mobile', $participate_mobile)->first();
+
+                if(!empty($participate_mobile) && !empty($existing_participate_info)){
+
+                    $all_content=\DB::table('earn_paid_tbl')
+                            ->where('earn_paid_tbl.earn_paid_user_type', 'participate')
+                            ->where('earn_paid_tbl.earn_paid_participate_mobile', $participate_mobile)
+                            ->join('gift_tbl', 'gift_tbl.id', '=', 'earn_paid_tbl.request_gift_id')
+                            ->select('earn_paid_tbl.*','gift_tbl.gift_name','gift_tbl.gift_points','gift_tbl.gift_amount','gift_tbl.gift_image')
+                            ->orderBy('earn_paid_tbl.id','DESC')
+                            ->take(20)
+                            ->get();
+
+                    $response["success"]= [
+                        "statusCode"=> 200,
+                        "successMessage"=> "Get all gift history successfully",
+                        "serverReferenceCode"=>$now
+                    ];
+
+                    $response["campaign_info"]=$all_content;
+
+                    \App\Api::ResponseLogWrite('Get all gift history successfully',json_encode($response));
+                    return \Response::json($response);
+
+
+                }else{
+
+                    $response["errors"]= [
+                            "statusCode"=> 403,
+                            "errorMessage"=> "Invalid Participate",
+                            "serverReferenceCode"=> $now
+                        ];
+
+                    \App\Api::ResponseLogWrite('Invalid Participate',json_encode($response));
+
+                    return \Response::json($response);
+                }
+
+
+            }else{
+
+                $response["errors"]= [
+                        "statusCode"=> 403,
+                        "errorMessage"=> "Invalid User Info",
+                        "serverReferenceCode"=> $now
+                    ];
+
+                \App\Api::ResponseLogWrite('Invalid User Info',json_encode($response));
+
+                return \Response::json($response);
+            }
+
+        }catch(\Exception $e){
+
+            $response["errors"]= [
+                    "statusCode"=> 501,
+                    "errorMessage"=> "Missing or incorrect data, Sorry the requested resource does not exist",
+                    "serverReferenceCode"=> $now,
+                ];
+
+
+            $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
+
+            \App\System::ApiErrorLogWrite($message);
+            \App\Api::ResponseLogWrite($message,json_encode($response));
+            return \Response::json($response);
+        }
+
+    }
+
+
+
 }
