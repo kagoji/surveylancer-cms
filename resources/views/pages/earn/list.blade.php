@@ -117,7 +117,7 @@
                                                     <td>
                                                         @if(!empty($list->request_gift_id))
                                                             <?php
-                                                                $gift_info = \APP\Gift::getSingleContent($list->request_gift_id);
+                                                                $gift_info = \App\Gift::getSingleContent($list->request_gift_id);
                                                             ?>
                                                             {{ isset($gift_info->gift_name)? $gift_info->gift_name : '' }}
                                                         @else
