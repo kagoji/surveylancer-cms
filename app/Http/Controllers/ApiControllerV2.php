@@ -5756,6 +5756,152 @@ class ApiControllerV2 extends Controller
     }
 
 
+    /********************************************
+    ## getParticipateGiftClaim
+    *********************************************/
+
+    public function getParticipateGiftClaim(){
+        $now=date('Y-m-d H:i:s');
+
+        try{
+
+            $accessinfo = \Request::input('accessinfo');
+            $userinfo = \Request::input('userinfo');
+
+            if(!empty($accessinfo)){
+
+                $imei_no = isset($accessinfo['imei_no']) ? trim($accessinfo['imei_no']):'';
+                $access_token = isset($accessinfo['token']) ? trim($accessinfo['token']):'';
+                $participate_mobile = $userinfo['participate_mobile'];
+                $request_gift_id = $userinfo['request_gift_id'];
+                $earn_paid_description = $userinfo['earn_paid_description'];
+
+                $existing_participate_info=\DB::table('participate_tbl')->where('participate_mobile', $participate_mobile)->first();
+                $gift_info= \App\Gift::where('gift_status',1)->where('id', $request_gift_id)->first();
+
+                if(!empty($participate_mobile) && !empty($existing_participate_info) && !empty($gift_info)){
+
+                    $gift_points= $gift_info->gift_points;
+                    $participate_earn_points= $existing_participate_info->participate_total_earn_points;
+                    $participate_paid_points= $existing_participate_info->participate_total_paid_points;
+                    $participate_points= $participate_earn_points - $participate_paid_points;
+
+                    if($participate_points >= $gift_points){
+
+                        $success = \DB::transaction(function () use($request, $existing_participate_info, $gift_info, $earn_paid_participate_mobile, $request_gift_id, $earn_paid_description, $now){
+
+                            $data['earn_paid_user_type']='participate';
+                            $data['earn_paid_participate_id']=$existing_participate_info->id;
+                            $data['earn_paid_participate_mobile']=$earn_paid_participate_mobile;
+                            $data['participate_paid_points']=$gift_info->gift_points;
+                            $data['earn_paid_date']=date('Y-m-d');
+                            $data['earn_paid_payment_type']='gift';
+                            $data['request_gift_id']=$request_gift_id;
+                            $data['earn_paid_amount']=$gift_info->gift_amount;
+                            $data['payment_transaction_id']='';
+                            $data['earn_paid_description']=$earn_paid_description;
+                            $data['earn_paid_status']= 0;
+                            $data['earn_paid_created_by'] = \Auth::user()->id;
+                            $data['earn_paid_updated_by'] = \Auth::user()->id;
+
+                            $insert=\DB::table('earn_paid_tbl')->insert($data);
+
+
+                            $participate_data['participate_total_paid_points']=($existing_participate_info->participate_total_paid_points) + ($data['participate_paid_points']);
+
+                            $participate_data['participate_updated_by'] = \Auth::user()->id;
+
+                            $participate_update=\DB::table('participate_tbl')->where('id', $earn_paid_participate_id)->update($participate_data);
+
+                            if(!$participate_update || !$insert ){
+                                $error=1;
+                            }
+
+
+                            if(!isset($error)){
+              
+                                \App\System::EventLogWrite('update,participate_tbl',json_encode($participate_data));
+                                \App\System::EventLogWrite('update,earn_paid_tbl',json_encode($data));
+                                \DB::commit();
+                                
+                            }else{
+                                \DB::rollback();
+                                throw new Exception("Error Processing Request", 1);
+                            }
+
+
+                        });
+
+
+                            $response["success"]= [
+                                "statusCode"=> 200,
+                                "successMessage"=> "Earn Paid request Successfully.",
+                                "serverReferenceCode"=>$now
+                            ];
+
+                            $response["gift_history_info"]=$all_content;
+
+                            \App\Api::ResponseLogWrite('Earn Paid request Successfully.',json_encode($response));
+                            return \Response::json($response);
+
+                        
+                    }else{
+                        $response["errors"]= [
+                            "statusCode"=> 403,
+                            "errorMessage"=> "You do not have sufficient points.",
+                            "serverReferenceCode"=> $now
+                        ];
+
+                        \App\Api::ResponseLogWrite('You do not have sufficient points.',json_encode($response));
+
+                        return \Response::json($response);
+                    }
+
+
+                }else{
+
+                    $response["errors"]= [
+                            "statusCode"=> 403,
+                            "errorMessage"=> "Invalid participate or gift info",
+                            "serverReferenceCode"=> $now
+                        ];
+
+                    \App\Api::ResponseLogWrite('Invalid Participate',json_encode($response));
+
+                    return \Response::json($response);
+                }
+
+
+            }else{
+
+                $response["errors"]= [
+                        "statusCode"=> 403,
+                        "errorMessage"=> "Invalid User Info",
+                        "serverReferenceCode"=> $now
+                    ];
+
+                \App\Api::ResponseLogWrite('Invalid User Info',json_encode($response));
+
+                return \Response::json($response);
+            }
+
+        }catch(\Exception $e){
+
+            $response["errors"]= [
+                    "statusCode"=> 501,
+                    "errorMessage"=> "Missing or incorrect data, Sorry the requested resource does not exist",
+                    "serverReferenceCode"=> $now,
+                ];
+
+
+            $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
+
+            \App\System::ApiErrorLogWrite($message);
+            \App\Api::ResponseLogWrite($message,json_encode($response));
+            return \Response::json($response);
+        }
+
+    }
 
 
     /********************************************

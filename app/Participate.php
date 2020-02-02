@@ -33,6 +33,8 @@ class Participate extends Model
         'participate_post_code',
         'participate_nid',
         'participate_profile_image',
+        'participate_total_earn_points',
+        'participate_total_paid_points',
         'participate_total_earn',
         'participate_total_paid_earn',
         'participate_number_of_campaign',
