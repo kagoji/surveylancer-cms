@@ -5760,7 +5760,7 @@ class ApiControllerV2 extends Controller
     ## getParticipateGiftClaim
     *********************************************/
 
-    public function getParticipateGiftClaim(){
+    public function getParticipateGiftClaim(Request $request){
         $now=date('Y-m-d H:i:s');
 
         try{
