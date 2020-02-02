@@ -5839,8 +5839,6 @@ class ApiControllerV2 extends Controller
                                 "serverReferenceCode"=>$now
                             ];
 
-                            $response["gift_history_info"]=$all_content;
-
                             \App\Api::ResponseLogWrite('Earn Paid request Successfully.',json_encode($response));
                             return \Response::json($response);
 
