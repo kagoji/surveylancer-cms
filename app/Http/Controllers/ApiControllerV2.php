@@ -5946,7 +5946,7 @@ class ApiControllerV2 extends Controller
                     $nextPageUrl = $all_content->nextPageUrl();
 
                     if(count($all_content)==0)
-                        throw new \Exception("No data available for $video_type videos.");
+                        throw new \Exception("No data available for gift history.");
 
                     $response["gift_history_info"]=$all_content;
                     $response["nextPageUrl"]=$nextPageUrl;
