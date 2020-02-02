@@ -5911,6 +5911,9 @@ class ApiControllerV2 extends Controller
 
         try{
 
+            $page = (isset($_REQUEST['page'])&&!empty($_REQUEST['page']))? $_REQUEST['page']:0;
+            $content_count = (isset($_GET['content_count']) && is_numeric($_GET['content_count']))? $_GET['content_count']:10;
+
             $accessinfo = \Request::input('accessinfo');
             $userinfo = \Request::input('userinfo');
 
@@ -5930,8 +5933,23 @@ class ApiControllerV2 extends Controller
                             ->join('gift_tbl', 'gift_tbl.id', '=', 'earn_paid_tbl.request_gift_id')
                             ->select('earn_paid_tbl.id','earn_paid_tbl.earn_paid_user_type','earn_paid_tbl.earn_paid_participate_mobile','earn_paid_tbl.request_gift_id','earn_paid_tbl.participate_paid_points','earn_paid_tbl.earn_paid_payment_type','earn_paid_tbl.earn_paid_description','gift_tbl.gift_name','gift_tbl.gift_points','gift_tbl.gift_amount','gift_tbl.gift_image')
                             ->orderBy('earn_paid_tbl.id','DESC')
-                            ->take(20)
-                            ->get();
+                            // ->take(20)
+                            // ->get();
+                            ->paginate($content_count);
+
+                    $all_content->appends(
+                        [
+                            'content_count' => $content_count,
+                        ]
+                    )->render();
+
+                    $nextPageUrl = $all_content->nextPageUrl();
+
+                    if(count($all_content)==0)
+                        throw new \Exception("No data available for $video_type videos.");
+
+                    $response["gift_history_info"]=$all_content;
+                    $response["nextPageUrl"]=$nextPageUrl;
 
                     $response["success"]= [
                         "statusCode"=> 200,
@@ -5939,7 +5957,6 @@ class ApiControllerV2 extends Controller
                         "serverReferenceCode"=>$now
                     ];
 
-                    $response["gift_history_info"]=$all_content;
 
                     \App\Api::ResponseLogWrite('Get all gift history successfully',json_encode($response));
                     return \Response::json($response);
