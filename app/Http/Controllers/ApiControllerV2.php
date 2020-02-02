@@ -5788,11 +5788,11 @@ class ApiControllerV2 extends Controller
 
                     if($participate_points >= $gift_points){
 
-                        $success = \DB::transaction(function () use($request, $existing_participate_info, $gift_info, $earn_paid_participate_mobile, $request_gift_id, $earn_paid_description, $now){
+                        $success = \DB::transaction(function () use($request, $existing_participate_info, $gift_info, $participate_mobile, $request_gift_id, $earn_paid_description, $now){
 
                             $data['earn_paid_user_type']='participate';
                             $data['earn_paid_participate_id']=$existing_participate_info->id;
-                            $data['earn_paid_participate_mobile']=$earn_paid_participate_mobile;
+                            $data['earn_paid_participate_mobile']=$participate_mobile;
                             $data['participate_paid_points']=$gift_info->gift_points;
                             $data['earn_paid_date']=date('Y-m-d');
                             $data['earn_paid_payment_type']='gift';
