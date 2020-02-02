@@ -5811,7 +5811,7 @@ class ApiControllerV2 extends Controller
 
                             $participate_data['participate_updated_by'] = \Auth::user()->id;
 
-                            $participate_update=\DB::table('participate_tbl')->where('id', $earn_paid_participate_id)->update($participate_data);
+                            $participate_update=\DB::table('participate_tbl')->where('id', $existing_participate_info->id)->update($participate_data);
 
                             if(!$participate_update || !$insert ){
                                 $error=1;
