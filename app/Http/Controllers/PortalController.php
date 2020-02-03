@@ -37,6 +37,9 @@ class PortalController extends Controller
         $data['page_title'] = $this->page_title;
         $data['page_desc'] = $this->page_desc;
 
+        /*$participate_mobile='01821166777';
+        \Cookie::forget($participate_mobile);*/
+
         /*$participate_mobile='01821166739';
 
         \Cookie::queue(\Cookie::forget('mobile'));
@@ -1094,6 +1097,9 @@ class PortalController extends Controller
                     $question_next_position = $question_position + 1;
                     $participate_mobile=$request->input('campaign_participate_mobile');
 
+                    if(empty($request->input('question_option_1')) && empty($request->input('question_option_2')) && empty($request->input('question_option_3'))  && empty($request->input('question_option_4')) && empty($request->input('question_option_new'))){
+                        return redirect()->back()->with('errormessage','Please select one answer.');
+                    }
 
                     $select_participate = \DB::table('participate_tbl')->where('participate_mobile',$campaign_participate_mobile)->first();
 
@@ -1192,6 +1198,20 @@ class PortalController extends Controller
 
 
                         $question_answer_insertOrUpdate=\DB::table('question_answer_tbl')->insert($question_answer_data);
+
+                    }
+
+
+                    $last_question_info = \DB::table('question_tbl')->where('question_campaign_id',$campaign_id)->orderby('question_position','desc')->first();
+
+                    if(($last_question_info->id) == ($select_question->id)){
+
+
+                        if(!empty($campaign_participate_mobile)){
+
+                            $campaign_participation_complete = \DB::table('campaign_participate_tbl')->where('participate_campaign_id',$campaign_id)->where('campaign_participate_mobile',$campaign_participate_mobile)->update(array( 'complete_participation' => '1'));
+
+                        }
 
                     }
 

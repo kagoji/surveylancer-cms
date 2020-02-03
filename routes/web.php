@@ -188,6 +188,8 @@ Route::group(['middleware' => ['admin_auth']], function () {
       Route::get('/zone/create',array('as'=>'Zone Create' , 'desc'=>'entry & edit', 'uses' =>'ZoneController@Create'));
       #Store
       Route::post('/zone/save',array('as'=>'Zone Save' , 'desc'=>'entry & edit', 'uses' =>'ZoneController@Store'));
+
+      Route::get('/zone/store/by/array',array('as'=>'Zone Store By Array' , 'desc'=>'entry & edit', 'uses' =>'ZoneController@zoneStoreByArray'));
       #ChangeStatus
       Route::get('/zone/change/status/{id}/{status}',array('as'=>'Zone Status Change' , 'desc'=>'entry & edit', 'uses' =>'ZoneController@ChangePublishStatus'));
       #Edit

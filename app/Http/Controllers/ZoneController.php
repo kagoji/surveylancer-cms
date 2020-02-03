@@ -126,6 +126,58 @@ class ZoneController extends Controller
         }
     }
 
+
+    /********************************************
+    ##  Store
+     *********************************************/
+    public function zoneStoreByArray(Request $request)
+    {
+        // try{
+
+            // $content_exists =\DB::table('zone_tbl')->where('id', '!=',[2,3])->delete();
+
+            $all_district=\App\Common::AllDistrict();
+            foreach ($all_district as $key => $value) {
+
+
+                $all_upzilla=\App\Common::upzillaInfo($value);
+
+                foreach ($all_upzilla as $key => $zone_name) {
+
+                    /*$content_exists =\DB::table('zone_tbl')->where('zone_name',$zone_name)->first();
+
+                    if(empty($content_exists)){*/
+
+                        $slug=explode(' ', strtolower($zone_name));
+                        $zone_name_slug=implode('-', $slug);
+                        $data['zone_name_slug']=$zone_name_slug;
+
+                        $data['zone_name']=$zone_name;
+                        $data['zone_name_slug']=$zone_name_slug;
+                        $data['zone_district']=$value;
+                        $data['zone_upzilla']=$zone_name;
+                        $data['zone_status']=1;
+                        $data['zone_created_by']=\Auth::user()->id;
+                        $data['zone_updated_by']=\Auth::user()->id;
+
+                        $insert=\DB::table('zone_tbl')->insert($data);
+                    // }
+                }
+
+
+            }
+
+            return redirect()->back()->with('message','requester Created Successfully');
+
+        // }catch (\Exception $e){
+        //     $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
+        //     \App\System::ErrorLogWrite($message);
+        //     return redirect()->back()->with('errormessage','Something wrong happend in requester Upload');
+        // }
+
+    }
+
+
     /********************************************
     ## Change publish status for individual.
      *********************************************/
