@@ -28,7 +28,7 @@ class SurveyerAssignController extends Controller
     {
         if(isset($_GET['assign_status'])){
             $all_content =  \DB::table('surveyer_assign_tbl')->where(function($query){
-                if(isset($_GET['assign_status'])){
+                if(isset($_GET['assign_status']) && ($_GET['assign_status'] != '5')){
                     $query->where(function ($q){
                         $q->where('assign_status', $_GET['assign_status']);
                     });

@@ -59,11 +59,29 @@
                                                         <strong>Search by status : </strong>
                                                     </label>
                                                     <select class="form-control search-select" name="zone_status">
+                                                        <option {{(isset($_GET['zone_status']) && ($_GET['zone_status'] == 5)) ? 'selected' : ''}} value="5">All</option>
                                                         <option {{(isset($_GET['zone_status']) && ($_GET['zone_status']==1)) ? 'selected' : ''}} value="1">Publish</option>
                                                         <option {{(isset($_GET['zone_status']) && ($_GET['zone_status']==0)) ? 'selected' : ''}} value="0">Unpublish</option>
                                                     </select>
                                                 </div>
                                             </div>
+
+                                            <div class="col-md-3">
+                                                <div class="form-group has-feedback ">
+                                                    <label for="search_from">
+                                                        <strong>Search by District : </strong>
+                                                    </label>
+                                                    <select class="form-control search-select" name="zone_district">
+                                                        <option {{(isset($_GET['zone_district']) && ($_GET['zone_district'] == 0)) ? 'selected' : ''}} value="0">All</option>
+                                                        @if(!empty($all_district) && count($all_district) > 0)
+                                                        @foreach($all_district as $key => $list)
+                                                            <option {{(isset($_GET['zone_district']) && ($_GET['zone_district'] == $list)) ? 'selected' : ''}} value="{{$list}}">{{$list}}</option>
+                                                        @endforeach
+                                                        @endif
+                                                    </select>
+                                                </div>
+                                            </div>
+
                                             <div class="col-md-1" style="margin-top:22px;">
                                                 <div class="form-group">
                                                     <input type="submit" class="btn btn-primary btn-squared" value="Search">
@@ -88,7 +106,7 @@
                                 <th>Zone Name</th>
                                 <th>District</th>
                                 <th>Zip Code</th>
-                                <th>Zone Details</th>
+                                <!-- <th>Zone Details</th> -->
                                 <th>Status</th>
                                 <th>Action</th>
                             </tr>
@@ -100,9 +118,9 @@
                                     <tr>
                                         <td>{{($key+1+($perPage*$page))}}</td>
                                         <td>{{$zone->zone_name}}</td>
-                                        <td>{{$zone->zone_zip_code}}</td>
                                         <td>{{$zone->zone_district}}</td>
-                                        <td>{{ str_limit($zone->zone_address_details, 15) }}</td>
+                                        <td>{{$zone->zone_zip_code}}</td>
+                                        <!-- <td>{{ str_limit($zone->zone_address_details, 15) }}</td> -->
                                         <td>
                                             @if($zone->zone_status == 1)
                                                 <span class="label label-success">
@@ -143,7 +161,7 @@
                                 @endforeach
                             @else
                                 <tr class="text-center">
-                                    <td colspan="10">No Data available</td>
+                                    <td colspan="9">No Data available</td>
                                 </tr>
                             @endif
                             </tbody>

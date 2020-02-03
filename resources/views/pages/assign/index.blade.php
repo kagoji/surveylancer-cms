@@ -59,6 +59,7 @@
                                                         <strong>Search by status : </strong>
                                                     </label>
                                                     <select class="form-control search-select" name="assign_status">
+                                                        <option {{(isset($_GET['assign_status']) && ($_GET['assign_status'] == 5)) ? 'selected' : ''}} value="5">All</option>
                                                         <option {{(isset($_GET['assign_status']) && ($_GET['assign_status']==1)) ? 'selected' : ''}} value="1">Publish</option>
                                                         <option {{(isset($_GET['assign_status']) && ($_GET['assign_status']==0)) ? 'selected' : ''}} value="0">Unpublish</option>
                                                     </select>

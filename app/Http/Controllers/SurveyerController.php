@@ -30,14 +30,14 @@ class SurveyerController extends Controller
     {
         if(isset($_GET['surveyer_status'])){
             $all_content =  \App\Surveyer::where(function($query){
-                if(isset($_GET['surveyer_status'])){
+                if(isset($_GET['surveyer_status']) && ($_GET['surveyer_status'] != '5')){
                     $query->where(function ($q){
                         $q->where('surveyer_status', $_GET['surveyer_status']);
                     });
                 }
-                if(isset($_GET['surveyer_mobile']) && ($_GET['surveyer_mobile'] != 0)){
+                if(isset($_GET['surveyer_district']) && ($_GET['surveyer_district'] != '0')){
                     $query->where(function ($q){
-                        $q->where('surveyer_mobile', $_GET['surveyer_mobile']);
+                        $q->where('surveyer_district', $_GET['surveyer_district']);
                     });  
                 }
             })
@@ -45,10 +45,10 @@ class SurveyerController extends Controller
                 ->paginate(20);
 
             $surveyer_status = isset($_GET['surveyer_status'])? $_GET['surveyer_status']:0;
-            $surveyer_mobile = isset($_GET['surveyer_mobile'])? $_GET['surveyer_mobile']:0;
+            $surveyer_district = isset($_GET['surveyer_district'])? $_GET['surveyer_district']:0;
 
             $all_content->setPath(url('/surveyer/list'));
-            $pagination = $all_content->appends(['surveyer_status' => $surveyer_status, 'surveyer_mobile' => $surveyer_mobile])->render();
+            $pagination = $all_content->appends(['surveyer_status' => $surveyer_status, 'surveyer_district' => $surveyer_district])->render();
             $data['pagination'] = $pagination;
             $data['perPage'] = $all_content->perPage();
             $data['all_content'] = $all_content;
@@ -65,6 +65,7 @@ class SurveyerController extends Controller
         }
 
         $data['all_data'] = \App\Surveyer::orderby('id','desc')->get();
+        $data['all_district']=\App\Common::AllDistrict();
         $data['page_title'] = $this->page_title;
         $data['page_desc'] = $this->page_desc;
         return view('pages.surveyer.index',$data);

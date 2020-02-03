@@ -59,23 +59,24 @@
                                                         <strong>Search by status : </strong>
                                                     </label>
                                                     <select class="form-control search-select" name="surveyer_status">
+                                                        <option {{(isset($_GET['surveyer_status']) && ($_GET['surveyer_status'] == 5)) ? 'selected' : ''}} value="5">All</option>
                                                         <option {{(isset($_GET['surveyer_status']) && ($_GET['surveyer_status']==1)) ? 'selected' : ''}} value="1">Publish</option>
                                                         <option {{(isset($_GET['surveyer_status']) && ($_GET['surveyer_status']==0)) ? 'selected' : ''}} value="0">Unpublish</option>
                                                     </select>
                                                 </div>
                                             </div>
 
-                                            
+
                                             <div class="col-md-3">
                                                 <div class="form-group has-feedback ">
                                                     <label for="search_from">
-                                                        <strong>Search by Mobile : </strong>
+                                                        <strong>Search by District : </strong>
                                                     </label>
-                                                    <select class="form-control search-select" name="surveyer_mobile">
-                                                        <option {{(isset($_GET['surveyer_mobile']) && ($_GET['surveyer_mobile']==0)) ? 'selected' : ''}} value="0">All</option>
-                                                        @if(!empty($all_data) && count($all_data) > 0)
-                                                        @foreach($all_data as $key => $list)
-                                                            <option {{(isset($_GET['surveyer_mobile']) && ($_GET['surveyer_mobile'] == $list->surveyer_mobile)) ? 'selected' : ''}} value="{{$list->surveyer_mobile}}">{{$list->surveyer_mobile}}</option>
+                                                    <select class="form-control search-select" name="surveyer_district">
+                                                        <option {{(isset($_GET['surveyer_district']) && ($_GET['surveyer_district'] == 0)) ? 'selected' : ''}} value="0">All</option>
+                                                        @if(!empty($all_district) && count($all_district) > 0)
+                                                        @foreach($all_district as $key => $list)
+                                                            <option {{(isset($_GET['surveyer_district']) && ($_GET['surveyer_district'] == $list)) ? 'selected' : ''}} value="{{$list}}">{{$list}}</option>
                                                         @endforeach
                                                         @endif
                                                     </select>

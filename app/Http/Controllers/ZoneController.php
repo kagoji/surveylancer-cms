@@ -28,19 +28,25 @@ class ZoneController extends Controller
     {
         if(isset($_GET['zone_status'])){
             $all_content =  \DB::table('zone_tbl')->where(function($query){
-                if(isset($_GET['zone_status'])){
+                if(isset($_GET['zone_status']) && ($_GET['zone_status'] != '5')){
                     $query->where(function ($q){
                         $q->where('zone_status', $_GET['zone_status']);
                     });
+                }
+                if(isset($_GET['zone_district']) && ($_GET['zone_district'] != '0')){
+                    $query->where(function ($q){
+                        $q->where('zone_district', $_GET['zone_district']);
+                    });  
                 }
             })
                 ->orderBy('id','DESC')
                 ->paginate(20);
 
             $zone_status = isset($_GET['zone_status'])? $_GET['zone_status']:0;
+            $zone_district = isset($_GET['zone_district'])? $_GET['zone_district']:0;
 
             $all_content->setPath(url('/zone/list'));
-            $pagination = $all_content->appends(['zone_status' => $zone_status])->render();
+            $pagination = $all_content->appends(['zone_status' => $zone_status, 'zone_district' => $zone_district])->render();
             $data['pagination'] = $pagination;
             $data['perPage'] = $all_content->perPage();
             $data['all_content'] = $all_content;
@@ -56,6 +62,7 @@ class ZoneController extends Controller
         }
 
         $data['all_data'] = \DB::table('zone_tbl')->orderby('id','desc')->get();
+        $data['all_district']=\App\Common::AllDistrict();
         $data['page_title'] = $this->page_title;
         $data['page_desc'] = $this->page_desc;
         return view('pages.zone.index',$data);
@@ -132,26 +139,21 @@ class ZoneController extends Controller
      *********************************************/
     public function zoneStoreByArray(Request $request)
     {
-        // try{
-
-            // $content_exists =\DB::table('zone_tbl')->where('id', '!=',[2,3])->delete();
+        try{
 
             $all_district=\App\Common::AllDistrict();
             foreach ($all_district as $key => $value) {
-
 
                 $all_upzilla=\App\Common::upzillaInfo($value);
 
                 foreach ($all_upzilla as $key => $zone_name) {
 
-                    /*$content_exists =\DB::table('zone_tbl')->where('zone_name',$zone_name)->first();
+                    $content_exists =\DB::table('zone_tbl')->where('zone_name',$zone_name)->first();
 
-                    if(empty($content_exists)){*/
+                    if(empty($content_exists)){
 
                         $slug=explode(' ', strtolower($zone_name));
                         $zone_name_slug=implode('-', $slug);
-                        $data['zone_name_slug']=$zone_name_slug;
-
                         $data['zone_name']=$zone_name;
                         $data['zone_name_slug']=$zone_name_slug;
                         $data['zone_district']=$value;
@@ -161,19 +163,18 @@ class ZoneController extends Controller
                         $data['zone_updated_by']=\Auth::user()->id;
 
                         $insert=\DB::table('zone_tbl')->insert($data);
-                    // }
+                    }
                 }
-
 
             }
 
             return redirect()->back()->with('message','requester Created Successfully');
 
-        // }catch (\Exception $e){
-        //     $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
-        //     \App\System::ErrorLogWrite($message);
-        //     return redirect()->back()->with('errormessage','Something wrong happend in requester Upload');
-        // }
+        }catch (\Exception $e){
+            $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
+            \App\System::ErrorLogWrite($message);
+            return redirect()->back()->with('errormessage','Something wrong happend in requester Upload');
+        }
 
     }
 
