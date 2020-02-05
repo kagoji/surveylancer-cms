@@ -2743,7 +2743,7 @@ class ApiControllerV2 extends Controller
 
         $now=date('Y-m-d H:i:s');
 
-        // try{
+        try{
 
             $page = (isset($_REQUEST['page'])&&!empty($_REQUEST['page']))? $_REQUEST['page']:0;
             $content_count = (isset($_GET['content_count']) && is_numeric($_GET['content_count']))? $_GET['content_count']:1;
@@ -2806,7 +2806,7 @@ class ApiControllerV2 extends Controller
                 return \Response::json($response);
             }
 
-        /*}catch(\Exception $e){
+        }catch(\Exception $e){
 
             $response["errors"]= [
                     "statusCode"=> 501,
@@ -2820,7 +2820,7 @@ class ApiControllerV2 extends Controller
             \App\System::ApiErrorLogWrite($message);
             \App\Api::ResponseLogWrite($message,json_encode($response));
             return \Response::json($response);
-        }*/
+        }
 
 
     }
