@@ -2745,6 +2745,9 @@ class ApiControllerV2 extends Controller
 
         try{
 
+            $page = (isset($_REQUEST['page'])&&!empty($_REQUEST['page']))? $_REQUEST['page']:0;
+            $content_count = (isset($_GET['content_count']) && is_numeric($_GET['content_count']))? $_GET['content_count']:1;
+
             $accessinfo = \Request::input('accessinfo');
             $userinfo = \Request::input('userinfo');
 
@@ -2757,12 +2760,26 @@ class ApiControllerV2 extends Controller
             if(!empty($userinfo)){
 
 
-                $all_content= \App\EarnPaid::where('earn_paid_surveyer_mobile', $surveyer_mobile)->orderBy('id','DESC')->get();
+                $all_content= \App\EarnPaid::where('earn_paid_surveyer_mobile', $surveyer_mobile)
+                                ->orderBy('id','DESC')
+                                // ->get();
+                                ->paginate($content_count);
 
-                $response['all_content'] = $all_content;
+                $all_content->appends(
+                    [
+                        'content_count' => $content_count,
+                    ]
+                )->render();
+
+                $nextPageUrl = $all_content->nextPageUrl();
+
+                if(count($all_content)==0)
+                    throw new \Exception("No data available.");
+
+                $response["all_content"]=$all_content;
+                $response["nextPageUrl"]=$nextPageUrl;
 
                 $response['surveyer_info'] =  \App\Surveyer::where('surveyer_mobile', $surveyer_mobile)->orderby('id','desc')->first();
-
 
                 $response["success"]= [
                     "statusCode"=> 200,
