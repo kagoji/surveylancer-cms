@@ -380,6 +380,7 @@ class EarnPaidController extends Controller
                     $data['payment_transaction_id']=$request->input('payment_transaction_id');
                     $data['earn_paid_description']=$request->input('earn_paid_description');
                     $data['earn_paid_updated_by'] = \Auth::user()->id;
+                    $data['updated_at'] = date('Y-m-d H:i:s');
 
                     $update=\DB::table('earn_paid_tbl')->where('id', $id)->update($data);
 
@@ -389,6 +390,7 @@ class EarnPaidController extends Controller
                         $surveyer_info=\DB::table('surveyer_tbl')->where('id', $earn_paid_surveyer_id)->first();
                         $surveyer_data['surveyer_total_paid']=($surveyer_info->surveyer_total_paid) + ($data['earn_paid_amount']) - ($current_data->earn_paid_amount);
                         $surveyer_data['surveyer_updated_by'] = \Auth::user()->id;
+                        $surveyer_data['updated_at'] = date('Y-m-d H:i:s');
 
                         $surveyer_update=\DB::table('surveyer_tbl')->where('id', $earn_paid_surveyer_id)->update($surveyer_data);
 
@@ -402,6 +404,8 @@ class EarnPaidController extends Controller
                         $participate_data['participate_total_paid_earn']=($participater_info->participate_total_paid_earn) + ($data['earn_paid_amount']) - ($current_data->earn_paid_amount) ;
                         $participate_data['participate_total_paid_points'] = ($participater_info->participate_total_paid_points) + ($data['participate_paid_points']) - ($current_data->participate_paid_points);
                         $participate_data['participate_updated_by'] = \Auth::user()->id;
+                        $participate_data['updated_at'] = date('Y-m-d H:i:s');
+
 
                         $participate_update=\DB::table('participate_tbl')->where('id', $earn_paid_participate_id)->update($participate_data);
 
