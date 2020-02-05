@@ -347,7 +347,8 @@ Route::group(['middleware' => ['admin_auth']], function () {
       #################*/
 
       #getAllContent
-      Route::get('/earn/payment/list',array('as'=>'Earn Payment List' , 'desc'=>'entry & edit', 'uses' =>'EarnPaidController@getAllContent'));
+      Route::get('/participate/earn/payment/list',array('as'=>'Participate Earn Payment List' , 'desc'=>'entry & edit', 'uses' =>'EarnPaidController@getParticipateAllContent'));
+      Route::get('/surveyer/earn/payment/list',array('as'=>'Survey Earn Payment List' , 'desc'=>'entry & edit', 'uses' =>'EarnPaidController@getSurveyerAllContent'));
 
       #Create
       Route::get('/earn/payment',array('as'=>'Earn Payment' , 'desc'=>'entry & edit', 'uses' =>'EarnPaidController@Create'));
@@ -435,7 +436,7 @@ Route::group(['middleware' => ['admin_auth']], function () {
       Route::get('/admin/campaign/participate/countdown',array('as'=>'Campaign Survey Countdown' , 'desc'=>'entry & edit', 'uses' =>'QuestionAnswerController@getAllContentCountdown'));
 
       #Campaign Answer Question
-      Route::get('/admin/campaign/participate/question-{question_id}',array('as'=>'Admin Campaign Participate Question' , 'desc'=>'entry & edit', 'uses' =>'QuestionAnswerController@getAllSingleQuestionAnswer'));
+      Route::get('/admin/campaign/participate/question-{question_id}',array('as'=>'Campaign Participate' , 'desc'=>'entry & edit', 'uses' =>'QuestionAnswerController@getAllSingleQuestionAnswer'));
 
 
 
@@ -513,7 +514,7 @@ Route::group(['middleware' => ['requester_auth']], function () {
       Route::get('/campaign/participate/countdown',array('as'=>'Campaign Participate Countdown' , 'desc'=>'entry & edit', 'uses' =>'AdminRequesterController@getAllContentCountdown'));
 
       #Campaign Answer Question
-      Route::get('/campaign/participate/question-{question_id}',array('as'=>'Campaign Participate Question' , 'desc'=>'entry & edit', 'uses' =>'AdminRequesterController@getAllSingleQuestionAnswer'));
+      Route::get('/campaign/participate/question-{question_id}',array('as'=>'Campaign Participate' , 'desc'=>'entry & edit', 'uses' =>'AdminRequesterController@getAllSingleQuestionAnswer'));
 
       #Requester Payment List
       Route::get('/requester/payment/list',array('as'=>'Requester Payment List' , 'desc'=>'entry & edit', 'uses' =>'AdminRequesterController@RequesterPaymentList'));
@@ -552,7 +553,7 @@ Route::group(['middleware' => ['surveyer_auth']], function () {
 
       Route::get('/surveyer/dashboard',array('as'=>'Surveyer Dashboard' , 'uses' =>'AdminSurveyerController@Dashboard'));
 
-      Route::get('/surveyer/profile',array('as'=>'Requester Profile' , 'uses' =>'AdminSurveyerController@Profile'));
+      Route::get('/surveyer/profile',array('as'=>'Surveyer Profile' , 'uses' =>'AdminSurveyerController@Profile'));
 
       Route::post('surveyer/profile/update',array('as'=>'Profile Update' , 'uses' =>'AdminSurveyerController@ProfileUpdate'));
 
@@ -572,7 +573,7 @@ Route::group(['middleware' => ['surveyer_auth']], function () {
       Route::get('/surveyer/participate/countdown',array('as'=>'Surveyer Campaign Participate Countdown' , 'desc'=>'entry & edit', 'uses' =>'AdminSurveyerController@getAllContentCountdown'));
 
       #Campaign Answer Question
-      Route::get('/surveyer/participate/question-{question_id}',array('as'=>'Surveyer Participate Question' , 'desc'=>'entry & edit', 'uses' =>'AdminSurveyerController@getAllSingleQuestionAnswer'));
+      Route::get('/surveyer/participate/question-{question_id}',array('as'=>'Surveyer Participate' , 'desc'=>'entry & edit', 'uses' =>'AdminSurveyerController@getAllSingleQuestionAnswer'));
 
       #Surveyer Payment List
       Route::get('/surveyer/payment/list',array('as'=>'Surveyer Payment List' , 'desc'=>'entry & edit', 'uses' =>'AdminSurveyerController@SurveyerPaymentList'));
@@ -600,12 +601,12 @@ Route::group(['middleware' => ['surveyer_auth']], function () {
 
       #ChangeStatus
       Route::get('/surveyer/question/answer/change/status/{id}/{status}',array('as'=>'Question Answer Status Change' , 'desc'=>'entry & edit', 'uses' =>'AdminSurveyerController@ChangePublishStatus'));
-      #Edit
+      /*#Edit
       Route::get('/surveyer/question/answer/edit/id-{id}',array('as'=>'Question Answer Edit' , 'desc'=>'entry & edit', 'uses' =>'AdminSurveyerController@Edit'));
       #Update
       Route::post('/surveyer/question/answer/update/id-{id}',array('as'=>'Question Answer Update' , 'desc'=>'entry & edit', 'uses' =>'AdminSurveyerController@Update'));
       #Delete
-      Route::get('/surveyer/question/answer/delete/id-{id}',array('as'=>'Question Answer Delete' , 'desc'=>'entry & edit', 'uses' =>'AdminSurveyerController@Delete'));
+      Route::get('/surveyer/question/answer/delete/id-{id}',array('as'=>'Question Answer Delete' , 'desc'=>'entry & edit', 'uses' =>'AdminSurveyerController@Delete'));*/
 
 
  

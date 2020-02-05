@@ -76,9 +76,9 @@
                         						@endphp
                         						@if(!empty($surveyer_id))
 	                                                <td class="text-center">
-	                                                    <span class="btn btn-danger btn-squared">
+	                                                    <span class="btn btn-success">
 	                                                    	<a href="{{url('/surveyer/question/answer/'.$surveyer_id.'/'.$list->id.'/1')}}">
-	                                                        	Play
+	                                                        	<span style="color: #ffffff;">Play</span>
 	                                                        </a>
 	                                                    </span>
 	                                                </td>

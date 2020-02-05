@@ -8,13 +8,13 @@
     <!-- start: MAIN NAVIGATION MENU -->
     <ul class="main-navigation-menu">
         @if(\Auth::user()->user_role == "admin")
-            <li class="{{isset($page_title) && ($page_title=='Dashboard') ? 'active' : ''}} ">
+            <li class="{{isset($page_title) && ($page_title=='Admin Dashboard') ? 'active' : ''}} ">
                 <a href="{{url('admin/dashboard')}}"><i class="clip-home-3"></i>
                     <span class="title"> Dashboard </span>
                     <span class="selected"></span>
                 </a>
             </li>
-            <li class="{{isset($page_title) && ($page_title=='Profile') ? 'active' : ''}} ">
+            <li class="{{isset($page_title) && ($page_title=='Admin Profile') ? 'active' : ''}} ">
                 <a href="{{url('admin/profile')}}"><i class="clip-user-2"></i>
                     <span class="title"> My Profile </span>
                     <span class="selected"></span>
@@ -295,8 +295,31 @@
             </li> -->
 
 
+            <li class="{{(isset($page_title) && (strpos($page_title,'Gift')!== false )) ? 'active' : ''}}">
+                <a href="javascript:void (0)">
+                    <i class="fa fa-file-text" aria-hidden="true"></i>
+                    <span class="title"> Gift </span><i class="icon-arrow"></i>
+                    <span class="selected"></span>
+                </a>
+                <ul class="sub-menu" style="display: {{( isset($page_title) && (strpos($page_title,'Gift') !== false) ) ? 'block':'active'}};">
+                    <li class="{{isset($page_title) && ($page_title=='Gift Create') ? 'active' : ''}}">
+                        <a href="{{url('/gift/create')}}">
+                            <i class="clip-plus-circle"></i>
+                            <span class="title"> Add Gift </span>
+                            <span class="selected"></span>
+                        </a>
+                    </li>
+                    <li class="{{isset($page_title) && ($page_title=='Gift List') ? 'active' : ''}}">
+                        <a href="{{url('/gift/list')}}">
+                            <i class="fa fa-tasks" aria-hidden="true"></i>
+                            <span class="title">Gift List</span>
+                            <span class="selected"></span>
+                        </a>
+                    </li>
+                </ul>
+            </li>
 
-            <li class="{{(isset($page_title) && (strpos($page_title,'Earn')!== false )) ? 'active' : ''}}">
+            <li class="{{(isset($page_title) && (strpos($page_title,'Earn Payment')!== false )) ? 'active' : ''}}">
                 <a href="javascript:void (0)">
                     <i class="fa fa-file-text" aria-hidden="true"></i>
                     <span class="title"> Earn  </span><i class="icon-arrow"></i>
@@ -310,10 +333,17 @@
                             <span class="selected"></span>
                         </a>
                     </li>
-                    <li class="{{isset($page_title) && ($page_title=='Earn Payment List') ? 'active' : ''}}">
-                        <a href="{{url('/earn/payment/list')}}">
+                    <li class="{{isset($page_title) && ($page_title=='Participate Earn Payment List') ? 'active' : ''}}">
+                        <a href="{{url('/participate/earn/payment/list')}}">
                             <i class="fa fa-tasks" aria-hidden="true"></i>
-                            <span class="title">Earn List</span>
+                            <span class="title">Participate Earn List</span>
+                            <span class="selected"></span>
+                        </a>
+                    </li>
+                    <li class="{{isset($page_title) && ($page_title=='Survey Earn Payment List') ? 'active' : ''}}">
+                        <a href="{{url('/surveyer/earn/payment/list')}}">
+                            <i class="fa fa-tasks" aria-hidden="true"></i>
+                            <span class="title">Surveyer Earn List</span>
                             <span class="selected"></span>
                         </a>
                     </li>
@@ -322,13 +352,13 @@
 
         @elseif(\Auth::user()->user_role == "requester")
 
-            <li class="{{isset($page_title) && ($page_title=='Dashboard') ? 'active' : ''}} ">
+            <li class="{{isset($page_title) && ($page_title=='Requester Dashboard') ? 'active' : ''}} ">
                 <a href="{{url('requester/dashboard')}}"><i class="clip-home-3"></i>
                     <span class="title"> Dashboard </span>
                     <span class="selected"></span>
                 </a>
             </li>
-            <li class="{{isset($page_title) && ($page_title=='Profile') ? 'active' : ''}} ">
+            <li class="{{isset($page_title) && ($page_title=='Requester Profile') ? 'active' : ''}} ">
                 <a href="{{url('/requester/profile')}}"><i class="clip-user-2"></i>
                     <span class="title"> My Profile </span>
                     <span class="selected"></span>
@@ -423,13 +453,13 @@
 
         @elseif(\Auth::user()->user_role == "surveyer")
 
-            <li class="{{isset($page_title) && ($page_title=='Dashboard') ? 'active' : ''}} ">
+            <li class="{{isset($page_title) && ($page_title=='Surveyer Dashboard') ? 'active' : ''}} ">
                 <a href="{{url('surveyer/dashboard')}}"><i class="clip-home-3"></i>
                     <span class="title"> Dashboard </span>
                     <span class="selected"></span>
                 </a>
             </li>
-            <li class="{{isset($page_title) && ($page_title=='Profile') ? 'active' : ''}} ">
+            <li class="{{isset($page_title) && ($page_title=='Surveyer Profile') ? 'active' : ''}} ">
                 <a href="{{url('surveyer/profile')}}"><i class="clip-user-2"></i>
                     <span class="title"> My Profile </span>
                     <span class="selected"></span>

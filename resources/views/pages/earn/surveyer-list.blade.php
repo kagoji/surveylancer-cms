@@ -38,14 +38,19 @@
                             <i class="green fa fa-bell"></i> Paid Payment
                         </a>
                     </li>
+                    <li class="">
+                        <a href="{{url('/participate/earn/payment/list')}}">
+                            <i class="green clip-feed"></i> Participate Payment List
+                        </a>
+                    </li>
                     <li class="active">
-                        <a href="{{url('/earn/payment/list')}}">
-                            <i class="green clip-feed"></i> Paid Payment List
+                        <a href="{{url('/surveyer/earn/payment/list')}}">
+                            <i class="green clip-feed"></i> Surveyer Payment List
                         </a>
                     </li>
                 </ul>
                 <div class="panel-body">
-                    <form method="get"  action="{{url('/earn/payment/list')}}">
+                    <form method="get"  action="{{url('/surveyer/earn/payment/list')}}">
                     
                         <div class="col-md-3">
                             <div class="form-group has-feedback ">
@@ -53,20 +58,9 @@
                                     <strong>Search by status : </strong>
                                 </label>
                                 <select class="form-control search-select" name="earn_paid_status">
+                                    <option {{(isset($_GET['earn_paid_status']) && ($_GET['earn_paid_status'] == 5)) ? 'selected' : ''}} value="5">All</option>
                                     <option {{(isset($_GET['earn_paid_status']) && ($_GET['earn_paid_status']==1)) ? 'selected' : ''}} value="1">Publish</option>
                                     <option {{(isset($_GET['earn_paid_status']) && ($_GET['earn_paid_status']==0)) ? 'selected' : ''}} value="0">Unpublish</option>
-                                </select>
-                            </div>
-                        </div>
-
-                        <div class="col-md-3">
-                            <div class="form-group has-feedback ">
-                                <label for="search_from">
-                                    <strong>Search by user type : </strong>
-                                </label>
-                                <select class="form-control search-select" name="earn_paid_user_type">
-                                    <option {{(isset($_GET['earn_paid_user_type']) && ($_GET['earn_paid_user_type']=='surveyer')) ? 'selected' : ''}} value="surveyer">surveyer</option>
-                                    <option {{(isset($_GET['earn_paid_user_type']) && ($_GET['earn_paid_user_type']=='participate')) ? 'selected' : ''}} value="participate">participate</option>
                                 </select>
                             </div>
                         </div>
@@ -79,27 +73,24 @@
                     </form>
                 </div>
                 <div class="tab-content">
-                    <!-- PANEL FOR Album LIST -->
+                    <!-- PANEL FOR  LIST -->
                     <div id="album_list" class="tab-pane active">
                         <div class="row">
                             <div class="col-md-12">
                                 <div style="min-height:100px;overflow-x:auto;">
                                     <table class="table table-bordered table-hover" id="sample-table-1">
                                         <thead>
-                                        <tr>
-                                            <th>#</th>
-                                            <th>User Type</th>
-                                            <th>Surveyer Mobile</th>
-                                            <th>Participate Mobile</th>
-                                            <th>Paid Date</th>
+                                        <tr class="text-center">
+                                            <th class="text-center">#</th>
+                                            <th class="text-center">Surveyer Mobile</th>
+                                            <th class="text-center">Date</th>
                                             <th>Payment Type</th>
-                                            <th>Payment Points</th>
-                                            <th>Gift</th>
-                                            <th>Payment Amount</th>
-                                            <th>Transaction Id</th>
-                                            <th>Description</th>
-                                            <th>Status</th>
-                                            <th>Action</th>
+                                            <!-- <th class="text-center">Gift</th> -->
+                                            <th class="text-center">Payment Amount</th>
+                                            <th class="text-center">Transaction Id</th>
+                                            <th class="text-center">Description</th>
+                                            <th class="text-center">Status</th>
+                                            <th class="text-center">Action</th>
                                         </tr>
                                         </thead>
                                         <tbody>
@@ -108,13 +99,10 @@
                                             @foreach ($all_content as $key => $list)
                                                 <tr class="text-center">
                                                     <td>{{($key+1+($perPage*$page))}}</td>
-                                                    <td>{{ $list->earn_paid_user_type }}</td>
                                                     <td>{{ $list->earn_paid_surveyer_mobile }}</td>
-                                                    <td>{{ $list->earn_paid_participate_mobile }}</td>
                                                     <td>{{ $list->earn_paid_date }}</td>
                                                     <td>{{ $list->earn_paid_payment_type }}</td>
-                                                    <td>{{ $list->participate_paid_points }}</td>
-                                                    <td>
+                                                    <!-- <td>
                                                         @if(!empty($list->request_gift_id))
                                                             <?php
                                                                 $gift_info = \App\Gift::getSingleContent($list->request_gift_id);
@@ -123,7 +111,7 @@
                                                         @else
                                                             -
                                                         @endif
-                                                    </td>
+                                                    </td> -->
                                                     <td>{{ $list->earn_paid_amount }}</td>
                                                     <td>{{ $list->payment_transaction_id }}</td>
                                                     <td>{{ str_limit($list->earn_paid_description, 15)  }}</td>
@@ -167,7 +155,7 @@
                                             @endforeach
                                         @else
                                             <tr>
-                                                <td colspan="13" class="text-center">
+                                                <td colspan="9" class="text-center">
                                                     <div class="alert alert-success" role="alert">
                                                         No Data Available !
                                                     </div>
@@ -181,7 +169,7 @@
                             </div>
                         </div>
                     </div>
-                    <!-- END PANEL FOR Album LIST -->
+                    <!-- END PANEL FOR  LIST -->
                     {{--<div class="text-center">
                         {!!$content_all->links()!!}
                     </div>--}}

@@ -118,17 +118,7 @@
                                                                 <span class="symbol required" aria-required="true"></span>
                                                             </label>
                                                             <div class="col-sm-9">
-                                                                <input type="text" class="form-control" name="participate_name" value="{{isset($participate_info)? $participate_info->participate_name :''}}">
-                                                            </div>
-                                                        </div>
-                                                        
-                                                        <div class="form-group">
-                                                            <label class="col-sm-3 control-label">
-                                                                <strong>Participate Join Date</strong>
-                                                                <span class="symbol required" aria-required="true"></span>
-                                                            </label>
-                                                            <div class="col-sm-9">
-                                                                <input type="date" class="form-control" name="participate_join_date" value="{{isset($participate_info)? $participate_info->participate_join_date :''}}">
+                                                                <input type="text" class="form-control" name="participate_name" value="{{isset($participate_info)? $participate_info->participate_name :''}}" required>
                                                             </div>
                                                         </div>
 
@@ -139,7 +129,7 @@
                                                                 <span class="symbol required" aria-required="true"></span>
                                                             </label>
                                                             <div class="col-sm-9">
-                                                                <input type="text" class="form-control" name="participate_mobile" value="{{isset($participate_info)? $participate_info->participate_mobile :''}}">
+                                                                <input type="text" class="form-control" name="participate_mobile" value="{{isset($participate_info)? $participate_info->participate_mobile :''}}" required>
                                                             </div>
                                                         </div>
 
@@ -156,11 +146,27 @@
 
                                                         <div class="form-group">
                                                             <label class="col-sm-3 control-label">
+                                                                <strong>Participate Gender</strong>
+                                                                <span class="symbol required" aria-required="true"></span>
+                                                            </label>
+                                                            <div class="col-sm-9">
+                                                                <select id="form-field-select-3" class="form-control search-select"  name="participate_gender" required>
+                                                                    <option value="">&nbsp;Please Select a Type</option>
+                                                                    <option {{((isset($participate_info)? $participate_info->participate_gender :'') == "male")?'selected' :''}}  value="male">Male</option>
+                                                                    <option {{((isset($participate_info)? $participate_info->participate_gender :'')  == "female")?'selected' :''}}  value="female">Female</option>
+                                                                    <option {{((isset($participate_info)? $participate_info->participate_gender :'')  == "common")?'selected' :''}}  value="common">Common</option>
+
+                                                                </select>
+                                                            </div>
+                                                        </div>
+
+                                                        <div class="form-group">
+                                                            <label class="col-sm-3 control-label">
                                                                 <strong>Participate District</strong>
                                                                 <span class="symbol required" aria-required="true"></span>
                                                             </label>
                                                             <div class="col-sm-9">
-                                                                <select id="form-field-select-3" class="form-control search-select select_district" name="participate_district">
+                                                                <select id="form-field-select-3" class="form-control search-select select_district" name="participate_district" required>
                                                                     <option value="">&nbsp;Please Select a Type</option>
 
                                                                     @if(!empty($all_district))
@@ -177,26 +183,6 @@
 
                                                         </div>
 
-                                                        <!-- <div class="form-group">
-                                                            <label class="col-sm-3 control-label">
-                                                                <strong> Zone</strong>
-                                                                <span class="symbol required" aria-required="true"></span>
-                                                            </label>
-                                                            <div class="col-sm-9">
-                                                                <select id="form-field-select-3" class="form-control search-select" name="participate_zone">
-                                                                    <option value="">&nbsp;Please Select a Type</option>
-
-                                                                    @if(!empty($all_zone))
-                                                                    @foreach($all_zone as $key =>$list)
-                                                                        <option {{(isset($participate_info)? $participate_info->participate_zone : '' == $list->zone_name)?'selected' :''}}  value="{{$list->zone_name}}">{{$list->zone_name}}</option>
-                                                                    @endforeach
-                                                                    @endif
-
-                                                                </select>
-                                                            </div>
-                                                        </div> -->
-
-
                                                         <div class="form-group">
                                                             <label class="col-sm-3 control-label">
                                                                 <strong>Participate Address</strong>
@@ -210,27 +196,18 @@
 
                                                     <div class="col-md-6">
 
-
                                                         <div class="form-group">
                                                             <label class="col-sm-3 control-label">
-                                                                <strong>Participate Gender</strong>
-                                                                <span class="symbol required" aria-required="true"></span>
+                                                                <strong>Participate Date Of Birth</strong>
                                                             </label>
                                                             <div class="col-sm-9">
-                                                                <select id="form-field-select-3" class="form-control search-select"  name="participate_gender">
-                                                                    <option value="">&nbsp;Please Select a Type</option>
-                                                                    <option {{((isset($participate_info)? $participate_info->participate_gender :'') == "male")?'selected' :''}}  value="male">Male</option>
-                                                                    <option {{((isset($participate_info)? $participate_info->participate_gender :'')  == "female")?'selected' :''}}  value="female">Female</option>
-                                                                    <option {{((isset($participate_info)? $participate_info->participate_gender :'')  == "common")?'selected' :''}}  value="common">Common</option>
-
-                                                                </select>
+                                                                <input type="date" class="form-control" name="participate_date_of_birth" value="{{isset($participate_info)? $participate_info->participate_date_of_birth :''}}">
                                                             </div>
                                                         </div>
 
                                                         <div class="form-group">
                                                             <label class="col-sm-3 control-label">
                                                                 <strong>Participate Age</strong>
-                                                                <span class="symbol required" aria-required="true"></span>
                                                             </label>
                                                             <div class="col-sm-9">
                                                                 <select id="form-field-select-3" class="form-control search-select" name="participate_age">
@@ -247,7 +224,6 @@
                                                         <div class="form-group">
                                                             <label class="col-sm-3 control-label">
                                                                 <strong>Participate Religion</strong>
-                                                                <span class="symbol required" aria-required="true"></span>
                                                             </label>
                                                             <div class="col-sm-9">
                                                                 <select id="form-field-select-3" class="form-control search-select" name="participate_religion">
@@ -265,7 +241,6 @@
                                                         <div class="form-group">
                                                             <label class="col-sm-3 control-label">
                                                                 <strong>Participate Occupation</strong>
-                                                                <span class="symbol required" aria-required="true"></span>
                                                             </label>
                                                             <div class="col-sm-9">
                                                                 <select id="form-field-select-3" class="form-control search-select" name="participate_occupation">
@@ -392,13 +367,11 @@
                                                     </div>
                                                 @endif
 
-
-
-                                                <div class="form-group">
+                                                <!-- <div class="form-group">
                                                     <div class="col-sm-6">
                                                         <strong>Optional Answer: </strong>(If given option not applicable.) <input type="text" class="form-control" name="question_option_new">
                                                     </div>
-                                                </div>
+                                                </div> -->
 
 
                                             </div>

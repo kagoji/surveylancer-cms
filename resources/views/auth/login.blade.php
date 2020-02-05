@@ -80,13 +80,16 @@
                     <span class="input-icon">
                         <input type="email" class="form-control" name="email" placeholder="Email">
                         <i class="fa fa-user"></i> </span>
-                    <!-- To mark the incorrectly filled input, you must add the class "error" to the input -->
-                    <!-- example: <input type="text" class="login error" name="login" value="Username" /> -->
                 </div>
                 <div class="form-group form-actions">
                     <span class="input-icon">
                         <input type="password" class="form-control password" name="password" placeholder="Password">
                         <i class="fa fa-lock"></i>
+                    </span>
+                </div>
+                <div class="form-group">
+                    <span class="input-icon">
+                        <!-- <strong>Are you register user?</strong> -->
                     </span>
                 </div>
                 <div class="form-actions">

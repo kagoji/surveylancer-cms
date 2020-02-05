@@ -22,42 +22,38 @@ class EarnPaidController extends Controller
         // \App\System::AccessLogWrite();
     }
 
+
     /********************************************
-    ## Show the list of all Content
+    ## Show the list of participate all Content
      *********************************************/
-    public function getAllContent()
+    public function getParticipateAllContent()
     {
         if(isset($_GET['earn_paid_status'])){
             $all_content =  \DB::table('earn_paid_tbl')->where(function($query){
-                if(isset($_GET['earn_paid_status'])){
+                if(isset($_GET['earn_paid_status']) && ($_GET['earn_paid_status'] != '5')){
                     $query->where(function ($q){
                         $q->where('earn_paid_status', $_GET['earn_paid_status']);
                     });
                 }
-
-                if(isset($_GET['earn_paid_user_type'])){
-                    $query->where(function ($q){
-                        $q->where('earn_paid_user_type', $_GET['earn_paid_user_type']);
-                    });
-                }
             })
+                ->where('earn_paid_user_type', 'participate')
                 ->orderBy('earn_paid_tbl.id','DESC')
                 ->paginate(20);
 
             $earn_paid_status = isset($_GET['earn_paid_status'])? $_GET['earn_paid_status']:0;
-            $earn_paid_user_type = isset($_GET['earn_paid_user_type'])? $_GET['earn_paid_user_type']:0;
 
-            $all_content->setPath(url('/campaign/payment/list'));
-            $pagination = $all_content->appends(['earn_paid_status' => $earn_paid_status, 'earn_paid_user_type' => $earn_paid_user_type ])->render();
+            $all_content->setPath(url('/participate/earn/payment/list'));
+            $pagination = $all_content->appends(['earn_paid_status' => $earn_paid_status ])->render();
             $data['pagination'] = $pagination;
             $data['perPage'] = $all_content->perPage();
             $data['all_content'] = $all_content;
 
         } else{
             $all_content=\DB::table('earn_paid_tbl')
+                        ->where('earn_paid_user_type', 'participate')
                         ->orderBy('earn_paid_tbl.id','DESC')
                         ->paginate(20);
-            $all_content->setPath(url('/campaign/payment/list'));
+            $all_content->setPath(url('/participate/earn/payment/list'));
             $pagination = $all_content->render();
             $data['perPage'] = $all_content->perPage();
             $data['pagination'] = $pagination;
@@ -66,11 +62,60 @@ class EarnPaidController extends Controller
         }
 
         $data['all_data'] = \DB::table('earn_paid_tbl')
+                        ->where('earn_paid_user_type', 'participate')
                         ->orderby('earn_paid_tbl.id','desc')
                         ->get();
         $data['page_title'] = $this->page_title;
         $data['page_desc'] = $this->page_desc;
-        return view('pages.earn.list',$data);
+        return view('pages.earn.participate-list',$data);
+    }
+
+    /********************************************
+    ## Show the list of surveyer all Content
+     *********************************************/
+    public function getSurveyerAllContent()
+    {
+        if(isset($_GET['earn_paid_status'])){
+            $all_content =  \DB::table('earn_paid_tbl')->where(function($query){
+                if(isset($_GET['earn_paid_status']) && ($_GET['earn_paid_status'] != '5')){
+                    $query->where(function ($q){
+                        $q->where('earn_paid_status', $_GET['earn_paid_status']);
+                    });
+                }
+
+            })
+                ->where('earn_paid_user_type', 'surveyer')
+                ->orderBy('earn_paid_tbl.id','DESC')
+                ->paginate(20);
+
+            $earn_paid_status = isset($_GET['earn_paid_status'])? $_GET['earn_paid_status']:0;
+
+            $all_content->setPath(url('/surveyer/earn/payment/list'));
+            $pagination = $all_content->appends(['earn_paid_status' => $earn_paid_status])->render();
+            $data['pagination'] = $pagination;
+            $data['perPage'] = $all_content->perPage();
+            $data['all_content'] = $all_content;
+
+        } else{
+            $all_content=\DB::table('earn_paid_tbl')
+                        ->where('earn_paid_user_type', 'surveyer')
+                        ->orderBy('earn_paid_tbl.id','DESC')
+                        ->paginate(20);
+            $all_content->setPath(url('/surveyer/earn/payment/list'));
+            $pagination = $all_content->render();
+            $data['perPage'] = $all_content->perPage();
+            $data['pagination'] = $pagination;
+            $data['all_content'] = $all_content;
+
+        }
+
+        $data['all_data'] = \DB::table('earn_paid_tbl')
+                        ->where('earn_paid_user_type', 'surveyer')
+                        ->orderby('earn_paid_tbl.id','desc')
+                        ->get();
+        $data['page_title'] = $this->page_title;
+        $data['page_desc'] = $this->page_desc;
+        return view('pages.earn.surveyer-list',$data);
     }
 
     /********************************************

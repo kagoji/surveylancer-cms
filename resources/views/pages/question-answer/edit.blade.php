@@ -154,14 +154,14 @@
                             </div>
                         </div>
 
-                        <div class="form-group">
+                        <!-- <div class="form-group">
                             <label class="col-sm-3 control-label">
                                 <strong>Option New</strong>
                             </label>
                             <div class="col-sm-6">
                                 <input type="text" class="form-control" name="question_option_new"  value="{{(isset($edit->question_option_new) && !empty($edit->question_option_new))? $edit->question_option_new:''}}">
                             </div>
-                        </div>
+                        </div> -->
 
 
                         <div class="form-group">

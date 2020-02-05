@@ -136,7 +136,7 @@
 			<!-- end: LOGIN BOX -->
 			<!-- start: COPYRIGHT -->
 			<div class="copyright">
-				{{date('Y')}} &copy; Developed by Live Technologies.
+				2019 - {{date('Y')}} &copy; Developed by Live Technologies.
 			</div>
 			<!-- end: COPYRIGHT -->
 		</div>

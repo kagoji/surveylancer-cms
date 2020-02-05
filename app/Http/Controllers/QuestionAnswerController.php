@@ -32,15 +32,11 @@ class QuestionAnswerController extends Controller
     {
         if(isset($_GET['search_campaign_id'])){
 
-
-
-
             $data['target_info'] =  \App\Campaign::where('id',$_GET['search_campaign_id'])->first();
 
             $total_assign_surveyer =  $total_assign_surveyer =  \App\SurveyerAssign::where('assign_campaign_id', $_GET['search_campaign_id'])->count();
 
             $data['total_assign_surveyer'] = $total_assign_surveyer;
-
 
             $total_participate =  \App\CampaignParticipate::where(function($query){
                 if(isset($_GET['search_campaign_id'])){
@@ -62,10 +58,23 @@ class QuestionAnswerController extends Controller
                 }
             })
                 ->where('complete_participation', "1")
+                // ->where('campaign_participate_tbl.campaign_participate_mobile','!=',Null)
                 ->count();
 
             $data['total_valid_participate'] = $total_valid_participate;
 
+
+            $total_anonymous_participate =  \App\CampaignParticipate::where(function($query){
+                if(isset($_GET['search_campaign_id'])){
+                    $query->where(function ($q){
+                        $q->where('participate_campaign_id', $_GET['search_campaign_id']);
+                    });
+                }
+            })
+                ->where('campaign_participate_tbl.campaign_participate_mobile',Null)
+                ->count();
+
+            $data['total_anonymous_participate'] = $total_anonymous_participate;
 
             $numberOfQuestions = \DB::table('question_answer_tbl')
                 ->where(function($query){
