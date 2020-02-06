@@ -4,9 +4,10 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Exception;
-use Db;
+use App\Category;
 use App\User;
 Use Crypt;
+use Db;
 
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Session;
@@ -26,6 +27,21 @@ class PortalController extends Controller
         $this->page_desc = isset($description['desc']) ?  $description['desc']:$this->page_title;
         // \App\System::AccessLogWrite();
     }
+
+
+    /********************************************
+    ## Portal Registration 
+    *********************************************/
+    public function portalRegistration()
+    {
+        $data['all_zone']=\App\Zone::where('zone_status',1)->get();
+        $data['all_district']=\App\Common::AllDistrict();
+        $data['page_title'] = $this->page_title;
+        $data['page_desc'] = $this->page_desc;
+
+        return view('portal.pages.sign-in',$data);
+    }
+
 
     /********************************************
     ## Participate Registration 
@@ -368,6 +384,50 @@ class PortalController extends Controller
             return redirect()->to('/participate/registration');
         }
     }
+
+
+    /********************************************
+    ## Show the list of all category
+     *********************************************/
+    public function getCategory()
+    {
+
+        if(\Cookie::has('mobile')){
+            $cookie_value = \Cookie::get('mobile');
+            $data['participate_mobile'] = $cookie_value;
+
+            $all_content= \App\Category::where('category_status',1)->orderBy('id','DESC')->get();
+
+            $data['all_content'] = $all_content;
+            $data['page_title'] = $this->page_title;
+            $data['page_desc'] = $this->page_desc;
+            return view('portal.campaign.category',$data);
+        }else{
+            return redirect()->to('/participate/registration');
+        }
+    }
+
+    /********************************************
+    ## Show the list of category Campaign
+     *********************************************/
+    public function getCategoryCampaign($category)
+    {
+
+        if(\Cookie::has('mobile')){
+            $cookie_value = \Cookie::get('mobile');
+            $data['participate_mobile'] = $cookie_value;
+
+            $all_content= \App\Campaign::where('campaign_status',1)->where('campaign_category', $category)->orderBy('id','DESC')->get();
+
+            $data['all_content'] = $all_content;
+            $data['page_title'] = $this->page_title;
+            $data['page_desc'] = $this->page_desc;
+            return view('portal.campaign.new-index',$data);
+        }else{
+            return redirect()->to('/participate/registration');
+        }
+    }
+
 
 
     /********************************************

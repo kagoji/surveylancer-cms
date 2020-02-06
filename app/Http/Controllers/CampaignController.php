@@ -111,14 +111,7 @@ class CampaignController extends Controller
             try{
 
                 $campaign_name=$request->input('campaign_name');
-                if($request->file('campaign_image')!=null){
-                    #ImageUpload
-                    $image_wide = $request->file('campaign_image');
-                    $img_location_wide=$image_wide->getRealPath();
-                    $img_ext_wide=$image_wide->getClientOriginalExtension();
-                    $campaign_image=\App\Admin::campaignImageUpload($img_location_wide,$img_ext_wide,$image_type,$campaign_name);
 
-                }
 
                 $campaign_requester_id=$request->input('campaign_requester_id');
 
@@ -135,6 +128,16 @@ class CampaignController extends Controller
                 $data['campaign_name']=$request->input('campaign_name');
                 $slug=explode(' ', strtolower($request->input('campaign_name')));
                 $campaign_name_slug=implode('-', $slug);
+
+                if($request->file('campaign_image')!=null){
+                    #ImageUpload
+                    $image_wide = $request->file('campaign_image');
+                    $img_location_wide=$image_wide->getRealPath();
+                    $img_ext_wide=$image_wide->getClientOriginalExtension();
+                    $campaign_image=\App\Admin::campaignImageUpload($img_location_wide,$img_ext_wide,$image_type,$campaign_name_slug);
+
+                }
+
                 $data['campaign_name_slug']=$campaign_name_slug;
                 $data['campaign_title']=$request->input('campaign_title');
                 $data['campaign_category']=$request->input('campaign_category');
@@ -311,20 +314,6 @@ class CampaignController extends Controller
                 $campaign_data=  \App\Campaign::where('id', $id)->first();
 
                 $campaign_name=$request->input('campaign_name');
-                if($request->file('campaign_image')!=null){
-                    #PosterImageLong
-                    $image_wide = $request->file('campaign_image');
-                    $img_location_wide=$image_wide->getRealPath();
-                    $img_ext_wide=$image_wide->getClientOriginalExtension();
-                    $campaign_image=\App\Admin::campaignImageUpload($img_location_wide,$img_ext_wide,$image_type,$campaign_name);
-                    if(File::exists($campaign_data->campaign_image))
-                    {
-                        unlink($campaign_data->campaign_image);
-                    }
-                } else{
-                    $campaign_image = $campaign_data->campaign_image;
-                }
-
 
                 $campaign_requester_id=$request->input('campaign_requester_id');
 
@@ -341,6 +330,21 @@ class CampaignController extends Controller
                 $data['campaign_name']=$request->input('campaign_name');
                 $slug=explode(' ', strtolower($request->input('campaign_name')));
                 $campaign_name_slug=implode('-', $slug);
+
+                if($request->file('campaign_image')!=null){
+                    #PosterImageLong
+                    $image_wide = $request->file('campaign_image');
+                    $img_location_wide=$image_wide->getRealPath();
+                    $img_ext_wide=$image_wide->getClientOriginalExtension();
+                    $campaign_image=\App\Admin::campaignImageUpload($img_location_wide,$img_ext_wide,$image_type,$campaign_name_slug);
+                    if(File::exists($campaign_data->campaign_image))
+                    {
+                        unlink($campaign_data->campaign_image);
+                    }
+                } else{
+                    $campaign_image = $campaign_data->campaign_image;
+                }
+
                 $data['campaign_name_slug']=$campaign_name_slug;
                 $data['campaign_title']=$request->input('campaign_title');
                 $data['campaign_category']=$request->input('campaign_category');

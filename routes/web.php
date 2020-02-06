@@ -59,6 +59,63 @@
 
 
 
+
+
+
+
+
+      Route::get('/portal/participate/registration',array('as'=>'Home2' , 'desc'=>'entry & Edit', 'uses' =>'PortalHomeController@portalRegistration'));
+
+
+      #PortalCampaign
+      Route::get('/portal/participate/registration',array('as'=>'Participate Registration' , 'desc'=>'entry & Edit', 'uses' =>'PortalHomeController@ParticipateRegistration'));
+      Route::post('/portal/participate/registration/save',array('as'=>'Registration Confirm' , 'desc'=>'entry & Edit', 'uses' =>'PortalHomeController@RegistrationConfirm'));
+
+      Route::get('/profile',array('as'=>'Participate Profile' , 'desc'=>'entry & Edit', 'uses' =>'PortalHomeController@ParticipateProfile'));
+
+      Route::get('/login',array('as'=>'Participate Login' , 'desc'=>'entry & Edit', 'uses' =>'PortalHomeController@ParticipateLogin'));
+
+      Route::post('/login',array('as'=>'Participate Login' , 'desc'=>'entry & Edit', 'uses' =>'PortalHomeController@ParticipatePostLogin'));
+
+      Route::get('/earn',array('as'=>'Participate Earn' , 'desc'=>'entry & Edit', 'uses' =>'PortalHomeController@ParticipateEarn'));
+
+      Route::get('/main/home3',array('as'=>'Campaign' , 'desc'=>'entry & Edit', 'uses' =>'PortalHomeController@getAllCampaign'));
+
+      Route::get('/main/home',array('as'=>'Home' , 'desc'=>'entry & Edit', 'uses' =>'PortalHomeController@getCategory'));
+
+      Route::get('/home/category-{id}',array('as'=>'Campaign Category' , 'desc'=>'entry & Edit', 'uses' =>'PortalHomeController@getCategoryCampaign'));
+
+
+      Route::get('/portal/campaign/details/{campaign_id}',array('as'=>'Participate Campaign List' , 'desc'=>'entry & Edit', 'uses' =>'PortalHomeController@getParticipateCampaigndetails'));
+
+      #Create
+      Route::get('/portal/campaign/question/answer/{campaign_id}/{question_position}',array('as'=>'Question Answer Create' , 'desc'=>'entry & Edit', 'uses' =>'PortalHomeController@FirstQuestionAnswer'));
+
+      Route::get('/portal/campaign/all/question/answer/{participate_mobile}/{campaign_id}/{question_position}',array('as'=>'All Question Answer Create' , 'desc'=>'entry & Edit', 'uses' =>'PortalHomeController@QuestionAnswer'));
+      
+      #Store
+      Route::post('/portal/campaign/question/answer/save/{campaign_id}/{question_position}',array('as'=>'Question Answer Save' , 'desc'=>'entry & edit', 'uses' =>'PortalHomeController@Store'));
+
+      Route::post('/portal/campaign/question/answer/save/{participate_mobile}/{campaign_id}/{question_position}',array('as'=>'Question Answer Save' , 'desc'=>'entry & edit', 'uses' =>'PortalHomeController@QuestionAnswerStore'));
+
+
+      #PortalQuestionAnswer
+      Route::get('/portal/answer/{participate_mobile}/{campaign_id}/{question_position}',array('as'=>'Participate Answer' , 'desc'=>'entry & Edit', 'uses' =>'PortalHomeController@ParticipateQuestionAnswer'));
+      
+      #PortalQuestionAnswerStore
+      Route::post('/portal/answer/save/{participate_mobile}/{campaign_id}',array('as'=>'Participate Answer Store' , 'desc'=>'entry & edit', 'uses' =>'PortalHomeController@ParticipateQuestionAnswerStore'));
+
+
+
+      Route::get('/portal/gift/list',array('as'=>'Portal Gift List' , 'desc'=>'entry & Edit', 'uses' =>'PortalHomeController@getGiftInfo'));
+
+
+
+
+
+
+
+
       #PortalCampaign
       Route::get('/participate/registration',array('as'=>'Participate Registration' , 'desc'=>'entry & Edit', 'uses' =>'PortalController@ParticipateRegistration'));
 
@@ -75,7 +132,11 @@
 
       Route::get('/participate/earn',array('as'=>'Participate Earn' , 'desc'=>'entry & Edit', 'uses' =>'PortalController@ParticipateEarn'));
 
-      Route::get('/participate/home',array('as'=>'Home' , 'desc'=>'entry & Edit', 'uses' =>'PortalController@getAllCampaign'));
+      Route::get('/participate/home',array('as'=>'Campaign' , 'desc'=>'entry & Edit', 'uses' =>'PortalController@getAllCampaign'));
+
+      Route::get('/home',array('as'=>'Home' , 'desc'=>'entry & Edit', 'uses' =>'PortalController@getCategory'));
+
+      Route::get('/participate/home/category-{id}',array('as'=>'Campaign Category' , 'desc'=>'entry & Edit', 'uses' =>'PortalController@getCategoryCampaign'));
 
       Route::get('/portal/participate/list',array('as'=>'Participate List' , 'desc'=>'entry & Edit', 'uses' =>'PortalController@getParticipateCampaignList'));
 
