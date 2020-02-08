@@ -6065,7 +6065,7 @@ class ApiControllerV2 extends Controller
                 if(count($all_content)==0)
                     throw new \Exception("No data available for push history.");
 
-                $response["gift_history_info"]=$all_content;
+                $response["push_history_info"]=$all_content;
                 $response["nextPageUrl"]=$nextPageUrl;
 
                 $response["success"]= [
