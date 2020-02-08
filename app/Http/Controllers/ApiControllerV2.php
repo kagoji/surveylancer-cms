@@ -6027,4 +6027,91 @@ class ApiControllerV2 extends Controller
 
 
 
+    /********************************************
+    ## getPushHistory
+    *********************************************/
+
+    public function getPushHistory(){
+        $now=date('Y-m-d H:i:s');
+
+        try{
+
+            $page = (isset($_REQUEST['page'])&&!empty($_REQUEST['page']))? $_REQUEST['page']:0;
+            $content_count = (isset($_GET['content_count']) && is_numeric($_GET['content_count']))? $_GET['content_count']:1;
+
+            $accessinfo = \Request::input('accessinfo');
+            $userinfo = \Request::input('userinfo');
+
+            if(!empty($accessinfo)){
+
+                $imei_no= isset($accessinfo['imei_no']) ? trim($accessinfo['imei_no']):'';
+                $access_token= isset($accessinfo['token']) ? trim($accessinfo['token']):'';
+                $participate_mobile= $userinfo['participate_mobile'];
+
+
+                $all_content=\DB::table('push_notification_tbl')
+                        ->orderBy('push_message_id','DESC')
+                        // ->get();
+                        ->paginate($content_count);
+
+                $all_content->appends(
+                    [
+                        'content_count' => $content_count,
+                    ]
+                )->render();
+
+                $nextPageUrl = $all_content->nextPageUrl();
+
+                if(count($all_content)==0)
+                    throw new \Exception("No data available for push history.");
+
+                $response["gift_history_info"]=$all_content;
+                $response["nextPageUrl"]=$nextPageUrl;
+
+                $response["success"]= [
+                    "statusCode"=> 200,
+                    "successMessage"=> "Get all push history successfully",
+                    "serverReferenceCode"=>$now
+                ];
+
+
+                \App\Api::ResponseLogWrite('Get all push history successfully',json_encode($response));
+                return \Response::json($response);
+
+
+
+            }else{
+
+                $response["errors"]= [
+                        "statusCode"=> 403,
+                        "errorMessage"=> "Invalid User Info",
+                        "serverReferenceCode"=> $now
+                    ];
+
+                \App\Api::ResponseLogWrite('Invalid User Info',json_encode($response));
+
+                return \Response::json($response);
+            }
+
+        }catch(\Exception $e){
+
+            $response["errors"]= [
+                    "statusCode"=> 501,
+                    "errorMessage"=> $e->getMessage(),
+                    // "errorMessage"=> "Missing or incorrect data, Sorry the requested resource does not exist",
+                    "serverReferenceCode"=> $now,
+                ];
+
+
+            $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
+
+            \App\System::ApiErrorLogWrite($message);
+            \App\Api::ResponseLogWrite($message,json_encode($response));
+            return \Response::json($response);
+        }
+
+    }
+
+
+
 }

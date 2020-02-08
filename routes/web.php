@@ -66,16 +66,15 @@
 
       Route::get('/portal/participate/registration',array('as'=>'Home2' , 'desc'=>'entry & Edit', 'uses' =>'PortalHomeController@portalRegistration'));
 
-
       #PortalCampaign
       Route::get('/portal/participate/registration',array('as'=>'Participate Registration' , 'desc'=>'entry & Edit', 'uses' =>'PortalHomeController@ParticipateRegistration'));
       Route::post('/portal/participate/registration/save',array('as'=>'Registration Confirm' , 'desc'=>'entry & Edit', 'uses' =>'PortalHomeController@RegistrationConfirm'));
 
       Route::get('/profile',array('as'=>'Participate Profile' , 'desc'=>'entry & Edit', 'uses' =>'PortalHomeController@ParticipateProfile'));
 
-      Route::get('/login',array('as'=>'Participate Login' , 'desc'=>'entry & Edit', 'uses' =>'PortalHomeController@ParticipateLogin'));
+      Route::get('/portal/login',array('as'=>'Participate Login' , 'desc'=>'entry & Edit', 'uses' =>'PortalHomeController@ParticipateLogin'));
 
-      Route::post('/login',array('as'=>'Participate Login' , 'desc'=>'entry & Edit', 'uses' =>'PortalHomeController@ParticipatePostLogin'));
+      Route::post('/portal/login',array('as'=>'Participate Login' , 'desc'=>'entry & Edit', 'uses' =>'PortalHomeController@ParticipatePostLogin'));
 
       Route::get('/earn',array('as'=>'Participate Earn' , 'desc'=>'entry & Edit', 'uses' =>'PortalHomeController@ParticipateEarn'));
 
@@ -104,7 +103,6 @@
       
       #PortalQuestionAnswerStore
       Route::post('/portal/answer/save/{participate_mobile}/{campaign_id}',array('as'=>'Participate Answer Store' , 'desc'=>'entry & edit', 'uses' =>'PortalHomeController@ParticipateQuestionAnswerStore'));
-
 
 
       Route::get('/portal/gift/list',array('as'=>'Portal Gift List' , 'desc'=>'entry & Edit', 'uses' =>'PortalHomeController@getGiftInfo'));

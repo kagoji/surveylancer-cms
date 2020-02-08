@@ -256,6 +256,8 @@ Route::group(['prefix' => '/v2','middleware' => ['api']], function() {
         Route::post('/getParticipateGiftClaim', array('as'=>'Get Gift Claim Info', 'uses'=>'ApiControllerV2@getParticipateGiftClaim'));
         
         Route::post('/getParticipateGiftHistory', array('as'=>'Get Gift History Info', 'uses'=>'ApiControllerV2@getParticipateGiftHistory'));
+
+        Route::post('/getPushHistory', array('as'=>'Get Push History Info', 'uses'=>'ApiControllerV2@getPushHistory'));
         
 
     });
