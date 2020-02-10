@@ -88,6 +88,8 @@
 
       Route::get('/portal/gift/list',array('as'=>'Portal Gift List' , 'desc'=>'entry & Edit', 'uses' =>'PortalHomeController@getGiftInfo'));
 
+      Route::get('/portal/gift/claim/{gift_id}',array('as'=>'Portal Gift Claim' , 'desc'=>'entry & Edit', 'uses' =>'PortalHomeController@giftClaim'));
+
       Route::get('/earn',array('as'=>'Participate Earn' , 'desc'=>'entry & Edit', 'uses' =>'PortalHomeController@ParticipateEarn'));
 
       ######### FOR WEB ##########

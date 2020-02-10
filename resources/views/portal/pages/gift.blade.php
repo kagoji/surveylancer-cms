@@ -77,7 +77,7 @@
                                                     <span class="rating-reviews">
                                                     </span>
                                                     <h3 class="deal-title mb-10">
-            				                            <a href="#">{{isset($list->gift_name)? $list->gift_name :''}}</a>
+            				                            <a href="{{url('/portal/gift/claim/'.$list->id)}}">{{isset($list->gift_name)? $list->gift_name :''}}</a>
             				                        </h3>
 
                                                     <p class="text-muted mb-20"><strong>Required Point : {{isset($list->gift_points)? $list->gift_points :''}} <br/> Details : {{isset($list->gift_details)? $list->gift_details :''}}</strong></p>
@@ -86,7 +86,7 @@
                                             </div>
                                         </div>
                                         <div>
-                                            <a href="#" class="btn btn-sm btn-block">
+                                            <a href="{{url('/portal/gift/claim/'.$list->id)}}"class="btn btn-sm btn-block">
                                                 Gift Claim
                                             </a>
                                         </div>

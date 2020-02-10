@@ -170,7 +170,7 @@ class PortalHomeController extends Controller
             return view('portal.pages.profile',$data);
 
         }else{
-            return redirect()->to('/participate/registration');
+            return redirect()->to('/portal/participate/registration');
         }
 
 
@@ -201,29 +201,39 @@ class PortalHomeController extends Controller
     }
 
 	/**
-	 * checked validation, if failed redirect with error message
-	 * checked auth $credentials, if failed redirect with error message
-	 * checked user type, if "admin" change login status.
 	 *
 	 * @param  Request $request
 	 * @return Response.
 	*/
     public function ParticipatePostLogin(Request $request)
     {
+
         $validator = \Validator::make($request->all(), [
-            'email' => 'required|email',
-            'password' => 'required',
+            'participate_mobile' => 'required',
+            // 'password' => 'required',
         ]);
 
         if ($validator->fails()) {
             return redirect()->back()->withErrors($validator)->withInput();
         }
-        $credentials = [
+
+        /*$credentials = [
             'email' => $request->input('email'),
             'password'=>$request->input('password'),
             'status'=> "active"
-        ];
-        if (\Auth::attempt($credentials)) {
+        ];*/
+
+        $participate_mobile = $request->input('participate_mobile');
+
+
+
+        if (!empty($participate_mobile)) {
+
+            \Cookie::queue('mobile', $participate_mobile, 144000); //100 days
+
+            return redirect('/main/home')->with('message',"Successfully login.");
+
+        /*if (\Auth::attempt($credentials)) {
             \Session::put('email', \Auth::user()->email);
             \Session::put('last_login', Auth::user()->last_login);
             if (\Session::has('pre_login_url') ) {
@@ -238,11 +248,12 @@ class PortalHomeController extends Controller
                 \Auth::logout();
                 return redirect('/portal/login')
                     ->with('errormessage',"Sorry, You don't have permission to access this page.");
-            }
+            }*/
+
         } else {
-            return redirect('/portal/login')
-                ->with('errormessage',"Incorrect combinations.Please try again.");
+            return redirect('/portal/login')->with('errormessage',"Invalid number info.");
         }
+
     }
 
 
@@ -253,7 +264,7 @@ class PortalHomeController extends Controller
     public function getCategory()
     {
 
-        // if(\Cookie::has('mobile')){
+        if(\Cookie::has('mobile')){
             $cookie_value = \Cookie::get('mobile');
             $data['participate_mobile'] = $cookie_value;
 
@@ -263,9 +274,9 @@ class PortalHomeController extends Controller
             $data['page_title'] = $this->page_title;
             $data['page_desc'] = $this->page_desc;
             return view('portal.pages.category-view',$data);
-        /*}else{
-            return redirect()->to('/registration');
-        }*/
+        }else{
+            return redirect()->to('/portal/participate/registration');
+        }
     }
 
     /********************************************
@@ -274,7 +285,7 @@ class PortalHomeController extends Controller
     public function getCategoryCampaign($category)
     {
 
-        // if(\Cookie::has('mobile')){
+        if(\Cookie::has('mobile')){
             $cookie_value = \Cookie::get('mobile');
             $data['participate_mobile'] = $cookie_value;
 
@@ -284,9 +295,9 @@ class PortalHomeController extends Controller
             $data['page_title'] = $this->page_title;
             $data['page_desc'] = $this->page_desc;
             return view('portal.pages.campaign',$data);
-        /*}else{
-            return redirect()->to('/participate/registration');
-        }*/
+        }else{
+            return redirect()->to('/portal/participate/registration');
+        }
     }
 
 
@@ -296,7 +307,7 @@ class PortalHomeController extends Controller
     public function getGiftInfo()
     {
 
-        // if(\Cookie::has('mobile')){
+        if(\Cookie::has('mobile')){
             $cookie_value = \Cookie::get('mobile');
             $data['participate_mobile'] = $cookie_value;
 
@@ -306,11 +317,103 @@ class PortalHomeController extends Controller
             $data['page_title'] = $this->page_title;
             $data['page_desc'] = $this->page_desc;
             return view('portal.pages.gift',$data);
-        /*}else{
-            return redirect()->to('/registration');
-        }*/
+        }else{
+            return redirect()->to('/portal/participate/registration');
+        }
     }
 
+    /********************************************
+    ## Show the list of all gift list
+     *********************************************/
+    public function giftClaim($request_gift_id)
+    {
+        try{
+
+            if(\Cookie::has('mobile')){
+                $cookie_value = \Cookie::get('mobile');
+                $data['participate_mobile'] = $cookie_value;
+
+                $participate_mobile = $cookie_value;
+
+                $existing_participate_info=\DB::table('participate_tbl')->where('participate_mobile', $participate_mobile)->first();
+                $gift_info= \App\Gift::where('gift_status',1)->where('id', $request_gift_id)->first();
+
+                if(!empty($participate_mobile) && !empty($existing_participate_info) && !empty($gift_info)){
+
+                    $gift_points= $gift_info->gift_points;
+                    $participate_earn_points= $existing_participate_info->participate_total_earn_points;
+                    $participate_paid_points= $existing_participate_info->participate_total_paid_points;
+                    $participate_points= $participate_earn_points - $participate_paid_points;
+
+                    if($participate_points >= $gift_points){
+
+                        $success = \DB::transaction(function () use($request, $existing_participate_info, $gift_info, $participate_mobile, $request_gift_id, $now){
+
+                            $data['earn_paid_user_type']='participate';
+                            $data['earn_paid_participate_id']=$existing_participate_info->id;
+                            $data['earn_paid_participate_mobile']=$participate_mobile;
+                            $data['participate_paid_points']=$gift_info->gift_points;
+                            $data['earn_paid_date']=date('Y-m-d');
+                            $data['earn_paid_payment_type']='gift';
+                            $data['request_gift_id']=$request_gift_id;
+                            $data['earn_paid_amount']=$gift_info->gift_amount;
+                            $data['payment_transaction_id']='';
+                            $data['earn_paid_status']= 0;
+                            $data['earn_paid_created_by'] = \Auth::user()->id;
+                            $data['earn_paid_updated_by'] = \Auth::user()->id;
+
+                            $insert=\DB::table('earn_paid_tbl')->insert($data);
+
+
+                            $participate_data['participate_total_paid_points']=($existing_participate_info->participate_total_paid_points) + ($data['participate_paid_points']);
+
+                            $participate_data['participate_updated_by'] = \Auth::user()->id;
+
+                            $participate_update=\DB::table('participate_tbl')->where('id', $existing_participate_info->id)->update($participate_data);
+
+                            if(!$participate_update || !$insert ){
+                                $error=1;
+                            }
+
+
+                            if(!isset($error)){
+              
+                                \App\System::EventLogWrite('update,participate_tbl',json_encode($participate_data));
+                                \App\System::EventLogWrite('update,earn_paid_tbl',json_encode($data));
+                                \DB::commit();
+                                
+                            }else{
+                                \DB::rollback();
+                                throw new Exception("Error Processing Request", 1);
+                            }
+
+
+                        });
+
+
+                        return redirect()->back()->with('message','You are successfully claim this gift.');
+                        
+                    }else{
+                        return redirect()->back()->with('errormessage','You dont have sufficient point');
+                    }
+
+
+                }else{
+                    return redirect()->back()->with('errormessage','Invalid Participate or Gift Info');
+                }
+
+            }else{
+                return redirect()->to('/portal/participate/registration');
+            }
+
+        }catch(\Exception $e){
+
+            $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
+            \App\System::ErrorLogWrite($message);
+            return redirect()->back()->with('errormessage','Something wrong !!!');
+        }
+
+    }
 
 
     /********************************************
@@ -330,7 +433,7 @@ class PortalHomeController extends Controller
             return view('portal.pages.earn',$data);
 
         }else{
-            return redirect()->to('/participate/registration');
+            return redirect()->to('/portal/participate/registration');
         }
     }
 
@@ -368,7 +471,7 @@ class PortalHomeController extends Controller
             return view('portal.pages.question',$data);
 
         }else{
-            return redirect()->to('/registration');
+            return redirect()->to('/portal/participate/registration');
         }
     }
 
