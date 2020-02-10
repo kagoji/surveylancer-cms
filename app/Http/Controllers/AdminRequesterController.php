@@ -722,9 +722,14 @@ class AdminRequesterController extends Controller
         }
 
         $data['all_campaign'] =  \App\Campaign::orderby('id','desc')->where('campaign_requester_mobile',\Auth::user()->user_mobile)->get();
-        $data['all_data'] = \DB::table('question_tbl')
+        $all_content = \DB::table('question_tbl')
         		->where('question_created_by',\Auth::user()->id)->orderby('id','desc')
-        		->get();
+        		->paginate(20);
+        $all_content->setPath(url('/requester/question/list'));
+        $pagination = $all_content->render();
+        $data['perPage'] = $all_content->perPage();
+        $data['pagination'] = $pagination;
+        $data['all_content'] = $all_content;
         $data['page_title'] = $this->page_title;
         $data['page_desc'] = $this->page_desc;
         return view('pages.requester-question.index',$data);
@@ -798,7 +803,7 @@ class AdminRequesterController extends Controller
                     \App\System::EventLogWrite('insert,question_tbl',json_encode($data));
                     return redirect()->back()->with('message','Question Created Successfully');
 
-                }else return redirect()->back()->with('errormessage','Blog already created.');
+                }else return redirect()->back()->with('errormessage','Question already created.');
 
             }catch (\Exception $e){
                 $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();

@@ -83,6 +83,19 @@ class SurveyerController extends Controller
         return view('pages.surveyer.create',$data);
     }
 
+
+    /********************************************
+    ##  AjaxGetZone
+     *********************************************/
+    public function AjaxGetZone($district)
+    {
+
+        $data['zone_info'] =  \App\Zone::where('zone_district',$district)->orderby('id','desc')->get();
+        $data['page_title'] = $this->page_title;
+        $data['page_desc'] = $this->page_desc;
+        return view('pages.surveyer.ajax-zone',$data);
+    }
+
     /********************************************
     ##  Store
      *********************************************/
@@ -97,7 +110,7 @@ class SurveyerController extends Controller
             'surveyer_post_code' => 'required',
             'surveyer_address' => 'required',
             'surveyer_nid' => 'required',
-            // 'surveyer_zone' => 'required',
+            'surveyer_zone' => 'required',
             // 'surveyer_profile_image' => 'required',
         ]);
 

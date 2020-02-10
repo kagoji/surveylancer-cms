@@ -158,7 +158,7 @@
                                 <span class="symbol required" aria-required="true"></span>
                             </label>
                             <div class="col-sm-4">
-                                <input type="number" class="form-control" value="{{isset($edit->campaign_target_user)? $edit->campaign_target_user:''}}"  name="campaign_target_user">
+                                <input type="number" class="form-control" value="{{isset($edit->campaign_target_user)? $edit->campaign_target_user:''}}"  name="campaign_target_user" required>
                             </div>
                         </div>
 

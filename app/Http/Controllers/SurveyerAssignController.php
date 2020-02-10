@@ -76,6 +76,7 @@ class SurveyerAssignController extends Controller
     {
         $data['all_campaign'] = \App\Campaign::where('campaign_status','1')->orderby('id','desc')->get();
         $data['all_surveyer'] = \App\Surveyer::where('surveyer_status','1')->orderby('id','desc')->get();
+        $data['all_district']=\App\Common::AllDistrict();
         $data['all_zone']=\App\Zone::where('zone_status',1)->get();
         $data['page_title'] = $this->page_title;
         $data['page_desc'] = $this->page_desc;
@@ -92,7 +93,7 @@ class SurveyerAssignController extends Controller
             // 'assign_surveyer_name' => 'required',
             'assign_campaign_id' => 'required',
             // 'assign_campaign_name' => 'required',
-            'assign_zone' => 'required',
+            'surveyer_zone' => 'required',
             'assign_target' => 'required',
             'surveyer_prize_amount' => 'required',
             // 'assign_campaign_description' => 'required',
@@ -123,7 +124,7 @@ class SurveyerAssignController extends Controller
                 $data['assign_surveyer_mobile']=$surveyer_info->surveyer_mobile;
                 $data['assign_campaign_id']=$request->input('assign_campaign_id');
                 $data['assign_campaign_name']=$campaign_info->campaign_name;
-                $data['assign_zone']=$request->input('assign_zone');
+                $data['assign_zone']=$request->input('surveyer_zone');
                 $data['assign_target']=$request->input('assign_target');
                 $data['surveyer_prize_amount']=$request->input('surveyer_prize_amount');
                 $data['assign_campaign_description']=$request->input('assign_campaign_description');

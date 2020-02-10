@@ -44,7 +44,7 @@
                         </a>
                     </li>
                 </ul>
-                <div class="panel-body">
+                <!-- <div class="panel-body">
                     <form method="get"  action="{{url('/requester/campaign/list')}}">
                     
                         <div class="col-md-2">
@@ -64,7 +64,7 @@
                             </div>
                         </div>
                     </form>
-                </div>
+                </div> -->
                 <div class="tab-content">
                     <!-- PANEL FOR Album LIST -->
                     <div id="album_list" class="tab-pane active">
@@ -122,23 +122,7 @@
                                                                             <i class="fa fa-pencil"></i> Edit
                                                                         </a>
                                                                     </li>
-                                                                    <!-- <li>
-                                                                        @if($list->campaign_status == 1)
-                                                                            <a class="status-change" data-campaign-publish-status="0" data-campaign-id="{{ $list->id}}" title="Click for unpublish">
-                                                                                <i class="fa fa-lock"></i> Unpublish
-                                                                            </a>
-                                                                        @else
-                                                                            <a class="status-change " title="Click for publish" data-campaign-publish-status="1" data-campaign-id="{{ $list->id}}">
-                                                                                <i class="fa fa-unlock"></i> Publish
-                                                                            </a>
-                                                                        @endif
-                                                                    </li>
 
-                                                                    <li>
-                                                                        <a class="campaign-delete" data-campaign-id="{{$list->id}}">
-                                                                            <i class="fa fa-trash-o" aria-hidden="true"></i> Delete
-                                                                        </a>
-                                                                    </li> -->
                                                                 </ul>
                                                             @else
                                                                 <button type="text" class="btn btn-success"> Active</button>
@@ -149,7 +133,7 @@
                                             @endforeach
                                         @else
                                             <tr>
-                                                <td colspan="12">
+                                                <td colspan="13">
                                                     <div class="alert alert-success" role="alert">
                                                         <h4>No Data Available !</h4>
                                                     </div>

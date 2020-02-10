@@ -113,7 +113,7 @@
                                 <span class="symbol required" aria-required="true"></span>
                             </label>
                             <div class="col-sm-4">
-                                <select id="form-field-select-3" class="form-control search-select"
+                                <select id="form-field-select-3" class="form-control search-select select_district"
                                         name="surveyer_district">
                                     <option value="">&nbsp;Please Select a Type</option>
 
@@ -126,6 +126,33 @@
                                 </select>
                             </div>
                         </div>
+
+
+                        <div class="district_zone">
+
+                        </div>
+
+                        
+                        <!-- <div class="form-group">
+                            <label class="col-sm-3 control-label">
+                                <strong>Surveyer Zone</strong>
+                                <span class="symbol required" aria-required="true"></span>
+                            </label>
+                            <div class="col-sm-4">
+                                <select id="form-field-select-3" class="form-control search-select"
+                                        name="surveyer_zone">
+                                    <option value="">&nbsp;Please Select a Type</option>
+
+                                    @if(!empty($all_zone))
+                                    @foreach($all_zone as $key =>$list)
+                                        <option {{ ($edit->surveyer_zone == $list->zone_name)?'selected' :''}}  value="{{$list->zone_name}}">{{$list->zone_name}}</option>
+                                    @endforeach
+                                    @endif
+
+                                </select>
+                            </div>
+                        </div> -->
+
 
                         <div class="form-group">
                             <label class="col-sm-3 control-label">
@@ -148,26 +175,6 @@
                             </div>
                         </div>
 
-
-                        <div class="form-group">
-                            <label class="col-sm-3 control-label">
-                                <strong>Surveyer Zone</strong>
-                                <span class="symbol required" aria-required="true"></span>
-                            </label>
-                            <div class="col-sm-4">
-                                <select id="form-field-select-3" class="form-control search-select"
-                                        name="surveyer_zone">
-                                    <option value="">&nbsp;Please Select a Type</option>
-
-                                    @if(!empty($all_zone))
-                                    @foreach($all_zone as $key =>$list)
-                                        <option {{ ($edit->surveyer_zone == $list->zone_name)?'selected' :''}}  value="{{$list->zone_name}}">{{$list->zone_name}}</option>
-                                    @endforeach
-                                    @endif
-
-                                </select>
-                            </div>
-                        </div>
 
                         <div class="form-group">
                             <label class="col-sm-3 control-label">
@@ -268,6 +275,35 @@
                         element.attr("placeholder",error.text());
                     }
                 }
+            });
+
+
+            var site_url = $('.site_url').val();
+
+            /* ===============================
+                Ajax zone view by district 
+           * ============================= */
+
+            jQuery('.select_district').change(function(){
+
+                var district = jQuery(this).val();
+                var site_url = jQuery('.site_url').val();
+
+                if(district.length !=0){
+
+                    var request_url = site_url+'/surveyer/ajax/get/zone/by/district-'+district;
+
+                    jQuery.ajax({
+                        url: request_url,
+                        type: "get",
+                        success:function(data){
+
+                            jQuery('.district_zone').html(data);
+                        }
+                    });
+
+                }else alert("Please Select District");
+
             });
 
         })

@@ -402,7 +402,9 @@ class AdminSurveyerController extends Controller
     public function SurveyerPaymentList()
     {
 
-        $all_content= \App\EarnPaid::where('earn_paid_surveyer_id', \Auth::user()->surveyer_id)->orderBy('id','DESC')->paginate(20);
+        $all_content= \App\EarnPaid::where('earn_paid_surveyer_id', \Auth::user()->surveyer_id)
+                                    ->orderBy('earn_paid_tbl.id','DESC')
+                                    ->paginate(20);
         $all_content->setPath(url('/campaign/payment/list'));
         $pagination = $all_content->render();
         $data['perPage'] = $all_content->perPage();
@@ -988,91 +990,5 @@ class AdminSurveyerController extends Controller
         }
 
     }
-
-
-    /********************************************
-    ##  Edit View
-     *********************************************/
-    /*public function Edit($id)
-    {
-        $data['edit'] = \DB::table('question_tbl')->where('id', $id)->first();
-        $data['all_zone']=\App\Zone::where('zone_status',1)->get();
-        $data['all_campaign'] = \DB::table('campaign_tbl')->where('campaign_status','1')->orderby('id','desc')->get();
-        $data['page_title'] = $this->page_title;
-        $data['page_desc'] = $this->page_desc;
-        return view('pages.surveyer-question-answer.edit',$data);
-    }*/
-
-    /********************************************
-    ##  Update
-     *********************************************/
-    /*public function Update(Request $request, $id)
-    {
-        $v = \Validator::make($request->all(), [
-            'question_title' => 'required',
-            'question_type' => 'required',
-            'question_campaign_name' => 'required',
-            'question_campaign_id' => 'required',
-            'question_position' => 'required',
-            'question_special' => 'required',
-            'question_option_1' => 'required',
-            'question_option_2' => 'required',
-            'question_option_3' => 'required',
-            'question_points' => 'required',
-        ]);
-
-        if($v->passes()){
-
-            try
-            {
-
-                $question_data= \DB::table('question_tbl')->where('id', $id)->first();
-
-                $data['question_title']=$request->input('question_title');
-                $data['question_type']=$request->input('question_type');
-                $data['question_campaign_name']=$request->input('question_campaign_name');
-                $data['question_campaign_id']=$request->input('question_campaign_id');
-                $data['question_position']=$request->input('question_position');
-                $data['question_special']=$request->input('question_special');
-                $data['question_option_1']=$request->input('question_option_1');
-                $data['question_option_2']=$request->input('question_option_2');
-                $data['question_option_3']=$request->input('question_option_3');
-                $data['question_option_4']=$request->input('question_option_4');
-                $data['question_option_new']=$request->input('question_option_new');
-                $data['question_points']=$request->input('question_points');
-                // $data['question_published_date']='';
-                $data['question_updated_by'] = \Auth::user()->id;
-
-                $update=\DB::table('question_tbl')->where('id', $id)->update($data);
-
-                // \App\System::EventLogWrite('update,question_tbl',json_encode($data));
-
-                return redirect()->back()->with('message','Content Updated Successfully !!');
-
-            }catch (\Exception $e){
-
-                $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
-                // \App\System::ErrorLogWrite($message);
-                return redirect()->back()->with('errormessage','Something wrong happend in Content Update !!');
-            }
-        }else return redirect()->back()->withErrors($v)->withInput();
-    }*/
-
-    /********************************************
-    ## Delete
-     *********************************************/
-    /*public function Delete($id)
-    {
-        $delete = \DB::table('question_tbl')
-            ->where('id',$id)
-            ->delete();
-        if($delete) {
-            // \App\System::EventLogWrite('delete,question_tbl|Content deleted successfully.',$id);
-            echo 'Content deleted successfully.';
-        } else {
-            // \App\System::EventLogWrite('delete,question_tbl|Content did not delete.',$id);
-            echo 'Content did not delete successfully.';
-        }
-    }*/
 
 }

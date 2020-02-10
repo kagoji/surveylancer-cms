@@ -64,104 +64,82 @@
 
 
 
-      Route::get('/portal/participate/registration',array('as'=>'Home2' , 'desc'=>'entry & Edit', 'uses' =>'PortalHomeController@portalRegistration'));
-
-      #PortalCampaign
+      ######### FOR WEB ##########
       Route::get('/portal/participate/registration',array('as'=>'Participate Registration' , 'desc'=>'entry & Edit', 'uses' =>'PortalHomeController@ParticipateRegistration'));
-      Route::post('/portal/participate/registration/save',array('as'=>'Registration Confirm' , 'desc'=>'entry & Edit', 'uses' =>'PortalHomeController@RegistrationConfirm'));
 
-      Route::get('/profile',array('as'=>'Participate Profile' , 'desc'=>'entry & Edit', 'uses' =>'PortalHomeController@ParticipateProfile'));
+      Route::get('/portal/ajax/get/zone/by/district-{district}',array('as'=>'Portal Ajax Get Zone' , 'desc'=>'entry & Edit', 'uses' =>'PortalHomeController@PortalAjaxGetZone'));
+
+      Route::post('/portal/participate/registration/save',array('as'=>'Registration Confirm' , 'desc'=>'entry & Edit', 'uses' =>'PortalHomeController@RegistrationConfirm'));
 
       Route::get('/portal/login',array('as'=>'Participate Login' , 'desc'=>'entry & Edit', 'uses' =>'PortalHomeController@ParticipateLogin'));
 
       Route::post('/portal/login',array('as'=>'Participate Login' , 'desc'=>'entry & Edit', 'uses' =>'PortalHomeController@ParticipatePostLogin'));
 
-      Route::get('/earn',array('as'=>'Participate Earn' , 'desc'=>'entry & Edit', 'uses' =>'PortalHomeController@ParticipateEarn'));
-
-      Route::get('/main/home3',array('as'=>'Campaign' , 'desc'=>'entry & Edit', 'uses' =>'PortalHomeController@getAllCampaign'));
+      Route::get('/profile',array('as'=>'Participate Profile' , 'desc'=>'entry & Edit', 'uses' =>'PortalHomeController@ParticipateProfile'));
 
       Route::get('/main/home',array('as'=>'Home' , 'desc'=>'entry & Edit', 'uses' =>'PortalHomeController@getCategory'));
 
       Route::get('/home/category-{id}',array('as'=>'Campaign Category' , 'desc'=>'entry & Edit', 'uses' =>'PortalHomeController@getCategoryCampaign'));
 
-
-      Route::get('/portal/campaign/details/{campaign_id}',array('as'=>'Participate Campaign List' , 'desc'=>'entry & Edit', 'uses' =>'PortalHomeController@getParticipateCampaigndetails'));
-
-      #Create
-      Route::get('/portal/campaign/question/answer/{campaign_id}/{question_position}',array('as'=>'Question Answer Create' , 'desc'=>'entry & Edit', 'uses' =>'PortalHomeController@FirstQuestionAnswer'));
-
-      Route::get('/portal/campaign/all/question/answer/{participate_mobile}/{campaign_id}/{question_position}',array('as'=>'All Question Answer Create' , 'desc'=>'entry & Edit', 'uses' =>'PortalHomeController@QuestionAnswer'));
-      
-      #Store
-      Route::post('/portal/campaign/question/answer/save/{campaign_id}/{question_position}',array('as'=>'Question Answer Save' , 'desc'=>'entry & edit', 'uses' =>'PortalHomeController@Store'));
-
-      Route::post('/portal/campaign/question/answer/save/{participate_mobile}/{campaign_id}/{question_position}',array('as'=>'Question Answer Save' , 'desc'=>'entry & edit', 'uses' =>'PortalHomeController@QuestionAnswerStore'));
-
-
-      #PortalQuestionAnswer
+      #ParticipateQuestionAnswer
       Route::get('/portal/answer/{participate_mobile}/{campaign_id}/{question_position}',array('as'=>'Participate Answer' , 'desc'=>'entry & Edit', 'uses' =>'PortalHomeController@ParticipateQuestionAnswer'));
-      
-      #PortalQuestionAnswerStore
+      #ParticipateQuestionAnswerStore
       Route::post('/portal/answer/save/{participate_mobile}/{campaign_id}',array('as'=>'Participate Answer Store' , 'desc'=>'entry & edit', 'uses' =>'PortalHomeController@ParticipateQuestionAnswerStore'));
-
 
       Route::get('/portal/gift/list',array('as'=>'Portal Gift List' , 'desc'=>'entry & Edit', 'uses' =>'PortalHomeController@getGiftInfo'));
 
+      Route::get('/earn',array('as'=>'Participate Earn' , 'desc'=>'entry & Edit', 'uses' =>'PortalHomeController@ParticipateEarn'));
 
-
+      ######### FOR WEB ##########
 
 
 
 
 
       #PortalCampaign
-      Route::get('/participate/registration',array('as'=>'Participate Registration' , 'desc'=>'entry & Edit', 'uses' =>'PortalController@ParticipateRegistration'));
+      // Route::get('/participate/registration',array('as'=>'Participate Registration' , 'desc'=>'entry & Edit', 'uses' =>'PortalController@ParticipateRegistration'));
 
       #PortalAjaxGetZone
-      Route::get('/portal/ajax/get/zone/by/district-{district}',array('as'=>'Portal Ajax Get Zone' , 'desc'=>'entry & Edit', 'uses' =>'PortalController@PortalAjaxGetZone'));
+      // Route::get('/portal/ajax/get/zone/by/district-{district}',array('as'=>'Portal Ajax Get Zone' , 'desc'=>'entry & Edit', 'uses' =>'PortalController@PortalAjaxGetZone'));
 
-      Route::post('/participate/registration/save',array('as'=>'Registration Confirm' , 'desc'=>'entry & Edit', 'uses' =>'PortalController@RegistrationConfirm'));
+      // Route::post('/participate/registration/save',array('as'=>'Registration Confirm' , 'desc'=>'entry & Edit', 'uses' =>'PortalController@RegistrationConfirm'));
 
-      Route::get('/participate/profile',array('as'=>'Participate Profile' , 'desc'=>'entry & Edit', 'uses' =>'PortalController@ParticipateProfile'));
+      // Route::get('/participate/profile',array('as'=>'Participate Profile' , 'desc'=>'entry & Edit', 'uses' =>'PortalController@ParticipateProfile'));
 
-      Route::get('/participate/login',array('as'=>'Participate Login' , 'desc'=>'entry & Edit', 'uses' =>'PortalController@ParticipateLogin'));
+      // Route::get('/participate/login',array('as'=>'Participate Login' , 'desc'=>'entry & Edit', 'uses' =>'PortalController@ParticipateLogin'));
 
-      Route::post('/participate/login',array('as'=>'Participate Login' , 'desc'=>'entry & Edit', 'uses' =>'PortalController@ParticipatePostLogin'));
+      // Route::post('/participate/login',array('as'=>'Participate Login' , 'desc'=>'entry & Edit', 'uses' =>'PortalController@ParticipatePostLogin'));
 
-      Route::get('/participate/earn',array('as'=>'Participate Earn' , 'desc'=>'entry & Edit', 'uses' =>'PortalController@ParticipateEarn'));
+      // Route::get('/participate/earn',array('as'=>'Participate Earn' , 'desc'=>'entry & Edit', 'uses' =>'PortalController@ParticipateEarn'));
 
-      Route::get('/participate/home',array('as'=>'Campaign' , 'desc'=>'entry & Edit', 'uses' =>'PortalController@getAllCampaign'));
+      // Route::get('/participate/home',array('as'=>'Campaign' , 'desc'=>'entry & Edit', 'uses' =>'PortalController@getAllCampaign'));
 
-      Route::get('/home',array('as'=>'Home' , 'desc'=>'entry & Edit', 'uses' =>'PortalController@getCategory'));
+      // Route::get('/home',array('as'=>'Home' , 'desc'=>'entry & Edit', 'uses' =>'PortalController@getCategory'));
 
-      Route::get('/participate/home/category-{id}',array('as'=>'Campaign Category' , 'desc'=>'entry & Edit', 'uses' =>'PortalController@getCategoryCampaign'));
+      // Route::get('/participate/home/category-{id}',array('as'=>'Campaign Category' , 'desc'=>'entry & Edit', 'uses' =>'PortalController@getCategoryCampaign'));
 
-      Route::get('/portal/participate/list',array('as'=>'Participate List' , 'desc'=>'entry & Edit', 'uses' =>'PortalController@getParticipateCampaignList'));
+      // Route::get('/portal/participate/list',array('as'=>'Participate List' , 'desc'=>'entry & Edit', 'uses' =>'PortalController@getParticipateCampaignList'));
 
-      Route::get('/portal/participate/campaign/details/{campaign_id}',array('as'=>'Participate Campaign List' , 'desc'=>'entry & Edit', 'uses' =>'PortalController@getParticipateCampaigndetails'));
+      // Route::get('/portal/participate/campaign/details/{campaign_id}',array('as'=>'Participate Campaign List' , 'desc'=>'entry & Edit', 'uses' =>'PortalController@getParticipateCampaigndetails'));
 
-      // Route::get('/campaign/details',array('as'=>'Campaign Details' , 'desc'=>'entry & Edit', 'uses' =>'PortalController@getCampaignDetails'));
+            // Route::get('/campaign/details',array('as'=>'Campaign Details' , 'desc'=>'entry & Edit', 'uses' =>'PortalController@getCampaignDetails'));
 
       #Create
-      Route::get('/campaign/question/answer/{campaign_id}/{question_position}',array('as'=>'Question Answer Create' , 'desc'=>'entry & Edit', 'uses' =>'PortalController@FirstQuestionAnswer'));
+      // Route::get('/campaign/question/answer/{campaign_id}/{question_position}',array('as'=>'Question Answer Create' , 'desc'=>'entry & Edit', 'uses' =>'PortalController@FirstQuestionAnswer'));
 
-      Route::get('/campaign/all/question/answer/{participate_mobile}/{campaign_id}/{question_position}',array('as'=>'All Question Answer Create' , 'desc'=>'entry & Edit', 'uses' =>'PortalController@QuestionAnswer'));
+      // Route::get('/campaign/all/question/answer/{participate_mobile}/{campaign_id}/{question_position}',array('as'=>'All Question Answer Create' , 'desc'=>'entry & Edit', 'uses' =>'PortalController@QuestionAnswer'));
       
       #Store
-      Route::post('/campaign/question/answer/save/{campaign_id}/{question_position}',array('as'=>'Question Answer Save' , 'desc'=>'entry & edit', 'uses' =>'PortalController@Store'));
+      // Route::post('/campaign/question/answer/save/{campaign_id}/{question_position}',array('as'=>'Question Answer Save' , 'desc'=>'entry & edit', 'uses' =>'PortalController@Store'));
 
-      Route::post('/campaign/question/answer/save/{participate_mobile}/{campaign_id}/{question_position}',array('as'=>'Question Answer Save' , 'desc'=>'entry & edit', 'uses' =>'PortalController@QuestionAnswerStore'));
-
-
-
-
+      // Route::post('/campaign/question/answer/save/{participate_mobile}/{campaign_id}/{question_position}',array('as'=>'Question Answer Save' , 'desc'=>'entry & edit', 'uses' =>'PortalController@QuestionAnswerStore'));
 
 
       #ParticipateQuestionAnswer
-      Route::get('/participate/answer/{participate_mobile}/{campaign_id}/{question_position}',array('as'=>'Participate Answer' , 'desc'=>'entry & Edit', 'uses' =>'PortalController@ParticipateQuestionAnswer'));
+      // Route::get('/participate/answer/{participate_mobile}/{campaign_id}/{question_position}',array('as'=>'Participate Answer' , 'desc'=>'entry & Edit', 'uses' =>'PortalController@ParticipateQuestionAnswer'));
       
       #ParticipateQuestionAnswerStore
-      Route::post('/participate/answer/save/{participate_mobile}/{campaign_id}',array('as'=>'Participate Answer Store' , 'desc'=>'entry & edit', 'uses' =>'PortalController@ParticipateQuestionAnswerStore'));
+      // Route::post('/participate/answer/save/{participate_mobile}/{campaign_id}',array('as'=>'Participate Answer Store' , 'desc'=>'entry & edit', 'uses' =>'PortalController@ParticipateQuestionAnswerStore'));
 
 
 
@@ -269,6 +247,8 @@ Route::group(['middleware' => ['admin_auth']], function () {
       Route::get('/surveyer/list',array('as'=>'Get All Surveyer Content' , 'desc'=>'entry & Edit', 'uses' =>'SurveyerController@getAllContent'));
       #Create
       Route::get('/surveyer/create',array('as'=>'Surveyer Create' , 'desc'=>'entry & edit', 'uses' =>'SurveyerController@Create'));
+      #AjaxGetZone
+      Route::get('/surveyer/ajax/get/zone/by/district-{district}',array('as'=>'Get Zone' , 'desc'=>'entry & Edit', 'uses' =>'SurveyerController@AjaxGetZone'));
       #Store
       Route::post('/surveyer/save',array('as'=>'Surveyer Save' , 'desc'=>'entry & edit', 'uses' =>'SurveyerController@Store'));
       #ChangeStatus
@@ -660,14 +640,6 @@ Route::group(['middleware' => ['surveyer_auth']], function () {
 
       #ChangeStatus
       Route::get('/surveyer/question/answer/change/status/{id}/{status}',array('as'=>'Question Answer Status Change' , 'desc'=>'entry & edit', 'uses' =>'AdminSurveyerController@ChangePublishStatus'));
-      /*#Edit
-      Route::get('/surveyer/question/answer/edit/id-{id}',array('as'=>'Question Answer Edit' , 'desc'=>'entry & edit', 'uses' =>'AdminSurveyerController@Edit'));
-      #Update
-      Route::post('/surveyer/question/answer/update/id-{id}',array('as'=>'Question Answer Update' , 'desc'=>'entry & edit', 'uses' =>'AdminSurveyerController@Update'));
-      #Delete
-      Route::get('/surveyer/question/answer/delete/id-{id}',array('as'=>'Question Answer Delete' , 'desc'=>'entry & edit', 'uses' =>'AdminSurveyerController@Delete'));*/
-
-
  
 
 

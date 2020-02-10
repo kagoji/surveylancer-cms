@@ -150,30 +150,12 @@
                                         <td style="width:14%">
                                             <div class="btn-group">
                                                 @if(!empty($question))
-                                                    @if($question->campaign_status == 2)
+                                                    @if($question->question_status == 2)
                                                         <button type="button" class="btn btn-purple"><i class="fa fa-wrench"></i> Action</button><button data-toggle="dropdown" class="btn btn-purple dropdown-toggle"><span class="caret"></span></button>
                                                         <ul class="dropdown-menu" role="menu">
                                                             
                                                             <li><a href="{{url('/requester/question/edit/id-'.$question->id)}}"><i class="fa fa-pencil"></i> Edit</a></li>
 
-                                                            <!-- <li>
-                                                                @if($question->question_status == 1)
-                                                                    <a class="status-change"
-                                                                       data-publish-status="0" data-question-id="{{ $question->id}}" title="Click for unpublish">
-                                                                        <i class="fa fa-unlock"></i> Un Publish
-                                                                    </a>
-                                                                @else
-                                                                    <a class="status-change " title="Click for publish"
-                                                                       data-publish-status="1" data-question-id="{{ $question->id}}">
-                                                                        <i class="fa fa-lock"></i> Publish
-                                                                    </a>
-                                                                @endif
-                                                            </li>
-                                                            <li>
-                                                                <a class="question-delete" data-question-id="{{ $question->id}}">
-                                                                    <i class="fa fa-trash-o" aria-hidden="true"></i> Delete
-                                                                </a>
-                                                            </li> -->
                                                         </ul>
                                                     @else
                                                         <button type="button" class="btn btn-success"> Active</button>

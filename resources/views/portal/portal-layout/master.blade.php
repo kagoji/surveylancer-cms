@@ -55,7 +55,6 @@
     <!-- PAGE FAVICON                              -->
     <!-- ––––––––––––––––––––––––––––––––––––––––– -->
 
-    <link rel="icon" href="{{asset('main-assets/images/favicon.png')}}">
 
     <link rel="stylesheet" type="text/css" href="{{asset('main-assets/css/c/style.css')}}" media="all" />
 
@@ -105,8 +104,6 @@
         <link rel="stylesheet" type="text/css" href="{{url('main-assets/css/slider/noscript.css')}}" />
     </noscript>
     
-    <!-- <link href='http://fonts.googleapis.com/css?family=Open+Sans+Condensed:300|Playfair+Display:400italic' rel='stylesheet' type='text/css' /> -->
-
 <!-- ###############  ################# -->
 
 
@@ -116,12 +113,6 @@
 </head>
 
 <body id="body" class="wide-layout preloader-active">
-
-	<!-- Google Tag Manager (noscript) 25-02-2018 -->
-
-		<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KJ54Z9J" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-
-	<!-- End Google Tag Manager (noscript) -->
 
     <noscript>
         <div class="noscript alert-error">

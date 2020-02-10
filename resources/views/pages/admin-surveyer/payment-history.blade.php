@@ -108,8 +108,6 @@
                                         <thead>
                                         <tr>
                                             <th>#</th>
-                                            <th>Campaign Name</th>
-                                            <th>Requester Number</th>
                                             <th>Payment Date</th>
                                             <th>Payment Type</th>
                                             <th>Payment Amount</th>
@@ -124,16 +122,14 @@
                                             @foreach ($all_content as $key => $list)
                                                 <tr>
                                                     <td>{{($key+1+($perPage*$page))}}</td>
-                                                    <td>{{ $list->payment_campaign_name }}</td>
-                                                    <td>{{ $list->payment_requester_id }}</td>
-                                                    <td>{{ $list->payment_date }}</td>
-                                                    <td>{{ $list->payment_type }}</td>
-                                                    <td>{{ $list->payment_amount }}</td>
+                                                    <td>{{ $list->earn_paid_date }}</td>
+                                                    <td>{{ $list->earn_paid_payment_type }}</td>
+                                                    <td>{{ $list->earn_paid_amount }}</td>
                                                     <td>{{ $list->payment_transaction_id }}</td>
-                                                    <td>{{ str_limit($list->payment_description, 15)  }}</td>
+                                                    <td>{{ str_limit($list->earn_paid_description, 15)  }}</td>
 
                                                     <td>
-                                                        @if($list->payment_status == 1)
+                                                        @if($list->earn_paid_status == 1)
                                                             <span class="label label-success btn-squared">Published</span>
                                                         @else
                                                             <span class="label label-danger btn-squared">Unpublished</span>
@@ -144,7 +140,7 @@
                                             @endforeach
                                         @else
                                             <tr>
-                                                <td colspan="13" class="text-center">
+                                                <td colspan="7" class="text-center">
                                                     <h4>No Data Available !</h4>
                                                 </td>
                                             </tr>

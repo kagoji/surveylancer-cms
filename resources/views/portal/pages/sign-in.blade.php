@@ -39,42 +39,11 @@
                     </div>
 
                     <div id="printMainSlider">
-                        <h3 class="sign-title">Sign Up</h3>
+                        <h3 class="sign-title">Sign In</h3>
                         <div class="row row-rl-0">
-                            <div class="col-sm-6 col-md-7 col-left">
-                                <form class="p-40" action="{{url('sign-up/page')}}" method="post">
-
-                                    <input type="hidden" name="_token" value="{{csrf_token()}}">
-                                    <div class="form-group">
-                                        <label class="sr-only">Full Name</label>
-                                        <input type="text" name="name" class="form-control input-lg" placeholder="Full Name">
-                                    </div>
-                                    <div class="form-group">
-                                        <label class="sr-only">Mobile No</label>
-                                        <input type="text" name="user_mobile" class="form-control input-lg" placeholder="Mobile No">
-                                    </div>
-                                    <div class="form-group">
-                                        <label class="sr-only">Password</label>
-                                        <input type="password" name="password" class="form-control input-lg" placeholder="Password">
-                                    </div>
-                                    <div class="form-group">
-                                        <label class="sr-only">Confirm Password</label>
-                                        <input type="password"  name="confirm_password" class="form-control input-lg" placeholder="Confirm Password">
-                                    </div>
-                                    <div class="form-group">
-                                        <label class="sr-only">OTP</label>
-                                        <input type="password"  name="otp_confirm" class="form-control input-lg hidden" placeholder="Confirm OTP">
-                                    </div>
-                                    <div class="custom-checkbox mb-20">
-                                        <input type="checkbox" id="agree_terms" required>
-                                        <label class="color-mid" for="agree_terms">I agree to the Terms of Use and Privacy Statement.</label>
-                                    </div>
-                                    <button type="submit" class="btn btn-block btn-lg">Sign Up</button>
-                                </form>
-                                <span class="or">Or</span>
-                            </div>
-                            
-                            <div class="col-sm-6 col-md-5 col-right">
+  
+                            <div class="col-sm-3 col-md-3 col-right"></div>
+                            <div class="col-sm-6 col-md-6 col-right">
                                 <form class="p-40" action="{{url('/sign-in/page')}}" method="post">
                                 <input type="hidden" name="_token" value="{{csrf_token()}}">
                                 	<div class="form-group">
@@ -101,6 +70,8 @@
                                     <button type="submit" class="btn btn-block btn-lg">Sign In</button>
                                 </form>
                             </div>
+                            <div class="col-sm-3 col-md-3 col-right"></div>
+                            
                         </div>
                     </div>
 

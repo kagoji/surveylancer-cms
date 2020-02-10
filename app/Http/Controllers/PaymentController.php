@@ -72,7 +72,7 @@ class PaymentController extends Controller
      *********************************************/
     public function CampaignPayment()
     {
-        $data['all_campaign'] = \App\Campaign::where('campaign_status','1')->orderby('id','desc')->get();
+        $data['all_campaign'] = \App\Campaign::orderby('id','desc')->get();
         $data['page_title'] = $this->page_title;
         $data['page_desc'] = $this->page_desc;
         return view('pages.payment.campaign',$data);
