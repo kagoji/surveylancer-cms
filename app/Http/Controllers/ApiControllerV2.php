@@ -801,7 +801,6 @@ class ApiControllerV2 extends Controller
                         if(!empty($userinfo['participate_name'])){
 
                             $participate_name=$userinfo['participate_name'];
-                            // $participate_email=$userinfo['participate_email'];
                             $slug=explode(' ', strtolower($userinfo['participate_name']));
                             $participate_name_slug=implode('-', $slug);
                                                     
