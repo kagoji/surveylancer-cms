@@ -801,7 +801,7 @@ class ApiControllerV2 extends Controller
                         if(!empty($userinfo['participate_name'])){
 
                             $participate_name=$userinfo['participate_name'];
-                            $participate_email=$userinfo['participate_email'];
+                            // $participate_email=$userinfo['participate_email'];
                             $slug=explode(' ', strtolower($userinfo['participate_name']));
                             $participate_name_slug=implode('-', $slug);
                                                     
@@ -812,35 +812,35 @@ class ApiControllerV2 extends Controller
                             $login_data['name_slug']=$participate_name_slug;
 
                         }
-                        if(!empty($userinfo['participate_name'])){
+                        if(!empty($userinfo['participate_email'])){
                             $participate_registration_update['participate_email']=$userinfo['participate_email'];
                             $login_data['email']=$userinfo['participate_email'];
                         }
-                        if(!empty($userinfo['participate_name'])){
+                        if(!empty($userinfo['participate_district'])){
                             $participate_registration_update['participate_district']=$userinfo['participate_district'];
                         }
-                        if(!empty($userinfo['participate_name'])){
+                        if(!empty($userinfo['participate_post_code'])){
                             $participate_registration_update['participate_post_code']=$userinfo['participate_post_code'];
                         }
-                        if(!empty($userinfo['participate_name'])){
+                        if(!empty($userinfo['participate_address'])){
                             $participate_registration_update['participate_address']=$userinfo['participate_address'];
                         }
-                        if(!empty($userinfo['participate_name'])){
+                        if(!empty($userinfo['participate_nid'])){
                             $participate_registration_update['participate_nid']=$userinfo['participate_nid'];
                         }
-                        if(!empty($userinfo['participate_name'])){
+                        if(!empty($userinfo['participate_gender'])){
                             $participate_registration_update['participate_gender']=$userinfo['participate_gender'];
                         }
-                        if(!empty($userinfo['participate_name'])){
+                        if(!empty($userinfo['participate_religion'])){
                             $participate_registration_update['participate_religion']=$userinfo['participate_religion'];
                         }
-                        if(!empty($userinfo['participate_name'])){
+                        if(!empty($userinfo['participate_occupation'])){
                             $participate_registration_update['participate_occupation']=$userinfo['participate_occupation'];
                         }
-                        if(!empty($userinfo['participate_name'])){
+                        if(!empty($userinfo['participate_zone'])){
                             $participate_registration_update['participate_zone']=$userinfo['participate_zone'];
                         }
-                        if(!empty($userinfo['participate_name'])){
+                        if(!empty($userinfo['participate_date_of_birth'])){
 
                             $participate_date_of_birth = (isset($userinfo['participate_date_of_birth']) && !empty($userinfo['participate_date_of_birth']))?  date("Y-m-d", strtotime($userinfo['participate_date_of_birth'])) : NULL;
                             if(!empty($participate_date_of_birth)){
@@ -852,25 +852,25 @@ class ApiControllerV2 extends Controller
                             $participate_registration_update['participate_date_of_birth']=$userinfo['participate_date_of_birth'];
                             $participate_registration_update['participate_age']=$participate_age;
                         }
-                        if(!empty($userinfo['participate_name'])){
+                        if(!empty($userinfo['participate_school'])){
                             $participate_registration_update['participate_school']=$userinfo['participate_school'];
                         }
-                        if(!empty($userinfo['participate_name'])){
+                        if(!empty($userinfo['participate_collage'])){
                             $participate_registration_update['participate_collage']=$userinfo['participate_collage'];
                         }
-                        if(!empty($userinfo['participate_name'])){
+                        if(!empty($userinfo['participate_university'])){
                             $participate_registration_update['participate_university']=$userinfo['participate_university'];
                         }
-                        if(!empty($userinfo['participate_name'])){
+                        if(!empty($userinfo['participate_company'])){
                             $participate_registration_update['participate_company']=$userinfo['participate_company'];
                         }
-                        if(!empty($userinfo['participate_name'])){
+                        if(!empty($userinfo['participate_designation'])){
                             $participate_registration_update['participate_designation']=$userinfo['participate_designation'];
                         }
-                        if(!empty($userinfo['participate_name'])){
+                        if(!empty($userinfo['participate_family_member'])){
                             $participate_registration_update['participate_family_member']=$userinfo['participate_family_member'];
                         }                    
-                        if(!empty($userinfo['participate_name'])){
+                        if(!empty($userinfo['participate_family_details'])){
                             $participate_registration_update['participate_family_details']=$userinfo['participate_family_details'];
                         }
 
@@ -1100,7 +1100,8 @@ class ApiControllerV2 extends Controller
 
                 $campaign_info= \App\Campaign::where('campaign_status',1)
                     ->where('campaign_tbl.campaign_for','!=', 'surveyer')
-                    ->select('campaign_category','campaign_title','campaign_name','campaign_requester_name','campaign_start_date','campaign_end_date','campaign_image','campaign_description','campaign_target_user','campaign_for','campaign_status')
+                    ->join('category_tbl', 'campaign_tbl.campaign_category', '=', 'category_tbl.id')
+                    ->select('campaign_tbl.campaign_category','campaign_tbl.campaign_title','campaign_tbl.campaign_name','campaign_tbl.campaign_requester_name','campaign_tbl.campaign_start_date','campaign_tbl.campaign_end_date','campaign_tbl.campaign_image','campaign_tbl.campaign_description','campaign_tbl.campaign_target_user','campaign_tbl.campaign_for','campaign_tbl.campaign_status','category_tbl.id','category_tbl.category_name')
                     ->orderBy('id','DESC')
                     ->get();
 
@@ -2405,10 +2406,11 @@ class ApiControllerV2 extends Controller
 
                     $all_content =  \App\Campaign::orderby('campaign_tbl.id','desc')
                     ->join('surveyer_assign_tbl', 'surveyer_assign_tbl.assign_campaign_id', '=', 'campaign_tbl.id')
+                    ->join('category_tbl', 'campaign_tbl.campaign_category', '=', 'category_tbl.id')
                     ->whereIn('campaign_tbl.id',$surveyer_assign_info)
                     ->where('surveyer_assign_tbl.assign_surveyer_mobile',$surveyer_mobile)
                     ->where('campaign_tbl.campaign_for','!=', 'individual')
-                    ->select('surveyer_assign_tbl.id AS surveyer_assign_id', 'campaign_tbl.*', 'surveyer_assign_tbl.assign_surveyer_name', 'surveyer_assign_tbl.assign_surveyer_mobile', 'surveyer_assign_tbl.assign_zone', 'surveyer_assign_tbl.assign_target', 'surveyer_assign_tbl.surveyer_prize_amount', 'surveyer_assign_tbl.validate_refference', 'surveyer_assign_tbl.success_status', 'surveyer_assign_tbl.assign_status', 'surveyer_assign_tbl.assign_campaign_complain')
+                    ->select('surveyer_assign_tbl.id AS surveyer_assign_id', 'campaign_tbl.*', 'surveyer_assign_tbl.assign_surveyer_name', 'surveyer_assign_tbl.assign_surveyer_mobile', 'surveyer_assign_tbl.assign_zone', 'surveyer_assign_tbl.assign_target', 'surveyer_assign_tbl.surveyer_prize_amount', 'surveyer_assign_tbl.validate_refference', 'surveyer_assign_tbl.success_status', 'surveyer_assign_tbl.assign_status', 'surveyer_assign_tbl.assign_campaign_complain', 'category_tbl.category_name', 'category_tbl.id AS category_id')
                     ->get();
 
                 }else{
@@ -4687,7 +4689,11 @@ class ApiControllerV2 extends Controller
 
                 $requester_id=$userinfo['requester_id'];
 
-                $response['all_campaign_list'] =  \App\Campaign::where('campaign_requester_id',$requester_id)->orderby('id','desc')->get();
+                $response['all_campaign_list'] =  \App\Campaign::where('campaign_tbl.campaign_requester_id',$requester_id)
+                                                                ->join('category_tbl', 'campaign_tbl.campaign_category', '=', 'category_tbl.id')
+                                                                ->select('campaign_tbl.*','category_tbl.category_name','category_tbl.id AS category_id')
+                                                                ->orderby('campaign_tbl.id','desc')
+                                                                ->get();
 
                 $response['all_payment_list']= \App\CampaignPayment::where('payment_requester_id',$requester_id)->orderBy('id','DESC')->get();
 
