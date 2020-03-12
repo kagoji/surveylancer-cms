@@ -174,8 +174,8 @@ class PushNotifyController extends Controller
                     $push_table_data['push_service'] = $service_name;
                     $push_table_data['push_key'] = $service_name;
                     $push_table_data['push_status'] = !empty($push_table_data['push_message_id'])? 1:0;
-                    // $push_table_data['push_content_detail'] = !empty($data)? json_encode($data):'';
-                    $push_table_data['push_content_detail'] = !empty($data)? serialize($push_data):'';
+                    $push_table_data['push_content_detail'] = !empty($data)? json_encode($push_data):'';
+                    // $push_table_data['push_content_detail'] = !empty($data)? serialize($push_data):'';
 
                     $push_table_data_insert = \App\PushNotify::firstorCreate(
                         [
