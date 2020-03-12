@@ -23,6 +23,9 @@ class PushNotify extends Model
         'push_message_id',
         'push_type',
         'push_service',
+        'push_title',
+        'push_campaign_id',
+        'push_image',
         'push_content_detail',
         'push_key',
         'push_status'
