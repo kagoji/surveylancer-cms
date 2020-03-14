@@ -75,15 +75,15 @@
                                     <div class="image_upload_option">
 
                                         <div class="form-group new_image_upload" id="">
-                                            <div class="form-group add_image_url" id="">
+                                            <!-- <div class="form-group add_image_url" id="">
                                                 <label class="control-label">
                                                     Add Image URL
                                                 </label>
                                                 <input placeholder="Image URL" class="form-control" id="content_image_url"
                                                        name="content_image_url" type="text" value="">
-                                            </div>
+                                            </div> -->
                                             <label>
-                                                OR ADD New Image File
+                                                ADD New Image File
                                             </label>
                                             <div class="fileupload fileupload-new" data-provides="fileupload">
                                                 <div class="fileupload-new thumbnail" style="width: 150px; height: 150px;">

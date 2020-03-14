@@ -67,6 +67,8 @@ class PushNotifyController extends Controller
             try{
 
                 $service_name='survey';
+                $push_title = $request->input('content_title');
+                $push_content_detail = $request->input('content_desc');
 
                 #PushImage
                 if (!empty($request->file('content_filepath'))){
@@ -79,7 +81,7 @@ class PushNotifyController extends Controller
 
                 }else $content_filepath ='';
 
-                $content_filepath = empty($content_filepath)? $request->input('content_image_url'):$content_filepath;
+                // $content_filepath = empty($content_filepath)? $request->input('content_image_url'):$content_filepath;
 
                 $push_data =[
                     'type' => !empty($request->input('send_push_type'))?$request->input('send_push_type'):'',
@@ -104,7 +106,11 @@ class PushNotifyController extends Controller
                 $push_table_data['push_service'] = $service_name;
                 $push_table_data['push_key'] = $service_name;
                 $push_table_data['push_status'] = !empty($push_table_data['push_message_id'])? 1:0;
-                $push_table_data['push_content_detail'] = !empty($data)? json_encode($data):'';
+
+                $push_table_data['push_title'] = !empty($data)? ((isset($push_title)&&!empty($push_title))? $push_title:''):'';
+                $push_table_data['push_campaign_id'] = !empty($data)? $campaign_id:'';
+                $push_table_data['push_image'] = !empty($data)? ((isset($content_filepath)&&!empty($content_filepath))? $content_filepath:''):'';
+                $push_table_data['push_content_detail'] = !empty($data)? ((isset($push_content_detail)&&!empty($push_content_detail))? $push_content_detail:''):'';
 
 
                 $push_table_data_insert = \App\PushNotify::firstorCreate(
