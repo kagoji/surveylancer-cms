@@ -46,7 +46,7 @@ class PushNotify extends Model
         \Image::make($img_location)->save($path);
 
         $image_host_path = 'http://surveylancer.com/'.$path;
-        return $image_host_path;
+        return $path;
     }
 
 

@@ -350,6 +350,31 @@
                 </ul>
             </li>
 
+
+            <li class="{{(isset($page_title) && (strpos($page_title,'Push Create')!== false )) ? 'active' : ''}}">
+                <a href="javascript:void (0)">
+                    <i class="fa fa-file-text" aria-hidden="true"></i>
+                    <span class="title"> Push  </span><i class="icon-arrow"></i>
+                    <span class="selected"></span>
+                </a>
+                <ul class="sub-menu" style="display: {{( isset($page_title) && (strpos($page_title,'Push') !== false) ) ? 'block':'active'}};">
+                    <li class="{{isset($page_title) && ($page_title=='Custom Push Create') ? 'active' : ''}}">
+                        <a href="{{url('/custom/push/create')}}">
+                            <i class="clip-plus-circle"></i>
+                            <span class="title"> Custom Push Send </span>
+                            <span class="selected"></span>
+                        </a>
+                    </li>
+                    <!-- <li class="{{isset($page_title) && ($page_title=='Push list') ? 'active' : ''}}">
+                        <a href="{{url('/push/list')}}">
+                            <i class="fa fa-tasks" aria-hidden="true"></i>
+                            <span class="title">Push list</span>
+                            <span class="selected"></span>
+                        </a>
+                    </li> -->
+                </ul>
+            </li>
+
         @elseif(\Auth::user()->user_role == "requester")
 
             <li class="{{isset($page_title) && ($page_title=='Requester Dashboard') ? 'active' : ''}} ">
