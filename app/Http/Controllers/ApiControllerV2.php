@@ -6055,7 +6055,7 @@ class ApiControllerV2 extends Controller
 
 
                 $all_content=\DB::table('push_notification_tbl')
-                        ->orderBy('push_message_id','DESC')
+                        ->orderBy('id','DESC')
                         // ->get();
                         ->paginate($content_count);
 
