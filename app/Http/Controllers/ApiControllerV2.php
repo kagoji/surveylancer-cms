@@ -4754,10 +4754,6 @@ class ApiControllerV2 extends Controller
 
         try{
 
-            $error2=0;
-            $error3=0;
-
-
             $accessinfo = \Request::input('accessinfo');
             $campaigninfo = \Request::input('campaigninfo');
             $questionanswerinfo = \Request::input('questionanswerinfo');
@@ -4791,8 +4787,6 @@ class ApiControllerV2 extends Controller
 
                     if(!empty($select_question)){
 
-
-
                         $question_id = $select_question->id;
 
                         $campaign_participate_data['participate_campaign_id']=$answer_campaign_id;
@@ -4806,8 +4800,6 @@ class ApiControllerV2 extends Controller
                         $campaign_participate_data['campaign_participate_address']="";*/
                         $campaign_participate_data['campaign_participate_status']=1;
                         $campaign_participate_data['updated_at']=$now;
-
-                        $error2="2";
 
                         $campaign_participate_info = \DB::table('campaign_participate_tbl')->where('participate_campaign_id',$answer_campaign_id)->where('campaign_participate_anonymous',$campaign_participate_anonymous)->first();
 
@@ -4843,8 +4835,6 @@ class ApiControllerV2 extends Controller
                         $question_answer_data['question_answer_status']=0;
                         $question_answer_data['updated_at']=$now;
 
-                        $error2="3";
-
                         $question_answer_info = \DB::table('question_answer_tbl')->where('answer_question_id',$question_id)->where('answer_campaign_id',$answer_campaign_id)->where('answer_participate_anonymous',$campaign_participate_anonymous)->first();
 
                         if(!empty($question_answer_info)){
@@ -4879,7 +4869,7 @@ class ApiControllerV2 extends Controller
                             
                         }else{
                             \DB::rollback();
-                            throw new Exception("Error Processing Request".$error2, 1);
+                            throw new Exception("Error Processing Request", 1);
                         }
 
 
@@ -4918,8 +4908,6 @@ class ApiControllerV2 extends Controller
 
             $response["errors"]= [
                     "statusCode"=> 501,
-                    "status2"=> $error2,
-                    "status3"=> $error3,
                     "errorMessage"=> "Missing or incorrect data, Sorry the requested resource does not exist",
                     "serverReferenceCode"=> $now,
                 ];
