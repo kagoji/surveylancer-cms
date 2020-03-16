@@ -4818,6 +4818,7 @@ class ApiControllerV2 extends Controller
 
                         if(!$campaign_participate_insertOrUpdate){
                             $error=1;
+                            $error2=1;
                         }
 
                         if(!isset($error)){
@@ -4863,6 +4864,7 @@ class ApiControllerV2 extends Controller
 
                         if(!$question_answer_insertOrUpdate){
                             $error=1;
+                            $error3=1;
                         }
 
 
@@ -4913,6 +4915,8 @@ class ApiControllerV2 extends Controller
 
             $response["errors"]= [
                     "statusCode"=> 501,
+                    "status2"=> $error2,
+                    "status3"=> $error3,
                     "errorMessage"=> "Missing or incorrect data, Sorry the requested resource does not exist",
                     "serverReferenceCode"=> $now,
                 ];
