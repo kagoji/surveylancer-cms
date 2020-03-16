@@ -4819,10 +4819,11 @@ class ApiControllerV2 extends Controller
                             $campaign_participate_insertOrUpdate=\DB::table('campaign_participate_tbl')->insert($campaign_participate_data);
 
                         }
+                        
+                        $error2=1;
 
                         if(!$campaign_participate_insertOrUpdate){
                             $error=1;
-                            $error2=1;
                         }
 
                         if(!isset($error)){
@@ -4865,10 +4866,10 @@ class ApiControllerV2 extends Controller
 
                         }
 
+                        $error3=1;
 
                         if(!$question_answer_insertOrUpdate){
                             $error=1;
-                            $error3=1;
                         }
 
 
