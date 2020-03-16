@@ -4807,7 +4807,7 @@ class ApiControllerV2 extends Controller
                         $campaign_participate_data['campaign_participate_status']=1;
                         $campaign_participate_data['updated_at']=$now;
 
-                        $error2=1;
+                        $error2="2";
 
                         $campaign_participate_info = \DB::table('campaign_participate_tbl')->where('participate_campaign_id',$answer_campaign_id)->where('campaign_participate_anonymous',$campaign_participate_anonymous)->first();
 
@@ -4843,7 +4843,7 @@ class ApiControllerV2 extends Controller
                         $question_answer_data['question_answer_status']=0;
                         $question_answer_data['updated_at']=$now;
 
-                        $error3=1;
+                        $error2="3";
 
                         $question_answer_info = \DB::table('question_answer_tbl')->where('answer_question_id',$question_id)->where('answer_campaign_id',$answer_campaign_id)->where('answer_participate_anonymous',$campaign_participate_anonymous)->first();
 
@@ -4879,7 +4879,7 @@ class ApiControllerV2 extends Controller
                             
                         }else{
                             \DB::rollback();
-                            throw new Exception("Error Processing Request", 1);
+                            throw new Exception("Error Processing Request".$error2, 1);
                         }
 
 
