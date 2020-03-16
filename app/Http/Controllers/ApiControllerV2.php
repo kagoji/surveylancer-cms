@@ -4807,6 +4807,7 @@ class ApiControllerV2 extends Controller
                         $campaign_participate_data['campaign_participate_status']=1;
                         $campaign_participate_data['updated_at']=$now;
 
+                        $error2=1;
 
                         $campaign_participate_info = \DB::table('campaign_participate_tbl')->where('participate_campaign_id',$answer_campaign_id)->where('campaign_participate_anonymous',$campaign_participate_anonymous)->first();
 
@@ -4819,8 +4820,6 @@ class ApiControllerV2 extends Controller
                             $campaign_participate_insertOrUpdate=\DB::table('campaign_participate_tbl')->insert($campaign_participate_data);
 
                         }
-                        
-                        $error2=1;
 
                         if(!$campaign_participate_insertOrUpdate){
                             $error=1;
@@ -4844,6 +4843,7 @@ class ApiControllerV2 extends Controller
                         $question_answer_data['question_answer_status']=0;
                         $question_answer_data['updated_at']=$now;
 
+                        $error3=1;
 
                         $question_answer_info = \DB::table('question_answer_tbl')->where('answer_question_id',$question_id)->where('answer_campaign_id',$answer_campaign_id)->where('answer_participate_anonymous',$campaign_participate_anonymous)->first();
 
@@ -4865,8 +4865,6 @@ class ApiControllerV2 extends Controller
                             $campaign_participation_complete = \DB::table('campaign_participate_tbl')->where('participate_campaign_id',$answer_campaign_id)->where('campaign_participate_anonymous',$campaign_participate_anonymous)->update(array( 'complete_participation' => '1'));
 
                         }
-
-                        $error3=1;
 
                         if(!$question_answer_insertOrUpdate){
                             $error=1;
