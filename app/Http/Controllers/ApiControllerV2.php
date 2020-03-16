@@ -4754,6 +4754,10 @@ class ApiControllerV2 extends Controller
 
         try{
 
+            $error2=0;
+            $error3=0;
+
+
             $accessinfo = \Request::input('accessinfo');
             $campaigninfo = \Request::input('campaigninfo');
             $questionanswerinfo = \Request::input('questionanswerinfo');
