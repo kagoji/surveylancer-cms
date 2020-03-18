@@ -21,6 +21,8 @@ class CampaignParticipate extends Model
         'campaign_participate_post_code',
         'campaign_participate_zone',
         'campaign_participate_address',
+        'campaign_participate_longitude',
+        'campaign_participate_latitude',
         'participate_prize_amount',
         'complete_participation',
         'campaign_participate_status',

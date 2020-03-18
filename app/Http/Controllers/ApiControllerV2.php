@@ -1565,6 +1565,10 @@ class ApiControllerV2 extends Controller
                             $campaign_participate_data['campaign_participate_post_code']=$select_participate->participate_post_code;
                             $campaign_participate_data['campaign_participate_zone']=$select_participate->participate_zone;
                             $campaign_participate_data['campaign_participate_address']=$select_participate->participate_address;
+
+                            $campaign_participate_data['campaign_participate_longitude']= isset($campaigninfo['campaign_participate_longitude']) ? $campaigninfo['campaign_participate_longitude'] : '';
+                            $campaign_participate_data['campaign_participate_latitude'] = isset( $campaigninfo['campaign_participate_latitude'] ) ? $campaigninfo['campaign_participate_latitude'] : '';
+
                             // $campaign_participate_data['participate_prize_amount']=0;
                             $campaign_participate_data['campaign_participate_status']=1;
                             $campaign_participate_data['created_at']=$now;
@@ -3069,6 +3073,9 @@ class ApiControllerV2 extends Controller
                         $participate_mobile=$campaigninfo['participate_mobile'];
                         $surveyer_id=$answerinfo['surveyer_id'];
 
+                        $campaign_participate_longitude = isset($answerinfo['campaign_participate_longitude']) ? $answerinfo['campaign_participate_longitude'] : '';
+                        $campaign_participate_latitude = isset( $answerinfo['campaign_participate_latitude'] ) ? $answerinfo['campaign_participate_latitude'] : '';
+
 
                         $select_surveyer = \DB::table('surveyer_tbl')->where('id',$surveyer_id)->where('surveyer_status','1')->orderby('id','desc')->first();
                         $select_campaign = \DB::table('campaign_tbl')->where('id',$campaign_id)->where('campaign_status','1')->orderby('id','desc')->first();
@@ -3155,6 +3162,10 @@ class ApiControllerV2 extends Controller
                             $campaign_participate_data['campaign_participate_zone']=$answerinfo['participate_zone'];
                             $campaign_participate_data['campaign_participate_address']=$answerinfo['participate_address'];
                             $campaign_participate_data['participate_prize_amount']=$answerinfo['participate_prize_amount'];
+
+                            $campaign_participate_data['campaign_participate_longitude']=$campaign_participate_longitude;
+                            $campaign_participate_data['campaign_participate_latitude']=$campaign_participate_latitude;
+
                             $campaign_participate_data['campaign_participate_status']=1;
                             $campaign_participate_data['campaign_participate_updated_by']=$surveyer_id;
                             $campaign_participate_data['updated_at']=$now;
@@ -3512,6 +3523,10 @@ class ApiControllerV2 extends Controller
                                 $campaign_participate_data['campaign_participate_zone']=$participate_details_info->participate_zone;
                                 $campaign_participate_data['campaign_participate_address']=$participate_details_info->participate_address;
                                 $campaign_participate_data['participate_prize_amount']=$select_campaign->campaign_prize_amount;
+
+                                $campaign_participate_data['campaign_participate_longitude']= isset($answerinfo['campaign_participate_longitude']) ? $answerinfo['campaign_participate_longitude'] : '';
+                                $campaign_participate_data['campaign_participate_latitude'] = isset( $answerinfo['campaign_participate_latitude'] ) ? $answerinfo['campaign_participate_latitude'] : '';
+
                                 $campaign_participate_data['campaign_participate_status']=1;
                                 $campaign_participate_data['campaign_participate_updated_by']=$surveyer_info->id;
                                 $campaign_participate_data['updated_at']=$now;
@@ -4798,6 +4813,10 @@ class ApiControllerV2 extends Controller
                         $campaign_participate_data['campaign_participate_post_code']="";
                         $campaign_participate_data['campaign_participate_zone']="";
                         $campaign_participate_data['campaign_participate_address']="";*/
+
+                        $campaign_participate_data['campaign_participate_longitude']= isset($campaigninfo['campaign_participate_longitude']) ? $campaigninfo['campaign_participate_longitude'] : '';
+                        $campaign_participate_data['campaign_participate_latitude'] = isset( $campaigninfo['campaign_participate_latitude'] ) ? $campaigninfo['campaign_participate_latitude'] : '';
+
                         $campaign_participate_data['campaign_participate_status']=1;
                         $campaign_participate_data['updated_at']=$now;
 
