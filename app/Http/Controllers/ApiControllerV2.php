@@ -6221,7 +6221,7 @@ class ApiControllerV2 extends Controller
             $imei_no= isset($accessinfo['imei_no']) ? trim($accessinfo['imei_no']):'';
             $access_token= isset($accessinfo['token']) ? trim($accessinfo['token']):'';
 
-            $participate_join_point__info= \App\ParticipateJoinPoint::getCurrentPoint();
+            $participate_join_point_info= \App\ParticipateJoinPoint::getCurrentPoint();
 
             if( !empty($participate_join_point_info)){
 
@@ -6231,7 +6231,7 @@ class ApiControllerV2 extends Controller
                     "serverReferenceCode"=>$now
                 ];
 
-                $response["participate_join_point_info"]=$participate_join_point__info;
+                $response["participate_join_point_info"]=$participate_join_point_info;
 
 
                 \App\Api::ResponseLogWrite('Get Participate Join Point Successfully',json_encode($response));
