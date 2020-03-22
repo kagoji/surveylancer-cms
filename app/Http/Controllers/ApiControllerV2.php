@@ -6223,7 +6223,6 @@ class ApiControllerV2 extends Controller
 
             $participate_join_point_info= \App\ParticipateJoinPoint::getCurrentPoint();
 
-            if( !empty($participate_join_point_info)){
 
                 $response["success"]= [
                     "statusCode"=> 200,
@@ -6231,25 +6230,11 @@ class ApiControllerV2 extends Controller
                     "serverReferenceCode"=>$now
                 ];
 
-                $response["participate_join_point_info"]=$participate_join_point_info;
+                $response["participate_join_point_info"]= !empty($participate_join_point_info)? $participate_join_point_info : 0;
 
 
                 \App\Api::ResponseLogWrite('Get Participate Join Point Successfully',json_encode($response));
                 return \Response::json($response);
-
-
-            }else{
-
-                $response["errors"]= [
-                        "statusCode"=> 403,
-                        "errorMessage"=> "Invalid user or currently not available participate join point",
-                        "serverReferenceCode"=> $now
-                    ];
-
-                \App\Api::ResponseLogWrite('Invalid user or currently not available participate join point',json_encode($response));
-
-                return \Response::json($response);
-            }
 
 
         }catch(\Exception $e){
