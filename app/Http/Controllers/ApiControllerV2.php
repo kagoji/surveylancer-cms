@@ -6223,7 +6223,7 @@ class ApiControllerV2 extends Controller
 
             $participate_join_point__info= \App\ParticipateJoinPoint::getCurrentPoint();
 
-            if( !empty($participate_join_point__info)){
+            if( !empty($participate_join_point_info)){
 
                 $response["success"]= [
                     "statusCode"=> 200,
