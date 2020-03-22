@@ -252,6 +252,15 @@
                                 </div>
                             </div>
                         </div>
+
+                        <div class="form-group">
+                            <div class="col-sm-2">
+                            </div>
+                            <label class="checkbox-inline col-sm-9">
+                                <input type="checkbox" value="1" class="grey" name="campaign_is_in_general" {{!empty($edit->campaign_is_in_general) && ($edit->campaign_is_in_general == 1 )? 'checked':''}}>
+                                <strong>Is in general? </strong>
+                            </label>
+                        </div>
                        
                         <div class="form-group">
                             <div class="col-sm-5">

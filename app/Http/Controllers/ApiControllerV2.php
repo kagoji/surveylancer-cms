@@ -3,7 +3,6 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-
 use App\User;
 use App\System;
 use Exception;
@@ -446,7 +445,7 @@ class ApiControllerV2 extends Controller
                                 $participate_profile_image='';
                             }
 
-
+                            $join_points = \App\ParticipateJoinPoint::getCurrentPoint();
                             $participate_registration_confirm=array(
                                 'participate_name' => $userinfo['participate_name'],
                                 'participate_name_slug' => $participate_name_slug,
@@ -465,6 +464,7 @@ class ApiControllerV2 extends Controller
                                 'participate_zone' => $userinfo['participate_zone'],
                                 'agreed_user' =>'0',
                                 'participate_profile_image' => $participate_profile_image,
+                                'participate_total_earn_points' => $join_points,
                                 'created_at' => $now,
                                 'updated_at' => $now,
                             );
@@ -6130,6 +6130,148 @@ class ApiControllerV2 extends Controller
         }
 
     }
+
+
+    /********************************************
+    ## getInGeneralCampaignInfo
+    *********************************************/
+
+    public function getInGeneralCampaignInfo(){
+
+        $now=date('Y-m-d H:i:s');
+
+        try{
+
+            $accessinfo = \Request::input('accessinfo');
+            $userinfo = \Request::input('userinfo');
+
+            $imei_no= isset($accessinfo['imei_no']) ? trim($accessinfo['imei_no']):'';
+            $access_token= isset($accessinfo['token']) ? trim($accessinfo['token']):'';
+
+            $campaign_info= \App\Campaign::where('campaign_status',1)
+                ->where('campaign_tbl.campaign_is_in_general', 1)
+                ->join('category_tbl', 'campaign_tbl.campaign_category', '=', 'category_tbl.id')
+                ->select('campaign_tbl.campaign_category','campaign_tbl.campaign_title','campaign_tbl.campaign_name','campaign_tbl.campaign_requester_name','campaign_tbl.campaign_start_date','campaign_tbl.campaign_end_date','campaign_tbl.campaign_image','campaign_tbl.campaign_description','campaign_tbl.campaign_target_user','campaign_tbl.campaign_for','campaign_tbl.campaign_status','category_tbl.id','category_tbl.category_name')
+                ->orderBy('id','DESC')
+                ->get();
+
+            if( !empty($campaign_info)){
+
+                $response["success"]= [
+                    "statusCode"=> 200,
+                    "successMessage"=> "Get Campaign Successfully.",
+                    "serverReferenceCode"=>$now
+                ];
+
+                $response["campaign_info"]=$campaign_info;
+
+
+                \App\Api::ResponseLogWrite('Get Campaign Successfully',json_encode($response));
+                return \Response::json($response);
+
+
+            }else{
+
+                $response["errors"]= [
+                        "statusCode"=> 403,
+                        "errorMessage"=> "Invalid user or currently not available campaign",
+                        "serverReferenceCode"=> $now
+                    ];
+
+                \App\Api::ResponseLogWrite('Invalid user or currently not available campaign',json_encode($response));
+
+                return \Response::json($response);
+            }
+
+
+        }catch(\Exception $e){
+
+            $response["errors"]= [
+                    "statusCode"=> 501,
+                    "errorMessage"=> "Missing or incorrect data, Sorry the requested resource does not exist",
+                    "serverReferenceCode"=> $now,
+                ];
+
+
+            $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
+
+            \App\System::ApiErrorLogWrite($message);
+            \App\Api::ResponseLogWrite($message,json_encode($response));
+            return \Response::json($response);
+        }
+
+
+    }
+
+
+
+    /********************************************
+    ## getParticipateJoinPointInfo
+    *********************************************/
+
+    public function getParticipateJoinPointInfo(){
+
+        $now=date('Y-m-d H:i:s');
+
+        try{
+
+            $accessinfo = \Request::input('accessinfo');
+            $userinfo = \Request::input('userinfo');
+
+            $imei_no= isset($accessinfo['imei_no']) ? trim($accessinfo['imei_no']):'';
+            $access_token= isset($accessinfo['token']) ? trim($accessinfo['token']):'';
+
+            $participate_join_point__info= \App\ParticipateJoinPoint::getCurrentPoint();
+
+            if( !empty($participate_join_point__info)){
+
+                $response["success"]= [
+                    "statusCode"=> 200,
+                    "successMessage"=> "Get Participate Join Point Successfully.",
+                    "serverReferenceCode"=>$now
+                ];
+
+                $response["participate_join_point_info"]=$participate_join_point__info;
+
+
+                \App\Api::ResponseLogWrite('Get Participate Join Point Successfully',json_encode($response));
+                return \Response::json($response);
+
+
+            }else{
+
+                $response["errors"]= [
+                        "statusCode"=> 403,
+                        "errorMessage"=> "Invalid user or currently not available participate join point",
+                        "serverReferenceCode"=> $now
+                    ];
+
+                \App\Api::ResponseLogWrite('Invalid user or currently not available participate join point',json_encode($response));
+
+                return \Response::json($response);
+            }
+
+
+        }catch(\Exception $e){
+
+            $response["errors"]= [
+                    "statusCode"=> 501,
+                    "errorMessage"=> "Missing or incorrect data, Sorry the requested resource does not exist",
+                    "serverReferenceCode"=> $now,
+                ];
+
+
+            $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
+
+            \App\System::ApiErrorLogWrite($message);
+            \App\Api::ResponseLogWrite($message,json_encode($response));
+            return \Response::json($response);
+        }
+
+
+    }
+
+
 
 
 

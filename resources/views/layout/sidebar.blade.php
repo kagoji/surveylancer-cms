@@ -55,6 +55,22 @@
             </li>
 
 
+            <li class="{{(isset($page_title) && (strpos($page_title,'Join Point')!== false )) ? 'active' : ''}}">
+                <a href="javascript:void (0)">
+                    <i class="fa fa-file-text" aria-hidden="true"></i>
+                    <span class="title"> Join Point </span><i class="icon-arrow"></i>
+                    <span class="selected"></span>
+                </a>
+                <ul class="sub-menu" style="display: {{( isset($page_title) && (strpos($page_title,'Join Point') !== false) ) ? 'block':'active'}};">
+                    <li class="{{isset($page_title) && ($page_title=='Participate Join Point Create') ? 'active' : ''}}">
+                        <a href="{{url('/participate/join/point/create')}}">
+                            <i class="clip-plus-circle"></i>
+                            <span class="title"> Add Participate Join Point </span>
+                            <span class="selected"></span>
+                        </a>
+                    </li>
+                </ul>
+            </li>
 
 
             <li class="{{(isset($page_title) && (strpos($page_title,'Category')!== false )) ? 'active' : ''}}">
@@ -213,6 +229,7 @@
                             <span class="selected"></span>
                         </a>
                     </li>
+                    
                     <li class="{{isset($page_title) && ($page_title=='Campaign Payment List') ? 'active' : ''}}">
                         <a href="{{url('/campaign/payment/list')}}">
                             <i class="fa fa-tasks" aria-hidden="true"></i>
@@ -221,11 +238,18 @@
                         </a>
                     </li>
 
-
                     <li class="{{isset($page_title) && ($page_title=='Campaign Survey Countdown') ? 'active' : ''}}">
                         <a href="{{url('/admin/campaign/participate/countdown')}}">
                             <i class="fa fa-tasks" aria-hidden="true"></i>
                             <span class="title">Campaign Survey Countdown</span>
+                            <span class="selected"></span>
+                        </a>
+                    </li>
+
+                    <li class="{{isset($page_title) && ($page_title=='Campaign Participate List') ? 'active' : ''}}">
+                        <a href="{{url('/campaign/participate/list')}}">
+                            <i class="fa fa-tasks" aria-hidden="true"></i>
+                            <span class="title">Campaign Participate List</span>
                             <span class="selected"></span>
                         </a>
                     </li>

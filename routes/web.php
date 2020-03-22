@@ -216,6 +216,17 @@ Route::group(['middleware' => ['admin_auth']], function () {
 
 
 
+      /*################
+      ## Join Point Settings
+      #################*/
+
+      #Create
+      Route::get('/participate/join/point/create',array('as'=>'Participate Join Point Create' , 'desc'=>'entry & edit', 'uses' =>'ParticipateJoinPointController@Create'));
+      #Store
+      Route::post('/participate/join/point/save',array('as'=>'Participate Join Point Save' , 'desc'=>'entry & edit', 'uses' =>'ParticipateJoinPointController@Store'));
+
+
+
 
       /*################
       ## Zone Settings
@@ -326,6 +337,8 @@ Route::group(['middleware' => ['admin_auth']], function () {
       #Delete
       Route::get('/campaign/delete/id-{id}',array('as'=>'Campaign Delete' , 'desc'=>'entry & edit', 'uses' =>'CampaignController@Delete'));
 
+
+      Route::get('/campaign/participate/list',array('as'=>'Campaign Participate List' , 'desc'=>'entry & Edit', 'uses' =>'QuestionAnswerController@getCampaignParticipateList'));
 
 
       /*################

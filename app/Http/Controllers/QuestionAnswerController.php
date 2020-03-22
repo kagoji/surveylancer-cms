@@ -173,6 +173,63 @@ class QuestionAnswerController extends Controller
 
 
 
+    /********************************************
+    ## Show the list of Campaign Participate List
+     *********************************************/
+    public function getCampaignParticipateList()
+    {
+        if(isset($_GET['answer_campaign_id']) && isset($_GET['answer_surveyer_mobile'])){
+            $all_content =  \DB::table('campaign_participate_tbl')->where(function($query){
+                if(isset($_GET['answer_campaign_id']) && $_GET['answer_campaign_id'] != 0){
+                    $query->where(function ($q){
+                        $q->where('participate_campaign_id', $_GET['answer_campaign_id']);
+                    });
+                }
+
+                if(isset($_GET['answer_surveyer_mobile']) && $_GET['answer_surveyer_mobile'] != 0){
+                    $query->where(function ($q){
+                        $q->where('campaign_participate_surveyer_mobile', $_GET['answer_surveyer_mobile']);
+                    });
+                }
+            })
+                ->join('campaign_tbl', 'campaign_tbl.id', '=', 'campaign_participate_tbl.participate_campaign_id')
+                ->join('surveyer_tbl', 'surveyer_tbl.surveyer_mobile', '=', 'campaign_participate_tbl.campaign_participate_surveyer_mobile')
+                ->orderBy('campaign_participate_tbl.id','DESC')
+                ->select('campaign_participate_tbl.id AS campaign_participate_id', 'campaign_tbl.*', 'surveyer_tbl.*', 'campaign_participate_tbl.*')
+                ->paginate(20);
+
+            $answer_campaign_id = isset($_GET['answer_campaign_id'])? $_GET['answer_campaign_id']:0;
+            $answer_surveyer_mobile = isset($_GET['answer_surveyer_mobile'])? $_GET['answer_surveyer_mobile']:0;
+
+            $all_content->setPath(url('/campaign/participate/list'));
+            $pagination = $all_content->appends(['answer_campaign_id' => $answer_campaign_id, 'answer_surveyer_mobile' => $answer_surveyer_mobile])->render();
+            $data['pagination'] = $pagination;
+            $data['perPage'] = $all_content->perPage();
+            $data['all_content'] = $all_content;
+
+        } else{
+            $all_content=\DB::table('campaign_participate_tbl')
+                            ->join('campaign_tbl', 'campaign_tbl.id', '=', 'campaign_participate_tbl.participate_campaign_id')
+                            ->join('surveyer_tbl', 'surveyer_tbl.surveyer_mobile', '=', 'campaign_participate_tbl.campaign_participate_surveyer_mobile')
+                            ->orderBy('campaign_participate_tbl.id','DESC')
+                            ->select('campaign_participate_tbl.id AS campaign_participate_id', 'campaign_tbl.*', 'surveyer_tbl.*', 'campaign_participate_tbl.*')
+                            ->paginate(20);
+            $all_content->setPath(url('/campaign/participate/list'));
+            $pagination = $all_content->render();
+            $data['perPage'] = $all_content->perPage();
+            $data['pagination'] = $pagination;
+            $data['all_content'] = $all_content;
+
+        }
+
+        $data['all_campaign'] = \DB::table('campaign_tbl')->where('campaign_status','1')->orderby('id','desc')->get();
+        $data['all_surveyer'] = \DB::table('surveyer_tbl')->where('surveyer_status','1')->orderby('id','desc')->get();
+
+        $data['page_title'] = $this->page_title;
+        $data['page_desc'] = $this->page_desc;
+        return view('pages.question-answer.campaign-participate',$data);
+    }
+
 
 
 
@@ -215,10 +272,11 @@ class QuestionAnswerController extends Controller
                 }
             })
                 ->join('campaign_tbl', 'campaign_tbl.id', '=', 'question_answer_tbl.answer_campaign_id')
+                ->join('campaign_participate_tbl', 'campaign_tbl.id', '=', 'campaign_participate_tbl.participate_campaign_id')
                 ->join('surveyer_tbl', 'surveyer_tbl.id', '=', 'question_answer_tbl.answer_surveyer_id')
                 ->join('question_tbl', 'question_tbl.id', '=', 'question_answer_tbl.answer_question_id')
                 ->orderBy('question_answer_tbl.id','DESC')
-                ->select('question_answer_tbl.id AS question_answer_id', 'campaign_tbl.*', 'surveyer_tbl.*', 'question_tbl.*', 'question_answer_tbl.*')
+                ->select('question_answer_tbl.id AS question_answer_id', 'campaign_tbl.*', 'surveyer_tbl.*', 'question_tbl.*', 'question_answer_tbl.*', 'campaign_participate_tbl.campaign_participate_longitude', 'campaign_participate_tbl.campaign_participate_latitude')
                 ->paginate(20);
 
             $question_answer_status = isset($_GET['question_answer_status'])? $_GET['question_answer_status']:0;
@@ -234,10 +292,11 @@ class QuestionAnswerController extends Controller
         } else{
             $all_content=\DB::table('question_answer_tbl')
                             ->join('campaign_tbl', 'campaign_tbl.id', '=', 'question_answer_tbl.answer_campaign_id')
+                            ->join('campaign_participate_tbl', 'campaign_tbl.id', '=', 'campaign_participate_tbl.participate_campaign_id')
                             ->join('surveyer_tbl', 'surveyer_tbl.id', '=', 'question_answer_tbl.answer_surveyer_id')
                             ->join('question_tbl', 'question_tbl.id', '=', 'question_answer_tbl.answer_question_id')
                             ->orderBy('question_answer_tbl.id','DESC')
-                            ->select('question_answer_tbl.id AS question_answer_id', 'campaign_tbl.*', 'surveyer_tbl.*', 'question_tbl.*', 'question_answer_tbl.*')
+                            ->select('question_answer_tbl.id AS question_answer_id', 'campaign_tbl.*', 'surveyer_tbl.*', 'question_tbl.*', 'question_answer_tbl.*', 'campaign_participate_tbl.campaign_participate_longitude', 'campaign_participate_tbl.campaign_participate_latitude')
                             ->paginate(20);
             $all_content->setPath(url('/questions/answer/list'));
             $pagination = $all_content->render();

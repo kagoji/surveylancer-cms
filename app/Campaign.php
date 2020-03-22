@@ -35,6 +35,7 @@ class Campaign extends Model
         'campaign_published_status',
         'campaign_payment_status',
         'campaign_status',
+        'campaign_is_in_general',
         'campaign_created_by',
         'campaign_updated_by'
     ];

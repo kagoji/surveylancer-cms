@@ -260,7 +260,12 @@ Route::group(['prefix' => '/v2','middleware' => ['api']], function() {
         Route::post('/getPushHistory', array('as'=>'Get Push History Info', 'uses'=>'ApiControllerV2@getPushHistory'));
         
 
+        Route::post('/getInGeneralCampaignInfo', array('as'=>'Get In General Campaign Info', 'uses'=>'ApiControllerV2@getInGeneralCampaignInfo'));
+
+        Route::post('/getParticipateJoinPointInfo', array('as'=>'Get Participate Join Point Info', 'uses'=>'ApiControllerV2@getParticipateJoinPointInfo'));
+    
     });
+
 
 });
 
