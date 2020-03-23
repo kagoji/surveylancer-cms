@@ -1193,7 +1193,8 @@ class ApiControllerV2 extends Controller
 
                     $all_content= \App\CampaignParticipate::where('campaign_participate_mobile', $participate_mobile)
                     ->join('campaign_tbl', 'campaign_tbl.id', '=', 'campaign_participate_tbl.participate_campaign_id')
-                    ->select('campaign_tbl.id AS campaign_id', 'campaign_tbl.*', 'campaign_participate_tbl.*')
+                    ->join('category_tbl', 'campaign_tbl.campaign_category', '=', 'category_tbl.id')
+                    ->select('campaign_tbl.id AS campaign_id', 'campaign_tbl.*', 'campaign_participate_tbl.*','category_tbl.id AS category_id','category_tbl.category_name')
                     ->orderBy('campaign_participate_tbl.id','DESC')->get();
                     $response["campaign_participate_info"]=$all_content;
 
@@ -5673,10 +5674,11 @@ class ApiControllerV2 extends Controller
                 $imei_no= isset($accessinfo['imei_no']) ? trim($accessinfo['imei_no']):'';
                 $access_token= isset($accessinfo['token']) ? trim($accessinfo['token']):'';
 
-                $all_content= \App\Campaign::where('campaign_status',1)
+                $all_content= \App\Campaign::where('campaign_tbl.campaign_status',1)
                 ->where('campaign_tbl.campaign_for','!=', 'surveyer')
-                ->select('id AS campaign_id','campaign_category','campaign_title','campaign_name','campaign_image')
-                ->orderBy('id','DESC')
+                ->join('category_tbl', 'campaign_tbl.campaign_category', '=', 'category_tbl.id')
+                ->select('campaign_tbl.id AS campaign_id','campaign_tbl.campaign_category','campaign_tbl.campaign_title','campaign_tbl.campaign_name','campaign_tbl.campaign_image','category_tbl.id','category_tbl.category_name')
+                ->orderBy('campaign_tbl.id','DESC')
                 ->take(5)
                 ->get();
 
