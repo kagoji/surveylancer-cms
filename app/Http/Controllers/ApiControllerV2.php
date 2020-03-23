@@ -407,7 +407,8 @@ class ApiControllerV2 extends Controller
 
 
 
-            if( !empty($userinfo) && !empty($accessinfo)){
+            // if( !empty($userinfo) && !empty($accessinfo)){
+            if( !empty($userinfo)){
 
                 $imei_no= isset($accessinfo['imei_no']) ? trim($accessinfo['imei_no']):'';
                 $access_token= isset($accessinfo['token']) ? trim($accessinfo['token']):'';
@@ -781,7 +782,8 @@ class ApiControllerV2 extends Controller
             $userinfo = \Request::input('userinfo');
 
 
-            if( !empty($userinfo) && !empty($accessinfo)){
+            // if( !empty($userinfo) && !empty($accessinfo)){
+            if( !empty($userinfo)){
 
                 $imei_no= isset($accessinfo['imei_no']) ? trim($accessinfo['imei_no']):'';
                 $access_token= isset($accessinfo['token']) ? trim($accessinfo['token']):'';
@@ -1089,7 +1091,8 @@ class ApiControllerV2 extends Controller
             $access_token= isset($accessinfo['token']) ? trim($accessinfo['token']):'';
 
 
-            if(!empty($accessinfo)){
+            // if(!empty($accessinfo)){
+            if(!empty($userinfo)){
 
                 $participate_mobile=$userinfo['participate_mobile'];
 
@@ -1355,7 +1358,8 @@ class ApiControllerV2 extends Controller
             $accessinfo = \Request::input('accessinfo');
             $userinfo = \Request::input('userinfo');
 
-            if(!empty($accessinfo)){
+            // if(!empty($accessinfo)){
+            if(!empty($userinfo)){
 
                 $imei_no= isset($accessinfo['imei_no']) ? trim($accessinfo['imei_no']):'';
                 $access_token= isset($accessinfo['token']) ? trim($accessinfo['token']):'';
@@ -1828,10 +1832,8 @@ class ApiControllerV2 extends Controller
             $userinfo = \Request::input('userinfo');
 
 
-            if( !empty($userinfo) && !empty($accessinfo)){
-
-
-
+            // if( !empty($userinfo) && !empty($accessinfo)){
+            if( !empty($userinfo)){
 
                 $imei_no= isset($accessinfo['imei_no']) ? trim($accessinfo['imei_no']):'';
                 $access_token= isset($accessinfo['token']) ? trim($accessinfo['token']):'';
@@ -2104,7 +2106,8 @@ class ApiControllerV2 extends Controller
             $userinfo = \Request::input('userinfo');
 
 
-            if( !empty($userinfo) && !empty($accessinfo)){
+            // if( !empty($userinfo) && !empty($accessinfo)){
+            if( !empty($userinfo)){
 
 
                 $imei_no= isset($accessinfo['imei_no']) ? trim($accessinfo['imei_no']):'';
@@ -3355,7 +3358,8 @@ class ApiControllerV2 extends Controller
 
 
 
-            if(!empty($accessinfo) && !empty($campaigninfo)){
+            // if(!empty($accessinfo) && !empty($campaigninfo)){
+            if(!empty($campaigninfo)){
 
                 $campaign_id=$campaigninfo['campaign_id'];
 
@@ -5578,7 +5582,8 @@ class ApiControllerV2 extends Controller
             $accessinfo = \Request::input('accessinfo');
             $categoryinfo = \Request::input('categoryinfo');
 
-            if(!empty($accessinfo)){
+            // if(!empty($accessinfo)){
+            if(!empty($categoryinfo)){
 
                 $imei_no= isset($accessinfo['imei_no']) ? trim($accessinfo['imei_no']):'';
                 $access_token= isset($accessinfo['token']) ? trim($accessinfo['token']):'';
@@ -5806,7 +5811,8 @@ class ApiControllerV2 extends Controller
             $accessinfo = \Request::input('accessinfo');
             $userinfo = \Request::input('userinfo');
 
-            if(!empty($accessinfo)){
+            // if(!empty($accessinfo)){
+            if(!empty($userinfo)){
 
                 $imei_no = isset($accessinfo['imei_no']) ? trim($accessinfo['imei_no']):'';
                 $access_token = isset($accessinfo['token']) ? trim($accessinfo['token']):'';
@@ -5955,7 +5961,8 @@ class ApiControllerV2 extends Controller
             $accessinfo = \Request::input('accessinfo');
             $userinfo = \Request::input('userinfo');
 
-            if(!empty($accessinfo)){
+            // if(!empty($accessinfo)){
+            if(!empty($userinfo)){
 
                 $imei_no= isset($accessinfo['imei_no']) ? trim($accessinfo['imei_no']):'';
                 $access_token= isset($accessinfo['token']) ? trim($accessinfo['token']):'';
@@ -6031,8 +6038,8 @@ class ApiControllerV2 extends Controller
 
             $response["errors"]= [
                     "statusCode"=> 501,
-                    "errorMessage"=> $e->getMessage(),
-                    // "errorMessage"=> "Missing or incorrect data, Sorry the requested resource does not exist",
+                    // "errorMessage"=> $e->getMessage(),
+                    "errorMessage"=> "Missing or incorrect data, Sorry the requested resource does not exist",
                     "serverReferenceCode"=> $now,
                 ];
 
@@ -6063,7 +6070,8 @@ class ApiControllerV2 extends Controller
             $accessinfo = \Request::input('accessinfo');
             $userinfo = \Request::input('userinfo');
 
-            if(!empty($accessinfo)){
+            // if(!empty($accessinfo)){
+            if(!empty($userinfo)){
 
                 $imei_no= isset($accessinfo['imei_no']) ? trim($accessinfo['imei_no']):'';
                 $access_token= isset($accessinfo['token']) ? trim($accessinfo['token']):'';
@@ -6118,8 +6126,8 @@ class ApiControllerV2 extends Controller
 
             $response["errors"]= [
                     "statusCode"=> 501,
-                    "errorMessage"=> $e->getMessage(),
-                    // "errorMessage"=> "Missing or incorrect data, Sorry the requested resource does not exist",
+                    // "errorMessage"=> $e->getMessage(),
+                    "errorMessage"=> "Missing or incorrect data, Sorry the requested resource does not exist",
                     "serverReferenceCode"=> $now,
                 ];
 
