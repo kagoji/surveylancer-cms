@@ -6070,8 +6070,7 @@ class ApiControllerV2 extends Controller
             $accessinfo = \Request::input('accessinfo');
             $userinfo = \Request::input('userinfo');
 
-            // if(!empty($accessinfo)){
-            if(!empty($userinfo)){
+            if(!empty($accessinfo)){
 
                 $imei_no= isset($accessinfo['imei_no']) ? trim($accessinfo['imei_no']):'';
                 $access_token= isset($accessinfo['token']) ? trim($accessinfo['token']):'';
