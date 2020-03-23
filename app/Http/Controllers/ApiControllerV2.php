@@ -1194,7 +1194,7 @@ class ApiControllerV2 extends Controller
                     $all_content= \App\CampaignParticipate::where('campaign_participate_mobile', $participate_mobile)
                     ->join('campaign_tbl', 'campaign_tbl.id', '=', 'campaign_participate_tbl.participate_campaign_id')
                     ->join('category_tbl', 'campaign_tbl.campaign_category', '=', 'category_tbl.id')
-                    ->select('campaign_tbl.id AS campaign_id', 'campaign_tbl.*', 'campaign_participate_tbl.*','category_tbl.id AS category_id','category_tbl.category_name')
+                    ->select('campaign_tbl.id AS campaign_id', 'campaign_participate_tbl.id AS campaign_participate_id', 'campaign_tbl.*', 'campaign_participate_tbl.*','category_tbl.id','category_tbl.category_name')
                     ->orderBy('campaign_participate_tbl.id','DESC')->get();
                     $response["campaign_participate_info"]=$all_content;
 
