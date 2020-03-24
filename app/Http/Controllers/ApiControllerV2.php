@@ -5588,6 +5588,7 @@ class ApiControllerV2 extends Controller
                 $imei_no= isset($accessinfo['imei_no']) ? trim($accessinfo['imei_no']):'';
                 $access_token= isset($accessinfo['token']) ? trim($accessinfo['token']):'';
                 $category_id= $categoryinfo['category_id'];
+                $category_id= 2;
 
 	            if(!empty($category_id)){
 
@@ -5597,7 +5598,7 @@ class ApiControllerV2 extends Controller
 	                ->where('campaign_tbl.campaign_for','!=', 'surveyer')
                     ->join('category_tbl', 'campaign_tbl.campaign_category', '=', 'category_tbl.id')
 	                ->select('campaign_tbl.id AS campaign_id','campaign_tbl.campaign_category','campaign_tbl.campaign_title','campaign_tbl.campaign_name','campaign_tbl.campaign_requester_name','campaign_tbl.campaign_start_date','campaign_tbl.campaign_end_date','campaign_tbl.campaign_image','campaign_tbl.campaign_description','campaign_tbl.campaign_target_user','campaign_tbl.campaign_for','campaign_tbl.campaign_status','category_tbl.category_name','category_tbl.id AS category_id')
-	                ->orderBy('id','DESC')->get();
+	                ->orderBy('campaign_tbl.id','DESC')->get();
 
 	                $all_zone=\App\Zone::where('zone_status',1)->get();
 	                $all_district=\App\Common::AllDistrict();
