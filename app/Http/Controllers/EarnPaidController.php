@@ -291,6 +291,7 @@ class EarnPaidController extends Controller
             $now = date('Y-m-d H:i:s');
             if($status=='1'){
                 $data['earn_paid_status']=1;
+                $data['earn_paid_date']=date('Y-m-d');
             } else{
                 $data['earn_paid_status']=0;
             }
