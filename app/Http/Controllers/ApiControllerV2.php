@@ -5849,6 +5849,7 @@ class ApiControllerV2 extends Controller
                             $data['earn_paid_status']= 0;
                             $data['earn_paid_created_by'] = \Auth::user()->id;
                             $data['earn_paid_updated_by'] = \Auth::user()->id;
+                            // $data['created_at'] = $now;
 
                             $insert=\DB::table('earn_paid_tbl')->insert($data);
 
