@@ -5959,7 +5959,7 @@ class ApiControllerV2 extends Controller
         try{
 
             $page = (isset($_REQUEST['page'])&&!empty($_REQUEST['page']))? $_REQUEST['page']:0;
-            $content_count = (isset($_GET['content_count']) && is_numeric($_GET['content_count']))? $_GET['content_count']:1;
+            $content_count = (isset($_GET['content_count']) && is_numeric($_GET['content_count']))? $_GET['content_count']:10;
 
             $accessinfo = \Request::input('accessinfo');
             $userinfo = \Request::input('userinfo');
