@@ -123,16 +123,19 @@ class ApiController extends Controller
                     }
 
 
-
                     if(!$token = \JWTAuth::attempt($data))
                     // if(!$token = auth('api')->attempt($data))
-                        throw new \Exception("Something Wrong In Token");
+                        // throw new \Exception("Something Wrong In Token");
+
+                    
+                    var_dump($token);
+                    var_dump(\JWTAuth::attempt($data));
 
 
                     $response["token"]= $token;
 
                     \App\System::APILogWrite(\Request::all(),$response);
-                    return \Response::json($response);
+                    // return \Response::json($response);
 
                 }else{
 
