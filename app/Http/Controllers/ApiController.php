@@ -25,7 +25,7 @@ class ApiController extends Controller
 
         $now=date('Y-m-d H:i:s');
 
-        // try{
+        try{
 
 
             $accessinfo = \Request::input('accessinfo');
@@ -33,7 +33,7 @@ class ApiController extends Controller
             $imei_no= isset($accessinfo['imei_no']) ? \App\Api::IMEIChecker($accessinfo['imei_no']):'';
             $app_key= isset($accessinfo['user_app_key']) ? \App\Api::AppKeyChecker($accessinfo['user_app_key']):'';
             $user_mobile= isset($accessinfo['user_mobile']) ? \App\Api::AppKeyChecker($accessinfo['user_mobile']):'';
-            $email= isset($accessinfo['email']) ? \App\Api::AppKeyChecker($accessinfo['email']):'';
+            $email= isset($accessinfo['email']) ? \App\Api::AppKeyChecker($accessinfo['email']): $imei_no."@example.com" ;
            
 
 
@@ -113,7 +113,6 @@ class ApiController extends Controller
                         $response["iTunes"]= 1;
                         // $data['user_mobile'] = $user_mobile;
                         // $data['user_imei_info'] = $current_user->user_imei_info;
-                        $data['user_imei_info'] = $current_user->email;
                         $data['password']=$current_user->plain_password;
                         $response["success"]= [
                                 "statusCode"=> 200,
@@ -128,15 +127,11 @@ class ApiController extends Controller
                     // if(!$token = auth('api')->attempt($data))
                         // throw new \Exception("Something Wrong In Token");
 
-                    
-                    var_dump($token);
-                    var_dump(\JWTAuth::attempt($data));
-
 
                     $response["token"]= $token;
 
                     \App\System::APILogWrite(\Request::all(),$response);
-                    // return \Response::json($response);
+                    return \Response::json($response);
 
                 }else{
 
@@ -152,7 +147,7 @@ class ApiController extends Controller
                 }
 
 
-        /*}catch(\Exception $e){
+        }catch(\Exception $e){
             $response["errors"]= [
                 "statusCode"=> 501,
                 "errorMessage"=> "Missing or incorrect data, Sorry the requested resource does not exist",
@@ -165,7 +160,7 @@ class ApiController extends Controller
             \App\System::ApiErrorLogWrite($message);
             \App\System::APILogWrite(\Request::all(),$response);
             return \Response::json($response);
-        }*/
+        }
     }
 
     
