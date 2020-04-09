@@ -125,7 +125,7 @@ class ApiController extends Controller
 
                     if(!$token = \JWTAuth::attempt($data))
                     // if(!$token = auth('api')->attempt($data))
-                        // throw new \Exception("Something Wrong In Token");
+                        throw new \Exception("Something Wrong In Token");
 
 
                     $response["token"]= $token;
