@@ -112,18 +112,7 @@ class ApiController extends Controller
 
                         $response["iTunes"]= 1;
                         // $data['user_mobile'] = $user_mobile;
-                        // $data['user_imei_info'] = $current_user->user_imei_info;
-
-                        $data['name'] = 'Unknown';
-                        $data['name_slug'] = 'unknown';
-                        $data['user_type'] = 'app';
-                        $data['user_role'] = 'app';
-                        $data['user_mobile'] = $current_user->user_mobile;
-                        $data['user_app_key'] = $current_user->app_key;
-                        $data['user_imei_info'] = $current_user->imei_no;
-                        $data['user_profile_image'] = '';
-                        $data['email'] = $current_user->email;
-                        
+                        $data['user_imei_info'] = $current_user->user_imei_info;
                         $data['password']=$current_user->plain_password;
                         $response["success"]= [
                                 "statusCode"=> 200,
@@ -138,7 +127,7 @@ class ApiController extends Controller
                     // if(!$token = auth('api')->attempt($data))
                         // throw new \Exception("Something Wrong In Token");
 
-
+                    
                     var_dump($token);
                     var_dump(\JWTAuth::attempt($data));
 
