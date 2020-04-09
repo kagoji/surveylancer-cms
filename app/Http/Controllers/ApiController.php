@@ -112,7 +112,8 @@ class ApiController extends Controller
 
                         $response["iTunes"]= 1;
                         // $data['user_mobile'] = $user_mobile;
-                        $data['user_imei_info'] = $current_user->user_imei_info;
+                        // $data['user_imei_info'] = $current_user->user_imei_info;
+                        $data['user_imei_info'] = $current_user->email;
                         $data['password']=$current_user->plain_password;
                         $response["success"]= [
                                 "statusCode"=> 200,
