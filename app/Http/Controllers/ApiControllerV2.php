@@ -407,7 +407,6 @@ class ApiControllerV2 extends Controller
 
 
 
-            // if( !empty($userinfo) && !empty($accessinfo)){
             if( !empty($userinfo)){
 
                 $imei_no= isset($accessinfo['imei_no']) ? trim($accessinfo['imei_no']):'';
@@ -782,7 +781,6 @@ class ApiControllerV2 extends Controller
             $userinfo = \Request::input('userinfo');
 
 
-            // if( !empty($userinfo) && !empty($accessinfo)){
             if( !empty($userinfo)){
 
                 $imei_no= isset($accessinfo['imei_no']) ? trim($accessinfo['imei_no']):'';
@@ -1091,7 +1089,6 @@ class ApiControllerV2 extends Controller
             $access_token= isset($accessinfo['token']) ? trim($accessinfo['token']):'';
 
 
-            // if(!empty($accessinfo)){
             if(!empty($userinfo)){
 
                 $participate_mobile=$userinfo['participate_mobile'];
@@ -1359,7 +1356,6 @@ class ApiControllerV2 extends Controller
             $userinfo = \Request::input('userinfo');
 
             // if(!empty($accessinfo)){
-            if(!empty($userinfo)){
 
                 $imei_no= isset($accessinfo['imei_no']) ? trim($accessinfo['imei_no']):'';
                 $access_token= isset($accessinfo['token']) ? trim($accessinfo['token']):'';
@@ -1388,7 +1384,7 @@ class ApiControllerV2 extends Controller
 
 
 
-            }else{
+            /*}else{
 
                 $response["errors"]= [
                         "statusCode"=> 403,
@@ -1399,7 +1395,7 @@ class ApiControllerV2 extends Controller
                 \App\Api::ResponseLogWrite('Invalid User Info',json_encode($response));
 
                 return \Response::json($response);
-            }
+            }*/
 
         }catch(\Exception $e){
 
@@ -1832,7 +1828,6 @@ class ApiControllerV2 extends Controller
             $userinfo = \Request::input('userinfo');
 
 
-            // if( !empty($userinfo) && !empty($accessinfo)){
             if( !empty($userinfo)){
 
                 $imei_no= isset($accessinfo['imei_no']) ? trim($accessinfo['imei_no']):'';
@@ -2106,7 +2101,6 @@ class ApiControllerV2 extends Controller
             $userinfo = \Request::input('userinfo');
 
 
-            // if( !empty($userinfo) && !empty($accessinfo)){
             if( !empty($userinfo)){
 
 
@@ -3358,7 +3352,6 @@ class ApiControllerV2 extends Controller
 
 
 
-            // if(!empty($accessinfo) && !empty($campaigninfo)){
             if(!empty($campaigninfo)){
 
                 $campaign_id=$campaigninfo['campaign_id'];
@@ -5504,7 +5497,7 @@ class ApiControllerV2 extends Controller
             $access_token= isset($accessinfo['token']) ? trim($accessinfo['token']):'';
             $category_details_info = array();
 
-            if( !empty($accessinfo)){
+            // if( !empty($accessinfo)){
 
                 $category_info=\App\Category::where('category_status', '1')->get();
 
@@ -5538,7 +5531,7 @@ class ApiControllerV2 extends Controller
 
                 return \Response::json($response);
 
-            }else{
+            /*}else{
 
                 $response["errors"]= [
                         "statusCode"=> 403,
@@ -5549,7 +5542,7 @@ class ApiControllerV2 extends Controller
                 \App\Api::ResponseLogWrite('Please provide accessinfo',json_encode($response));
 
                 return \Response::json($response);
-            }
+            }*/
 
         }catch(\Exception $e){
 
@@ -5582,7 +5575,6 @@ class ApiControllerV2 extends Controller
             $accessinfo = \Request::input('accessinfo');
             $categoryinfo = \Request::input('categoryinfo');
 
-            // if(!empty($accessinfo)){
             if(!empty($categoryinfo)){
 
                 $imei_no= isset($accessinfo['imei_no']) ? trim($accessinfo['imei_no']):'';
@@ -5676,7 +5668,7 @@ class ApiControllerV2 extends Controller
 
             $accessinfo = \Request::input('accessinfo');
 
-            if(!empty($accessinfo)){
+            // if(!empty($accessinfo)){
 
                 $imei_no= isset($accessinfo['imei_no']) ? trim($accessinfo['imei_no']):'';
                 $access_token= isset($accessinfo['token']) ? trim($accessinfo['token']):'';
@@ -5701,7 +5693,7 @@ class ApiControllerV2 extends Controller
                 return \Response::json($response);
 
 
-            }else{
+            /*}else{
 
                 $response["errors"]= [
                         "statusCode"=> 403,
@@ -5712,7 +5704,7 @@ class ApiControllerV2 extends Controller
                 \App\Api::ResponseLogWrite('Invalid User Info',json_encode($response));
 
                 return \Response::json($response);
-            }
+            }*/
 
         }catch(\Exception $e){
 
@@ -5746,7 +5738,7 @@ class ApiControllerV2 extends Controller
 
             $accessinfo = \Request::input('accessinfo');
 
-            if(!empty($accessinfo)){
+            // if(!empty($accessinfo)){
 
                 $imei_no= isset($accessinfo['imei_no']) ? trim($accessinfo['imei_no']):'';
                 $access_token= isset($accessinfo['token']) ? trim($accessinfo['token']):'';
@@ -5769,7 +5761,7 @@ class ApiControllerV2 extends Controller
                 return \Response::json($response);
 
 
-            }else{
+            /*}else{
 
                 $response["errors"]= [
                         "statusCode"=> 403,
@@ -5780,7 +5772,7 @@ class ApiControllerV2 extends Controller
                 \App\Api::ResponseLogWrite('Invalid User Info',json_encode($response));
 
                 return \Response::json($response);
-            }
+            }*/
 
         }catch(\Exception $e){
 
@@ -5813,7 +5805,6 @@ class ApiControllerV2 extends Controller
             $accessinfo = \Request::input('accessinfo');
             $userinfo = \Request::input('userinfo');
 
-            // if(!empty($accessinfo)){
             if(!empty($userinfo)){
 
                 $imei_no = isset($accessinfo['imei_no']) ? trim($accessinfo['imei_no']):'';
@@ -5964,7 +5955,6 @@ class ApiControllerV2 extends Controller
             $accessinfo = \Request::input('accessinfo');
             $userinfo = \Request::input('userinfo');
 
-            // if(!empty($accessinfo)){
             if(!empty($userinfo)){
 
                 $imei_no= isset($accessinfo['imei_no']) ? trim($accessinfo['imei_no']):'';
@@ -6073,7 +6063,7 @@ class ApiControllerV2 extends Controller
             $accessinfo = \Request::input('accessinfo');
             $userinfo = \Request::input('userinfo');
 
-            if(!empty($accessinfo)){
+            // if(!empty($accessinfo)){
 
                 $imei_no= isset($accessinfo['imei_no']) ? trim($accessinfo['imei_no']):'';
                 $access_token= isset($accessinfo['token']) ? trim($accessinfo['token']):'';
@@ -6111,7 +6101,7 @@ class ApiControllerV2 extends Controller
 
 
 
-            }else{
+            /*}else{
 
                 $response["errors"]= [
                         "statusCode"=> 403,
@@ -6122,7 +6112,7 @@ class ApiControllerV2 extends Controller
                 \App\Api::ResponseLogWrite('Invalid User Info',json_encode($response));
 
                 return \Response::json($response);
-            }
+            }*/
 
         }catch(\Exception $e){
 
