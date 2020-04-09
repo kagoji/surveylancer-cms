@@ -25,7 +25,7 @@ class ApiController extends Controller
 
         $now=date('Y-m-d H:i:s');
 
-        try{
+        // try{
 
 
             $accessinfo = \Request::input('accessinfo');
@@ -148,7 +148,7 @@ class ApiController extends Controller
                 }
 
 
-        }catch(\Exception $e){
+        /*}catch(\Exception $e){
             $response["errors"]= [
                 "statusCode"=> 501,
                 "errorMessage"=> "Missing or incorrect data, Sorry the requested resource does not exist",
@@ -161,7 +161,7 @@ class ApiController extends Controller
             \App\System::ApiErrorLogWrite($message);
             \App\System::APILogWrite(\Request::all(),$response);
             return \Response::json($response);
-        }
+        }*/
     }
 
     
