@@ -137,7 +137,55 @@
         </div>
     </div>
 
+    <div class="row">
 
+        <?php
+         
+        $dataPointsss = array( 
+            array("y" => 7,"label" => "March" ),
+            array("y" => 12,"label" => "April" ),
+            array("y" => 28,"label" => "May" ),
+            array("y" => 18,"label" => "June" ),
+            array("y" => 41,"label" => "July" )
+        );
+         
+        ?>
+
+        <script>
+        window.onload = function() {
+         
+        var chart = new CanvasJS.Chart("chartContainer", {
+            animationEnabled: true,
+            title:{
+                text: "Revenue Chart of Acme Corporation"
+            },
+            axisY: {
+                title: "Number of question answer",
+                prefix: "",
+                suffix:  ""
+            },
+            data: [{
+                type: "bar",
+                // yValueFormatString: "$#,##0K",
+                yValueFormatString: "",
+                indexLabel: "{y}",
+                indexLabelPlacement: "inside",
+                indexLabelFontWeight: "bolder",
+                indexLabelFontColor: "white",
+                dataPoints: <?php echo json_encode($dataPoints, JSON_NUMERIC_CHECK); ?>
+            }]
+        });
+        chart.render();
+         
+        }
+        </script>
+        <body>
+        <div id="chartContainer" style="height: 370px; width: 100%;"></div>
+        <!-- <script src="https://canvasjs.com/assets/script/canvasjs.min.js"></script> -->
+        <script src="{{ asset('assets/charts/canvasjs.js')}}"></script>
+        </body>
+
+    </div>
 
     <div class="row">
         <div class="col-md-12">
@@ -194,6 +242,7 @@
         </div>--}}
 
 
+        <link rel="stylesheet" href="{{ asset('assets/plugins/fullcalendar/fullcalendar/fullcalendar.css')}}">
 
 @endsection
 @section('JScript')

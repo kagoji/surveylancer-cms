@@ -153,6 +153,16 @@ class QuestionAnswerController extends Controller
         $question_answer_text_value = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_text_value','!=', '')->count();
         $data['question_answer_text_value'] = $question_answer_text_value;
 
+         
+        $data['dataPoints'] = array( 
+            array("y" => $question_answer_option_1,"label" => "Option 1" ),
+            array("y" => $question_answer_option_2,"label" => "Option 2" ),
+            array("y" => $question_answer_option_3,"label" => "Option 3" ),
+            array("y" => $question_answer_option_4,"label" => "Option 4" ),
+            array("y" => $question_answer_text_value,"label" => "Optional" )
+        );
+                         
+
         $all_content= \DB::table('question_answer_tbl')
             ->where('answer_question_id',$answer_question_id)
             ->join('campaign_tbl', 'campaign_tbl.id', '=', 'question_answer_tbl.answer_campaign_id')

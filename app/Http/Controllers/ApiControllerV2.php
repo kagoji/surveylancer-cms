@@ -518,6 +518,7 @@ class ApiControllerV2 extends Controller
                             $login_data['plain_password']=$userinfo['password'];
                             $login_data['login_status']='0';
                             $login_data['status']='active';
+                            $login_data['created_at']=$now;
                             $login_data['updated_at']=$now;
 
 
