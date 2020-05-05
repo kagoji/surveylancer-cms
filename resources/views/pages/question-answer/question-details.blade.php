@@ -251,4 +251,13 @@
             var site_url = $('.site_url').val();
         })
     </script>
+<!-- 
+    <script src="{{ asset('assets/plugins/flot/jquery.flot.js')}}"></script>
+    <script src="{{ asset('assets/plugins/flot/jquery.flot.pie.js')}}"></script>
+    <script src="{{ asset('assets/plugins/flot/jquery.flot.resize.min.js')}}"></script>
+    <script src="{{ asset('assets/plugins/jquery.sparkline/jquery.sparkline.js')}}"></script>
+    <script src="{{ asset('assets/plugins/jquery-easy-pie-chart/jquery.easy-pie-chart.js')}}"></script>
+    <script src="{{ asset('assets/plugins/jquery-ui-touch-punch/jquery.ui.touch-punch.min.js')}}"></script>
+    <script src="{{ asset('assets/plugins/fullcalendar/fullcalendar/fullcalendar.js')}}"></script>
+    <script src="{{ asset('assets/js/index.js')}}"></script> -->
 @endsection

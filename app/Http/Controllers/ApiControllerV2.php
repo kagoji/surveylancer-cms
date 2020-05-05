@@ -662,7 +662,7 @@ class ApiControllerV2 extends Controller
                     $current_user_info=\DB::table('users')
                         ->where('user_mobile',$user_mobile)
                         // ->where('user_role', $user_role)
-                        ->where('status','active')
+                        // ->where('status','active')
                         ->first();
 
                 if(!empty($current_user_info)){
