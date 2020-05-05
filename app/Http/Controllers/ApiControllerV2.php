@@ -665,14 +665,6 @@ class ApiControllerV2 extends Controller
                         ->where('status','active')
                         ->first();
 
-                        // $response["errors"]= [
-                        //     "user_mobile"=> $user_mobile,
-                        //     "password"=> $password,
-                        //     "current_user_info"=> $current_user_info,
-                        //     "serverReferenceCode"=> $now
-                        // ];
-
-                        // return \Response::json($response);
 
                 if(!empty($current_user_info)){
 
@@ -806,7 +798,7 @@ class ApiControllerV2 extends Controller
 
 
 
-                        $participate_registration_update['participate_mobile']=$userinfo['participate_mobile'];
+                        // $participate_registration_update['participate_mobile']=$userinfo['participate_mobile'];
 
                         if(!empty($userinfo['participate_name'])){
 
@@ -924,7 +916,7 @@ class ApiControllerV2 extends Controller
                         $login_data['name_slug']=$participate_name_slug;
                         $login_data['email']=$userinfo['participate_email'];
                         $login_data['user_profile_image']=$participate_profile_image;*/
-                        $login_data['user_mobile']=$userinfo['participate_mobile'];
+                        // $login_data['user_mobile']=$userinfo['participate_mobile'];
                         $login_data['updated_at']=$now;
 
 
@@ -2154,13 +2146,13 @@ class ApiControllerV2 extends Controller
                             $data['surveyer_name']=$userinfo['surveyer_name'];
                             $data['surveyer_name_slug']=$surveyer_name_slug;
                             $data['surveyer_email']=$userinfo['surveyer_email'];
-                            $data['surveyer_mobile']=$userinfo['surveyer_mobile'];
+                            // $data['surveyer_mobile']=$userinfo['surveyer_mobile'];
                             $data['surveyer_district']=$userinfo['surveyer_district'];
                             $data['surveyer_post_code']=$userinfo['surveyer_post_code'];
                             $data['surveyer_address']=$userinfo['surveyer_address'];
                             $data['surveyer_nid']=$userinfo['surveyer_nid'];
                             $data['surveyer_zone']=$userinfo['surveyer_zone'];
-                            $data['surveyer_profile_image']=$surveyer_profile_image;
+                            // $data['surveyer_profile_image']=$surveyer_profile_image;
                             $data['surveyer_updated_by']=$surveyer_info->id;
                             $data['updated_at']=$now;
 
@@ -2174,7 +2166,7 @@ class ApiControllerV2 extends Controller
                                 'participate_name' => $userinfo['surveyer_name'],
                                 'participate_name_slug' => $surveyer_name_slug,
                                 'participate_email' => $userinfo['surveyer_email'],
-                                'participate_mobile' =>$userinfo['surveyer_mobile'],
+                                // 'participate_mobile' =>$userinfo['surveyer_mobile'],
                                 'participate_age' => $userinfo['surveyer_age'],
                                 'participate_district' => $userinfo['surveyer_district'],
                                 'participate_post_code' => $userinfo['surveyer_post_code'],
@@ -2184,7 +2176,7 @@ class ApiControllerV2 extends Controller
                                 'participate_religion' => $userinfo['surveyer_religion'],
                                 'participate_occupation' => $userinfo['surveyer_occupation'],
                                 'participate_zone' => $userinfo['surveyer_zone'],
-                                'participate_profile_image' => $surveyer_profile_image,
+                                // 'participate_profile_image' => $surveyer_profile_image,
                                 'updated_at' => $now,
                             );
 
@@ -2198,10 +2190,12 @@ class ApiControllerV2 extends Controller
                             $login_data['name_slug']=$surveyer_name_slug;
                             // $login_data['user_type']='app';
                             // $login_data['user_role']='surveyer';
-                            $login_data['email']=$userinfo['surveyer_email'];
-                            $login_data['user_mobile']=$userinfo['surveyer_mobile'];
-                            $login_data['user_profile_image']=$surveyer_profile_image;
-                            $login_data['surveyer_id']=$surveyer_info->id;
+
+                            // $login_data['email']=$userinfo['surveyer_email'];
+                            // $login_data['user_mobile']=$userinfo['surveyer_mobile'];
+
+                            // $login_data['user_profile_image']=$surveyer_profile_image;
+                            // $login_data['surveyer_id']=$surveyer_info->id;
                             $login_data['updated_at']=$now;
 
 
@@ -4240,9 +4234,9 @@ class ApiControllerV2 extends Controller
                             $login_data['name_slug']=$requester_name_slug;
                             // $login_data['user_type']='app';
                             // $login_data['user_role']='requester';
-                            $login_data['email']=$userinfo['requester_email'];
+                            // $login_data['email']=$userinfo['requester_email'];
                             $login_data['user_profile_image']=$requester_profile_image;
-                            $login_data['requester_id']=$requester_info->id;
+                            // $login_data['requester_id']=$requester_info->id;
                             $login_data['updated_at']=$now;
 
 
