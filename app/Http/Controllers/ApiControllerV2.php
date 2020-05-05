@@ -662,19 +662,19 @@ class ApiControllerV2 extends Controller
                     $current_user_info=\DB::table('users')
                         ->where('user_mobile',$user_mobile)
                         // ->where('user_role', $user_role)
-                        // ->where('status','active')
+                        ->where('status','active')
                         ->first();
 
-                        $response["errors"]= [
-                            "user_mobile"=> $user_mobile,
-                            "password"=> $password,
-                            "current_user_info"=> $current_user_info,
-                            "serverReferenceCode"=> $now
-                        ];
+                        // $response["errors"]= [
+                        //     "user_mobile"=> $user_mobile,
+                        //     "password"=> $password,
+                        //     "current_user_info"=> $current_user_info,
+                        //     "serverReferenceCode"=> $now
+                        // ];
 
-                        return \Response::json($response);
+                        // return \Response::json($response);
 
-                /*if(!empty($current_user_info)){
+                if(!empty($current_user_info)){
 
 
                     $credentials = [
@@ -743,7 +743,7 @@ class ApiControllerV2 extends Controller
                     \App\Api::ResponseLogWrite('Invalid user or block user.',json_encode($response));
 
                     return \Response::json($response);
-                }*/
+                }
 
             }else{
 
