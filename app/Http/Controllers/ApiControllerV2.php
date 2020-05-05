@@ -665,7 +665,16 @@ class ApiControllerV2 extends Controller
                         // ->where('status','active')
                         ->first();
 
-                if(!empty($current_user_info)){
+                        $response["errors"]= [
+                            "user_mobile"=> $user_mobile,
+                            "password"=> $password,
+                            "current_user_info"=> $current_user_info,
+                            "serverReferenceCode"=> $now
+                        ];
+
+                        return \Response::json($response);
+
+                /*if(!empty($current_user_info)){
 
 
                     $credentials = [
@@ -734,7 +743,7 @@ class ApiControllerV2 extends Controller
                     \App\Api::ResponseLogWrite('Invalid user or block user.',json_encode($response));
 
                     return \Response::json($response);
-                }
+                }*/
 
             }else{
 
