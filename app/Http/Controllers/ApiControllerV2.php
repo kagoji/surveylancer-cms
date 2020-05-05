@@ -512,8 +512,9 @@ class ApiControllerV2 extends Controller
                             $login_data['user_role']='participate';
                             $login_data['user_imei_info']=$imei_no;
                             $login_data['email']=$userinfo['participate_email'];
-                            $login_data['user_mobile']=$userinfo['participate_mobile'];
-                            $login_data['user_profile_image']=$participate_profile_image;
+                            $login_data['user_mobile']=$participate_mobile;
+                            // $login_data['user_mobile']=$userinfo['participate_mobile'];
+                            // $login_data['user_profile_image']=$participate_profile_image;
                             $login_data['password']=bcrypt($userinfo['password']);
                             $login_data['plain_password']=$userinfo['password'];
                             $login_data['login_status']='0';
@@ -526,9 +527,9 @@ class ApiControllerV2 extends Controller
                             $login_update_data['name_slug']=$participate_name_slug;
                             $login_update_data['user_type']='app';
                             $login_update_data['user_imei_info']=$imei_no;
-                            $login_update_data['email']=$userinfo['participate_email'];
-                            $login_update_data['user_mobile']=$userinfo['participate_mobile'];
-                            $login_update_data['user_profile_image']=$participate_profile_image;
+                            // $login_update_data['email']=$userinfo['participate_email'];
+                            // $login_update_data['user_mobile']=$userinfo['participate_mobile'];
+                            // $login_update_data['user_profile_image']=$participate_profile_image;
                             $login_update_data['updated_at']=$now;
 
 
