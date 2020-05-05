@@ -1898,8 +1898,9 @@ class ApiControllerV2 extends Controller
                             $login_data['user_role']='surveyer';
                             $login_data['user_imei_info']=$imei_no;
                             $login_data['email']=$userinfo['surveyer_email'];
-                            $login_data['user_mobile']=$userinfo['surveyer_mobile'];
-                            $login_data['user_profile_image']=$surveyer_profile_image;
+                            // $login_data['user_mobile']=$userinfo['surveyer_mobile'];
+                            $login_data['user_mobile']=$surveyer_mobile;
+                            // $login_data['user_profile_image']=$surveyer_profile_image;
                             $login_data['surveyer_id']=$surveyer_insert;
                             $login_data['login_status']='0';
                             $login_data['status']='active';
