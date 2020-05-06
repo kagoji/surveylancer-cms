@@ -110,8 +110,6 @@ class ApiControllerV2 extends Controller
 
 
                         $response["iTunes"]= 1;
-                        $data['user_app_key'] = !empty($request->input('user_app_key'))?$request->input('user_app_key'): $current_user->user_app_key;
-                        $data['user_imei_info'] = !empty($request->input('user_imei_info'))?$request->input('user_imei_info'): $current_user->user_app_key;
                         $data['user_mobile'] = $user_mobile;
                         // $data['user_imei_info'] = $current_user->user_imei_info;
                         $data['password']=$current_user->plain_password;
