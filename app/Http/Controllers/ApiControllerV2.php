@@ -102,7 +102,7 @@ class ApiControllerV2 extends Controller
 
                     }else{
 
-                        $update_data['user_mobile'] = $user_mobile;
+                        // $update_data['user_mobile'] = $user_mobile;
                         $update_data['user_app_key'] = !empty($request->input('user_app_key'))?$request->input('user_app_key'): $current_user->user_app_key;
                         $update_data['user_imei_info'] = !empty($request->input('user_imei_info'))?$request->input('user_imei_info'): $current_user->user_app_key;
                         $update_data['user_profile_image'] = '';
