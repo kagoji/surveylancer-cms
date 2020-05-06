@@ -72,7 +72,6 @@ class ApiControllerV2 extends Controller
                         $data['name_slug'] = 'unknown';
                         $data['user_type'] = 'app';
                         $data['user_role'] = 'app';
-                        // $data['user_mobile'] = $user_mobile;
                         $data['user_app_key'] = $app_key;
                         $data['user_imei_info'] = $imei_no;
                         $data['user_profile_image'] = '';
@@ -80,9 +79,9 @@ class ApiControllerV2 extends Controller
                         $data['password']=\Hash::make('1234');
                         $data['plain_password']='1234';
 
-
-
                         $user_info =\DB::table('users')->insert($data);
+
+                        $data['user_mobile'] = $user_mobile;
 
                         if($user_info)
 
@@ -111,7 +110,7 @@ class ApiControllerV2 extends Controller
 
 
                         $response["iTunes"]= 1;
-                        // $data['user_mobile'] = $user_mobile;
+                        $data['user_mobile'] = $user_mobile;
                         // $data['user_imei_info'] = $current_user->user_imei_info;
                         $data['password']=$current_user->plain_password;
                         $response["success"]= [
