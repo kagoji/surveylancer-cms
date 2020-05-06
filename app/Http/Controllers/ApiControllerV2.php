@@ -78,10 +78,10 @@ class ApiControllerV2 extends Controller
                         $data['email'] = $email;
                         $data['password']=\Hash::make('1234');
                         $data['plain_password']='1234';
+                        $data['user_mobile'] = $user_mobile;
 
                         $user_info =\DB::table('users')->insert($data);
 
-                        $data['user_mobile'] = $user_mobile;
 
                         if($user_info)
 
