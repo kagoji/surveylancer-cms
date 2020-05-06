@@ -72,7 +72,7 @@ class ApiControllerV2 extends Controller
                         $data['name_slug'] = 'unknown';
                         $data['user_type'] = 'app';
                         $data['user_role'] = 'app';
-                        $data['user_mobile'] = $user_mobile;
+                        // $data['user_mobile'] = $user_mobile;
                         $data['user_app_key'] = $app_key;
                         $data['user_imei_info'] = $imei_no;
                         $data['user_profile_image'] = '';
