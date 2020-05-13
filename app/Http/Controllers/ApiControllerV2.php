@@ -5585,7 +5585,6 @@ class ApiControllerV2 extends Controller
                 $imei_no= isset($accessinfo['imei_no']) ? trim($accessinfo['imei_no']):'';
                 $access_token= isset($accessinfo['token']) ? trim($accessinfo['token']):'';
                 $category_id= $categoryinfo['category_id'];
-                $category_id= 2;
 
 	            if(!empty($category_id)){
 
