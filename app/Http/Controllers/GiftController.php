@@ -83,7 +83,7 @@ class GiftController extends Controller
         $v = \Validator::make($request->all(), [
             'gift_name' => 'required',
             'gift_points' => 'required|numeric',
-            'gift_amount' => 'numeric',
+            // 'gift_amount' => 'numeric',
             // 'gift_image' => 'required|image|mimes:jpeg,png,jpg,gif,svg|dimensions:width=480,height=270|max:1024',
         ]);
 
@@ -193,7 +193,7 @@ class GiftController extends Controller
         $v = \Validator::make($request->all(), [
             'gift_name' => 'required',
             'gift_points' => 'required|numeric',
-            'gift_amount' => 'numeric',
+            // 'gift_amount' => 'numeric',
             // 'gift_image' => 'required|image|mimes:jpeg,png,jpg,gif,svg|dimensions:width=480,height=270|max:1024',
 
         ]);
