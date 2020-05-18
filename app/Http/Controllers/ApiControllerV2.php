@@ -115,7 +115,7 @@ class ApiControllerV2 extends Controller
                         $data['password']=$current_user->plain_password;
                         $response["success"]= [
                                 "statusCode"=> 200,
-                                "errorMessage"=> "Already Register User",
+                                "successMessage"=> "Already Register User",
                                 "serverReferenceCode"=> $now
                             ];
 
@@ -137,7 +137,7 @@ class ApiControllerV2 extends Controller
 
                     $response["errors"]= [
                         "statusCode"=> 403,
-                        "successMessage"=> 'App key and imei no required.',
+                        "errorMessage"=> 'App key and imei no required.',
                         "serverReferenceCode"=>$now
                     ];
 
