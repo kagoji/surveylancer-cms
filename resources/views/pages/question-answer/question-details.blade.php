@@ -157,7 +157,7 @@
         var chart = new CanvasJS.Chart("chartContainer", {
             animationEnabled: true,
             title:{
-                text: "Revenue Chart of Acme Corporation"
+                text: "Chart of question answer"
             },
             axisY: {
                 title: "Number of question answer",

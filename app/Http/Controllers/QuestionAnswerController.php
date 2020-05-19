@@ -130,6 +130,8 @@ class QuestionAnswerController extends Controller
      *********************************************/
     public function getAllSingleQuestionAnswer($answer_question_id)
     {
+        $question_info= \DB::table('question_tbl')
+            ->where('id',$answer_question_id)->first();
 
         $total_content= \DB::table('question_answer_tbl')
             ->where('answer_question_id',$answer_question_id)->count();
@@ -155,10 +157,10 @@ class QuestionAnswerController extends Controller
 
          
         $data['dataPoints'] = array( 
-            array("y" => $question_answer_option_1,"label" => "Option 1" ),
-            array("y" => $question_answer_option_2,"label" => "Option 2" ),
-            array("y" => $question_answer_option_3,"label" => "Option 3" ),
-            array("y" => $question_answer_option_4,"label" => "Option 4" ),
+            array("y" => $question_answer_option_1,"label" => isset($question_info->question_option_1)? $question_info->question_option_1 : "Option 1" ),
+            array("y" => $question_answer_option_2,"label" => isset($question_info->question_option_2)? $question_info->question_option_2 : "Option 2" ),
+            array("y" => $question_answer_option_3,"label" => isset($question_info->question_option_3)? $question_info->question_option_3 : "Option 3" ),
+            array("y" => $question_answer_option_4,"label" => isset($question_info->question_option_4)? $question_info->question_option_4 : "Option 4" ),
             array("y" => $question_answer_text_value,"label" => "Optional" )
         );
                          
