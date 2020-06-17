@@ -263,7 +263,10 @@ Route::group(['prefix' => '/v2','middleware' => ['api']], function() {
         Route::post('/getInGeneralCampaignInfo', array('as'=>'Get In General Campaign Info', 'uses'=>'ApiControllerV2@getInGeneralCampaignInfo'));
 
         Route::post('/getParticipateJoinPointInfo', array('as'=>'Get Participate Join Point Info', 'uses'=>'ApiControllerV2@getParticipateJoinPointInfo'));
-    
+
+
+        Route::post('/passwordChange', array('as'=>'Password Change', 'uses'=>'ApiControllerV2@passwordChange'));
+
     });
 
 
