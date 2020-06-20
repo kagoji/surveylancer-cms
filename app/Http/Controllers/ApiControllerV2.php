@@ -6285,39 +6285,55 @@ class ApiControllerV2 extends Controller
 
                 $user_mobile = $userinfo['user_mobile'];
                 $password = $userinfo['password'];
+                $confirm_password = $userinfo['confirm_password'];
 
                 if(!empty($user_mobile) && is_numeric($user_mobile) && strlen($user_mobile)==11){
 
                     $user_info=\App\User::where('user_mobile',$user_mobile)->first();
 
-                    if(!empty($user_info)){
-
-                        $update_data['password']=bcrypt($userinfo['password']);
-                        $update_data['plain_password']=$userinfo['password'];
-                        $update_data['updated_at']=$now;
-
-                        $password_update_info=\App\User::where('user_mobile',$user_mobile)->update($update_data);
-
-                        $response["success"]= [
-                            "statusCode"=> 200,
-                            "successMessage"=> "Password change successfully.",
-                            "serverReferenceCode"=>$now
-                        ];
+                    if(!empty($password) && !empty($confirm_password) && ($password == $confirm_password)){
                         
-                        // $response["user_info"]=\App\User::where('user_mobile',$user_mobile)->first();
+                        if(!empty($user_info)){
 
-                        \App\Api::ResponseLogWrite('Password change successfully.',json_encode($response));
-                        return \Response::json($response);
-                        
+                            $update_data['password']=bcrypt($userinfo['password']);
+                            $update_data['plain_password']=$userinfo['password'];
+                            $update_data['updated_at']=$now;
+
+                            $password_update_info=\App\User::where('user_mobile',$user_mobile)->update($update_data);
+
+                            $response["success"]= [
+                                "statusCode"=> 200,
+                                "successMessage"=> "Password change successfully.",
+                                "serverReferenceCode"=>$now
+                            ];
+                            
+                            // $response["user_info"]=\App\User::where('user_mobile',$user_mobile)->first();
+
+                            \App\Api::ResponseLogWrite('Password change successfully.',json_encode($response));
+                            return \Response::json($response);
+                            
+                        }else{
+
+                            $response["errors"]= [
+                                    "statusCode"=> 403,
+                                    "errorMessage"=> "Invalid User.",
+                                    "serverReferenceCode"=> $now
+                                ];
+
+                            \App\Api::ResponseLogWrite('Invalid User.',json_encode($response));
+
+                            return \Response::json($response);
+                        }
+
                     }else{
 
                         $response["errors"]= [
                                 "statusCode"=> 403,
-                                "errorMessage"=> "Invalid User.",
+                                "errorMessage"=> "Password does not match.",
                                 "serverReferenceCode"=> $now
                             ];
 
-                        \App\Api::ResponseLogWrite('Invalid User.',json_encode($response));
+                        \App\Api::ResponseLogWrite('Password does not match.',json_encode($response));
 
                         return \Response::json($response);
                     }
