@@ -323,4 +323,36 @@ class AdminController extends Controller
     }
 
 
+    /**
+     * Change status for individual user.
+     *
+     * @param int $user_id
+     * @param int $status.
+     *
+     * @return Response.
+     */
+    public function sendMail()
+    {
+        $now = date('Y-m-d H:i:s');
+
+
+        $data['message_info'] = "Testing mail";
+
+        $user_email = "tarikul.islam8091@gmail.com";
+        $user_name = "Tarik";
+
+
+        \Mail::send('mail.basic', $data, function($message) use ($user_email,$user_name) {
+            
+            $message->to($user_email,$user_name)->subject('Mail Send');
+
+        });
+
+        return \Redirect::to('/')->with('message',"Please Check Email !");
+
+    }
+
+
+
+
 }
