@@ -19,7 +19,7 @@
       Route::middleware(['auth'])->group(function () {
       });
 
-      Route::get('/mail',array('as'=>'mail' , 'uses' =>'AdminController@sendMail'));
+      // Route::get('/mail',array('as'=>'mail' , 'uses' =>'AdminController@sendMail'));
       Route::get('/mail2',array('as'=>'mail2' , 'uses' =>'AdminController@sendsMail'));
       
       Route::get('all/logout',function (){
