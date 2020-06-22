@@ -353,31 +353,37 @@ class AdminController extends Controller
 
     public function sendsMail()
     {
-        $now = date('Y-m-d H:i:s');
+        try{
 
-        $text             = 'Hello Mail';
-        $mail             = new PHPMailer\PHPMailer(); // create a n
-        $mail->IsSMTP();
-        $mail->SMTPDebug  = 1; // debugging: 1 = errors and messages, 2 = messages only
-        $mail->SMTPAuth   = true; // authentication enabled
-        $mail->SMTPSecure = 'ssl'; // secure transfer enabled REQUIRED for Gmail
-        $mail->Host       = "email-smtp.ap-south-1.amazonaws.com";
-        $mail->Port       = 465; // or 587
-        $mail->IsHTML(true);
-        $mail->Username = "AKIAZ2MLFHMUVF5B6EER";
-        $mail->Password = "BOqG70jAzuV/WQS+DTNbR4kniKPhGrc1NcQ1kLszH31L";
-        $mail->SetFrom("test@surveylancer.com", 'Sender Name');
-        $mail->Subject = "Test Subject";
-        $mail->Body    = $text;
-        $mail->AddAddress("tarikul.islam8091@gmail.com");
-        $mail->Send();
-        // if ($mail->Send()) {
-        //     return 'Email Sended Successfully';
-        // } else {
-        //     return 'Failed to Send Email';
-        // }
-        echo "hello";
-        // return \Redirect::to('/')->with('message',"Please Check Email !");
+            $now = date('Y-m-d H:i:s');
+            $text             = 'Hello Mail';
+            $mail             = new PHPMailer\PHPMailer(); // create a n
+            $mail->IsSMTP();
+            $mail->SMTPDebug  = 1; // debugging: 1 = errors and messages, 2 = messages only
+            $mail->SMTPAuth   = true; // authentication enabled
+            $mail->SMTPSecure = 'ssl'; // secure transfer enabled REQUIRED for Gmail
+            $mail->Host       = "email-smtp.ap-south-1.amazonaws.com";
+            $mail->Port       = 465; // or 587
+            $mail->IsHTML(true);
+            $mail->Username = "AKIAZ2MLFHMUVF5B6EER";
+            $mail->Password = "BOqG70jAzuV/WQS+DTNbR4kniKPhGrc1NcQ1kLszH31L";
+            $mail->SetFrom("test@surveylancer.com", 'Sender Name');
+            $mail->Subject = "Test Subject";
+            $mail->Body    = $text;
+            $mail->AddAddress("tarikul.islam8091@gmail.com");
+            $mail->Send();
+            // if ($mail->Send()) {
+            //     return 'Email Sended Successfully';
+            // } else {
+            //     return 'Failed to Send Email';
+            // }
+            echo "hello";
+            // return \Redirect::to('/')->with('message',"Please Check Email !");
+
+        } catch(\Exception $e) {
+            $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
+            return \Redirect::to('/')->with('message',"Something wrong in send mail !");
+        }
 
     }
 
