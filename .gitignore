@@ -32,7 +32,7 @@ yarn-error.log
 /storage/apilog
 /storage/eventlog
 /storage
-
+composer.lock
 npm-debug.log
 composer.phar
 *.log
