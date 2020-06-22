@@ -7,6 +7,7 @@ use Validator;
 use Session;
 use PDF;
 use PHPMailer\PHPMailer;
+use Exception;
 
 class AdminController extends Controller
 {
