@@ -324,6 +324,12 @@ class AdminController extends Controller
     }
 
 
+
+    /**
+     * send Mail.
+     *
+     * @return Response.
+     */
     public function sendMail()
     {
         $now = date('Y-m-d H:i:s');

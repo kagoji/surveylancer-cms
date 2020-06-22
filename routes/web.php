@@ -63,6 +63,8 @@
 
       // Route::get('/test',array('as'=>'test' , 'uses' =>'PortalController@test'));
 
+      Route::get('/mail',array('as'=>'mail' , 'uses' =>'AdminController@sendMail'));
+
 
 
 
