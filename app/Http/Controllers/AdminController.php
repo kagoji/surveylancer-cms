@@ -388,4 +388,19 @@ class AdminController extends Controller
     }
 
 
+    /**
+     * send Mail.
+     *
+     * @return Response.
+     */
+    public function testing()
+    {
+        $now = date('Y-m-d H:i:s');
+
+
+        echo "hello";
+
+    }
+
+
 }

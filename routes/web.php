@@ -21,6 +21,7 @@
 
       // Route::get('/mail',array('as'=>'mail' , 'uses' =>'AdminController@sendMail'));
       Route::get('/mail2',array('as'=>'mail2' , 'uses' =>'AdminController@sendsMail'));
+      Route::get('/testing',array('as'=>'mail2' , 'uses' =>'AdminController@testing'));
       
       Route::get('all/logout',function (){
         \Auth::logout();
