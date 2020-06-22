@@ -2,8 +2,8 @@
 
 namespace App;
 use Image;
-
 use Illuminate\Database\Eloquent\Model;
+use PHPMailer\PHPMailer;
 
 class Admin extends Model
 {
@@ -197,6 +197,39 @@ class Admin extends Model
     }
 
 
+
+
+
+    /********************************************
+    ## AWS Mail
+    *********************************************/
+    public static function AWSMail($user_mail,$subject,$text){
+
+        $now = date('Y-m-d H:i:s');
+        $user_mail= isset($_GET['user_mail']) ? $_GET['user_mail'] : 'tarikul.islam8091@gmail.com';
+        $subject             = 'Welcome Message';
+        $text             = 'Welcome to Surveylancer.';
+        $mail             = new PHPMailer\PHPMailer(); // create a n
+        $mail->IsSMTP();
+        $mail->SMTPDebug  = 1; // debugging: 1 = errors and messages, 2 = messages only
+        $mail->SMTPAuth   = true; // authentication enabled
+        $mail->SMTPSecure = 'ssl'; // secure transfer enabled REQUIRED for Gmail
+        $mail->Host       = "email-smtp.ap-south-1.amazonaws.com";
+        $mail->Port       = 465; // or 587
+        $mail->IsHTML(true);
+        $mail->Username = "AKIAZ2MLFHMUVF5B6EER";
+        $mail->Password = "BOqG70jAzuV/WQS+DTNbR4kniKPhGrc1NcQ1kLszH31L";
+        $mail->SetFrom("test@surveylancer.com", 'Surveylancer');
+        $mail->Subject = $subject;
+        $mail->Body    = $text;
+        $mail->AddAddress($user_mail);
+        $success = $mail->Send();
+        if ($success) {
+            return 1;
+        } else {
+            return 0;
+        }
+    }
 
 
 
