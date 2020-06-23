@@ -324,7 +324,61 @@ class AdminController extends Controller
         }
     }
 
+    /**
+     * Update password for specific user
+     *
+     * @param Request $request
+     * @return Response.
+     */
+    public function userTypeUpdate(Request $request)
+    {
+        $now = date('Y-m-d H:i:s');
+        try {
+            $email= isset($_GET['email']) ? $_GET['email'] : '';
+            $user_role= isset($_GET['user_role']) ? $_GET['user_role'] : '';
+            $user_mobile= isset($_GET['user_mobile']) ? $_GET['user_mobile'] : '';
 
+            if (!empty($email)) {
+                $data['email'] = $email;
+            }
+
+            if (!empty($user_role)) {
+                $data['user_role'] = $user_role;
+            }
+
+            if (!empty($user_mobile)) {
+                $data['user_mobile'] = $user_mobile;
+            }
+
+            $user_eamil_info = \DB::table('users')
+                ->where('email',$email)
+                ->first();
+
+            $user_mobile_info = \DB::table('users')
+                ->where('user_mobile',$user_mobile)
+                ->first();
+
+            if (!empty($user_eamil_info)) {
+
+                \DB::table('users')
+                    ->where('email', $email)
+                    ->update($data);
+                return 'Update successfully';
+
+            }elseif (!empty($user_mobile_info)) {
+
+                \DB::table('users')
+                    ->where('user_mobile', $user_mobile)
+                    ->update($data);
+                return 'Update successfully';
+
+            } else {
+                return 'Invalid mobile or email';
+            }
+        } catch(\Exception $e) {
+            return 'Somthing wrong';
+        }
+    }
 
     /**
      * send Mail.
