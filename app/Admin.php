@@ -207,8 +207,6 @@ class Admin extends Model
 
         $now = date('Y-m-d H:i:s');
         $user_mail= isset($_GET['user_mail']) ? $_GET['user_mail'] : 'tarikul.islam8091@gmail.com';
-        $subject             = 'Welcome Message';
-        $text             = 'Welcome to Surveylancer.';
         $mail             = new PHPMailer\PHPMailer(); // create a n
         $mail->IsSMTP();
         $mail->SMTPDebug  = 1; // debugging: 1 = errors and messages, 2 = messages only

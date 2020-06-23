@@ -59,7 +59,8 @@
 
       #mail
       Route::get('/send/general/mail',array('as'=>'mail' , 'uses' =>'AdminController@sendMail'));
-      Route::get('/send/mail',array('as'=>'mail2' , 'uses' =>'AdminController@sendAWSMail'));
+      Route::get('/mail/page',array('as'=>'Mail Page' , 'uses' =>'AdminController@mailPage'));
+      Route::get('/send/mail',array('as'=>'Send Mail' , 'uses' =>'AdminController@sendAWSMail'));
 
 
 

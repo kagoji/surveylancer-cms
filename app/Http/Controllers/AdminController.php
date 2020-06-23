@@ -352,22 +352,57 @@ class AdminController extends Controller
 
     }
 
-    public function sendAWSMail()
+
+    /**
+     * Show the form for creating a new user
+     * pass page title.
+     *
+     *@return HTML view Response.
+     */
+    public function mailPage()
     {
+
+        $data['page_title'] = $this->page_title;
+        return view('pages.mail.index',$data);
+    }
+
+    /**
+     * send aws mail
+     *
+     * @return Response.
+     */
+    public function sendAWSMail(Request $request)
+    {
+
+        $rules = array(
+            'user_mail' => 'email|required',
+            'subject' => 'required',
+            'mail_text' => 'required',
+        );
+
+        $v = \Validator::make(\Request::all(), $rules);
+
+        if ($v->fails()) {
+            return redirect('/mail/page')
+                ->withErrors($v)
+                ->withInput();
+        }
+
         try{
 
-            $user_mail= isset($_GET['user_mail']) ? $_GET['user_mail'] : 'tarikul.islam8091@gmail.com';
-            $subject= isset($_GET['subject']) ? $_GET['subject'] : 'Welcome Message';
-            $text= isset($_GET['text']) ? $_GET['text'] : 'Welcome to Surveylancer.';
+
+            $user_mail= isset($_REQUEST['user_mail']) ? $_REQUEST['user_mail'] : 'tarikul.islam8091@gmail.com';
+            $subject= isset($_REQUEST['subject']) ? $_REQUEST['subject'] : 'Welcome Message';
+            $text= isset($_REQUEST['mail_text']) ? $_REQUEST['mail_text'] : 'Welcome to Surveylancer.';
 
             $send_mail = \App\Admin::AWSMail($user_mail,$subject,$text);
             if ($send_mail) {
-                return 'Email Sended Successfully';
+                return \Redirect::back()->with('message',"Mail Send Successfully");
             } else {
-                return 'Failed to Send Email';
+                return \Redirect::back()->with('message',"Failed to Send Email");
             }
 
-            
+
 
             /*$now = date('Y-m-d H:i:s');
             $user_mail= isset($_GET['user_mail']) ? $_GET['user_mail'] : 'tarikul.islam8091@gmail.com';
