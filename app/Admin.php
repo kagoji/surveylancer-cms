@@ -71,7 +71,7 @@ class Admin extends Model
      */
     public static function CategoryImageUpload($img_location, $img_ext_wide, $image_type, $name)
     {
-        $filename  = $name.'-'.time().'-'.rand(1111111,9999999);
+        $filename  = $name.'-'.time().'-'.rand(1111111,9999999).'.'.$img_ext_wide;
         if (!file_exists('images/survey/'.$image_type.'/small/')) {
             mkdir('images/survey/'.$image_type.'/small/', 0777, true);
         }
