@@ -347,7 +347,7 @@ class PortalHomeController extends Controller
 
                     if($participate_points >= $gift_points){
 
-                        $success = \DB::transaction(function () use($request, $existing_participate_info, $gift_info, $participate_mobile, $request_gift_id, $now){
+                        $success = \DB::transaction(function () use($existing_participate_info, $gift_info, $participate_mobile, $request_gift_id){
 
                             $data['earn_paid_user_type']='participate';
                             $data['earn_paid_participate_id']=$existing_participate_info->id;
@@ -680,6 +680,60 @@ class PortalHomeController extends Controller
             return redirect()->back()->withErrors($v)->withInput();
         }
     }
+
+
+    /********************************************
+    ## contact page
+     *********************************************/
+    public function getContact()
+    {
+
+        $cookie_value = \Cookie::get('mobile');
+        $data['participate_mobile'] = $cookie_value;
+
+        $data['page_title'] = $this->page_title;
+        $data['page_desc'] = $this->page_desc;
+        return view('portal.pages.contact-page',$data);
+
+    }
+
+
+    /********************************************
+    ## Contact Message Send 
+     *********************************************/
+    public function contactMessageSend(Request $request)
+    {
+        $now = date('Y-m-d H:i:s');
+        $v = \Validator::make($request->all(), [
+            'user_name' => 'required',
+            'email_address' => 'email|required',
+            'message' => 'required',
+        ]);
+
+
+        if($v->passes()){
+
+            try{
+
+                $now = date('Y-m-d H:i:s');
+                $user_name=$request->input('user_name');
+                $email_address=$request->input('email_address');
+                $message=$request->input('message');
+
+                return redirect()->back()->with('message','Mail send successfully.');
+
+            }catch (\Exception $e){
+                $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
+                \App\System::ErrorLogWrite($message);
+                return redirect()->back()->with('errormessage','Something wrong!');
+            }
+
+        } else{
+            return redirect()->back()->withErrors($v)->withInput();
+        }
+
+    }
+
 
 
 

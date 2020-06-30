@@ -93,6 +93,9 @@
 
       Route::get('/earn',array('as'=>'Participate Earn' , 'desc'=>'entry & Edit', 'uses' =>'PortalHomeController@ParticipateEarn'));
 
+      Route::get('/contact/page',array('as'=>'Contact page' , 'desc'=>'entry & Edit', 'uses' =>'PortalHomeController@getContact'));
+      Route::post('/contact/confirm',array('as'=>'Contact confirm' , 'desc'=>'entry & Edit', 'uses' =>'PortalHomeController@contactMessageSend'));
+
       ######### FOR WEB ##########
 
 

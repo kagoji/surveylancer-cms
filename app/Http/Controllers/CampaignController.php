@@ -305,7 +305,7 @@ class CampaignController extends Controller
             // 'campaign_image' => 'required|image|mimes:jpeg,png,jpg,gif,svg|dimensions:width=480,height=270|max:1024',
         ]);
 
-        try{
+        // try{
 
             if($v->passes()){
 
@@ -378,12 +378,12 @@ class CampaignController extends Controller
 
             }else return redirect()->back()->withErrors($v)->withInput();
             
-        }catch (\Exception $e){
+        // }catch (\Exception $e){
 
-            $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
-            \App\System::ErrorLogWrite($message);
-            return redirect()->back()->with('errormessage','Something wrong happend in Content Update !!');
-        }
+        //     $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
+        //     \App\System::ErrorLogWrite($message);
+        //     return redirect()->back()->with('errormessage','Something wrong happend in Content Update !!');
+        // }
     }
 
     /********************************************
