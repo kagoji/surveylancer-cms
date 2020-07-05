@@ -134,7 +134,7 @@
                                                 <label> User Profile Image </label>
                                                 <div class="fileupload fileupload-new" data-provides="fileupload">
                                                     <div class="fileupload-new thumbnail profile_img_size" >
-                                                        <img width="150px" height="150px" src="{{asset('images/default.jpg')}}" alt="">
+                                                        <img width="150px" height="150px" src="{{asset('default.jpg')}}" alt="">
                                                     </div>
                                                     <div class="fileupload-preview fileupload-exists thumbnail profile_img_size"
                                                          style="line-height: 20px;">
@@ -329,9 +329,6 @@
                     equalTo : "#password"
                 },
                 user_role: {
-                    required: true
-                },
-                image_url: {
                     required: true
                 }
             },
