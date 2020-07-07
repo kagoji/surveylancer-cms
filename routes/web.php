@@ -76,6 +76,8 @@
 
       Route::post('/portal/login',array('as'=>'Participate Login' , 'desc'=>'entry & Edit', 'uses' =>'PortalHomeController@ParticipatePostLogin'));
 
+      Route::get('/portal/participate/logout',array('as'=>'Participate Forget Cookie' , 'desc'=>'entry & Edit', 'uses' =>'PortalHomeController@ParticipateForgetCookie'));
+
       Route::get('/profile',array('as'=>'Participate Profile' , 'desc'=>'entry & Edit', 'uses' =>'PortalHomeController@ParticipateProfile'));
 
       Route::get('/main/home',array('as'=>'Home' , 'desc'=>'entry & Edit', 'uses' =>'PortalHomeController@getCategory'));

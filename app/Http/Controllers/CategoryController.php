@@ -79,14 +79,14 @@ class CategoryController extends Controller
     {
         $v = \Validator::make($request->all(), [
             'category_name' => 'required',
-            // 'category_image' => 'required|image|mimes:jpeg,png,jpg,gif,svg|dimensions:width=480,height=270|max:1024',
+            'category_image' => 'required|image|mimes:jpeg,png,jpg,gif,svg|dimensions:width=480,height=270|max:1024',
 
         ]);
 
 
         if($v->passes()){
 
-            // try{
+            try{
 
 
                 $category_name=$request->input('category_name');
@@ -130,11 +130,11 @@ class CategoryController extends Controller
 
                 }else return redirect()->back()->with('errormessage','category already created.');
 
-            // }catch (\Exception $e){
-            //     $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
-            //     \App\System::ErrorLogWrite($message);
-            //     return redirect()->back()->with('errormessage','Something wrong happend in category Upload');
-            // }
+            }catch (\Exception $e){
+                $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
+                \App\System::ErrorLogWrite($message);
+                return redirect()->back()->with('errormessage','Something wrong happend in category Upload');
+            }
         } else{
             return redirect()->back()->withErrors($v)->withInput();
         }

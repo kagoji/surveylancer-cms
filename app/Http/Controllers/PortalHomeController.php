@@ -41,16 +41,16 @@ class PortalHomeController extends Controller
         /*$participate_mobile='01821166777';
         \Cookie::forget($participate_mobile);*/
 
-        /*$participate_mobile='01821166739';
+        // $participate_mobile='01821166739';
 
-        \Cookie::queue(\Cookie::forget('mobile'));
-        \Cookie::forget('mobile');
+        // \Cookie::queue(\Cookie::forget('mobile'));
+        // \Cookie::forget('mobile');
 
-        if(\Cookie::has('mobile')){
-            $cookie_value = \Cookie::get('mobile');
-        }else{
-            \Cookie::queue('mobile', $participate_mobile, 144000); //100 days
-        }*/
+        // if(\Cookie::has('mobile')){
+        //     $cookie_value = \Cookie::get('mobile');
+        // }else{
+        //     \Cookie::queue('mobile', $participate_mobile, 144000); //100 days
+        // }
 
         return view('portal.pages.registration',$data);
     }
@@ -76,7 +76,7 @@ class PortalHomeController extends Controller
         $now = date('Y-m-d H:i:s');
         $v = \Validator::make($request->all(), [
             'participate_name' => 'required',
-            'participate_email' => 'email',
+            // 'participate_email' => 'email',
             'participate_mobile' => 'Required|regex:/^[^0-9]*(88)?0/|max:11',
         ]);
 
@@ -105,8 +105,9 @@ class PortalHomeController extends Controller
                     $data['participate_name_slug']=$participate_name_slug;
                     $data['participate_email']=$request->input('participate_email');
                     $data['participate_mobile']=$request->input('participate_mobile');
-                    $data['participate_created_by'] = \Auth::user()->id;
-                    $data['participate_updated_by'] = \Auth::user()->id;
+                    $data['created_at']=$now;
+                    // $data['participate_created_by'] = \Auth::user()->id;
+                    // $data['participate_updated_by'] = \Auth::user()->id;
 
                     $participate_insertOrUpdate = \App\Participate::updateOrCreate(
                         [
@@ -136,13 +137,13 @@ class PortalHomeController extends Controller
 
                     \Cookie::queue('mobile', $participate_mobile, 144000); //100 days
 
-                    return redirect()->to('/portal/participate/registration')->with('message','Participate added successfully.');
+                    return redirect()->to('/main/home')->with('message','Participate added successfully.');
 
 
             }catch (\Exception $e){
                 $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
                 \App\System::ErrorLogWrite($message);
-                return redirect()->back()->with('errormessage','Something wrong happend in questions Upload');
+                return redirect()->back()->with('errormessage','Something wrong');
             }
 
         } else{
@@ -151,6 +152,19 @@ class PortalHomeController extends Controller
 
     }
 
+    /********************************************
+    ## Participate Cookie Remove 
+    *********************************************/
+    public function ParticipateForgetCookie()
+    {
+        $data['page_title'] = $this->page_title;
+        $data['page_desc'] = $this->page_desc;
+
+        \Cookie::queue(\Cookie::forget('mobile'));
+        \Cookie::forget('mobile');
+
+        return redirect()->back();
+    }
     
     /********************************************
     ## Participate Profile 
@@ -268,9 +282,15 @@ class PortalHomeController extends Controller
             $cookie_value = \Cookie::get('mobile');
             $data['participate_mobile'] = $cookie_value;
 
-            $all_content= \App\Category::where('category_status',1)->orderBy('id','DESC')->get();
+            $data['all_content']= \App\Category::where('category_status',1)->orderBy('id','DESC')->get();
+            $data['slider_info']= \App\Campaign::where('campaign_tbl.campaign_status',1)
+                ->where('campaign_tbl.campaign_for','!=', 'surveyer')
+                ->join('category_tbl', 'campaign_tbl.campaign_category', '=', 'category_tbl.id')
+                ->select('campaign_tbl.id AS campaign_id','campaign_tbl.campaign_category','campaign_tbl.campaign_title','campaign_tbl.campaign_name','campaign_tbl.campaign_image','category_tbl.id','category_tbl.category_name')
+                ->orderBy('campaign_tbl.id','DESC')
+                ->take(5)
+                ->get();
 
-            $data['all_content'] = $all_content;
             $data['page_title'] = $this->page_title;
             $data['page_desc'] = $this->page_desc;
             return view('portal.pages.category-view',$data);
@@ -720,7 +740,43 @@ class PortalHomeController extends Controller
                 $email_address=$request->input('email_address');
                 $message=$request->input('message');
 
+                $sender = 'tarikltech@gmail.com';
+                $recipient = 'tarikul.islam8091@gmail.com';
+
+                $subject = "php mail test";
+                $message = "php test message";
+                $headers = 'From:' . $sender;
+
+
+                if (mail($recipient, $subject, $message, $headers))
+                {
+                    echo "Message accepted";
+                }
+                else
+                {
+                    echo "Error: Message not accepted";
+                }
+
+                exit;
+
                 return redirect()->back()->with('message','Mail send successfully.');
+
+
+                /*$to = 'tarikul.islam8091@gmail.com';
+                $name=$request->input('user_name');
+                $email=$request->input('email_address');
+                $text=$request->input('message');
+                $headers = 'From:' . $sender;
+
+                Mail::raw( $text , function ($message)  use ($sender, $to, $subject){
+                    $message
+                        ->from($sender)
+                        ->to($to)
+                        ->subject($subject);
+                });
+
+                return redirect()->back()->with('success-message', 'Main send successfully.');*/
+
 
             }catch (\Exception $e){
                 $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();

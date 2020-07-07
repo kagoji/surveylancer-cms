@@ -52,6 +52,7 @@
                     </div>
 
                     <div class="row row-rl-0 row-tb-20 row-md-cell">
+                        <!-- #mobile view -->
                         <div id="printOnly">
 
                             <script>
@@ -67,7 +68,8 @@
 
                             <table>
                                 <tr style="width:100%">
-                                    <td  style="width:5%">
+
+                                    <!-- <td  style="width:5%">
                                         <div id="mySidenav" class="sidenav">
                                             <a href="javascript:void(0)" class="closebtn" onclick="closeNav()">&times;</a><br><br>
 					                        <div class="side_content">
@@ -75,7 +77,7 @@
 					                        </div>
                                         </div>
                                         <span style="font-size:30px;cursor:pointer" onclick="openNav()">&#9776;</span>
-                                    </td>
+                                    </td> -->
 
 
                                     <td style="width:50%">
@@ -86,41 +88,44 @@
                                     </td>
 
 
-                                    @if(\Auth::check())
-                                            <?php
-                                            $first_name=explode(' ', \Auth::user()->name);
-                                            ?>
+                                    @if(\Cookie::has('mobile'))
+                                        <?php
+                                            $cookie_value = \Cookie::get('mobile');
+                                            $participate_info = \DB::table('participate_tbl')->where('participate_mobile',$cookie_value)->first();
+                                            $name = isset($participate_info->participate_name)? $participate_info->participate_name : $cookie_value;
+                                            $first_name=explode(' ', $name);
+                                        ?>
                                     <td style="width:15%">
 
                                         <div class="header-cart user_all_activity">
                                             <a href="{{url('/profile')}}">
                                                 <span class="top_title header-icon fa fa-user"></span>
-                                                <span class="title top_title_text">{{$first_name[0]}}</span>
+                                                <span class="title top_title_text">{{isset($first_name)? $first_name[0] : ''}}</span>
                                             </a>
                                         </div>
                                     </td>
-                                    <!-- <td  style="width:15%">
+                                    <td  style="width:15%">
 
                                         <div class="header-wishlist ml-20 user_all_activity">
-                                            <a href="{{url('/client/logout/'.\Auth::user()->mobile)}}">
+                                            <a href="{{url('/portal/participate/logout'.\Auth::user()->mobile)}}">
                                             <span class="top_title header-icon fa fa-sign-out"></span>
                                             <span class="title top_title_text">Log Out</span>
                                             </a>
                                         </div>
-                                    </td> -->
+                                    </td>
                                     @else
-                                    <td  style="width:15%">
+                                    <!-- <td  style="width:15%">
 
                                         <div class="header-cart user_all_activity">
-                                            <a href="{{url('/sign-in/page')}}" class="all_title">
+                                            <a href="{{url('/portal/login')}}" class="all_title">
                                                 <span class="top_title header-icon fa fa-lock"></span>
                                                 <span class="title top_title_text ">Log In</span>
                                             </a>
                                         </div>
-                                    </td>
+                                    </td> -->
                                     <td style="width:15%">
                                         <div class="header-wishlist ml-20 user_all_activity">
-                                            <a href="{{url('/sign-in/page')}}">
+                                            <a href="{{url('/portal/participate/registration')}}">
                                                 <span class="top_title header-icon fa fa-user"></span>
                                                 <span class="title top_title_text">Sign Up</span>
                                             </a>
@@ -156,6 +161,7 @@
 
 
                         </div>
+                        <!-- end mobile view -->
 
                         <div id="printMainSlider">
 
@@ -187,32 +193,34 @@
                                     <div class="col-md-4 search-bar" align="right">
 
 
-                                        @if(\Auth::check())
-                                                <?php
-                                                $first_name=explode(' ', \Auth::user()->name);
-                                                ?>
-
+                                        @if(\Cookie::has('mobile'))
+                                            <?php
+                                                $cookie_value = \Cookie::get('mobile');
+                                                $participate_info = \DB::table('participate_tbl')->where('participate_mobile',$cookie_value)->first();
+                                                $name = isset($participate_info->participate_name)? $participate_info->participate_name : $cookie_value;
+                                                $first_name=explode(' ', $name);
+                                            ?>
                                             <div class="header-cart user_all_activity">
                                                 <a href="{{url('/profile')}}">
                                                     <span class="top_title header-icon fa fa-user"></span>
-                                                    <span class="title top_title_text">{{$first_name[0]}}</span>
+                                                    <span class="title top_title_text">{{isset($first_name)? $first_name[0] : ''}}</span>
                                                 </a>
                                             </div>          
-                                            <!-- <div class="header-wishlist ml-20 user_all_activity">
-                                                <a href="{{url('/client/logout/'.\Auth::user()->mobile)}}">
+                                            <div class="header-wishlist ml-20 user_all_activity">
+                                                <a href="{{url('/portal/participate/logout')}}">
                                                 <span class="top_title header-icon fa fa-sign-out"></span>
                                                 <span class="title top_title_text">Log Out</span>
                                                 </a>
-                                            </div> -->
+                                            </div>
                                         @else
-                                            <div class="header-cart user_all_activity">
-                                                <a href="{{url('/sign-in/page')}}" class="all_title">
+                                            <!-- <div class="header-cart user_all_activity">
+                                                <a href="{{url('/portal/login')}}" class="all_title">
                                                     <span class="top_title header-icon fa fa-lock"></span>
                                                     <span class="title top_title_text ">Log In</span>
                                                 </a>
-                                            </div>
+                                            </div> -->
                                             <div class="header-wishlist ml-20 user_all_activity">
-                                                <a href="{{url('/sign-in/page')}}">
+                                                <a href="{{url('/portal/participate/registration')}}">
                                                     <span class="top_title header-icon fa fa-user"></span>
                                                     <span class="title top_title_text">Join Now</span>
                                                 </a>
