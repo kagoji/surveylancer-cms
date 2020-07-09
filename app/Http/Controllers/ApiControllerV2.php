@@ -5838,7 +5838,7 @@ class ApiControllerV2 extends Controller
                             $data['earn_paid_date']=date('Y-m-d');
                             $data['earn_paid_payment_type']='gift';
                             $data['request_gift_id']=$request_gift_id;
-                            $data['earn_paid_amount']=$gift_info->gift_amount;
+                            $data['earn_paid_amount']=!empty($gift_info->gift_amount)? $gift_info->gift_amount : 0;
                             $data['payment_transaction_id']='';
                             $data['earn_paid_description']=$earn_paid_description;
                             $data['earn_paid_status']= 0;
