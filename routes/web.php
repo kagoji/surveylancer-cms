@@ -560,6 +560,8 @@ Route::group(['middleware' => ['admin_auth']], function () {
       #Push List
       Route::get('/push/list', array('as' => 'Push list', 'desc'=>'Push Notification List','uses' => 'PushNotifyController@PushNotificationList'));
 
+      Route::get('/push/test', array('as' => 'Push Test', 'desc'=>'Push Notification Test','uses' => 'PushNotifyController@TestCustomPushNotificationSend'));
+
 
 
 

@@ -217,5 +217,137 @@ class PushNotifyController extends Controller
 
 
 
+    /********************************************
+    ## TestCustomPushNotificationSend
+     *********************************************/
+    public function TestCustomPushNotificationSend(Request $request)
+    {
+        $now = date('Y-m-d H:i:s');
+
+
+            // try{
+
+                $send_push_type='survey';
+                $service_name='survey';
+                $push_title = "hello";
+                $push_content_detail = "hello survey";
+
+                // $registrationIds = array( $_GET['id'] );
+                $registrationIds = array( '34783343' );
+
+
+                $push_data =[
+                    'type' => 'Test',
+                    'title' => $push_title,
+                    'message' => $push_content_detail,
+                ];
+
+                #PushAlert
+                $data = [
+                    // 'to'=>'/topics/global',
+                    'to ' => $registrationIds,
+                    // 'registration_ids' => $registrationIds,
+                    'data' =>$push_data
+                ];
+
+                // $push_alert_send = \App\PushNotify::FireBugPushData($data,$send_push_type);
+
+
+
+
+
+                $service_name='survey';
+                // $host_url = 'AIzaSyBwi80ouuH-5egj3cWb0CWjG35tMnG2Wao';//rasel
+                $host_url = 'AIzaSyAOSF8KGAm_0nnjh-Nisut387UueJPROrE';//rajon
+                $app_push_key = isset($host_url) && !empty($host_url)? $host_url :'';
+
+                if(!empty($app_push_key)){
+                    $d = date('Y-m-d H:i:s');
+                    $url = "https://fcm.googleapis.com/fcm/send";
+                    $headers = array('Content-Type:application/json','Authorization:key='.$app_push_key,'Content-Length:' .strlen(json_encode($data)));
+                    $ch = curl_init($url);
+                    curl_setopt($ch, CURLOPT_CUSTOMREQUEST, "POST");
+                    curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($data));
+                    curl_setopt($ch, CURLOPT_FOLLOWLOCATION, true);
+                    curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+                    curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
+                    curl_setopt($ch, CURLOPT_HTTPHEADER, $headers);
+                    curl_setopt($ch, CURLOPT_TIMEOUT, 5);
+                    curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, 30);
+                    curl_setopt($ch, CURLOPT_BINARYTRANSFER, 1);
+                    curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, false);
+
+                    $curl_response = curl_exec($ch);
+                    curl_close($ch);
+
+                    $logdata=PHP_EOL."Request : ".json_encode($data)."| Response : ".$curl_response;
+                    // \App\System::CustomLogWritter("push_notification",$send_push_type,$logdata);
+
+                    // return $curl_response;
+                    var_dump($logdata);
+                    // return "hello";
+
+
+
+                }else{
+                    $response = 'Push key empty or Invalid';
+                    $logdata=PHP_EOL."Request : ".json_encode($data)."| Response : ".$response;
+                    \App\System::CustomLogWritter("push_notification",$send_push_type,$logdata);
+
+                    return $response;
+                }
+
+
+
+
+
+
+
+
+
+                #PushInsert
+                /*$result = json_decode($push_alert_send, false, 512, JSON_BIGINT_AS_STRING);
+                $push_table_data['push_message_id'] = isset($result->message_id)?$result->message_id:0;
+
+                if($push_table_data['push_message_id']==0)
+                    throw new \Exception('Notification Send Failed');
+
+                $push_table_data['push_type'] = !empty($request->input('send_push_type'))?$request->input('send_push_type'):'';
+                $push_table_data['push_service'] = $service_name;
+                $push_table_data['push_key'] = $service_name;
+                $push_table_data['push_status'] = !empty($push_table_data['push_message_id'])? 1:0;
+
+                $push_table_data['push_title'] = !empty($data)? ((isset($push_title)&&!empty($push_title))? $push_title:''):'';
+                $push_table_data['push_image'] = !empty($data)? ((isset($content_filepath)&&!empty($content_filepath))? $content_filepath:''):'';
+                $push_table_data['push_content_detail'] = !empty($data)? ((isset($push_content_detail)&&!empty($push_content_detail))? $push_content_detail:''):'';
+
+
+                $push_table_data_insert = \App\PushNotify::firstorCreate(
+                    [
+                        'push_message_id'=>$push_table_data['push_message_id']
+                    ],
+                    $push_table_data
+                );
+
+                \App\System::EventLogWrite('insert,push_notification_tbl',json_encode($push_table_data_insert));*/
+
+                return redirect()->back()->with('message','Push Alert Successfully Send.');
+
+
+            // }catch (\Exception $e){
+
+            //     $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
+            //     \App\System::ErrorLogWrite($message);
+            //     return redirect()->back()->with('errormessage','Something wrong happend Push Alert');
+            // }
+
+
+
+    }
+
+
+
+
+
 
 }
