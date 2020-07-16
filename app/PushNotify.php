@@ -58,7 +58,7 @@ class PushNotify extends Model
 
         $service_name='survey';
         // $host_url = 'AIzaSyBwi80ouuH-5egj3cWb0CWjG35tMnG2Wao'; //rasel;
-        $host_url = 'AIzaSyAOSF8KGAm_0nnjh-Nisut387UueJPROrE'; //rajon;
+        $host_url = 'AIzaSyDzxOim0M7-kNotSlLcgIZhTMol-ej32oM'; //rajon;
         $app_push_key = isset($host_url) && !empty($host_url)? $host_url :'';
 
         if(!empty($app_push_key)){
