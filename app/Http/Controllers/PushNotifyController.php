@@ -207,8 +207,8 @@ class PushNotifyController extends Controller
 
             $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
             \App\System::ErrorLogWrite($message);
-            // echo $e->getMessage();
-            echo 'Something wrong in push';
+            echo $e->getMessage();
+            // echo 'Something wrong in push';
         }
 
     }
