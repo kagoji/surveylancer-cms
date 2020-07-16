@@ -401,7 +401,7 @@
 
 
 
-            <li class="{{(isset($page_title) && (strpos($page_title,'Mail Page')!== false )) ? 'active' : ''}}">
+            <!-- <li class="{{(isset($page_title) && (strpos($page_title,'Mail Page')!== false )) ? 'active' : ''}}">
                 <a href="javascript:void (0)">
                     <i class="fa fa-file-text" aria-hidden="true"></i>
                     <span class="title"> Send Mail  </span><i class="icon-arrow"></i>
@@ -412,6 +412,56 @@
                         <a href="{{url('/mail/page')}}">
                             <i class="clip-plus-circle"></i>
                             <span class="title"> Mail Page </span>
+                            <span class="selected"></span>
+                        </a>
+                    </li>
+                </ul>
+            </li> -->
+
+
+            <li class="{{(isset($page_title) && (strpos($page_title,'Slider')!== false )) ? 'active' : ''}}">
+                <a href="javascript:void (0)">
+                    <i class="fa fa-file-text" aria-hidden="true"></i>
+                    <span class="title"> Slider </span><i class="icon-arrow"></i>
+                    <span class="selected"></span>
+                </a>
+                <ul class="sub-menu" style="display: {{( isset($page_title) && (strpos($page_title,'Slider') !== false) ) ? 'block':'active'}};">
+                    <li class="{{isset($page_title) && ($page_title=='Slider Create') ? 'active' : ''}}">
+                        <a href="{{url('/slider/create')}}">
+                            <i class="clip-plus-circle"></i>
+                            <span class="title"> Add Slider </span>
+                            <span class="selected"></span>
+                        </a>
+                    </li>
+                    <li class="{{isset($page_title) && ($page_title=='Slider List') ? 'active' : ''}}">
+                        <a href="{{url('/slider/list')}}">
+                            <i class="fa fa-tasks" aria-hidden="true"></i>
+                            <span class="title">Slider List</span>
+                            <span class="selected"></span>
+                        </a>
+                    </li>
+                </ul>
+            </li>
+
+
+            <li class="{{(isset($page_title) && (strpos($page_title,'News')!== false )) ? 'active' : ''}}">
+                <a href="javascript:void (0)">
+                    <i class="fa fa-file-text" aria-hidden="true"></i>
+                    <span class="title"> News </span><i class="icon-arrow"></i>
+                    <span class="selected"></span>
+                </a>
+                <ul class="sub-menu" style="display: {{( isset($page_title) && (strpos($page_title,'News') !== false) ) ? 'block':'active'}};">
+                    <li class="{{isset($page_title) && ($page_title=='News Create') ? 'active' : ''}}">
+                        <a href="{{url('/news/create')}}">
+                            <i class="clip-plus-circle"></i>
+                            <span class="title"> Add News </span>
+                            <span class="selected"></span>
+                        </a>
+                    </li>
+                    <li class="{{isset($page_title) && ($page_title=='News List') ? 'active' : ''}}">
+                        <a href="{{url('/news/list')}}">
+                            <i class="fa fa-tasks" aria-hidden="true"></i>
+                            <span class="title">News List</span>
                             <span class="selected"></span>
                         </a>
                     </li>

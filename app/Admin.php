@@ -198,6 +198,42 @@ class Admin extends Model
 
 
 
+    /**
+     * Upload Slider image.
+     *
+     * @param string $img_location, $slug, $img_ext
+     * @return user profile image.
+     */
+    public static function sliderImageUpload($img_location, $img_ext_wide, $name)
+    {
+        $filename  = $name.'-'.time().'-'.rand(1111111,9999999).'.'.$img_ext_wide;
+        if (!file_exists('images/survey/slider/')) {
+            mkdir('images/survey/slider/', 0777, true);
+        }
+        $path2 = 'images/survey/slider/' . $filename;
+        Image::make($img_location)->resize(1520, 500)->save($path2);
+
+        return $path2;
+    }
+
+
+    /**
+     * Upload News image.
+     *
+     * @param string $img_location, $slug, $img_ext
+     * @return user profile image.
+     */
+    public static function newsImageUpload($img_location, $img_ext_wide, $name)
+    {
+        $filename  = $name.'-'.time().'-'.rand(1111111,9999999).'.'.$img_ext_wide;
+        if (!file_exists('images/survey/news/')) {
+            mkdir('images/survey/news/', 0777, true);
+        }
+        $path2 = 'images/survey/news/' . $filename;
+        Image::make($img_location)->resize(480, 270)->save($path2);
+
+        return $path2;
+    }
 
 
     /********************************************

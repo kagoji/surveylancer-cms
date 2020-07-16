@@ -223,6 +223,48 @@ Route::group(['middleware' => ['admin_auth']], function () {
 
 
       /*################
+      ## Slider Settings
+      #################*/
+
+      #getAllContent
+      Route::get('/slider/list',array('as'=>'Slider List' , 'desc'=>'entry & Edit', 'uses' =>'SliderController@getAllContent'));
+      #Create
+      Route::get('/slider/create',array('as'=>'Slider Create' , 'desc'=>'entry & edit', 'uses' =>'SliderController@Create'));
+      #Store
+      Route::post('/slider/save',array('as'=>'Slider Save' , 'desc'=>'entry & edit', 'uses' =>'SliderController@Store'));
+      #ChangeStatus
+      Route::get('/slider/change/status/{id}/{status}',array('as'=>'Slider Status Change' , 'desc'=>'entry & edit', 'uses' =>'SliderController@ChangePublishStatus'));
+      #Edit
+      Route::get('/slider/edit/id-{id}',array('as'=>'Slider Edit' , 'desc'=>'entry & edit', 'uses' =>'SliderController@Edit'));
+      #Update
+      Route::post('/slider/update/id-{id}',array('as'=>'Slider Update' , 'desc'=>'entry & edit', 'uses' =>'SliderController@Update'));
+      #Delete
+      Route::get('/slider/delete/id-{id}',array('as'=>'Slider Delete' , 'desc'=>'entry & edit', 'uses' =>'SliderController@Delete'));
+
+
+
+      /*################
+      ## News Settings
+      #################*/
+
+      #getAllContent
+      Route::get('/news/list',array('as'=>'News List' , 'desc'=>'entry & Edit', 'uses' =>'NewsController@getAllContent'));
+      #Create
+      Route::get('/news/create',array('as'=>'News Create' , 'desc'=>'entry & edit', 'uses' =>'NewsController@Create'));
+      #Store
+      Route::post('/news/save',array('as'=>'News Save' , 'desc'=>'entry & edit', 'uses' =>'NewsController@Store'));
+      #ChangeStatus
+      Route::get('/news/change/status/{id}/{status}',array('as'=>'News Status Change' , 'desc'=>'entry & edit', 'uses' =>'NewsController@ChangePublishStatus'));
+      #Edit
+      Route::get('/news/edit/id-{id}',array('as'=>'News Edit' , 'desc'=>'entry & edit', 'uses' =>'NewsController@Edit'));
+      #Update
+      Route::post('/news/update/id-{id}',array('as'=>'News Update' , 'desc'=>'entry & edit', 'uses' =>'NewsController@Update'));
+      #Delete
+      Route::get('/news/delete/id-{id}',array('as'=>'News Delete' , 'desc'=>'entry & edit', 'uses' =>'NewsController@Delete'));
+
+
+
+      /*################
       ## Join Point Settings
       #################*/
 

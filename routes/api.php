@@ -270,6 +270,11 @@ Route::group(['prefix' => '/v2','middleware' => ['api']], function() {
     });
 
 
+        Route::post('/getNewsInfo', array('as'=>'News Info', 'uses'=>'ApiControllerV2@getNewsInfo'));
+
+        Route::post('/getSliderInfo', array('as'=>'Slider Info', 'uses'=>'ApiControllerV2@getSliderInfo'));
+
+
 });
 
 

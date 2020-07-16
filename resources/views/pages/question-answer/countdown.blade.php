@@ -127,6 +127,18 @@
                         <div class="col-md-3" style="margin-top: 20px;  padding-left: 40px;">
                             <div class="report_view reprt_color_1 cursor dashborad_menus centered">
                                 <p class="report_name"> 
+                                    <a href="#">Total Hidden Participate</a>
+                                </p><br>
+                                <p class="report_name"> 
+                                    <a href="#">{{isset($total_hidden_participate)? $total_hidden_participate : '0'}}</a>
+                                </p>
+                            </div>
+                        </div>
+
+
+                        <div class="col-md-3" style="margin-top: 20px;  padding-left: 40px;">
+                            <div class="report_view reprt_color_1 cursor dashborad_menus centered">
+                                <p class="report_name"> 
                                     <a href="#">Total Assign Surveyer</a>
                                 </p><br>
                                 <p class="report_name"> 

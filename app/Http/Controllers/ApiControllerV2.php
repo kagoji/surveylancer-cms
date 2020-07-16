@@ -3530,6 +3530,7 @@ class ApiControllerV2 extends Controller
                                 $campaign_participate_data['campaign_participate_longitude']= isset($answerinfo['campaign_participate_longitude']) ? $answerinfo['campaign_participate_longitude'] : '';
                                 $campaign_participate_data['campaign_participate_latitude'] = isset( $answerinfo['campaign_participate_latitude'] ) ? $answerinfo['campaign_participate_latitude'] : '';
 
+                                $campaign_participate_data['disclose_name']= isset($answerinfo['disclose_name']) && (!empty($answerinfo['disclose_name']) == '1') ? 1 : 0;
                                 $campaign_participate_data['campaign_participate_status']=1;
                                 $campaign_participate_data['campaign_participate_updated_by']=$surveyer_info->id;
                                 $campaign_participate_data['updated_at']=$now;
@@ -4820,6 +4821,7 @@ class ApiControllerV2 extends Controller
                         $campaign_participate_data['campaign_participate_longitude']= isset($campaigninfo['campaign_participate_longitude']) ? $campaigninfo['campaign_participate_longitude'] : '';
                         $campaign_participate_data['campaign_participate_latitude'] = isset( $campaigninfo['campaign_participate_latitude'] ) ? $campaigninfo['campaign_participate_latitude'] : '';
 
+                        $campaign_participate_data['disclose_name']=1;
                         $campaign_participate_data['campaign_participate_status']=1;
                         $campaign_participate_data['updated_at']=$now;
 
@@ -6383,6 +6385,101 @@ class ApiControllerV2 extends Controller
 
 
     }
+
+
+
+    /********************************************
+    ## getNewsInfo
+    *********************************************/
+
+    public function getNewsInfo(){
+        $now=date('Y-m-d H:i:s');
+
+        try{
+
+            $accessinfo = \Request::input('accessinfo');
+
+            $imei_no= isset($accessinfo['imei_no']) ? trim($accessinfo['imei_no']):'';
+            $access_token= isset($accessinfo['token']) ? trim($accessinfo['token']):'';
+
+            $all_content= \App\News::getAllContent();
+
+            $response["success"]= [
+                "statusCode"=> 200,
+                "successMessage"=> "Get all news successfully",
+                "serverReferenceCode"=>$now
+            ];
+
+            $response["news_info"]=$all_content;
+
+            \App\Api::ResponseLogWrite('Get all news successfully',json_encode($response));
+            return \Response::json($response);
+
+        }catch(\Exception $e){
+
+            $response["errors"]= [
+                    "statusCode"=> 501,
+                    "errorMessage"=> "Missing or incorrect data, Sorry the requested resource does not exist",
+                    "serverReferenceCode"=> $now,
+                ];
+
+
+            $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
+
+            \App\System::ApiErrorLogWrite($message);
+            \App\Api::ResponseLogWrite($message,json_encode($response));
+            return \Response::json($response);
+        }
+
+    }
+
+
+
+    /********************************************
+    ## getSliderInfo
+    *********************************************/
+
+    public function getSliderInfo(){
+        $now=date('Y-m-d H:i:s');
+
+        try{
+
+            $accessinfo = \Request::input('accessinfo');
+
+            $imei_no= isset($accessinfo['imei_no']) ? trim($accessinfo['imei_no']):'';
+            $access_token= isset($accessinfo['token']) ? trim($accessinfo['token']):'';
+
+            $all_content= \App\Slider::getAllApiContent();
+
+            $response["success"]= [
+                "statusCode"=> 200,
+                "successMessage"=> "Get all news successfully",
+                "serverReferenceCode"=>$now
+            ];
+
+            $response["news_info"]=$all_content;
+
+            \App\Api::ResponseLogWrite('Get all slider successfully',json_encode($response));
+            return \Response::json($response);
+
+        }catch(\Exception $e){
+
+            $response["errors"]= [
+                    "statusCode"=> 501,
+                    "errorMessage"=> "Missing or incorrect data, Sorry the requested resource does not exist",
+                    "serverReferenceCode"=> $now,
+                ];
+
+
+            $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
+
+            \App\System::ApiErrorLogWrite($message);
+            \App\Api::ResponseLogWrite($message,json_encode($response));
+            return \Response::json($response);
+        }
+
+    }
+
 
 
 

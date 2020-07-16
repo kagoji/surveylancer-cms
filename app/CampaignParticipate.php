@@ -25,6 +25,7 @@ class CampaignParticipate extends Model
         'campaign_participate_latitude',
         'participate_prize_amount',
         'complete_participation',
+        'disclose_name',
         'campaign_participate_status',
         'campaign_participate_created_by',
         'campaign_participate_updated_by'
