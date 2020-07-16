@@ -441,7 +441,7 @@
                         </a>
                     </li>
                 </ul>
-            </li>
+            </li> -->
 
 
             <li class="{{(isset($page_title) && (strpos($page_title,'News')!== false )) ? 'active' : ''}}">
@@ -466,7 +466,7 @@
                         </a>
                     </li>
                 </ul>
-            </li> -->
+            </li>
 
         @elseif(\Auth::user()->user_role == "requester")
 
