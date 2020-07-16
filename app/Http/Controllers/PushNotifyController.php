@@ -157,7 +157,7 @@ class PushNotifyController extends Controller
                     $push_data =[
                         'campaign_id' => $campaign_id,
                         'type' => $send_push_type,
-                        'title' => (isset($campaign_info->campaign_name)&&!empty($campaign_info->campaign_name))? $campaign_info->campaign_name:'',
+                        'title' => (isset($campaign_info->campaign_title)&&!empty($campaign_info->campaign_title))? $campaign_info->campaign_title:'',
                         'message' => (isset($campaign_info->campaign_description)&&!empty($campaign_info->campaign_description))? $campaign_info->campaign_description:'',
                         'big_image' => (isset($campaign_info->campaign_image)&&!empty($campaign_info->campaign_image))? $campaign_info->campaign_image:'',
                         // 'url' => (isset($campaign_info->id)&&!empty($campaign_info->id))? $campaign_info->id:'',
@@ -179,7 +179,7 @@ class PushNotifyController extends Controller
                     $push_table_data['push_service'] = $service_name;
                     $push_table_data['push_key'] = $service_name;
                     $push_table_data['push_status'] = !empty($push_table_data['push_message_id'])? 1:0;
-                    $push_table_data['push_title'] = !empty($data)? ((isset($campaign_info->campaign_name)&&!empty($campaign_info->campaign_name))? $campaign_info->campaign_name:''):'';
+                    $push_table_data['push_title'] = !empty($data)? ((isset($campaign_info->campaign_title)&&!empty($campaign_info->campaign_title))? $campaign_info->campaign_title:''):'';
                     $push_table_data['push_campaign_id'] = !empty($data)? $campaign_id:'';
                     $push_table_data['push_image'] = !empty($data)? ((isset($campaign_info->campaign_image)&&!empty($campaign_info->campaign_image))? $campaign_info->campaign_image:''):'';
                     $push_table_data['push_content_detail'] = !empty($data)? ((isset($campaign_info->campaign_description)&&!empty($campaign_info->campaign_description))? $campaign_info->campaign_description:''):'';
