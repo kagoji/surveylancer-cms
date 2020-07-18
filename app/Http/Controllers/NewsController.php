@@ -259,11 +259,12 @@ class NewsController extends Controller
                 } else{
                     $news_image = $news_data->news_image;
                 }
-
+                
+                $news_special = $request->input('news_special');
                 $data['news_title']=$request->input('news_title');
                 $data['author']=$request->input('author');
                 $data['news_details']=$request->input('news_details');
-                $data['news_special']=$request->input('news_special');
+                $data['news_special']= !empty($news_special)? $news_special : '0';
                 $data['news_type']=$news_type;
                 $data['news_date']=$news_date;
                 $data['news_image']=$news_image;
