@@ -419,7 +419,7 @@
             </li> -->
 
 
-            <!-- <li class="{{(isset($page_title) && (strpos($page_title,'Slider')!== false )) ? 'active' : ''}}">
+            <li class="{{(isset($page_title) && (strpos($page_title,'Slider')!== false )) ? 'active' : ''}}">
                 <a href="javascript:void (0)">
                     <i class="fa fa-file-text" aria-hidden="true"></i>
                     <span class="title"> Slider </span><i class="icon-arrow"></i>
@@ -441,7 +441,7 @@
                         </a>
                     </li>
                 </ul>
-            </li> -->
+            </li>
 
 
             <li class="{{(isset($page_title) && (strpos($page_title,'News')!== false )) ? 'active' : ''}}">
