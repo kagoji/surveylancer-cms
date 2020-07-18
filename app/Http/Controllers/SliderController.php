@@ -82,6 +82,7 @@ class SliderController extends Controller
         $v = \Validator::make($request->all(), [
             'slider_title' => 'required',
             // 'slider_url' => 'required',
+            'slider_image' => 'required|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
             // 'slider_image' => 'required|image|mimes:jpeg,png,jpg,gif,svg|dimensions:width=1520,height=500|max:2048',
         ]);
 

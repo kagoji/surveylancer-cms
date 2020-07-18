@@ -84,6 +84,7 @@ class NewsController extends Controller
             'news_details' => 'required',
             // 'author' => 'required',
             // 'news_image' => 'required|image|mimes:jpeg,png,jpg,gif,svg|dimensions:width=480,height=270|max:1024',
+            'news_image' => 'required|image|mimes:jpeg,png,jpg,gif,svg|max:1024',
         ]);
 
         if($v->passes()){

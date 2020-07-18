@@ -145,9 +145,6 @@
                     },
                     news_details: {
                         required: true
-                    },
-                    news_image: {
-                        required: true
                     }
                 },
                 highlight: function (element) {

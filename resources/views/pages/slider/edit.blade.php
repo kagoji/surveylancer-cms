@@ -126,9 +126,6 @@
                 rules: {
                     campaign_name: {
                         required: true
-                    },
-                    slider_image: {
-                        required: true
                     }
                 },
                 highlight: function (element) {
