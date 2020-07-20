@@ -1540,7 +1540,7 @@ class ApiControllerV2 extends Controller
                 if(isset($select_campaign)){
 
 
-                    $success = \DB::transaction(function () use($campaign_participate_mobile, $answer_question_position, $current_question_info, $question_position, $total_question, $answer_campaign_id, $now, $select_campaign, $questionanswerinfo) {
+                    $success = \DB::transaction(function () use($campaign_participate_mobile, $answer_question_position, $current_question_info, $question_position, $total_question, $answer_campaign_id, $now, $select_campaign, $questionanswerinfo, $campaigninfo) {
 
 
                         $select_participate = \DB::table('participate_tbl')->where('participate_mobile',$campaign_participate_mobile)->first();
@@ -1571,6 +1571,7 @@ class ApiControllerV2 extends Controller
 
                             $campaign_participate_data['campaign_participate_longitude']= isset($campaigninfo['campaign_participate_longitude']) ? $campaigninfo['campaign_participate_longitude'] : '';
                             $campaign_participate_data['campaign_participate_latitude'] = isset( $campaigninfo['campaign_participate_latitude'] ) ? $campaigninfo['campaign_participate_latitude'] : '';
+                            $campaign_participate_data['disclose_name']= isset($campaigninfo['disclose_name']) && (!empty($campaigninfo['disclose_name']) == '1') ? 1 : 0;
 
                             // $campaign_participate_data['participate_prize_amount']=0;
                             $campaign_participate_data['campaign_participate_status']=1;
@@ -6453,7 +6454,7 @@ class ApiControllerV2 extends Controller
 
             $response["success"]= [
                 "statusCode"=> 200,
-                "successMessage"=> "Get all news successfully",
+                "successMessage"=> "Get all slider successfully",
                 "serverReferenceCode"=>$now
             ];
 
@@ -6479,6 +6480,60 @@ class ApiControllerV2 extends Controller
         }
 
     }
+
+
+
+    /********************************************
+    ## getHomeDetailsInfo
+    *********************************************/
+
+    public function getHomeDetailsInfo(){
+        $now=date('Y-m-d H:i:s');
+
+        try{
+
+            $accessinfo = \Request::input('accessinfo');
+
+            $imei_no= isset($accessinfo['imei_no']) ? trim($accessinfo['imei_no']):'';
+            $access_token= isset($accessinfo['token']) ? trim($accessinfo['token']):'';
+
+            $all_campaign= \App\Campaign::count();
+            $all_participate= \App\Participate::count();
+            $all_surveyer= \App\Surveyer::count();
+            $all_requester= \App\Requester::count();
+
+            $response["success"]= [
+                "statusCode"=> 200,
+                "successMessage"=> "Get all content successfully",
+                "serverReferenceCode"=>$now
+            ];
+
+            $response["all_campaign"]=$all_campaign;
+            $response["all_surveyer"]=$all_surveyer;
+            $response["all_requester"]=$all_requester;
+            $response["all_participate"]=$all_participate;
+
+            \App\Api::ResponseLogWrite('Get all content successfully',json_encode($response));
+            return \Response::json($response);
+
+        }catch(\Exception $e){
+
+            $response["errors"]= [
+                    "statusCode"=> 501,
+                    "errorMessage"=> "Missing or incorrect data, Sorry the requested resource does not exist",
+                    "serverReferenceCode"=> $now,
+                ];
+
+
+            $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
+
+            \App\System::ApiErrorLogWrite($message);
+            \App\Api::ResponseLogWrite($message,json_encode($response));
+            return \Response::json($response);
+        }
+
+    }
+
 
 
 
