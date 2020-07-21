@@ -73,6 +73,25 @@
             </li>
 
 
+
+            <li class="{{(isset($page_title) && (strpos($page_title,'Profile Complete Point')!== false )) ? 'active' : ''}}">
+                <a href="javascript:void (0)">
+                    <i class="fa fa-file-text" aria-hidden="true"></i>
+                    <span class="title"> Profile Complete Point </span><i class="icon-arrow"></i>
+                    <span class="selected"></span>
+                </a>
+                <ul class="sub-menu" style="display: {{( isset($page_title) && (strpos($page_title,'Profile Complete Point') !== false) ) ? 'block':'active'}};">
+                    <li class="{{isset($page_title) && ($page_title=='Profile Complete Point Create') ? 'active' : ''}}">
+                        <a href="{{url('/profile/complete/point/create')}}">
+                            <i class="clip-plus-circle"></i>
+                            <span class="title"> Add Profile Complete Point </span>
+                            <span class="selected"></span>
+                        </a>
+                    </li>
+                </ul>
+            </li>
+
+
             <li class="{{(isset($page_title) && (strpos($page_title,'Category')!== false )) ? 'active' : ''}}">
                 <a href="javascript:void (0)">
                     <i class="fa fa-file-text" aria-hidden="true"></i>
