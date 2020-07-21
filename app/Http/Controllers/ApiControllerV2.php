@@ -1102,7 +1102,7 @@ class ApiControllerV2 extends Controller
                 $campaign_info= \App\Campaign::where('campaign_status',1)
                     ->where('campaign_tbl.campaign_for','!=', 'surveyer')
                     ->join('category_tbl', 'campaign_tbl.campaign_category', '=', 'category_tbl.id')
-                    ->select('campaign_tbl.campaign_category','campaign_tbl.campaign_title','campaign_tbl.campaign_name','campaign_tbl.campaign_requester_name','campaign_tbl.campaign_start_date','campaign_tbl.campaign_end_date','campaign_tbl.campaign_image','campaign_tbl.campaign_description','campaign_tbl.campaign_target_user','campaign_tbl.campaign_for','campaign_tbl.campaign_status','category_tbl.id','category_tbl.category_name')
+                    ->select('campaign_tbl.campaign_category','campaign_tbl.campaign_title','campaign_tbl.campaign_name','campaign_tbl.campaign_requester_name','campaign_tbl.campaign_start_date','campaign_tbl.campaign_end_date','campaign_tbl.campaign_image','campaign_tbl.campaign_description','campaign_tbl.campaign_target_user','campaign_tbl.campaign_for','campaign_tbl.campaign_status','campaign_tbl.campaign_is_in_general','campaign_tbl.is_disclose','category_tbl.id','category_tbl.category_name')
                     ->orderBy('id','DESC')
                     ->get();
 
@@ -1357,8 +1357,6 @@ class ApiControllerV2 extends Controller
             $accessinfo = \Request::input('accessinfo');
             $userinfo = \Request::input('userinfo');
 
-            // if(!empty($accessinfo)){
-
                 $imei_no= isset($accessinfo['imei_no']) ? trim($accessinfo['imei_no']):'';
                 $access_token= isset($accessinfo['token']) ? trim($accessinfo['token']):'';
 
@@ -1384,20 +1382,6 @@ class ApiControllerV2 extends Controller
                 \App\Api::ResponseLogWrite('Get all campaign successfully',json_encode($response));
                 return \Response::json($response);
 
-
-
-            /*}else{
-
-                $response["errors"]= [
-                        "statusCode"=> 403,
-                        "errorMessage"=> "Invalid User Info",
-                        "serverReferenceCode"=> $now
-                    ];
-
-                \App\Api::ResponseLogWrite('Invalid User Info',json_encode($response));
-
-                return \Response::json($response);
-            }*/
 
         }catch(\Exception $e){
 
@@ -1901,7 +1885,7 @@ class ApiControllerV2 extends Controller
                             $login_data['email']=$userinfo['surveyer_email'];
                             // $login_data['user_mobile']=$userinfo['surveyer_mobile'];
                             $login_data['user_mobile']=$surveyer_mobile;
-                            // $login_data['user_profile_image']=$surveyer_profile_image;
+
                             $login_data['surveyer_id']=$surveyer_insert;
                             $login_data['login_status']='0';
                             $login_data['status']='active';
@@ -2073,8 +2057,7 @@ class ApiControllerV2 extends Controller
 
             $response["errors"]= [
                     "statusCode"=> 501,
-                    "errorMessage"=> "Missing or incorrect data, Sorry the requested resource does not exist",
-                    // "errorMessage"=> $e->getMessage(),
+                    "errorMessage"=> $e->getMessage(),
                     "serverReferenceCode"=> $now,
                 ];
 
@@ -2273,8 +2256,8 @@ class ApiControllerV2 extends Controller
 
             $response["errors"]= [
                     "statusCode"=> 501,
-                    "errorMessage"=> "Missing or incorrect data, Sorry the requested resource does not exist",
-                    // "errorMessage"=> $e->getMessage(),
+                    // "errorMessage"=> "Missing or incorrect data, Sorry the requested resource does not exist",
+                    "errorMessage"=> $e->getMessage(),
                     "serverReferenceCode"=> $now,
                 ];
 
@@ -2425,6 +2408,23 @@ class ApiControllerV2 extends Controller
                 }
 
 
+                $total_participate = array();
+
+                if (isset($all_content)&& count($all_content)>0){
+                    foreach ($all_content as $key => $list){
+
+                        $total_participate =  \App\CampaignParticipate::where('participate_campaign_id', $list->id)
+                            ->where('campaign_participate_surveyer_mobile', $surveyer_mobile)
+                            ->count();
+
+                        $campaign_participate[] = array(
+                            'id' =>  $list->id,
+                            'total_participate' => $total_participate
+                        );
+
+                    }
+                }
+
                 $response["success"]= [
                     "statusCode"=> 200,
                     "successMessage"=> "Get Surveyer Campaign Info Successfully.",
@@ -2432,6 +2432,7 @@ class ApiControllerV2 extends Controller
                 ];
 
                 $response["all_content"]=$all_content;
+                $response["campaign_participate"]=$campaign_participate;
 
                 \App\System::APILogWrite(\Request::all(),$response);
                 return \Response::json($response);
@@ -5505,7 +5506,6 @@ class ApiControllerV2 extends Controller
             $access_token= isset($accessinfo['token']) ? trim($accessinfo['token']):'';
             $category_details_info = array();
 
-            // if( !empty($accessinfo)){
 
                 $category_info=\App\Category::where('category_status', '1')->get();
 
@@ -5539,18 +5539,7 @@ class ApiControllerV2 extends Controller
 
                 return \Response::json($response);
 
-            /*}else{
 
-                $response["errors"]= [
-                        "statusCode"=> 403,
-                        "errorMessage"=> "Please provide accessinfo.",
-                        "serverReferenceCode"=> $now
-                    ];
-
-                \App\Api::ResponseLogWrite('Please provide accessinfo',json_encode($response));
-
-                return \Response::json($response);
-            }*/
 
         }catch(\Exception $e){
 
@@ -5675,7 +5664,6 @@ class ApiControllerV2 extends Controller
 
             $accessinfo = \Request::input('accessinfo');
 
-            // if(!empty($accessinfo)){
 
                 $imei_no= isset($accessinfo['imei_no']) ? trim($accessinfo['imei_no']):'';
                 $access_token= isset($accessinfo['token']) ? trim($accessinfo['token']):'';
@@ -5699,19 +5687,6 @@ class ApiControllerV2 extends Controller
                 \App\Api::ResponseLogWrite('Get all campaign successfully',json_encode($response));
                 return \Response::json($response);
 
-
-            /*}else{
-
-                $response["errors"]= [
-                        "statusCode"=> 403,
-                        "errorMessage"=> "Invalid User Info",
-                        "serverReferenceCode"=> $now
-                    ];
-
-                \App\Api::ResponseLogWrite('Invalid User Info',json_encode($response));
-
-                return \Response::json($response);
-            }*/
 
         }catch(\Exception $e){
 
@@ -5745,7 +5720,6 @@ class ApiControllerV2 extends Controller
 
             $accessinfo = \Request::input('accessinfo');
 
-            // if(!empty($accessinfo)){
 
                 $imei_no= isset($accessinfo['imei_no']) ? trim($accessinfo['imei_no']):'';
                 $access_token= isset($accessinfo['token']) ? trim($accessinfo['token']):'';
@@ -5767,19 +5741,6 @@ class ApiControllerV2 extends Controller
                 \App\Api::ResponseLogWrite('Get all gift successfully',json_encode($response));
                 return \Response::json($response);
 
-
-            /*}else{
-
-                $response["errors"]= [
-                        "statusCode"=> 403,
-                        "errorMessage"=> "Invalid User Info",
-                        "serverReferenceCode"=> $now
-                    ];
-
-                \App\Api::ResponseLogWrite('Invalid User Info',json_encode($response));
-
-                return \Response::json($response);
-            }*/
 
         }catch(\Exception $e){
 
@@ -6070,7 +6031,6 @@ class ApiControllerV2 extends Controller
             $accessinfo = \Request::input('accessinfo');
             $userinfo = \Request::input('userinfo');
 
-            // if(!empty($accessinfo)){
 
                 $imei_no= isset($accessinfo['imei_no']) ? trim($accessinfo['imei_no']):'';
                 $access_token= isset($accessinfo['token']) ? trim($accessinfo['token']):'';
@@ -6108,25 +6068,12 @@ class ApiControllerV2 extends Controller
 
 
 
-            /*}else{
-
-                $response["errors"]= [
-                        "statusCode"=> 403,
-                        "errorMessage"=> "Invalid User Info",
-                        "serverReferenceCode"=> $now
-                    ];
-
-                \App\Api::ResponseLogWrite('Invalid User Info',json_encode($response));
-
-                return \Response::json($response);
-            }*/
-
         }catch(\Exception $e){
 
             $response["errors"]= [
                     "statusCode"=> 501,
-                    // "errorMessage"=> $e->getMessage(),
-                    "errorMessage"=> "Missing or incorrect data, Sorry the requested resource does not exist",
+                    "errorMessage"=> $e->getMessage(),
+                    // "errorMessage"=> "Missing or incorrect data, Sorry the requested resource does not exist",
                     "serverReferenceCode"=> $now,
                 ];
 

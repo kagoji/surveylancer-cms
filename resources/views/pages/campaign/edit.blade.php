@@ -261,6 +261,15 @@
                                 <strong>Is in general? </strong>
                             </label>
                         </div>
+
+                        <div class="form-group">
+                            <div class="col-sm-2">
+                            </div>
+                            <label class="checkbox-inline col-sm-9">
+                                <input type="checkbox" value="1" class="grey" name="is_disclose" {{!empty($edit->is_disclose) && ($edit->is_disclose == 1 )? 'checked':''}}>
+                                <strong>Is disclose? </strong>
+                            </label>
+                        </div>
                        
                         <div class="form-group">
                             <div class="col-sm-5">
