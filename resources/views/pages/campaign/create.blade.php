@@ -276,7 +276,7 @@
                                         </div>
                                         <label class="checkbox-inline col-sm-9">
                                             <input type="checkbox" value="1" class="grey" name="is_disclose">
-                                            <strong>Is disclose? </strong>
+                                            <strong>Is anonymous? </strong>
                                         </label>
                                     </div>
 

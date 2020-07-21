@@ -267,7 +267,7 @@
                             </div>
                             <label class="checkbox-inline col-sm-9">
                                 <input type="checkbox" value="1" class="grey" name="is_disclose" {{!empty($edit->is_disclose) && ($edit->is_disclose == 1 )? 'checked':''}}>
-                                <strong>Is disclose? </strong>
+                                <strong>Is anonymous? </strong>
                             </label>
                         </div>
                        
