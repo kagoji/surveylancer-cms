@@ -32,12 +32,22 @@
             <div class="tabbable"> <!--Start Tab-->
                 <ul id="myTab" class="nav nav-tabs tab-bricky">
 
-                    <li>
+                    <li class="">
+                        <a href="{{url('campaign/category/push/create')}}">
+                            <i class="fa fa-th-list"></i> Add Category wise Push
+                        </a>
+                    </li>
+                    <li class="">
+                        <a href="{{url('/custom/category/push/create')}}">
+                            <i class="fa fa-plus-square"></i> Add Category Wise Custom Push
+                        </a>
+                    </li>
+                    <li class="active">
                         <a href="{{url('/custom/push/create')}}">
                             <i class="fa fa-plus-square"></i> Add Custom Push
                         </a>
                     </li>
-                    <li class="active">
+                    <li class="">
                         <a href="{{url('/push/list')}}">
                             <i class="fa fa-th-list"></i> Push List
                         </a>

@@ -563,6 +563,20 @@ Route::group(['middleware' => ['admin_auth']], function () {
       Route::get('/push/test', array('as' => 'Push Test', 'desc'=>'Push Notification Test','uses' => 'PushNotifyController@TestCustomPushNotificationSend'));
 
 
+      #Category wise campaign Push Create
+      Route::get('/campaign/category/push/create', array('as' => 'Cate Wise Push Create', 'desc'=>'Cate Wise Push Create','uses' => 'PushNotifyController@CreateCategoryWiseCampaignPush'));
+
+      #Category wise campaign Push Send
+      Route::post('/campaign/category/push/send', array('as' => 'Cate Wise Push Send', 'desc'=>'Cate Wise Push Send','uses' => 'PushNotifyController@CategoryWiseCampaignPushNotificationSend'));
+
+
+      #Category wise custom Push Create
+      Route::get('/custom/category/push/create', array('as' => 'Cate Wise Custom Push Create', 'desc'=>'Cate Wise Custom Push Create','uses' => 'PushNotifyController@CreateCategoryWiseCustomPush'));
+
+      #Category wise custom Push Send
+      Route::post('/custom/category/push/send', array('as' => 'Cate Wise Custom Push Send', 'desc'=>'Cate Wise Custom Push Send','uses' => 'PushNotifyController@CategoryWiseCustomPushNotificationSend'));
+
+
 
 
 });

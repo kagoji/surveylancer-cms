@@ -382,6 +382,23 @@
                     <span class="selected"></span>
                 </a>
                 <ul class="sub-menu" style="display: {{( isset($page_title) && (strpos($page_title,'Push') !== false) ) ? 'block':'active'}};">
+
+                    <li class="{{isset($page_title) && ($page_title=='Cate Wise Push Create') ? 'active' : ''}}">
+                        <a href="{{url('/campaign/category/push/create')}}">
+                            <i class="clip-plus-circle"></i>
+                            <span class="title"> Category Wise Campaign Push Send </span>
+                            <span class="selected"></span>
+                        </a>
+                    </li>
+
+                    <li class="{{isset($page_title) && ($page_title=='Cate Wise Custom Push Create') ? 'active' : ''}}">
+                        <a href="{{url('/custom/category/push/create')}}">
+                            <i class="clip-plus-circle"></i>
+                            <span class="title"> Category Wise Custom Push Send </span>
+                            <span class="selected"></span>
+                        </a>
+                    </li>
+
                     <li class="{{isset($page_title) && ($page_title=='Custom Push Create') ? 'active' : ''}}">
                         <a href="{{url('/custom/push/create')}}">
                             <i class="clip-plus-circle"></i>

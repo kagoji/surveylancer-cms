@@ -28,24 +28,34 @@
                 </div>
                 <div class="panel-body">
 
+                    <div class="tabbable">
 
-                        <div class="tabbable">
+                        <ul id="myTab" class="nav nav-tabs tab-bricky">
 
-                            <ul id="myTab" class="nav nav-tabs tab-bricky">
-                                <li>
-                                    <a href="{{url('/custom/push/create')}}">
-                                        <i class="fa fa-plus-square"></i> Add Custom Push
-                                    </a>
-                                </li>
-                                <li class="active">
-                                    <a href="{{url('/push/list')}}">
-                                        <i class="fa fa-th-list"></i> Push List
-                                    </a>
-                                </li>
-                            </ul>
+                            <li class="">
+                                <a href="{{url('campaign/category/push/create')}}">
+                                    <i class="fa fa-th-list"></i> Add Category wise Push
+                                </a>
+                            </li>
+                            <li class="">
+                                <a href="{{url('/custom/category/push/create')}}">
+                                    <i class="fa fa-plus-square"></i> Add Category Wise Custom Push
+                                </a>
+                            </li>
+                            <li class="">
+                                <a href="{{url('/custom/push/create')}}">
+                                    <i class="fa fa-plus-square"></i> Add Custom Push
+                                </a>
+                            </li>
+                            <li class="active">
+                                <a href="{{url('/push/list')}}">
+                                    <i class="fa fa-th-list"></i> Push List
+                                </a>
+                            </li>
 
-                        </div>
+                        </ul>
 
+                    </div>
 
                     <div class="table-responsive">
                         <table class="table table-hover table-bordered table-striped nopadding">
