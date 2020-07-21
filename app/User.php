@@ -25,6 +25,8 @@ class User extends Authenticatable implements JWTSubject
         'user_imei_info',
         'user_profile_image',
         'login_status',
+        'profile_complete_percent',
+        'profile_complete_status',
         'status',
         'last_login',
         'email',

@@ -275,6 +275,17 @@ Route::group(['middleware' => ['admin_auth']], function () {
 
 
 
+      /*################
+      ## Profile Complete Settings
+      #################*/
+
+      #Create
+      Route::get('/profile/complete/point/create',array('as'=>'Profile Complete Point Create' , 'desc'=>'entry & edit', 'uses' =>'ProfileCompleteController@Create'));
+      #Store
+      Route::post('/profile/complete/point/save',array('as'=>'Profile Complete Point Save' , 'desc'=>'entry & edit', 'uses' =>'ProfileCompleteController@Store'));
+
+
+
 
       /*################
       ## Zone Settings

@@ -796,9 +796,19 @@ class ApiControllerV2 extends Controller
 
                 if(!empty($user_data_info) && !empty($participate_info)){
 
-
-
                         // $participate_registration_update['participate_mobile']=$userinfo['participate_mobile'];
+
+                        $point1=10;
+                        $point2=0;
+                        $point3=0;
+                        $point4=0;
+                        $point5=0;
+                        $point6=0;
+                        $point7=0;
+                        $point8=0;
+                        $point9=0;
+                        $point10=0;
+                        $point11=0;
 
                         if(!empty($userinfo['participate_name'])){
 
@@ -811,35 +821,43 @@ class ApiControllerV2 extends Controller
 
                             $login_data['name']=ucwords($userinfo['participate_name']);
                             $login_data['name_slug']=$participate_name_slug;
-
+                            $point2=10;
                         }
                         if(!empty($userinfo['participate_email'])){
                             $participate_registration_update['participate_email']=$userinfo['participate_email'];
                             $login_data['email']=$userinfo['participate_email'];
+                            $point3=10;
                         }
                         if(!empty($userinfo['participate_district'])){
                             $participate_registration_update['participate_district']=$userinfo['participate_district'];
+                            $point4=10;
                         }
                         if(!empty($userinfo['participate_post_code'])){
                             $participate_registration_update['participate_post_code']=$userinfo['participate_post_code'];
+                            $point5=5;
                         }
                         if(!empty($userinfo['participate_address'])){
                             $participate_registration_update['participate_address']=$userinfo['participate_address'];
+                            $point6=10;
                         }
                         if(!empty($userinfo['participate_nid'])){
                             $participate_registration_update['participate_nid']=$userinfo['participate_nid'];
+                            $point7=5;
                         }
                         if(!empty($userinfo['participate_gender'])){
                             $participate_registration_update['participate_gender']=$userinfo['participate_gender'];
+                            $point8=10;
                         }
                         if(!empty($userinfo['participate_religion'])){
                             $participate_registration_update['participate_religion']=$userinfo['participate_religion'];
+                            $point9=10;
                         }
                         if(!empty($userinfo['participate_occupation'])){
                             $participate_registration_update['participate_occupation']=$userinfo['participate_occupation'];
                         }
                         if(!empty($userinfo['participate_zone'])){
                             $participate_registration_update['participate_zone']=$userinfo['participate_zone'];
+                            $point10=10;
                         }
                         if(!empty($userinfo['participate_date_of_birth'])){
 
@@ -852,6 +870,7 @@ class ApiControllerV2 extends Controller
 
                             $participate_registration_update['participate_date_of_birth']=$userinfo['participate_date_of_birth'];
                             $participate_registration_update['participate_age']=$participate_age;
+                            $point11=10;
                         }
                         if(!empty($userinfo['participate_school'])){
                             $participate_registration_update['participate_school']=$userinfo['participate_school'];
@@ -877,6 +896,8 @@ class ApiControllerV2 extends Controller
 
                         $participate_registration_update['updated_at']=$now;
 
+                        $totalPoint=$point1+$point2+$point3+$point4+$point5+$point6+$point7+$point8+$point9+$point10+$point11;
+                        $profile_complete_point_info= \App\ProfileComplete::getCurrentPoint();
 
                         /*$participate_info=\DB::table('participate_tbl')->where('participate_mobile',$userinfo['participate_mobile'])->first();
                         $image_type='participate';
@@ -908,15 +929,19 @@ class ApiControllerV2 extends Controller
                             'updated_at' => $now,
                         );*/
 
+                        if(isset($user_data_info->profile_complete_status) && ($user_data_info->profile_complete_status != '1')){
+
+                            $login_data['profile_complete_percent']=$totalPoint;
+                            if($totalPoint == 100){
+                                $participate_registration_update['participate_total_earn_points']=($participate_info->participate_total_earn_points)+($profile_complete_point_info);
+                                $login_data['profile_complete_status']=1;
+                            }
+
+                        }
 
                         $participate_registration_info=\DB::table('participate_tbl')->where('participate_mobile',$userinfo['participate_mobile'])->update($participate_registration_update);
 
 
-                        /*$login_data['name']=ucwords($userinfo['participate_name']);
-                        $login_data['name_slug']=$participate_name_slug;
-                        $login_data['email']=$userinfo['participate_email'];
-                        $login_data['user_profile_image']=$participate_profile_image;*/
-                        // $login_data['user_mobile']=$userinfo['participate_mobile'];
                         $login_data['updated_at']=$now;
 
 
@@ -1012,6 +1037,8 @@ class ApiControllerV2 extends Controller
                     ->where('participate_mobile', $participate_mobile)
                     ->first();
 
+                    $user_data_info=\App\User::where('user_mobile',$participate_mobile)->first();
+
                 if( !empty($participate_info)){
 
 
@@ -1022,6 +1049,8 @@ class ApiControllerV2 extends Controller
                     ];
 
                     $response["participateinfo"]=$participate_info;
+
+                    $response["profile_complete_percent"]=isset($user_data_info->profile_complete_percent)? $user_data_info->profile_complete_percent :'';
 
                     \App\System::APILogWrite(\Request::all(),$response);
                     return \Response::json($response);
@@ -2104,18 +2133,69 @@ class ApiControllerV2 extends Controller
                 $surveyer_info =\App\Surveyer::where('surveyer_mobile',$surveyer_mobile)->first();
 
 
-
-
-
                 if(!empty($surveyer_info) || !empty($participate_info) || !empty($login_data_info)){
 
                     if(is_numeric($surveyer_mobile) && strlen($surveyer_mobile) == 11){
 
-
-
-
                             $surveyer_profile_image='';
                             $image_type='surveyer';
+
+                            $point1=10;
+                            $point2=0;
+                            $point3=0;
+                            $point4=0;
+                            $point5=0;
+                            $point6=0;
+                            $point7=0;
+                            $point8=0;
+                            $point9=0;
+                            $point10=0;
+                            $point11=0;
+
+                            if(!empty($userinfo['surveyer_name'])){
+                                $point2=10;
+                            }
+                            if(!empty($userinfo['surveyer_email'])){
+                                $point3=10;
+                            }
+                            if(!empty($userinfo['surveyer_district'])){
+                                $point4=10;
+                            }
+                            if(!empty($userinfo['surveyer_post_code'])){
+                                $point5=5;
+                            }
+                            if(!empty($userinfo['surveyer_address'])){
+                                $point6=10;
+                            }
+                            if(!empty($userinfo['surveyer_nid'])){
+                                $point7=5;
+                            }
+                            if(!empty($userinfo['surveyer_gender'])){
+                                $point8=10;
+                            }
+                            if(!empty($userinfo['surveyer_religion'])){
+                                $point9=10;
+                            }
+                            if(!empty($userinfo['surveyer_zone'])){
+                                $point10=10;
+                            }
+                            if(!empty($userinfo['surveyer_age'])){
+                                $point11=10;
+                            }
+
+                            $totalPoint=$point1+$point2+$point3+$point4+$point5+$point6+$point7+$point8+$point9+$point10+$point11;
+
+                            $profile_complete_point_info= \App\ProfileComplete::getCurrentPoint();
+
+                            if(isset($login_data_info->profile_complete_status) && ($login_data_info->profile_complete_status != '1')){
+
+                                $login_data['profile_complete_percent']=$totalPoint;                          
+                                if($totalPoint == 100){
+                                    $participate_registration_update['participate_total_earn_points']=($participate_info->participate_total_earn_points)+($profile_complete_point_info);
+                                    $login_data['profile_complete_status']=1;
+                                }
+
+                            }
 
 
                             $surveyer_name=$userinfo['surveyer_name'];
@@ -2179,7 +2259,6 @@ class ApiControllerV2 extends Controller
                             // $login_data['email']=$userinfo['surveyer_email'];
                             // $login_data['user_mobile']=$userinfo['surveyer_mobile'];
 
-                            // $login_data['user_profile_image']=$surveyer_profile_image;
                             // $login_data['surveyer_id']=$surveyer_info->id;
                             $login_data['updated_at']=$now;
 
@@ -2302,6 +2381,8 @@ class ApiControllerV2 extends Controller
                 ->select('surveyer_tbl.*','participate_tbl.participate_age','participate_tbl.participate_gender','participate_tbl.participate_religion','participate_tbl.participate_occupation')
                 ->first();
 
+                $user_data_info=\App\User::where('user_mobile',$surveyer_mobile)->first();
+                    
                 if( !empty($surveyer_info)){
 
 
@@ -2312,6 +2393,9 @@ class ApiControllerV2 extends Controller
                     ];
 
                     $response["surveyerinfo"]=$surveyer_info;
+
+                    $response["profile_complete_percent"]=isset($user_data_info->profile_complete_percent)? $user_data_info->profile_complete_percent :'';
+
 
                     \App\System::APILogWrite(\Request::all(),$response);
                     return \Response::json($response);
