@@ -424,6 +424,9 @@ class PushNotifyController extends Controller
                         $push_table_data['push_image'] = !empty($data)? ((isset($campaign_info->campaign_image)&&!empty($campaign_info->campaign_image))? $campaign_info->campaign_image:''):'';
                         $push_table_data['push_content_detail'] = !empty($data)? ((isset($campaign_info->campaign_description)&&!empty($campaign_info->campaign_description))? $campaign_info->campaign_description:''):'';
                         // $push_table_data['push_content_detail'] = !empty($data)? json_encode($push_data):'';
+                        $push_table_data['district'] = !empty($data)? ((isset($district)&&!empty($district))? $district:''):'';
+                        $push_table_data['gender'] = !empty($data)? ((isset($gender)&&!empty($gender))? $gender:''):'';
+                        $push_table_data['age'] = !empty($data)? ((isset($age)&&!empty($age))? $age:''):'';
 
                         $push_table_data_insert = \App\PushNotify::firstorCreate(
                             [
@@ -541,6 +544,9 @@ class PushNotifyController extends Controller
                     $push_table_data['push_image'] = !empty($data)? ((isset($content_filepath)&&!empty($content_filepath))? $content_filepath:''):'';
                     $push_table_data['push_content_detail'] = !empty($data)? ((isset($push_content_detail)&&!empty($push_content_detail))? $push_content_detail:''):'';
                     // $push_table_data['push_content_detail'] = !empty($data)? json_encode($push_data):'';
+                    $push_table_data['district'] = !empty($data)? ((isset($district)&&!empty($district))? $district:''):'';
+                    $push_table_data['gender'] = !empty($data)? ((isset($gender)&&!empty($gender))? $gender:''):'';
+                    $push_table_data['age'] = !empty($data)? ((isset($age)&&!empty($age))? $age:''):'';
 
 
                     $push_table_data_insert = \App\PushNotify::firstorCreate(

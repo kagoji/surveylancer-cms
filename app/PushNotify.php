@@ -27,6 +27,9 @@ class PushNotify extends Model
         'push_campaign_id',
         'push_image',
         'push_content_detail',
+        'district',
+        'gender',
+        'age',
         'push_key',
         'push_status'
     ];
