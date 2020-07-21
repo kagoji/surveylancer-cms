@@ -5585,7 +5585,7 @@ class ApiControllerV2 extends Controller
 	                ->where('campaign_tbl.campaign_category', $category_id)
 	                ->where('campaign_tbl.campaign_for','!=', 'surveyer')
                     ->join('category_tbl', 'campaign_tbl.campaign_category', '=', 'category_tbl.id')
-	                ->select('campaign_tbl.id AS campaign_id','campaign_tbl.campaign_category','campaign_tbl.campaign_title','campaign_tbl.campaign_name','campaign_tbl.campaign_requester_name','campaign_tbl.campaign_start_date','campaign_tbl.campaign_end_date','campaign_tbl.campaign_image','campaign_tbl.campaign_description','campaign_tbl.campaign_target_user','campaign_tbl.campaign_for','campaign_tbl.campaign_status','category_tbl.category_name','category_tbl.id AS category_id')
+	                ->select('campaign_tbl.id AS campaign_id','campaign_tbl.campaign_category','campaign_tbl.campaign_title','campaign_tbl.campaign_name','campaign_tbl.campaign_requester_name','campaign_tbl.campaign_start_date','campaign_tbl.campaign_end_date','campaign_tbl.campaign_image','campaign_tbl.campaign_description','campaign_tbl.campaign_target_user','campaign_tbl.campaign_for','campaign_tbl.campaign_status','campaign_tbl.is_disclose','category_tbl.category_name','category_tbl.id AS category_id')
 	                ->orderBy('campaign_tbl.id','DESC')->get();
 
 	                $all_zone=\App\Zone::where('zone_status',1)->get();
