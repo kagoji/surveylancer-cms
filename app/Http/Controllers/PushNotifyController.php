@@ -161,6 +161,9 @@ class PushNotifyController extends Controller
                         'message' => (isset($campaign_info->campaign_description)&&!empty($campaign_info->campaign_description))? $campaign_info->campaign_description:'',
                         'big_image' => (isset($campaign_info->campaign_image)&&!empty($campaign_info->campaign_image))? $campaign_info->campaign_image:'',
                         // 'url' => (isset($campaign_info->id)&&!empty($campaign_info->id))? $campaign_info->id:'',
+                        'test' => 'test',
+                        'test2' => 'test2',
+                        'test3' => 'test3',
                     ];
 
                     #PushAlert
@@ -345,6 +348,85 @@ class PushNotifyController extends Controller
 
     }
 
+
+
+
+    /********************************************
+    ## CampaignCustomPushNotificationSend
+     *********************************************/
+    /*public function CampaignCustomPushNotificationSend($campaign_id)
+    {
+        $now = date('Y-m-d H:i:s');
+
+        try{
+            $campaign_info = \App\Campaign::where('id',$campaign_id)->first();
+
+            if(!empty($campaign_info)){
+
+                $host_url = ['survey'=>'http://surveylancer.com'];
+
+                $send_push_type='campaign';
+                $service_name='survey';
+
+                    $push_data =[
+                        'campaign_id' => $campaign_id,
+                        'type' => $send_push_type,
+                        'title' => (isset($campaign_info->campaign_title)&&!empty($campaign_info->campaign_title))? $campaign_info->campaign_title:'',
+                        'message' => (isset($campaign_info->campaign_description)&&!empty($campaign_info->campaign_description))? $campaign_info->campaign_description:'',
+                        'big_image' => (isset($campaign_info->campaign_image)&&!empty($campaign_info->campaign_image))? $campaign_info->campaign_image:'',
+                        // 'url' => (isset($campaign_info->id)&&!empty($campaign_info->id))? $campaign_info->id:'',
+                    ];
+
+                    #PushAlert
+                    $data = ['to'=>'/topics/global','data' =>$push_data];
+
+                    $push_alert_send = \App\PushNotify::FireBugPushData($data,$send_push_type);
+
+                    #PushInsert
+                    $result = json_decode($push_alert_send, false, 512, JSON_BIGINT_AS_STRING);
+                    $push_table_data['push_message_id'] = isset($result->message_id)?$result->message_id:0;
+
+                    if($push_table_data['push_message_id']==0)
+                        throw new \Exception('Notification Send Failed');
+
+                    $push_table_data['push_type'] = $send_push_type;
+                    $push_table_data['push_service'] = $service_name;
+                    $push_table_data['push_key'] = $service_name;
+                    $push_table_data['push_status'] = !empty($push_table_data['push_message_id'])? 1:0;
+                    $push_table_data['push_title'] = !empty($data)? ((isset($campaign_info->campaign_title)&&!empty($campaign_info->campaign_title))? $campaign_info->campaign_title:''):'';
+                    $push_table_data['push_campaign_id'] = !empty($data)? $campaign_id:'';
+                    $push_table_data['push_image'] = !empty($data)? ((isset($campaign_info->campaign_image)&&!empty($campaign_info->campaign_image))? $campaign_info->campaign_image:''):'';
+                    $push_table_data['push_content_detail'] = !empty($data)? ((isset($campaign_info->campaign_description)&&!empty($campaign_info->campaign_description))? $campaign_info->campaign_description:''):'';
+                    // $push_table_data['push_content_detail'] = !empty($data)? json_encode($push_data):'';
+                    // $push_table_data['push_content_detail'] = !empty($data)? json_encode($push_data):'';
+
+                    $push_table_data_insert = \App\PushNotify::firstorCreate(
+                        [
+                            'push_message_id'=>$push_table_data['push_message_id']
+                        ],
+                        $push_table_data
+                    );
+
+
+                    \App\System::EventLogWrite('insert,push_notification_tbl',json_encode($push_table_data_insert));
+
+
+                if($push_table_data['push_status']==1)
+                    echo 'Push Alert Successfully Send.';
+                else echo 'Push Alert Sending Failed.';
+
+            }else echo 'Invalid Camapign Push';
+
+        }catch (\Exception $e){
+
+            $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
+            \App\System::ErrorLogWrite($message);
+            echo $e->getMessage();
+            // echo 'Something wrong in push';
+        }
+
+    }
+*/
 
 
 
