@@ -651,6 +651,7 @@ Route::group(['middleware' => ['requester_auth']], function () {
       #Requester Payment List
       Route::get('/requester/payment/list',array('as'=>'Requester Payment List' , 'desc'=>'entry & edit', 'uses' =>'AdminRequesterController@RequesterPaymentList'));
 
+      Route::get('/requester/campaign/excel/{campaign_id}',array('as'=>'Requester Excel Report' , 'desc'=>'entry & edit', 'uses' =>'AdminRequesterController@RequesterCampaignExcelReport'));
 
 
       /*################

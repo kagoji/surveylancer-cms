@@ -328,7 +328,7 @@ class AdminRequesterController extends Controller
             ->first();
 
         if(!empty($valid_question)){
-            
+
             $question_info= \DB::table('question_tbl')
                 ->where('id',$answer_question_id)->first();
 
@@ -385,6 +385,126 @@ class AdminRequesterController extends Controller
         }
 
     }
+
+
+    /********************************************
+    ## RequesterCampaignExcelReport
+    *********************************************/
+    public function RequesterCampaignExcelReport($campaign_id)
+    {
+
+        $requester_campaign_info =  \App\Campaign::where('id',$campaign_id))->where('campaign_requester_id',\Auth::user()->requester_id)->first();
+
+        if(!empty($requester_campaign_info)){
+
+            $data['campaign_info'] =  \App\Campaign::where('id',$campaign_id)->first();
+
+            $data['total_assign_surveyer'] = \App\SurveyerAssign::where('assign_campaign_id', $campaign_id)->count();
+
+            $total_participate =  \App\CampaignParticipate::where('participate_campaign_id', $campaign_id)
+                ->count();
+
+            $data['total_participate'] = $total_participate;
+
+
+            $total_valid_participate =  \App\CampaignParticipate::where('participate_campaign_id', $campaign_id)
+                ->where('complete_participation', "1")
+                // ->where('campaign_participate_tbl.campaign_participate_mobile','!=',Null)
+                ->count();
+
+            $data['total_valid_participate'] = $total_valid_participate;
+
+
+            $total_anonymous_participate =  \App\CampaignParticipate::where('participate_campaign_id', $campaign_id)
+                ->where('campaign_participate_tbl.campaign_participate_mobile',Null)
+                ->count();
+
+            $data['total_anonymous_participate'] = $total_anonymous_participate;
+
+
+            $total_hidden_participate =  \App\CampaignParticipate::where('participate_campaign_id', $campaign_id)
+                ->where('campaign_participate_tbl.disclose_name','1')
+                ->count();
+
+            $data['total_hidden_participate'] = $total_hidden_participate;
+
+            $numberOfQuestions = \DB::table('question_answer_tbl')
+                ->where(function($query){
+                    if(isset($campaign_id)){
+                        $query->where(function ($q){
+                            $q->where('answer_campaign_id', $campaign_id);
+                        });
+                    }
+                })
+                ->select('answer_question_id','question_answer_title',DB::raw('count(*) as num'))
+                ->groupBy('answer_question_id','question_answer_title')
+                ->get();
+
+            $data["numberOfQuestions"]=$numberOfQuestions;
+
+
+            $question_details_info =array();
+
+            $all_question_info= \DB::table('question_tbl')
+                ->where('question_campaign_id',$campaign_id)->get();
+
+            if(!empty($all_question_info)){
+                foreach ($all_question_info as $key => $value) {
+
+                    $answer_question_id = $value->id;
+
+                    $total_content= \DB::table('question_answer_tbl')
+                        ->where('answer_question_id',$answer_question_id)->count();
+
+                    $question_answer_option_1 = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_1','!=', '')->count();
+
+                    $question_answer_option_2 = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_2','!=', '')->count();
+
+                    $question_answer_option_3 = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_3','!=', '')->count();
+
+                    $question_answer_option_4 = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_4','!=', '')->count();
+
+                    $question_answer_text_value = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_text_value','!=', '')->count();
+
+                    $question_details_info[]=array(
+                        'question_campaign_name' => $value->question_campaign_name,
+                        'question_title' => $value->question_title,
+                        'total_content' => $total_content,
+                        'question_option_1' => $value->question_option_1,
+                        'question_option_2' => $value->question_option_2,
+                        'question_option_3' => $value->question_option_3,
+                        'question_option_4' => $value->question_option_4,
+                        'question_text_value' => $value->question_option_new,
+                        'question_answer_option_1' => $question_answer_option_1,
+                        'question_answer_option_2' => $question_answer_option_2,
+                        'question_answer_option_3' => $question_answer_option_3,
+                        'question_answer_option_4' => $question_answer_option_4,
+                        'question_answer_text_value' => $question_answer_text_value,
+                    );
+
+                }
+            }
+
+            $data['question_details_info'] = $question_details_info;
+
+            $data['page_title'] = $this->page_title;
+            // return view('excelsheet.pages.requester-campaign-report',$data);
+
+            $sheet_name = time().'_campaign';
+
+            return \Excel::create($sheet_name, function($excel)  use($data) {
+              $excel->sheet('Sheet 1', function($sheet) use($data) {            
+                $sheet->loadView('excelsheet.pages.requester-campaign-report',$data);
+              });
+            })->export('xlsx');
+
+        }else{
+            return redirect()->back()->with('errormessage','You do not have permission to see this report');
+        }
+
+    }
+
+
 
 
 
