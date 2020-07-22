@@ -55,7 +55,6 @@
 					<th>Option 2</th>
 					<th>Option 3</th>
 					<th>Option 4</th>
-					<th>Optional </th>
 
 				</tr>
 			</thead>
@@ -69,7 +68,6 @@
 							<td> {{isset($value['question_option_2'])? $value['question_option_2'] : ''}} {{isset($value['question_answer_option_2'])? $value['question_answer_option_2'] : ''}} </td>
 							<td> {{isset($value['question_option_3'])? $value['question_option_3'] : ''}} {{isset($value['question_answer_option_3'])? $value['question_answer_option_3'] : ''}} </td>
 							<td> {{isset($value['question_option_4'])? $value['question_option_4'] : ''}} {{isset($value['question_answer_option_4'])? $value['question_answer_option_4'] : ''}} </td>
-							<td> {{isset($value['question_text_value'])? $value['question_text_value'] : ''}} {{isset($value['question_answer_text_value'])? $value['question_answer_text_value'] : ''}} </td>
 						</tr>
 					@endforeach
 				@endif
