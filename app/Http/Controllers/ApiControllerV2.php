@@ -865,12 +865,14 @@ class ApiControllerV2 extends Controller
                             if(!empty($participate_date_of_birth)){
                                 $participate_age = \App\Common::ageCalculate($participate_date_of_birth);
                             }else{
-                                $participate_age = "";
+                                $participate_age = isset($userinfo['participate_age'])? $userinfo['participate_age'] : '';
                             }
 
                             $participate_registration_update['participate_date_of_birth']=$userinfo['participate_date_of_birth'];
-                            $participate_registration_update['participate_age']=$participate_age;
-                            $point11=10;
+                            if(!empty($userinfo['participate_age'])){
+                                $participate_registration_update['participate_age']=$participate_age;
+                                $point11=10;
+                            }
                         }
                         if(!empty($userinfo['participate_school'])){
                             $participate_registration_update['participate_school']=$userinfo['participate_school'];
