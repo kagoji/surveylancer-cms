@@ -869,7 +869,7 @@ class ApiControllerV2 extends Controller
                             }
 
                             $participate_registration_update['participate_date_of_birth']=$userinfo['participate_date_of_birth'];
-                            if(!empty($userinfo['participate_age'])){
+                            if(!empty($participate_age)){
                                 $participate_registration_update['participate_age']=$participate_age;
                                 $point11=10;
                             }
