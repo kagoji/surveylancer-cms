@@ -7,12 +7,12 @@
 
 
 	 <!-- Bootstrap Core CSS -->
-	<link rel="stylesheet" href="{{asset('assets/plugins/bootstrap/css/bootstrap.min.css')}}">
+	<!-- <link rel="stylesheet" href="{{asset('assets/plugins/bootstrap/css/bootstrap.min.css')}}"> -->
 	<!-- Custom CSS -->
-	<link href="{{asset('assets/css/excel.css')}}" rel='stylesheet' type='text/css' />
+	<!-- <link href="{{asset('assets/css/excel.css')}}" rel='stylesheet' type='text/css' /> -->
 	<!-- jQuery -->
 	<!-- lined-icons -->
-	<link rel="shortcut icon" href="{{asset('assets/images/favicon.png')}}" />
+	<!-- <link rel="shortcut icon" href="{{asset('assets/images/favicon.png')}}" /> -->
 
 
 <!-- Placed js at the end of the document so the pages load faster -->
@@ -26,7 +26,7 @@
 		
 
 <!-- Bootstrap Core JavaScript -->
-<script src="{{asset('assets/plugins/jQuery-lib/2.0.3/jquery.min.js')}}"></script>
-<script src="{{asset('assets/plugins/bootstrap/js/bootstrap.min.js')}}"></script>
+<!-- <script src="{{asset('assets/plugins/jQuery-lib/2.0.3/jquery.min.js')}}"></script> -->
+<!-- <script src="{{asset('assets/plugins/bootstrap/js/bootstrap.min.js')}}"></script> -->
 </body>
 </html>

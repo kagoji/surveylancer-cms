@@ -23,6 +23,7 @@
 
 
 
+      Route::get('/hello/excel',array('as'=>'Excel' , 'uses' =>'AdminController@TestExcel'));
       Route::get('/hello/pdf',array('as'=>'PDF' , 'uses' =>'AdminController@TestPdf'));
 	// Route::get('/login',array('as'=>'LogIn' , 'uses' =>'SystemController@LoginPage'));
 	Route::post('/login',array('as'=>'LogIn' , 'uses' =>'SystemController@AuthenticationCheck'));

@@ -8,6 +8,9 @@ use Session;
 use PDF;
 use PHPMailer\PHPMailer;
 use Exception;
+use Maatwebsite\Excel\Excel as BaseExcel;
+use Maatwebsite\Excel\Facades\Excel;
+use Response;
 
 class AdminController extends Controller
 {
@@ -48,7 +51,51 @@ class AdminController extends Controller
     }
 
 
+    /********************************************
+    ## TestExcel
+    *********************************************/
+    public function TestExcel(){
 
+        $data['page_title'] = $this->page_title;
+        $inventory_stocks ='2';
+        $list ='2';
+        // return \View::make('excelsheet.pages.blank-excel',$data);
+
+
+        $file = Excel::create('List', function($excel) use ($list) {
+          $excel->sheet('List', function($sheet) use ($list)
+          {
+            $sheet->fromModel($list);
+          });
+        })->string('xls');
+
+        var_dump($file);
+        // exit;
+
+        return new Response($file, 200, [
+                    'Content-Type' => 'application/vnd.ms-excel; charset=UTF-8',
+                    // 'Content-Disposition' => 'attachment; filename="' . $file->filename . '.' . $file->ext . '"',
+                    'Content-Disposition' => 'attachment; filename="' . 'hello' . '.' . 'hi' . '"',
+                    'Expires' => 'Mon, 26 Jul 1997 05:00:00 GMT', // Date in the past'
+                    // 'Last-Modified' => Carbon::now()->format('D, d M Y H:i:s'),
+                    'Cache-Control' => 'cache, must-revalidate',
+                    'Pragma' => 'public',
+                ]);
+
+
+
+
+        /*$sheet_name = time().'_bill';
+
+        return \Excel::create($sheet_name, function($excel)  use($inventory_stocks) {
+          $excel->sheet('Sheet 1', function($sheet) use($inventory_stocks) {
+            $data['inventory_stocks'] = $inventory_stocks;
+            
+            $sheet->loadView('excelsheet.pages.blank-excel',$data);
+          });
+        })->export('xlsx');*/
+    
+    }
 
 
 

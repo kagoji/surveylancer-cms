@@ -88,6 +88,9 @@ class PushNotifyController extends Controller
                     'title' => !empty($request->input('content_title'))?$request->input('content_title'):'',
                     'message' => !empty($request->input('content_desc'))?$request->input('content_desc'):'',
                     'big_image' =>  empty($content_filepath)? '':$content_filepath,
+                    'district' => 'all',
+                    'gender' => 'all',
+                    'age' => 'all',
                 ];
 
                 #PushAlert
@@ -161,9 +164,9 @@ class PushNotifyController extends Controller
                         'message' => (isset($campaign_info->campaign_description)&&!empty($campaign_info->campaign_description))? $campaign_info->campaign_description:'',
                         'big_image' => (isset($campaign_info->campaign_image)&&!empty($campaign_info->campaign_image))? $campaign_info->campaign_image:'',
                         // 'url' => (isset($campaign_info->id)&&!empty($campaign_info->id))? $campaign_info->id:'',
-                        'test' => 'test',
-                        'test2' => 'test2',
-                        'test3' => 'test3',
+                        'district' => 'all',
+                        'gender' => 'all',
+                        'age' => 'all',
                     ];
 
                     #PushAlert
