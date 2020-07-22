@@ -393,7 +393,7 @@ class AdminRequesterController extends Controller
     public function RequesterCampaignExcelReport($campaign_id)
     {
 
-        $requester_campaign_info =  \App\Campaign::where('id',$campaign_id))->where('campaign_requester_id',\Auth::user()->requester_id)->first();
+        $requester_campaign_info =  \App\Campaign::where('id',$campaign_id)->where('campaign_requester_id',\Auth::user()->requester_id)->first();
 
         if(!empty($requester_campaign_info)){
 
