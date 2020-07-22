@@ -4,6 +4,21 @@
 	<title>{{ isset($page_title) ? $page_title: 'Sheet'}}</title>
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+	<style type="text/css">
+		.texting{
+			background-color: #19a15f;
+			border: 1px solid;
+		}
+		.heading{
+			text-align: center;
+			font-weight: bolder;
+			background-color: #92cddc;
+			border: 1px solid;
+			color: #000;
+			font-size: 18px;
+		}
+		
+	</style>
 </head> 
 <body>
 
@@ -13,8 +28,8 @@
 		<center><h5>Campaign Target</h5></center> -->
 		<table class="table table-hover table-bordered table-striped nopadding">
 			<thead>
-				<tr>
-					<th colspan="6"> <h4>Campaign Name :{{isset($campaign_info->campaign_title)? $campaign_info->campaign_title : ''}}</h4> </th>
+				<tr class="heading" style="text-align: center;">
+					<th colspan="7"> Campaign Name :{{isset($campaign_info->campaign_title)? $campaign_info->campaign_title : ''}}</th>
 				</tr>
 			</thead>
 		</table>
@@ -22,7 +37,7 @@
 
 		<table class="table table-hover table-bordered table-striped nopadding">
 			<thead>
-				<tr>
+				<tr class="heading" style="text-align: center;">
 					<th> Total Target</th>
 					<th> Total Data </th>
 					<th> Total Valid Data </th>
@@ -32,7 +47,7 @@
 				</tr>
 			</thead>
 			<tbody>
-				<tr>
+				<tr style="text-align: center;">
 					<td> {{isset($campaign_info->campaign_target_user)? $campaign_info->campaign_target_user : ''}} </td>
 					<td> {{isset($total_participate)? $total_participate : ''}} </td>
 					<td> {{isset($total_valid_participate)? $total_valid_participate : ''}} </td>
@@ -46,8 +61,8 @@
 
 		<table class="table table-hover table-bordered table-striped nopadding">
 			<thead>
-				<tr>
-					<th>Question Title</th>
+				<tr class="heading" style="text-align: center;">
+					<th style="text-align: left;">Question Title</th>
 					<th>Total Data </th>
 					<th>Option 1</th>
 					<th>Option 2</th>
@@ -60,8 +75,8 @@
 			<tbody>
 				@if(!empty($question_details_info))
 		            @foreach ($question_details_info as $key => $value)
-						<tr>
-							<td> {{isset($value['question_title'])? $value['question_title'] : ''}} </td>
+						<tr style="text-align: center;">
+							<td style="text-align: left;"> {{isset($value['question_title'])? $value['question_title'] : ''}} </td>
 							<td> {{isset($value['total_content'])? $value['total_content'] : ''}} </td>
 							<td> {{isset($value['question_option_1'])? $value['question_option_1'] : ''}} ({{isset($value['question_answer_option_1'])? $value['question_answer_option_1'] : ''}}) </td>
 							<td> {{isset($value['question_option_2'])? $value['question_option_2'] : ''}} ({{isset($value['question_answer_option_2'])? $value['question_answer_option_2'] : ''}}) </td>
