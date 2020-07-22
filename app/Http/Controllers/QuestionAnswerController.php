@@ -208,25 +208,13 @@ class QuestionAnswerController extends Controller
 
         $data['total_assign_surveyer'] = \App\SurveyerAssign::where('assign_campaign_id', $campaign_id)->count();
 
-        $total_participate =  \App\CampaignParticipate::where(function($query){
-            if(isset($campaign_id)){
-                $query->where(function ($q){
-                    $q->where('participate_campaign_id', $campaign_id);
-                });
-            }
-        })
+        $total_participate =  \App\CampaignParticipate::where('participate_campaign_id', $campaign_id)
             ->count();
 
         $data['total_participate'] = $total_participate;
 
 
-        $total_valid_participate =  \App\CampaignParticipate::where(function($query){
-            if(isset($campaign_id)){
-                $query->where(function ($q){
-                    $q->where('participate_campaign_id', $campaign_id);
-                });
-            }
-        })
+        $total_valid_participate =  \App\CampaignParticipate::where('participate_campaign_id', $campaign_id)
             ->where('complete_participation', "1")
             // ->where('campaign_participate_tbl.campaign_participate_mobile','!=',Null)
             ->count();
@@ -234,26 +222,14 @@ class QuestionAnswerController extends Controller
         $data['total_valid_participate'] = $total_valid_participate;
 
 
-        $total_anonymous_participate =  \App\CampaignParticipate::where(function($query){
-            if(isset($campaign_id)){
-                $query->where(function ($q){
-                    $q->where('participate_campaign_id', $campaign_id);
-                });
-            }
-        })
+        $total_anonymous_participate =  \App\CampaignParticipate::where('participate_campaign_id', $campaign_id)
             ->where('campaign_participate_tbl.campaign_participate_mobile',Null)
             ->count();
 
         $data['total_anonymous_participate'] = $total_anonymous_participate;
 
 
-        $total_hidden_participate =  \App\CampaignParticipate::where(function($query){
-            if(isset($campaign_id)){
-                $query->where(function ($q){
-                    $q->where('participate_campaign_id', $campaign_id);
-                });
-            }
-        })
+        $total_hidden_participate =  \App\CampaignParticipate::where('participate_campaign_id', $campaign_id)
             ->where('campaign_participate_tbl.disclose_name','1')
             ->count();
 

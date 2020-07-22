@@ -13,7 +13,9 @@
 		<table class="table table-hover table-bordered table-striped nopadding">
 			<thead>
 				<tr class="heading" style="text-align: center; font-weight: bolder; background-color: #92cddc; border: 1px solid; color: #000; font-size: 18px;">
-					<th> Campaign Name :{{isset($campaign_info->campaign_title)? $campaign_info->campaign_title : ''}}</th>
+					<th colspan="2"></th>
+					<th colspan="3"> Campaign Name :{{isset($campaign_info->campaign_title)? $campaign_info->campaign_title : ''}}</th>
+					<th colspan="2"></th>
 				</tr>
 			</thead>
 		</table>
