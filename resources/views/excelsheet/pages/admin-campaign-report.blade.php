@@ -29,7 +29,7 @@
 		<table class="table table-hover table-bordered table-striped nopadding">
 			<thead>
 				<tr class="heading" style="text-align: center;">
-					<th colspan="7"> Campaign Name :{{isset($campaign_info->campaign_title)? $campaign_info->campaign_title : ''}}</th>
+					<th> Campaign Name :{{isset($campaign_info->campaign_title)? $campaign_info->campaign_title : ''}}</th>
 				</tr>
 			</thead>
 		</table>
