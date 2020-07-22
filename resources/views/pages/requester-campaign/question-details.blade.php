@@ -46,9 +46,11 @@
                             <p class="report_name"> 
                                 <a href="#">Question Answer Option 1</a>
                             </p><br>
-
+                            @php
+                                $option_1_percent = ($question_answer_option_1 / $total_content)*100;
+                            @endphp
                             <p class="report_name"> 
-                                <a href="#">{{$question_answer_option_1}}</a>
+                                <a href="#">{{$question_answer_option_1}} ({{$option_1_percent}}%)</a>
                             </p>
                         </div>
                     </div>
@@ -64,9 +66,11 @@
                             <p class="report_name"> 
                                 <a href="#">Question Answer Option 2</a>
                             </p><br>
-
+                            @php
+                                $option_2_percent = ($question_answer_option_2 / $total_content)*100;
+                            @endphp
                             <p class="report_name"> 
-                                <a href="#">{{$question_answer_option_2}}</a>
+                                <a href="#">{{$question_answer_option_2}} ({{$option_2_percent}}%)</a>
                             </p>
                         </div>
                     </div>
@@ -82,9 +86,11 @@
                             <p class="report_name"> 
                                 <a href="#">Question Answer Option 3</a>
                             </p><br>
-
+                            @php
+                                $option_3_percent = ($question_answer_option_3 / $total_content)*100;
+                            @endphp
                             <p class="report_name"> 
-                                <a href="#">{{$question_answer_option_3}}</a>
+                                <a href="#">{{$question_answer_option_3}} ({{$option_3_percent}}%)</a>
                             </p>
                         </div>
                     </div>
@@ -100,9 +106,11 @@
                             <p class="report_name"> 
                                 <a href="#">Question Answer Option 4</a>
                             </p><br>
-
+                            @php
+                                $option_4_percent = ($question_answer_option_4 / $total_content)*100;
+                            @endphp
                             <p class="report_name"> 
-                                <a href="#">{{$question_answer_option_4}}</a>
+                                <a href="#">{{$question_answer_option_4}} ({{$option_4_percent}}%)</a>
                             </p>
                         </div>
                     </div>
@@ -119,9 +127,11 @@
                             <p class="report_name"> 
                                 <a href="#">Question Answer Text Option</a>
                             </p><br>
-
+                            @php
+                                $optional_percent = ($question_answer_text_value / $total_content)*100;
+                            @endphp
                             <p class="report_name"> 
-                                <a href="#">{{$question_answer_text_value}}</a>
+                                <a href="#">{{$question_answer_text_value}} ({{$optional_percent}}%)</a>
                             </p>
                         </div>
                     </div>
@@ -137,6 +147,56 @@
         </div>
     </div>
 
+
+    <div class="row">
+
+        <?php
+         
+        $dataPointsss = array( 
+            array("y" => 7,"label" => "March" ),
+            array("y" => 12,"label" => "April" ),
+            array("y" => 28,"label" => "May" ),
+            array("y" => 18,"label" => "June" ),
+            array("y" => 41,"label" => "July" )
+        );
+         
+        ?>
+
+        <script>
+        window.onload = function() {
+         
+        var chart = new CanvasJS.Chart("chartContainer", {
+            animationEnabled: true,
+            title:{
+                text: "Chart of question answer"
+            },
+            axisY: {
+                title: "Number of question answer",
+                prefix: "",
+                suffix:  ""
+            },
+            data: [{
+                type: "bar",
+                // yValueFormatString: "$#,##0K",
+                yValueFormatString: "",
+                indexLabel: "{y}",
+                indexLabelPlacement: "inside",
+                indexLabelFontWeight: "bolder",
+                indexLabelFontColor: "white",
+                dataPoints: <?php echo json_encode($dataPoints, JSON_NUMERIC_CHECK); ?>
+            }]
+        });
+        chart.render();
+         
+        }
+        </script>
+        <body>
+        <div id="chartContainer" style="height: 370px; width: 100%;"></div>
+        <!-- <script src="https://canvasjs.com/assets/script/canvasjs.min.js"></script> -->
+        <script src="{{ asset('assets/charts/canvasjs.js')}}"></script>
+        </body>
+
+    </div>
 
 
     <div class="row">
