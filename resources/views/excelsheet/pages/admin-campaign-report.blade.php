@@ -29,7 +29,7 @@
 					<th> Total Valid Data </th>
 					<th> Total Anonymous Data </th>
 					<th> Total Hidden Data </th>
-					<th> Total Assign Surveyer </th>
+					<th> Total Assign Surveyor </th>
 				</tr>
 			</thead>
 			<tbody>
@@ -43,7 +43,7 @@
 				</tr>
 			</tbody>
 		</table>
-		<br/><br/><br/><br/>
+		<br/><br/>
 
 		<table class="table table-hover table-bordered table-striped nopadding">
 			<thead>
