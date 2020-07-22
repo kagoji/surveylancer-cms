@@ -206,7 +206,7 @@ class QuestionAnswerController extends Controller
 
         $data['campaign_info'] =  \App\Campaign::where('id',$campaign_id)->first();
 
-        $data['total_assign_surveyer'] =  $total_assign_surveyer =  \App\SurveyerAssign::where('assign_campaign_id', $campaign_id)->count();
+        $data['total_assign_surveyer'] = \App\SurveyerAssign::where('assign_campaign_id', $campaign_id)->count();
 
         $total_participate =  \App\CampaignParticipate::where(function($query){
             if(isset($campaign_id)){
@@ -305,6 +305,7 @@ class QuestionAnswerController extends Controller
                     'question_option_2' => $value->question_option_2,
                     'question_option_3' => $value->question_option_3,
                     'question_option_4' => $value->question_option_4,
+                    'question_text_value' => $value->question_option_new,
                     'question_answer_option_1' => $question_answer_option_1,
                     'question_answer_option_2' => $question_answer_option_2,
                     'question_answer_option_3' => $question_answer_option_3,
@@ -318,6 +319,7 @@ class QuestionAnswerController extends Controller
         $data['question_details_info'] = $question_details_info;
 
         $data['page_title'] = $this->page_title;
+        // return view('excelsheet.pages.admin-campaign-report',$data);
 
         $sheet_name = time().'_campaign';
 

@@ -14,7 +14,7 @@
 		<table class="table table-hover table-bordered table-striped nopadding">
 			<thead>
 				<tr>
-					<th colspan="7"> <h4>Campaign Name :{{isset($campaign_info->campaign_title)? $campaign_info->campaign_title : ''}}</h4> </th>
+					<th colspan="6"> <h4>Campaign Name :{{isset($campaign_info->campaign_title)? $campaign_info->campaign_title : ''}}</h4> </th>
 				</tr>
 			</thead>
 		</table>
@@ -28,7 +28,6 @@
 					<th> Total Valid Data </th>
 					<th> Total Anonymous Data </th>
 					<th> Total Hidden Data </th>
-					<th> Total Num of Question </th>
 					<th> Total Assign Surveyer </th>
 				</tr>
 			</thead>
@@ -39,7 +38,6 @@
 					<td> {{isset($total_valid_participate)? $total_valid_participate : ''}} </td>
 					<td> {{isset($total_anonymous_participate)? $total_anonymous_participate : ''}} </td>
 					<td> {{isset($total_hidden_participate)? $total_hidden_participate : ''}} </td>
-					<td> {{isset($numberOfQuestions)? $numberOfQuestions : ''}} </td>
 					<td> {{isset($total_assign_surveyer)? $total_assign_surveyer : ''}} </td>
 				</tr>
 			</tbody>
@@ -55,19 +53,21 @@
 					<th>Option 2</th>
 					<th>Option 3</th>
 					<th>Option 4</th>
+					<th>Optional </th>
 
 				</tr>
 			</thead>
 			<tbody>
-				@if(!empty($all_question_info))
-		            @foreach ($all_question_info as $key => $value)
+				@if(!empty($question_details_info))
+		            @foreach ($question_details_info as $key => $value)
 						<tr>
 							<td> {{isset($value['question_title'])? $value['question_title'] : ''}} </td>
 							<td> {{isset($value['total_content'])? $value['total_content'] : ''}} </td>
-							<td> {{isset($value['question_option_1'])? $value['question_option_1'] : ''}} {{isset($value['question_answer_option_1'])? $value['question_answer_option_1'] : ''}} </td>
-							<td> {{isset($value['question_option_2'])? $value['question_option_2'] : ''}} {{isset($value['question_answer_option_2'])? $value['question_answer_option_2'] : ''}} </td>
-							<td> {{isset($value['question_option_3'])? $value['question_option_3'] : ''}} {{isset($value['question_answer_option_3'])? $value['question_answer_option_3'] : ''}} </td>
-							<td> {{isset($value['question_option_4'])? $value['question_option_4'] : ''}} {{isset($value['question_answer_option_4'])? $value['question_answer_option_4'] : ''}} </td>
+							<td> {{isset($value['question_option_1'])? $value['question_option_1'] : ''}} ({{isset($value['question_answer_option_1'])? $value['question_answer_option_1'] : ''}}) </td>
+							<td> {{isset($value['question_option_2'])? $value['question_option_2'] : ''}} ({{isset($value['question_answer_option_2'])? $value['question_answer_option_2'] : ''}}) </td>
+							<td> {{isset($value['question_option_3'])? $value['question_option_3'] : ''}} ({{isset($value['question_answer_option_3'])? $value['question_answer_option_3'] : ''}}) </td>
+							<td> {{isset($value['question_option_4'])? $value['question_option_4'] : ''}} ({{isset($value['question_answer_option_4'])? $value['question_answer_option_4'] : ''}}) </td>
+							<td> {{isset($value['question_text_value'])? $value['question_text_value'] : ''}} ({{isset($value['question_answer_text_value'])? $value['question_answer_text_value'] : ''}}) </td>
 						</tr>
 					@endforeach
 				@endif
