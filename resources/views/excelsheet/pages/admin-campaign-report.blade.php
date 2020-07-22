@@ -8,8 +8,8 @@
 <body>
 
 	<div class="container">
-		<center><h2>Campaign Name</h2></center>
-		<center><h3>Campaign Target</h></center>
+		<center><h4>Campaign Name</h4></center>
+		<center><h5>Campaign Target</h5></center>
 		<table class="table table-hover table-bordered table-striped nopadding">
 			<thead>
 				<tr>
@@ -32,39 +32,7 @@
 				</tr>
 			</tbody>
 		</table>
-
-		<table class="table table-hover table-bordered table-striped nopadding">
-			<thead>
-				<tr>
-					<th> # </th>
-					<th> Item </th>
-					<th class="hidden-480"> Description </th>
-					<th class="hidden-480"> Quantity </th>
-					<th class="hidden-480"> Unit Cost </th>
-					<th> Total </th>
-				</tr>
-			</thead>
-			<tbody>
-				<tr>
-					<td> 1 </td>
-					<td> Lorem </td>
-					<td class="hidden-480"> Drem psum dolor </td>
-					<td class="hidden-480"> 12 </td>
-					<td class="hidden-480"> $35 </td>
-					<td> $1152 </td>
-				</tr>
-				<tr>
-					<td> 2 </td>
-					<td> Ipsum </td>
-					<td class="hidden-480"> Consectetuer adipiscing elit </td>
-					<td class="hidden-480"> 21 </td>
-					<td class="hidden-480"> $469 </td>
-					<td> $6159 </td>
-				</tr>
-
-			</tbody>
-		</table>
-
+		<br/><br/><br/><br/><br/>
 
 		<table class="table table-hover table-bordered table-striped nopadding">
 			<thead>
