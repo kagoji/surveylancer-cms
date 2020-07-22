@@ -8,6 +8,8 @@
 <body>
 
 	<div class="container">
+		<center><h2>Campaign Name</h2></center>
+		<center><h3>Campaign Target</h></center>
 		<table class="table table-hover table-bordered table-striped nopadding">
 			<thead>
 				<tr>
