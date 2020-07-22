@@ -8,76 +8,71 @@
 <body>
 
 	<div class="container">
-		<center><h4>Campaign Name</h4></center>
-		<center><h5>Campaign Target</h5></center>
+		<br/><br/>
+		<!-- <center><h4>Campaign Name</h4></center>
+		<center><h5>Campaign Target</h5></center> -->
 		<table class="table table-hover table-bordered table-striped nopadding">
 			<thead>
 				<tr>
-					<th> # </th>
-					<th> Item </th>
-					<th class="hidden-480"> Description </th>
-					<th class="hidden-480"> Quantity </th>
-					<th class="hidden-480"> Unit Cost </th>
-					<th> Total </th>
+					<th colspan="7"> <h4>Campaign Name :{{isset($campaign_info->campaign_title)? $campaign_info->campaign_title : ''}}</h4> </th>
 				</tr>
 			</thead>
-			<tbody>
-				<tr>
-					<td> 1 </td>
-					<td> Lorem </td>
-					<td class="hidden-480"> Drem psum dolor </td>
-					<td class="hidden-480"> 12 </td>
-					<td class="hidden-480"> $35 </td>
-					<td> $1152 </td>
-				</tr>
-			</tbody>
 		</table>
-		<br/><br/><br/><br/><br/>
+		<br/><br/>
 
 		<table class="table table-hover table-bordered table-striped nopadding">
 			<thead>
 				<tr>
-					<th> # </th>
-					<th> Item </th>
-					<th class="hidden-480"> Description </th>
-					<th class="hidden-480"> Quantity </th>
-					<th class="hidden-480"> Unit Cost </th>
-					<th> Total </th>
+					<th> Total Target</th>
+					<th> Total Data </th>
+					<th> Total Valid Data </th>
+					<th> Total Anonymous Data </th>
+					<th> Total Hidden Data </th>
+					<th> Total Num of Question </th>
+					<th> Total Assign Surveyer </th>
 				</tr>
 			</thead>
 			<tbody>
 				<tr>
-					<td> 1 </td>
-					<td> Lorem </td>
-					<td class="hidden-480"> Drem psum dolor </td>
-					<td class="hidden-480"> 12 </td>
-					<td class="hidden-480"> $35 </td>
-					<td> $1152 </td>
+					<td> {{isset($campaign_info->campaign_target_user)? $campaign_info->campaign_target_user : ''}} </td>
+					<td> {{isset($total_participate)? $total_participate : ''}} </td>
+					<td> {{isset($total_valid_participate)? $total_valid_participate : ''}} </td>
+					<td> {{isset($total_anonymous_participate)? $total_anonymous_participate : ''}} </td>
+					<td> {{isset($total_hidden_participate)? $total_hidden_participate : ''}} </td>
+					<td> {{isset($numberOfQuestions)? $numberOfQuestions : ''}} </td>
+					<td> {{isset($total_assign_surveyer)? $total_assign_surveyer : ''}} </td>
 				</tr>
+			</tbody>
+		</table>
+		<br/><br/><br/><br/>
+
+		<table class="table table-hover table-bordered table-striped nopadding">
+			<thead>
 				<tr>
-					<td> 2 </td>
-					<td> Ipsum </td>
-					<td class="hidden-480"> Consectetuer adipiscing elit </td>
-					<td class="hidden-480"> 21 </td>
-					<td class="hidden-480"> $469 </td>
-					<td> $6159 </td>
+					<th>Question Title</th>
+					<th>Total Data </th>
+					<th>Option 1</th>
+					<th>Option 2</th>
+					<th>Option 3</th>
+					<th>Option 4</th>
+					<th>Optional </th>
+
 				</tr>
-				<tr>
-					<td> 3 </td>
-					<td> Dolor </td>
-					<td class="hidden-480"> Olor sit amet adipiscing eli </td>
-					<td class="hidden-480"> 24 </td>
-					<td class="hidden-480"> $144 </td>
-					<td> $8270 </td>
-				</tr>
-				<tr>
-					<td> 4 </td>
-					<td> Sit </td>
-					<td class="hidden-480"> Laoreet dolore magna </td>
-					<td class="hidden-480"> 194 </td>
-					<td class="hidden-480"> $317 </td>
-					<td> $966 </td>
-				</tr>
+			</thead>
+			<tbody>
+				@if(!empty($all_question_info))
+		            @foreach ($all_question_info as $key => $value)
+						<tr>
+							<td> {{isset($value['question_title'])? $value['question_title'] : ''}} </td>
+							<td> {{isset($value['total_content'])? $value['total_content'] : ''}} </td>
+							<td> {{isset($value['question_option_1'])? $value['question_option_1'] : ''}} {{isset($value['question_answer_option_1'])? $value['question_answer_option_1'] : ''}} </td>
+							<td> {{isset($value['question_option_2'])? $value['question_option_2'] : ''}} {{isset($value['question_answer_option_2'])? $value['question_answer_option_2'] : ''}} </td>
+							<td> {{isset($value['question_option_3'])? $value['question_option_3'] : ''}} {{isset($value['question_answer_option_3'])? $value['question_answer_option_3'] : ''}} </td>
+							<td> {{isset($value['question_option_4'])? $value['question_option_4'] : ''}} {{isset($value['question_answer_option_4'])? $value['question_answer_option_4'] : ''}} </td>
+							<td> {{isset($value['question_text_value'])? $value['question_text_value'] : ''}} {{isset($value['question_answer_text_value'])? $value['question_answer_text_value'] : ''}} </td>
+						</tr>
+					@endforeach
+				@endif
 			</tbody>
 		</table>
 	</div>
