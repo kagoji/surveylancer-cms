@@ -12,10 +12,10 @@
 
 		<table class="table table-hover table-bordered table-striped nopadding">
 			<thead>
-				<tr style="text-align: center; font-weight: bolder; background-color: #92cddc; border: 1px solid; color: #000; font-size: 18px;">
-					<th colspan="1"></th>
-					<th style="text-align: center;" colspan="4"> Campaign Name :{{isset($campaign_info->campaign_title)? $campaign_info->campaign_title : ''}}</th>
-					<th colspan="1"></th>
+				<tr style="text-align: center; font-weight: bolder; border: 1px solid; color: #000; font-size: 18px;">
+					<th colspan="2"></th>
+					<th style="text-align: center;" colspan="3"> Campaign Name :{{isset($campaign_info->campaign_title)? $campaign_info->campaign_title : ''}}</th>
+					<th colspan="2"></th>
 				</tr>
 			</thead>
 		</table>
