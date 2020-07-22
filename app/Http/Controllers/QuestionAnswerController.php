@@ -305,7 +305,7 @@ class QuestionAnswerController extends Controller
                     'question_option_2' => $value->question_option_2,
                     'question_option_3' => $value->question_option_3,
                     'question_option_4' => $value->question_option_4,
-                    'question_text_value' => $value->question_text_value,
+                    'question_text_value' => $value->question_option_new,
                     'question_answer_option_1' => $question_answer_option_1,
                     'question_answer_option_2' => $question_answer_option_2,
                     'question_answer_option_3' => $question_answer_option_3,
