@@ -4,31 +4,15 @@
 	<title>{{ isset($page_title) ? $page_title: 'Sheet'}}</title>
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-	<style type="text/css">
-		.texting{
-			background-color: #19a15f;
-			border: 1px solid;
-		}
-		.heading{
-			text-align: center;
-			font-weight: bolder;
-			background-color: #92cddc;
-			border: 1px solid;
-			color: #000;
-			font-size: 18px;
-		}
-		
-	</style>
 </head> 
 <body>
 
 	<div class="container">
 		<br/><br/>
-		<!-- <center><h4>Campaign Name</h4></center>
-		<center><h5>Campaign Target</h5></center> -->
+
 		<table class="table table-hover table-bordered table-striped nopadding">
 			<thead>
-				<tr class="heading" style="text-align: center;">
+				<tr class="heading" style="text-align: center; font-weight: bolder; background-color: #92cddc; border: 1px solid; color: #000; font-size: 18px;">
 					<th> Campaign Name :{{isset($campaign_info->campaign_title)? $campaign_info->campaign_title : ''}}</th>
 				</tr>
 			</thead>
@@ -37,7 +21,7 @@
 
 		<table class="table table-hover table-bordered table-striped nopadding">
 			<thead>
-				<tr class="heading" style="text-align: center;">
+				<tr style="text-align: center; font-weight: bolder; background-color: #92cddc; border: 1px solid; color: #000; font-size: 18px;">
 					<th> Total Target</th>
 					<th> Total Data </th>
 					<th> Total Valid Data </th>
@@ -61,7 +45,7 @@
 
 		<table class="table table-hover table-bordered table-striped nopadding">
 			<thead>
-				<tr class="heading" style="text-align: center;">
+				<tr style="text-align: center; font-weight: bolder; background-color: #92cddc; border: 1px solid; color: #000; font-size: 18px;">
 					<th style="text-align: left;">Question Title</th>
 					<th>Total Data </th>
 					<th>Option 1</th>
