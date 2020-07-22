@@ -62,7 +62,7 @@ class AdminController extends Controller
         // return \View::make('excelsheet.pages.blank-excel',$data);
 
 
-        $file = Excel::create('List', function($excel) use ($list) {
+        /*$file = Excel::create('List', function($excel) use ($list) {
           $excel->sheet('List', function($sheet) use ($list)
           {
             $sheet->fromModel($list);
@@ -80,12 +80,12 @@ class AdminController extends Controller
                     // 'Last-Modified' => Carbon::now()->format('D, d M Y H:i:s'),
                     'Cache-Control' => 'cache, must-revalidate',
                     'Pragma' => 'public',
-                ]);
+                ]);*/
 
 
 
 
-        /*$sheet_name = time().'_bill';
+        $sheet_name = time().'_bill';
 
         return \Excel::create($sheet_name, function($excel)  use($inventory_stocks) {
           $excel->sheet('Sheet 1', function($sheet) use($inventory_stocks) {
@@ -93,7 +93,7 @@ class AdminController extends Controller
             
             $sheet->loadView('excelsheet.pages.blank-excel',$data);
           });
-        })->export('xlsx');*/
+        })->export('xlsx');
     
     }
 
