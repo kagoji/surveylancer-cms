@@ -80,8 +80,12 @@
     				<div class="row page_row_dash">
 
 
-                        <div class="col-md-12 text-center" style="color: #000000;"><strong>Target : {{isset($target_info->campaign_target_user)? $target_info->campaign_target_user : ''}}<strong></div>
-
+                        <div class="col-md-10 text-center" style="color: #000000;"><strong>Target : {{isset($target_info->campaign_target_user)? $target_info->campaign_target_user : ''}}<strong></div>
+                        <div class="col-md-2 text-center">
+                            <a href="{{url('/admin/campaign/excel/'.$_GET['search_campaign_id'])}}" class="btn btn-purple">
+                                <i class="fa fa-file-excel-o" aria-hidden="true"></i> Excel
+                            </a>
+                        </div>
     					<div class="col-md-3" style="margin-top: 20px;  padding-left: 40px;">
     						<div class="report_view reprt_color_1 cursor dashborad_menus centered">
     							<!-- <p>
