@@ -276,11 +276,11 @@ class QuestionAnswerController extends Controller
 
                 $question_answer_text_value = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_text_value','!=', '')->count();
 
-                $option_1_percent = ($question_answer_option_1 / $total_content_check)*100;
-                $option_2_percent = ($question_answer_option_2 / $total_content_check)*100;
-                $option_3_percent = ($question_answer_option_3 / $total_content_check)*100;
-                $option_4_percent = ($question_answer_option_4 / $total_content_check)*100;
-                $optional_percent = ($question_answer_text_value / $total_content_check)*100;
+                $option_1_percent = round((($question_answer_option_1 / $total_content_check)*100), 2);
+                $option_2_percent = round((($question_answer_option_2 / $total_content_check)*100), 2);
+                $option_3_percent = round((($question_answer_option_3 / $total_content_check)*100), 2);
+                $option_4_percent = round((($question_answer_option_4 / $total_content_check)*100), 2);
+                $optional_percent = round((($question_answer_text_value / $total_content_check)*100), 2);
 
                 $question_details_info[]=array(
                     'question_campaign_name' => $value->question_campaign_name,
@@ -310,7 +310,7 @@ class QuestionAnswerController extends Controller
         $data['question_details_info'] = $question_details_info;
 
         $data['page_title'] = $this->page_title;
-        // return view('excelsheet.pages.admin-campaign-report',$data);
+        return view('excelsheet.pages.admin-campaign-report',$data);
 
         $sheet_name = time().'_campaign';
 
