@@ -10,7 +10,7 @@
 <body>
 
     <div class="clientExcelWrap">
-        <table class="table bestcrickterTable" cellpadding="0" cellspacing="0" width="511" style="margin-bottom: 40px;">
+        <table class="table bestcrickterTable" cellpadding="0" cellspacing="0" width="311" style="margin-bottom: 40px;">
             <tr>
                 <th colspan="3" style="
                     padding-top: 1px;
