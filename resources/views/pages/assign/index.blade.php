@@ -110,6 +110,8 @@
                                 <th>Campaign Name</th>
                                 <th>Zone</th>
                                 <th>Target</th>
+                                <th>Total Complete</th>
+                                <!-- <th>Valid Complete</th> -->
                                 <th>Prize</th>
                                 <th>Description</th>
                                 <th>Prize</th>
@@ -122,12 +124,21 @@
                                 <?php $page=isset($_GET['page'])? ($_GET['page']-1):0;?>
                                 @foreach($all_content as $key => $surveyer)
                                     <tr>
+                                        @php
+
+                                            $total_participate =  \App\CampaignParticipate::getAllParticipate($surveyer->assign_campaign_id, $surveyer->assign_surveyer_mobile);
+                                            
+                                            $total_valid_participate =  \App\CampaignParticipate::getAllValidParticipate($surveyer->assign_campaign_id, $surveyer->assign_surveyer_mobile);
+
+                                        @endphp
                                         <td>{{($key+1+($perPage*$page))}}</td>
                                         <td>{{$surveyer->assign_surveyer_name}}</td>
                                         <td>{{$surveyer->assign_surveyer_mobile}}</td>
                                         <td>{{$surveyer->assign_campaign_name}}</td>
                                         <td>{{$surveyer->assign_zone}}</td>
                                         <td>{{$surveyer->assign_target}}</td>
+                                        <td>{{$total_participate}}</td>
+                                        <!-- <td>{{$total_valid_participate}}</td> -->
                                         <td>{{$surveyer->surveyer_prize_amount}}</td>
                                         <td>{{ str_limit($surveyer->assign_campaign_description, 15)  }}</td>
                                         <td>
@@ -192,7 +203,7 @@
                                 @endforeach
                             @else
                                 <tr class="text-center">
-                                    <td colspan="12">No Data available</td>
+                                    <td colspan="13">No Data available</td>
                                 </tr>
                             @endif
                             </tbody>

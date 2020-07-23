@@ -44,4 +44,42 @@ class CampaignParticipate extends Model
             ->paginate($count);
         return $data;
     }
+
+    /**
+     * get all Participate.
+     *
+     * @param $assign_campaign_id
+     * @param $assign_surveyer_mobile
+     * @return mixed
+     */
+    public static function getAllParticipate($assign_campaign_id, $assign_surveyer_mobile)
+    {
+
+        $total_participate =  \App\CampaignParticipate::where('participate_campaign_id', $assign_campaign_id)
+            ->where('campaign_participate_surveyer_mobile', $assign_surveyer_mobile)
+            ->count();
+        return $total_participate;
+    }
+
+
+    /**
+     * get all content.
+     *
+     * @param $assign_campaign_id
+     * @param $assign_surveyer_mobile
+     * @return mixed
+     */
+    public static function getAllValidParticipate($assign_campaign_id, $assign_surveyer_mobile)
+    {
+
+        $total_valid_participate =  \App\CampaignParticipate::where('participate_campaign_id', $assign_campaign_id)
+            ->where('campaign_participate_surveyer_mobile', $assign_surveyer_mobile)
+            ->where('complete_participation', "1")
+            ->count();
+        return $total_valid_participate;
+    }
+
+
+
+
 }
