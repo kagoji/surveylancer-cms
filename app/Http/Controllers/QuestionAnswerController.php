@@ -149,6 +149,7 @@ class QuestionAnswerController extends Controller
         $total_content= \DB::table('question_answer_tbl')
             ->where('answer_question_id',$answer_question_id)->count();
         $data['total_content'] = $total_content;
+        $data['total_content_check'] = ($total_content != 0 )? $total_content : 1;
 
         $question_answer_option_1 = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_1','!=', '')->count();
         $data['question_answer_option_1'] = $question_answer_option_1;
@@ -211,6 +212,7 @@ class QuestionAnswerController extends Controller
         $total_participate =  \App\CampaignParticipate::where('participate_campaign_id', $campaign_id)
             ->count();
 
+        $total_participate_check = ($total_participate != 0 )? $total_participate : 1;
         $data['total_participate'] = $total_participate;
 
 
@@ -262,6 +264,7 @@ class QuestionAnswerController extends Controller
 
                 $total_content= \DB::table('question_answer_tbl')
                     ->where('answer_question_id',$answer_question_id)->count();
+                $total_content_check = ($total_content != 0 )? $total_content : 1;
 
                 $question_answer_option_1 = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_1','!=', '')->count();
 
@@ -273,10 +276,17 @@ class QuestionAnswerController extends Controller
 
                 $question_answer_text_value = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_text_value','!=', '')->count();
 
+                $option_1_percent = ($question_answer_option_1 / $total_content_check)*100;
+                $option_2_percent = ($question_answer_option_2 / $total_content_check)*100;
+                $option_3_percent = ($question_answer_option_3 / $total_content_check)*100;
+                $option_4_percent = ($question_answer_option_4 / $total_content_check)*100;
+                $optional_percent = ($question_answer_text_value / $total_content_check)*100;
+
                 $question_details_info[]=array(
                     'question_campaign_name' => $value->question_campaign_name,
                     'question_title' => $value->question_title,
                     'total_content' => $total_content,
+                    'total_content_check' => $total_content_check,
                     'question_option_1' => $value->question_option_1,
                     'question_option_2' => $value->question_option_2,
                     'question_option_3' => $value->question_option_3,
@@ -287,6 +297,11 @@ class QuestionAnswerController extends Controller
                     'question_answer_option_3' => $question_answer_option_3,
                     'question_answer_option_4' => $question_answer_option_4,
                     'question_answer_text_value' => $question_answer_text_value,
+                    'option_1_percent' => $option_1_percent,
+                    'option_2_percent' => $option_2_percent,
+                    'option_3_percent' => $option_3_percent,
+                    'option_4_percent' => $option_4_percent,
+                    'optional_percent' => $optional_percent,
                 );
 
             }

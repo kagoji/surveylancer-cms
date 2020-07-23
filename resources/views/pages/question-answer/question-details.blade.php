@@ -47,7 +47,7 @@
                                 <a href="#">Question Answer Option 1</a>
                             </p><br>
                             @php
-                                $option_1_percent = ($question_answer_option_1 / $total_content)*100;
+                                $option_1_percent = ($question_answer_option_1 / $total_content_check)*100;
                             @endphp
                             <p class="report_name"> 
                                 <a href="#">{{$question_answer_option_1}} ({{$option_1_percent}}%)</a>
@@ -67,7 +67,7 @@
                                 <a href="#">Question Answer Option 2</a>
                             </p><br>
                             @php
-                                $option_2_percent = ($question_answer_option_2 / $total_content)*100;
+                                $option_2_percent = ($question_answer_option_2 / $total_content_check)*100;
                             @endphp
                             <p class="report_name"> 
                                 <a href="#">{{$question_answer_option_2}} ({{$option_2_percent}}%)</a>
@@ -87,7 +87,7 @@
                                 <a href="#">Question Answer Option 3</a>
                             </p><br>
                             @php
-                                $option_3_percent = ($question_answer_option_3 / $total_content)*100;
+                                $option_3_percent = ($question_answer_option_3 / $total_content_check)*100;
                             @endphp
                             <p class="report_name"> 
                                 <a href="#">{{$question_answer_option_3}} ({{$option_3_percent}}%)</a>
@@ -107,7 +107,7 @@
                                 <a href="#">Question Answer Option 4</a>
                             </p><br>
                             @php
-                                $option_4_percent = ($question_answer_option_4 / $total_content)*100;
+                                $option_4_percent = ($question_answer_option_4 / $total_content_check)*100;
                             @endphp
                             <p class="report_name"> 
                                 <a href="#">{{$question_answer_option_4}} ({{$option_4_percent}}%)</a>
@@ -128,7 +128,7 @@
                                 <a href="#">Question Answer Text Option</a>
                             </p><br>
                             @php
-                                $optional_percent = ($question_answer_text_value / $total_content)*100;
+                                $optional_percent = ($question_answer_text_value / $total_content_check)*100;
                             @endphp
                             <p class="report_name"> 
                                 <a href="#">{{$question_answer_text_value}} ({{$optional_percent}}%)</a>
