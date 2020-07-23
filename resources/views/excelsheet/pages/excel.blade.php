@@ -58,7 +58,7 @@
                 border-top: none;
                 border-right: none;
                 border-bottom: none;
-                width: 300px;
+                width: 200px;
                 border-left: .5pt solid windowtext;">
                     Report Date
                 </td>
@@ -118,7 +118,7 @@
                 border-top: none;
                 border-right: none;
                 border-bottom: none;
-                width: 300px;
+                width: 200px;
                 border-left: .5pt solid windowtext;">
                     Start Date
                 </td>
@@ -176,7 +176,7 @@
                 border-top: none;
                 border-right: none;
                 border-bottom: none;
-                width: 300px;
+                width: 200px;
                 border-left: .5pt solid windowtext;">
                     End Date
                 </td>
@@ -234,7 +234,7 @@
                 border-top: none;
                 border-right: none;
                 border-bottom: none;
-                width: 300px;
+                width: 200px;
                 border-left: .5pt solid windowtext;">
                     Target Participant
                 </td>
@@ -293,7 +293,7 @@
                 border-top: none;
                 border-right: none;
                 border-bottom: none;
-                width: 300px;
+                width: 200px;
                 border-left: .5pt solid windowtext;">
                     <b><u>Participant Details </u></b>
                 </td>
@@ -351,7 +351,7 @@
                 border-top: none;
                 border-right: none;
                 border-bottom: none;
-                width: 300px;
+                width: 200px;
                 border-left: .5pt solid windowtext;">
                     Authorised Participant
                 </td>
@@ -410,7 +410,7 @@
                 border-top: none;
                 border-right: none;
                 border-bottom: none;
-                width: 300px;
+                width: 200px;
                 border-left: .5pt solid windowtext;">
                     Anonymous
                 </td>
@@ -468,7 +468,7 @@
                 text-align: right;
                 border-top: none;
                 border-right: none;
-                width: 300px;
+                width: 200px;
                 border-bottom: none;
                 border-left: .5pt solid windowtext;
                 border-bottom: .5pt solid windowtext;">
