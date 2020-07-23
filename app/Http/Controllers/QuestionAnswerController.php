@@ -310,13 +310,15 @@ class QuestionAnswerController extends Controller
         $data['question_details_info'] = $question_details_info;
 
         $data['page_title'] = $this->page_title;
-        return view('excelsheet.pages.admin-campaign-report',$data);
+        // return view('excelsheet.pages.admin-campaign-report',$data);
+        // return view('excelsheet.pages.excel',$data);
 
         $sheet_name = time().'_campaign';
 
         return \Excel::create($sheet_name, function($excel)  use($data) {
           $excel->sheet('Sheet 1', function($sheet) use($data) {            
-            $sheet->loadView('excelsheet.pages.admin-campaign-report',$data);
+            // $sheet->loadView('excelsheet.pages.admin-campaign-report',$data);
+            $sheet->loadView('excelsheet.pages.excel',$data);
           });
         })->export('xlsx');
     
