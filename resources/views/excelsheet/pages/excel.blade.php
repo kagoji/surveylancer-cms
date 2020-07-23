@@ -10,7 +10,7 @@
 <body>
 
     <div class="clientExcelWrap">
-        <table class="table bestcrickterTable" cellpadding="0" cellspacing="0" width="311" style="margin-bottom: 40px;">
+        <table class="table bestcrickterTable" cellpadding="0" cellspacing="0" width="611" style="margin-bottom: 40px;">
             <tr>
                 <th colspan="3" style="
                     padding-top: 1px;
@@ -58,7 +58,7 @@
                 border-top: none;
                 border-right: none;
                 border-bottom: none;
-                width: 200px;
+                width: 400px;
                 border-left: .5pt solid windowtext;">
                     Report Date
                 </td>
@@ -118,7 +118,7 @@
                 border-top: none;
                 border-right: none;
                 border-bottom: none;
-                width: 200px;
+                width: 400px;
                 border-left: .5pt solid windowtext;">
                     Start Date
                 </td>
@@ -176,7 +176,7 @@
                 border-top: none;
                 border-right: none;
                 border-bottom: none;
-                width: 200px;
+                width: 400px;
                 border-left: .5pt solid windowtext;">
                     End Date
                 </td>
@@ -234,7 +234,7 @@
                 border-top: none;
                 border-right: none;
                 border-bottom: none;
-                width: 200px;
+                width: 400px;
                 border-left: .5pt solid windowtext;">
                     Target Participant
                 </td>
@@ -293,7 +293,7 @@
                 border-top: none;
                 border-right: none;
                 border-bottom: none;
-                width: 200px;
+                width: 400px;
                 border-left: .5pt solid windowtext;">
                     <b><u>Participant Details </u></b>
                 </td>
@@ -351,7 +351,7 @@
                 border-top: none;
                 border-right: none;
                 border-bottom: none;
-                width: 200px;
+                width: 400px;
                 border-left: .5pt solid windowtext;">
                     Authorised Participant
                 </td>
@@ -410,7 +410,7 @@
                 border-top: none;
                 border-right: none;
                 border-bottom: none;
-                width: 200px;
+                width: 400px;
                 border-left: .5pt solid windowtext;">
                     Anonymous
                 </td>
@@ -468,7 +468,7 @@
                 text-align: right;
                 border-top: none;
                 border-right: none;
-                width: 200px;
+                width: 400px;
                 border-bottom: none;
                 border-left: .5pt solid windowtext;
                 border-bottom: .5pt solid windowtext;">
@@ -520,7 +520,7 @@
         </table>
 
 
-        <table cellpadding="0" cellspacing="0" width="311" class="table QuestionnaireTable">
+        <table cellpadding="0" cellspacing="0" width="511" class="table QuestionnaireTable">
             <tr>
                 <td style="
                     padding-top: 1px;
