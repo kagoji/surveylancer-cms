@@ -520,7 +520,7 @@
         </table>
 
 
-        <table cellpadding="0" cellspacing="0" width="511" class="table QuestionnaireTable">
+        <table cellpadding="0" cellspacing="0" width="311" class="table QuestionnaireTable">
             <tr>
                 <td style="
                     padding-top: 1px;
