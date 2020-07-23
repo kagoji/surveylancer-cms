@@ -98,6 +98,23 @@ class AdminController extends Controller
     }
 
 
+    /********************************************
+    ## TestSMS
+    *********************************************/
+    public function TestSMS()
+    {
+        $number = isset($_GET['number'])? $_GET['number'] : '01912582254';
+        $text = isset($_GET['text'])? $_GET['text'] : 'SMS Testing';
+
+        $sms = \App\OTP::SendSMS($number, $text);
+
+        if($sms){
+            echo "Success";
+        }else{
+            echo "failed";
+        }
+    }
+
 
     /**
      * Display profile information
