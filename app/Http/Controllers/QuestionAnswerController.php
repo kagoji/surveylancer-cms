@@ -318,7 +318,7 @@ class QuestionAnswerController extends Controller
         return \Excel::create($sheet_name, function($excel)  use($data) {
           $excel->sheet('Sheet 1', function($sheet) use($data) {            
             // $sheet->loadView('excelsheet.pages.admin-campaign-report',$data);
-            $sheet->loadView('excelsheet.pages.excel',$data);
+            $sheet->loadView('excelsheet.pages.excel2',$data);
           });
         })->export('xlsx');
     
