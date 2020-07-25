@@ -456,7 +456,7 @@ class AdminController extends Controller
 
         $data['message_info'] = "Testing mail";
 
-        $user_mail= isset($_REQUEST['user_mail']) ? $_REQUEST['user_mail'] : 'tarikltech@gmail.com';
+        $user_email= isset($_GET['user_mail']) ? $_GET['user_mail'] : 'tarikltech@gmail.com';
         $user_name = "Tarik";
 
 
