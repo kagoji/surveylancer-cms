@@ -507,7 +507,7 @@ class AdminRequesterController extends Controller
 
             $data['page_title'] = $this->page_title;
             // return view('excelsheet.pages.requester-campaign-report',$data);
-            return view('excelsheet.pages.requester-excel',$data);
+            // return view('excelsheet.pages.requester-excel',$data);
 
             $sheet_name = time().'_campaign';
 
