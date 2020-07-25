@@ -355,7 +355,7 @@
                 border-bottom: none;
                 width: 300px;
                 border-left: .5pt solid windowtext;">
-                Authorised Participant
+                Verified User
             </td>
             <td style="
                 padding-top: 1px;
@@ -417,7 +417,7 @@
                 border-bottom: none;
                 width: 300px;
                 border-left: .5pt solid windowtext;">
-                Anonymous
+                Anonymous User
             </td>
             <td style="
                 padding-top: 1px;
