@@ -393,6 +393,7 @@ class AdminRequesterController extends Controller
     *********************************************/
     public function RequesterCampaignExcelReport($campaign_id)
     {
+        $data['report_date'] =  date('Y-m-d');
 
         $requester_campaign_info =  \App\Campaign::where('id',$campaign_id)->where('campaign_requester_id',\Auth::user()->requester_id)->first();
 
@@ -447,7 +448,9 @@ class AdminRequesterController extends Controller
             $question_details_info =array();
 
             $all_question_info= \DB::table('question_tbl')
-                ->where('question_campaign_id',$campaign_id)->get();
+                ->where('question_campaign_id',$campaign_id)
+                ->orderby('question_position', 'ASC')
+                ->get();
 
             if(!empty($all_question_info)){
                 foreach ($all_question_info as $key => $value) {
@@ -504,12 +507,14 @@ class AdminRequesterController extends Controller
 
             $data['page_title'] = $this->page_title;
             // return view('excelsheet.pages.requester-campaign-report',$data);
+            return view('excelsheet.pages.requester-excel',$data);
 
             $sheet_name = time().'_campaign';
 
             return \Excel::create($sheet_name, function($excel)  use($data) {
               $excel->sheet('Sheet 1', function($sheet) use($data) {            
-                $sheet->loadView('excelsheet.pages.requester-campaign-report',$data);
+                // $sheet->loadView('excelsheet.pages.requester-campaign-report',$data);
+                $sheet->loadView('excelsheet.pages.requester-excel',$data);
               });
             })->export('xlsx');
 
