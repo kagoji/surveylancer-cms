@@ -956,7 +956,7 @@
 				                    background: #DCE6F1;
 				                "> {{isset($value['optional_percent'])? $value['optional_percent'] : ''}}%</td>
 				        </tr>
-				        <br/>
+				        <tr><td></td></tr>
 			        @endif
 
 
