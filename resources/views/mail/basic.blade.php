@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html>
 <head>
-	<title>Hello</title>
+	<title>{{isset($subject)? $subject : ''}}</title>
 </head>
-<body style="margin: 0; padding: 0; background: #ece8df;">
+<body>
 
-	<h1>Hi, </h1>
-	<p>Sending Mail from Laravel.</p>
+	<h3>Dear, </h3>
+	<p>{{isset($message_info)? $message_info : ''}}</p>
 
 </body>
 </html>

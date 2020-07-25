@@ -35,13 +35,13 @@
 
                         <ul id="myTab" class="nav nav-tabs tab-bricky">
                             <li class="">
-                                <a href="{{url('/otp/send')}}">
-                                    <i class="green fa fa-bell"></i> Send OTP
+                                <a href="{{url('/sms/send')}}">
+                                    <i class="green fa fa-bell"></i> Send SMS
                                 </a>
                             </li>
                             <li class="active">
-                                <a href="{{url('/otp/list')}}">
-                                    <i class="green clip-feed"></i> OTP List
+                                <a href="{{url('/sms/list')}}">
+                                    <i class="green clip-feed"></i> SMS List
                                 </a>
                             </li>
                         </ul>
@@ -52,7 +52,7 @@
                                 <div class="row">
                                     <div class="col-md-12">
 
-                                        <form method="get"  action="{{url('/otp/list')}}">
+                                        <form method="get"  action="{{url('/sms/list')}}">
                                             
                                             <div class="col-md-3">
                                                 <div class="form-group has-feedback ">
@@ -171,7 +171,7 @@
                 var id = $(this).data('otp-id');
                 if(status == 0) {
                     bootbox.dialog({
-                        message: "Are you sure you want to send this otp ?",
+                        message: "Are you sure you want to send this sms ?",
                         title: "<i class='glyphicon glyphicon-eye-close'></i> Unpublish !",
                         buttons: {
                             danger: {
@@ -187,7 +187,7 @@
                                 callback: function() {
                                     $.ajax({
                                         type: 'GET',
-                                        url: site_url+'/otp/change/status/'+id+'/'+status
+                                        url: site_url+'/sms/change/status/'+id+'/'+status
                                     }).done(function(response){
                                         bootbox.alert(response,
                                             function(){
@@ -204,7 +204,7 @@
                     });
                 } else {
                     bootbox.dialog({
-                        message: "Are you sure you want to send this otp?",
+                        message: "Are you sure you want to send this sms?",
                         title: "<i class='glyphicon glyphicon-eye-open'></i> Publish !",
                         buttons: {
                             danger: {
@@ -220,7 +220,7 @@
                                 callback: function() {
                                     $.ajax({
                                         type: 'GET',
-                                        url: site_url+'/otp/change/status/'+id+'/'+status
+                                        url: site_url+'/sms/change/status/'+id+'/'+status
                                     }).done(function(response){
                                         bootbox.alert(response,
                                             function(){
@@ -241,7 +241,7 @@
                 e.preventDefault();
                 var id = $(this).data('otp-id');
                 bootbox.dialog({
-                    message: "Are you sure to delete this otp ?",
+                    message: "Are you sure to delete this sms ?",
                     title: "<i class='glyphicon glyphicon-trash'></i> Delete !",
                     buttons: {
                         success: {
@@ -257,7 +257,7 @@
                             callback: function() {
                                 $.ajax({
                                     type: 'GET',
-                                    url: site_url+'/otp/delete/id-'+id,
+                                    url: site_url+'/sms/delete/id-'+id,
                                 }).done(function(response){
                                     bootbox.alert(response,
                                         function(){

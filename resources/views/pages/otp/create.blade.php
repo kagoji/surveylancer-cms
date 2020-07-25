@@ -45,13 +45,13 @@
 
                         <ul id="myTab" class="nav nav-tabs tab-bricky">
                             <li class="active">
-                                <a href="{{url('/otp/send')}}">
-                                    <i class="green fa fa-bell"></i> Send OTP
+                                <a href="{{url('/sms/send')}}">
+                                    <i class="green fa fa-bell"></i> Send SMS
                                 </a>
                             </li>
                             <li class="">
-                                <a href="{{url('/otp/list')}}">
-                                    <i class="green clip-feed"></i> OTP List
+                                <a href="{{url('/sms/list')}}">
+                                    <i class="green clip-feed"></i> SMS List
                                 </a>
                             </li>
                         </ul>
@@ -63,7 +63,7 @@
                                     <div class="col-md-12">
 
 
-                                        <form role="form" class="form-horizontal" action="{{ url('/otp/save') }}" id="otp" method="post" role="form" enctype="multipart/form-data">
+                                        <form role="form" class="form-horizontal" action="{{ url('/sms/save') }}" id="otp" method="post" role="form" enctype="multipart/form-data">
                                             <input type="hidden" name="_token" value="{{csrf_token()}}">
 
                                             <div class="form-group">

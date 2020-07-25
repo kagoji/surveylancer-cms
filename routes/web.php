@@ -62,7 +62,7 @@
       #mail
       Route::get('/send/general/mail',array('as'=>'mail' , 'uses' =>'AdminController@sendMail'));
       Route::get('/mail/page',array('as'=>'Mail Page' , 'uses' =>'AdminController@mailPage'));
-      Route::get('/send/mail',array('as'=>'Send Mail' , 'uses' =>'AdminController@sendAWSMail'));
+      Route::get('/send/mail',array('as'=>'Send Mail' , 'uses' =>'AdminController@sendAllTypeMail'));
       Route::get('/user/type/update',array('as'=>'User Type Update' , 'uses' =>'AdminController@userTypeUpdate'));
 
 
@@ -266,19 +266,21 @@ Route::group(['middleware' => ['admin_auth']], function () {
 
 
       /*################
-      ## OTP Settings
+      ## SMS Settings
       #################*/
 
       #getAllContent
-      Route::get('/otp/list',array('as'=>'OTP List' , 'desc'=>'entry & Edit', 'uses' =>'OTPController@getAllContent'));
+      Route::get('/sms/list',array('as'=>'SMS List' , 'desc'=>'entry & Edit', 'uses' =>'OTPController@getAllContent'));
       #Create
-      Route::get('/otp/send',array('as'=>'OTP Send' , 'desc'=>'entry & edit', 'uses' =>'OTPController@Create'));
+      Route::get('/sms/send',array('as'=>'SMS Send' , 'desc'=>'entry & edit', 'uses' =>'OTPController@Create'));
       #Store
-      Route::post('/otp/save',array('as'=>'OTP Save' , 'desc'=>'entry & edit', 'uses' =>'OTPController@Store'));
+      Route::post('/sms/save',array('as'=>'SMS Save' , 'desc'=>'entry & edit', 'uses' =>'OTPController@Store'));
       #ChangeStatus
-      Route::get('/otp/change/status/{id}/{status}',array('as'=>'OTP Status Change' , 'desc'=>'entry & edit', 'uses' =>'OTPController@ChangePublishStatus'));
+      Route::get('/sms/change/status/{id}/{status}',array('as'=>'OTP Status Change' , 'desc'=>'entry & edit', 'uses' =>'OTPController@ChangePublishStatus'));
       #Delete
-      Route::get('/otp/delete/id-{id}',array('as'=>'OTP Delete' , 'desc'=>'entry & edit', 'uses' =>'OTPController@Delete'));
+      Route::get('/sms/delete/id-{id}',array('as'=>'SMS Delete' , 'desc'=>'entry & edit', 'uses' =>'OTPController@Delete'));
+
+      
 
       /*################
       ## Join Point Settings

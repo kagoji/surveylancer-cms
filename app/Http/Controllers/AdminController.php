@@ -489,7 +489,7 @@ class AdminController extends Controller
      *
      * @return Response.
      */
-    public function sendAWSMail(Request $request)
+    public function sendAllTypeMail(Request $request)
     {
 
         $rules = array(
@@ -506,66 +506,94 @@ class AdminController extends Controller
                 ->withInput();
         }
 
-        try{
+        // try{
 
 
             $user_mail= isset($_REQUEST['user_mail']) ? $_REQUEST['user_mail'] : 'tarikltech@gmail.com';
             $subject= isset($_REQUEST['subject']) ? $_REQUEST['subject'] : 'Welcome Message';
             $text= isset($_REQUEST['mail_text']) ? $_REQUEST['mail_text'] : 'Welcome to Surveylancer.';
 
-            $send_mail = \App\Admin::AWSMail($user_mail,$subject,$text);
-            if ($send_mail) {
+
+
+            #gmail mail start
+
+                $data['message_info'] = $text;
+                $data['subject'] = $subject;
+
+                $user_name = "Surveylancer";
+
+                \Mail::send('mail.basic', $data, function($message) use ($user_mail,$subject,$user_name) {
+                    
+                    $message->to($user_mail,$user_name)->subject($subject);
+
+                });
+
                 return \Redirect::back()->with('message',"Mail Send Successfully");
-            } else {
-                return \Redirect::back()->with('message',"Failed to Send Email");
-            }
+
+            #gmail mail end
 
 
 
-            /*$now = date('Y-m-d H:i:s');
-            $user_mail= isset($_GET['user_mail']) ? $_GET['user_mail'] : 'tarikltech@gmail.com';
-            $text             = 'Welcome to Surveylancer.';
-            $mail             = new PHPMailer\PHPMailer(); // create a n
-            $mail->IsSMTP();
-            $mail->SMTPDebug  = 1; // debugging: 1 = errors and messages, 2 = messages only
-            $mail->SMTPAuth   = true; // authentication enabled
-            $mail->SMTPSecure = 'ssl'; // secure transfer enabled REQUIRED for Gmail
-            $mail->Host       = "email-smtp.ap-south-1.amazonaws.com";
-            $mail->Port       = 465; // or 587
-            $mail->IsHTML(true);
-            $mail->Username = "AKIAZ2MLFHMUVF5B6EER";
-            $mail->Password = "BOqG70jAzuV/WQS+DTNbR4kniKPhGrc1NcQ1kLszH31L";
-            $mail->SetFrom("test@surveylancer.com", 'Surveylancer');
-            $mail->Subject = "Welcome Message";
-            $mail->Body    = $text;
-            $mail->AddAddress($user_mail);
-            $success = $mail->Send();
-            if ($success) {
-                return 'Email Sended Successfully';
-            } else {
-                return 'Failed to Send Email';
-            }*/
-            // return \Redirect::to('/')->with('message',"Please Check Email !");
+            #aws mail start
+
+                #part 1
+                /*$send_mail = \App\Admin::AWSMail($user_mail,$subject,$text);
+                if ($send_mail) {
+                    return \Redirect::back()->with('message',"Mail Send Successfully");
+                } else {
+                    return \Redirect::back()->with('message',"Failed to Send Email");
+                }*/
 
 
-            /*#for .env file
-            MAIL_DRIVER=smtp
-            MAIL_HOST=email-smtp.ap-south-1.amazonaws.com
-            MAIL_PORT=465
-            MAIL_USERNAME=AKIAZ2MLFHMUVF5B6EER
-            MAIL_PASSWORD='BOqG70jAzuV/WQS+DTNbR4kniKPhGrc1NcQ1kLszH31L'
-            mail_from=test@surveylancer.com
-            MAIL_NAME=Surveylancer
-            MAIL_ENCRYPTION=ssl
-            #for .env file*/
+                #part 2
+                /*$now = date('Y-m-d H:i:s');
+                $user_mail= isset($_GET['user_mail']) ? $_GET['user_mail'] : 'tarikltech@gmail.com';
+                $text             = 'Welcome to Surveylancer.';
+                $mail             = new PHPMailer\PHPMailer(); // create a n
+                $mail->IsSMTP();
+                $mail->SMTPDebug  = 1; // debugging: 1 = errors and messages, 2 = messages only
+                $mail->SMTPAuth   = true; // authentication enabled
+                $mail->SMTPSecure = 'ssl'; // secure transfer enabled REQUIRED for Gmail
+                $mail->Host       = "email-smtp.ap-south-1.amazonaws.com";
+                $mail->Port       = 465; // or 587
+                $mail->IsHTML(true);
+                $mail->Username = "AKIAZ2MLFHMUVF5B6EER";
+                $mail->Password = "BOqG70jAzuV/WQS+DTNbR4kniKPhGrc1NcQ1kLszH31L";
+                $mail->SetFrom("test@surveylancer.com", 'Surveylancer');
+                $mail->Subject = "Welcome Message";
+                $mail->Body    = $text;
+                $mail->AddAddress($user_mail);
+                $success = $mail->Send();
+                if ($success) {
+                    return 'Email Sended Successfully';
+                } else {
+                    return 'Failed to Send Email';
+                }*/
+                // return \Redirect::to('/')->with('message',"Please Check Email !");
+
+
+                /*#for .env file
+                MAIL_DRIVER=smtp
+                MAIL_HOST=email-smtp.ap-south-1.amazonaws.com
+                MAIL_PORT=465
+                MAIL_USERNAME=AKIAZ2MLFHMUVF5B6EER
+                MAIL_PASSWORD='BOqG70jAzuV/WQS+DTNbR4kniKPhGrc1NcQ1kLszH31L'
+                mail_from=test@surveylancer.com
+                MAIL_NAME=Surveylancer
+                MAIL_ENCRYPTION=ssl
+                #for .env file*/
+
+
+            #aws mail end
 
 
 
 
-        } catch(\Exception $e) {
-            $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
-            return \Redirect::to('/')->with('message',"Something wrong in send mail !");
-        }
+        // } catch(\Exception $e) {
+        //     $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
+                // \App\System::ErrorLogWrite($message);
+        //     return \Redirect::to('/')->with('message',"Something wrong in send mail !");
+        // }
 
     }
 
