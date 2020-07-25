@@ -58,7 +58,7 @@ class OTPController extends Controller
 
         $data['page_title'] = $this->page_title;
         $data['page_desc'] = $this->page_desc;
-        return view('pages.otp.index',$data);
+        return view('pages.sms.index',$data);
     }
 
     /********************************************
@@ -68,7 +68,7 @@ class OTPController extends Controller
     {
         $data['page_title'] = $this->page_title;
         $data['page_desc'] = $this->page_desc;
-        return view('pages.otp.create',$data);
+        return view('pages.sms.create',$data);
     }
 
     /********************************************

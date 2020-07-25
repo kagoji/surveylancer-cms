@@ -92,7 +92,7 @@
                                                 </div>
                                                 <div class="col-sm-4">
                                                     <input class="btn btn-danger btn-squared" name="reset" value="Reset" type="reset">
-                                                    <input class="btn btn-success btn-squared" name="submit" value="Save" type="submit">
+                                                    <input class="btn btn-success btn-squared" name="submit" value="Send" type="submit">
                                                 </div>
                                                 <div class="col-sm-4">
                                                 </div>
