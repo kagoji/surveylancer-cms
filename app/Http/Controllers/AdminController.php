@@ -456,7 +456,7 @@ class AdminController extends Controller
 
         $data['message_info'] = "Testing mail";
 
-        $user_email = "tarikul.islam8091@gmail.com";
+        $user_mail= isset($_REQUEST['user_mail']) ? $_REQUEST['user_mail'] : 'tarikltech@gmail.com';
         $user_name = "Tarik";
 
 
@@ -509,7 +509,7 @@ class AdminController extends Controller
         try{
 
 
-            $user_mail= isset($_REQUEST['user_mail']) ? $_REQUEST['user_mail'] : 'tarikul.islam8091@gmail.com';
+            $user_mail= isset($_REQUEST['user_mail']) ? $_REQUEST['user_mail'] : 'tarikltech@gmail.com';
             $subject= isset($_REQUEST['subject']) ? $_REQUEST['subject'] : 'Welcome Message';
             $text= isset($_REQUEST['mail_text']) ? $_REQUEST['mail_text'] : 'Welcome to Surveylancer.';
 
@@ -523,7 +523,7 @@ class AdminController extends Controller
 
 
             /*$now = date('Y-m-d H:i:s');
-            $user_mail= isset($_GET['user_mail']) ? $_GET['user_mail'] : 'tarikul.islam8091@gmail.com';
+            $user_mail= isset($_GET['user_mail']) ? $_GET['user_mail'] : 'tarikltech@gmail.com';
             $text             = 'Welcome to Surveylancer.';
             $mail             = new PHPMailer\PHPMailer(); // create a n
             $mail->IsSMTP();
@@ -546,6 +546,21 @@ class AdminController extends Controller
                 return 'Failed to Send Email';
             }*/
             // return \Redirect::to('/')->with('message',"Please Check Email !");
+
+
+            /*#for .env file
+            MAIL_DRIVER=smtp
+            MAIL_HOST=email-smtp.ap-south-1.amazonaws.com
+            MAIL_PORT=465
+            MAIL_USERNAME=AKIAZ2MLFHMUVF5B6EER
+            MAIL_PASSWORD='BOqG70jAzuV/WQS+DTNbR4kniKPhGrc1NcQ1kLszH31L'
+            mail_from=test@surveylancer.com
+            MAIL_NAME=Surveylancer
+            MAIL_ENCRYPTION=ssl
+            #for .env file*/
+
+
+
 
         } catch(\Exception $e) {
             $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
