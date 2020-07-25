@@ -66,8 +66,6 @@ class OTPController extends Controller
      *********************************************/
     public function Create()
     {
-	    $update=\DB::table('otp_tbl')->delete();
-
         $data['page_title'] = $this->page_title;
         $data['page_desc'] = $this->page_desc;
         return view('pages.otp.create',$data);
