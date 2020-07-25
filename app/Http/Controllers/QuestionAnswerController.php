@@ -206,8 +206,8 @@ class QuestionAnswerController extends Controller
     {
 
         $data['report_date'] =  date('Y-m-d');
+        
         $data['campaign_info'] =  \App\Campaign::where('id',$campaign_id)->first();
-        var_dump($data['campaign_info']);
 
         $data['total_assign_surveyer'] = \App\SurveyerAssign::where('assign_campaign_id', $campaign_id)->count();
 
@@ -315,7 +315,7 @@ class QuestionAnswerController extends Controller
 
         $data['page_title'] = $this->page_title;
         // return view('excelsheet.pages.admin-campaign-report',$data);
-        return view('excelsheet.pages.admin-excel',$data);
+        // return view('excelsheet.pages.admin-excel',$data);
 
         $sheet_name = time().'_campaign';
 
