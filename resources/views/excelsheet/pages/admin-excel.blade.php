@@ -604,11 +604,11 @@
 			                    white-space: nowrap;
 			                    text-align: center;
 			                ">
-			                @if($key == 0){
+			                @if($key == 0)
 				            	In Number
-			            	}else{
+			            	@else
 			            		&nbsp;
-			            	}
+			            	@endif
 				        </td>
 			            <td style="   
 			                    padding-top: 1px;
@@ -626,11 +626,11 @@
 			                    white-space: nowrap;
 			                    text-align: center;
 			                            ">
-			                @if($key == 0){
+			                @if($key == 0)
 				            	In Percentage
-			            	}else{
+			            	@else
 			            		&nbsp;
-			            	}
+			            	@endif
 			            </td>
 			        </tr>
 			        <tr>
