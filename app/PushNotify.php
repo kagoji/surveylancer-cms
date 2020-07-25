@@ -60,8 +60,11 @@ class PushNotify extends Model
     {
 
         $service_name='survey';
-        // $host_url = 'AIzaSyBwi80ouuH-5egj3cWb0CWjG35tMnG2Wao'; //rasel;
-        $host_url = 'AAAAQrlGScA:APA91bGzREVCNpZLnrcvBKZtVxe60K-1BtwDtjctGubbgbXDQblPJsfYXQ5cqq8oan4NfbsENPdmVbTCHDCiJkR-7Ga8fxXXZQW4Jz13dnDatO5I4hLUJQEuvH8IldhtipXPNM1-30YN'; //rajon;
+
+        // $host_url = 'AAAAQrlGScA:APA91bGzREVCNpZLnrcvBKZtVxe60K-1BtwDtjctGubbgbXDQblPJsfYXQ5cqq8oan4NfbsENPdmVbTCHDCiJkR-7Ga8fxXXZQW4Jz13dnDatO5I4hLUJQEuvH8IldhtipXPNM1-30YN'; //rajon;
+        
+        $host_url = 'AAAAxkR6Bi8:APA91bGaIEIx-rIsUgRaMmJ1yFRR8FbSjLau4wQFa4EzS_3deG70OOFdSKrQGMYwBJOacPjPOTy24lE4IqvlDMfG7XdIM9T2gVj3wHCcfFUaxc4wCoXrDn8_HHWOgsqaEUzH2BfSegoq'; #final by surveylancer.lt@gmail.com
+
         $app_push_key = isset($host_url) && !empty($host_url)? $host_url :'';
 
         if(!empty($app_push_key)){
