@@ -455,6 +455,25 @@
             </li> -->
 
 
+
+            <li class="{{(isset($page_title) && (strpos($page_title,'OTP')!== false )) ? 'active' : ''}}">
+                <a href="javascript:void (0)">
+                    <i class="fa fa-file-text" aria-hidden="true"></i>
+                    <span class="title"> OTP  </span><i class="icon-arrow"></i>
+                    <span class="selected"></span>
+                </a>
+                <ul class="sub-menu" style="display: {{( isset($page_title) && (strpos($page_title,'OTP Send') !== false) ) ? 'block':'active'}};">
+                    <li class="{{isset($page_title) && ($page_title=='OTP Send') ? 'active' : ''}}">
+                        <a href="{{url('/otp/send')}}">
+                            <i class="clip-plus-circle"></i>
+                            <span class="title"> OTP Send </span>
+                            <span class="selected"></span>
+                        </a>
+                    </li>
+                </ul>
+            </li>
+
+
             <li class="{{(isset($page_title) && (strpos($page_title,'Slider')!== false )) ? 'active' : ''}}">
                 <a href="javascript:void (0)">
                     <i class="fa fa-file-text" aria-hidden="true"></i>

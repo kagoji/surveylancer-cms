@@ -265,6 +265,20 @@ Route::group(['middleware' => ['admin_auth']], function () {
       Route::get('/news/delete/id-{id}',array('as'=>'News Delete' , 'desc'=>'entry & edit', 'uses' =>'NewsController@Delete'));
 
 
+      /*################
+      ## OTP Settings
+      #################*/
+
+      #getAllContent
+      Route::get('/otp/list',array('as'=>'OTP List' , 'desc'=>'entry & Edit', 'uses' =>'OTPController@getAllContent'));
+      #Create
+      Route::get('/otp/send',array('as'=>'OTP Send' , 'desc'=>'entry & edit', 'uses' =>'OTPController@Create'));
+      #Store
+      Route::post('/otp/save',array('as'=>'OTP Save' , 'desc'=>'entry & edit', 'uses' =>'OTPController@Store'));
+      #ChangeStatus
+      Route::get('/otp/change/status/{id}/{status}',array('as'=>'OTP Status Change' , 'desc'=>'entry & edit', 'uses' =>'OTPController@ChangePublishStatus'));
+      #Delete
+      Route::get('/otp/delete/id-{id}',array('as'=>'OTP Delete' , 'desc'=>'entry & edit', 'uses' =>'OTPController@Delete'));
 
       /*################
       ## Join Point Settings
