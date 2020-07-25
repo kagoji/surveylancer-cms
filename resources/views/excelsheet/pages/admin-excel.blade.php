@@ -39,7 +39,7 @@
                     border-left: .5pt solid windowtext;
                     background: #FFEB9C;
                     border-right: .5pt solid black;
-                ">Best Cricketer of All Time</th>
+                ">{{isset($campaign_info->campaign_title)? $campaign_info->campaign_title : ''}}</th>
         </tr>
         <tr>
             <td style="
@@ -82,7 +82,7 @@
                 border-top: none;
                 border-right: none;
                 border-bottom: none;">
-                7/22/2020
+                {{isset($report_date)? $report_date : ''}}
             </td>
             <td style="
                 padding-top: 1px;
@@ -138,7 +138,7 @@
                 border: none;
                 white-space: nowrap;
                 text-align: right;">
-                8/22/2020
+                {{isset($campaign_info->campaign_start_date)? $campaign_info->campaign_start_date : ''}}
             </td>
             <td style="
                 padding-top: 1px;
@@ -196,7 +196,7 @@
                 border: none;
                 white-space: nowrap;
                 text-align: right;">
-                12/22/2020
+                {{isset($campaign_info->campaign_end_date)? $campaign_info->campaign_end_date : ''}}
             </td>
             <td style="
                 padding-top: 1px;
@@ -255,7 +255,7 @@
                 white-space: nowrap;
                 text-align: right;
                 ">
-                100
+                {{isset($campaign_info->campaign_target_user)? $campaign_info->campaign_target_user : ''}}
             </td>
             <td style="
                 padding-top: 1px;
@@ -372,7 +372,10 @@
                 white-space: nowrap;
                 text-align: right;
                 ">
-                85
+                @php
+                	$authorised_participate = (isset($total_participate)? $total_participate : 0) - (isset($total_anonymous_participate)? $total_anonymous_participate : 0)
+                @endphp
+                {{isset($authorised_participate)? $authorised_participate : ''}}
             </td>
             <td style="
                 padding-top: 1px;
@@ -431,7 +434,7 @@
                 white-space: nowrap;
                 text-align: right;
                 ">
-                5
+                {{isset($total_anonymous_participate)? $total_anonymous_participate : ''}}
             </td>
             <td style="
                 padding-top: 1px;
@@ -496,7 +499,7 @@
                 border-bottom: none;
                 border-bottom: .5pt solid windowtext;
                 ">
-                90
+                {{isset($total_participate)? $total_participate : ''}}
             </td>
             <td style="
                 padding-top: 1px;
@@ -888,69 +891,72 @@
 			                    background: #fff;
 			                "> {{isset($value['option_4_percent'])? $value['option_4_percent'] : ''}}%</td>
 			        </tr>
-			        <tr>
-			            <td style="
-			                    padding-top: 1px;
-			                    padding-right: 1px;
-			                    padding-left: 1px;
-			                    color: black;
-			                    font-size: 11.0pt;
-			                    font-weight: 400;
-			                    font-style: normal;
-			                    text-decoration: none;
-			                    font-family: Calibri, sans-serif;
-			                    text-align: general;
-			                    vertical-align: bottom;
-			                    border: none;
-			                    white-space: nowrap;
-			                    border-right: none;
-			                    border-left: .5pt solid windowtext;
-			                    border-bottom: .5pt solid windowtext; 
-			                    background: #DCE6F1;
-			                ">
-			                {{isset($value['question_text_value'])? $value['question_text_value'] : ''}}
-			            </td>
-			            <td style="
-			                    padding-top: 1px;
-			                    padding-right: 1px;
-			                    padding-left: 1px;
-			                    color: black;
-			                    font-size: 11.0pt;
-			                    font-weight: 400;
-			                    font-style: normal;
-			                    text-decoration: none;
-			                    font-family: Calibri, sans-serif;
-			                    text-align: general;
-			                    vertical-align: bottom;
-			                    border: none;
-			                    white-space: nowrap;
-			                    font-weight: 700;
-			                    text-align: center;
-			                    border-right: .5pt solid windowtext;
-			                    border-bottom: .5pt solid windowtext;    
-			                    border-left: .5pt solid windowtext;
-			                    background: #DCE6F1;
-			                ">{{isset($value['question_answer_text_value'])? $value['question_answer_text_value'] : ''}}</td>
-			            <td style="
-			                    padding-top: 1px;
-			                    padding-right: 1px;
-			                    padding-left: 1px;
-			                    color: black;
-			                    font-size: 11.0pt;
-			                    font-weight: 400;
-			                    font-style: normal;
-			                    text-decoration: none;
-			                    font-family: Calibri, sans-serif;
-			                    text-align: general;
-			                    vertical-align: bottom;
-			                    border: none;
-			                    white-space: nowrap;
-			                    text-align: center;
-			                    border-right: .5pt solid windowtext;
-			                    border-bottom: .5pt solid windowtext;
-			                    background: #DCE6F1;
-			                "> {{isset($value['optional_percent'])? $value['optional_percent'] : ''}}%</td>
-			        </tr>
+
+			         @if(!empty($value['question_text_value']))
+				        <tr>
+				            <td style="
+				                    padding-top: 1px;
+				                    padding-right: 1px;
+				                    padding-left: 1px;
+				                    color: black;
+				                    font-size: 11.0pt;
+				                    font-weight: 400;
+				                    font-style: normal;
+				                    text-decoration: none;
+				                    font-family: Calibri, sans-serif;
+				                    text-align: general;
+				                    vertical-align: bottom;
+				                    border: none;
+				                    white-space: nowrap;
+				                    border-right: none;
+				                    border-left: .5pt solid windowtext;
+				                    border-bottom: .5pt solid windowtext; 
+				                    background: #DCE6F1;
+				                ">
+				                {{isset($value['question_text_value'])? $value['question_text_value'] : ''}}
+				            </td>
+				            <td style="
+				                    padding-top: 1px;
+				                    padding-right: 1px;
+				                    padding-left: 1px;
+				                    color: black;
+				                    font-size: 11.0pt;
+				                    font-weight: 400;
+				                    font-style: normal;
+				                    text-decoration: none;
+				                    font-family: Calibri, sans-serif;
+				                    text-align: general;
+				                    vertical-align: bottom;
+				                    border: none;
+				                    white-space: nowrap;
+				                    font-weight: 700;
+				                    text-align: center;
+				                    border-right: .5pt solid windowtext;
+				                    border-bottom: .5pt solid windowtext;    
+				                    border-left: .5pt solid windowtext;
+				                    background: #DCE6F1;
+				                ">{{isset($value['question_answer_text_value'])? $value['question_answer_text_value'] : ''}}</td>
+				            <td style="
+				                    padding-top: 1px;
+				                    padding-right: 1px;
+				                    padding-left: 1px;
+				                    color: black;
+				                    font-size: 11.0pt;
+				                    font-weight: 400;
+				                    font-style: normal;
+				                    text-decoration: none;
+				                    font-family: Calibri, sans-serif;
+				                    text-align: general;
+				                    vertical-align: bottom;
+				                    border: none;
+				                    white-space: nowrap;
+				                    text-align: center;
+				                    border-right: .5pt solid windowtext;
+				                    border-bottom: .5pt solid windowtext;
+				                    background: #DCE6F1;
+				                "> {{isset($value['optional_percent'])? $value['optional_percent'] : ''}}%</td>
+				        </tr>
+			        @endif
 
 
 				@endforeach
