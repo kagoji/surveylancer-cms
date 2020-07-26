@@ -438,7 +438,7 @@ class PushNotifyController extends Controller
                         );
 
 
-                        \App\System::EventLogWrite('insert,push_notification_tbl',json_encode($push_table_data_insert));
+                        \App\System::EventLogWrite('insert,push_notification_tbl',json_encode($push_data));
                 
 
                     if($push_table_data['push_status']==1)
