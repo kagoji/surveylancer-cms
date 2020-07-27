@@ -2858,7 +2858,6 @@ class ApiControllerV2 extends Controller
 
                 $all_content= \App\EarnPaid::where('earn_paid_surveyer_mobile', $surveyer_mobile)
                                 ->orderBy('id','DESC')
-                                // ->get();
                                 ->paginate($content_count);
 
                 $all_content->appends(
@@ -2877,7 +2876,7 @@ class ApiControllerV2 extends Controller
 
                 $response['surveyer_info'] =  \App\Surveyer::where('surveyer_mobile', $surveyer_mobile)->orderby('id','desc')->first();
 
-                $response['surveyer_assign_info'] =  \App\SurveyerAssign::where('assign_surveyer_mobile', $surveyer_mobile)->select('surveyer_assign_tbl.id', 'surveyer_assign_tbl.assign_surveyer_mobile', 'surveyer_assign_tbl.assign_campaign_id' , 'surveyer_assign_tbl.assign_campaign_name', 'surveyer_assign_tbl.assign_target', 'surveyer_assign_tbl.complete_target', 'surveyer_assign_tbl.surveyer_prize_amount', 'surveyer_assign_tbl.validate_refference', 'surveyer_assign_tbl.assign_status', 'surveyer_assign_tbl.success_status')->orderby('id','desc')->get();
+                $response['surveyer_assign_info'] =  \App\SurveyerAssign::where('assign_surveyer_mobile', $surveyer_mobile)->select('surveyer_assign_tbl.id', 'surveyer_assign_tbl.assign_surveyer_mobile', 'surveyer_assign_tbl.assign_campaign_id' , 'surveyer_assign_tbl.assign_campaign_name', 'surveyer_assign_tbl.assign_target', 'surveyer_assign_tbl.surveyer_prize_amount', 'surveyer_assign_tbl.validate_refference', 'surveyer_assign_tbl.assign_status', 'surveyer_assign_tbl.success_status')->orderby('id','desc')->get();
 
 
                 $response["success"]= [
