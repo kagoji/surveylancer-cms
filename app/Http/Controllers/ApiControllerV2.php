@@ -2869,15 +2869,15 @@ class ApiControllerV2 extends Controller
 
                 $nextPageUrl = $all_content->nextPageUrl();
 
-                if(count($all_content)==0)
-                    throw new \Exception("No data available.");
+                // if(count($all_content)==0)
+                //     throw new \Exception("No data available.");
 
                 $response["all_content"]=$all_content;
                 $response["nextPageUrl"]=$nextPageUrl;
 
                 $response['surveyer_info'] =  \App\Surveyer::where('surveyer_mobile', $surveyer_mobile)->orderby('id','desc')->first();
 
-                // $response['surveyer_assign_info'] =  \App\SurveyerAssign::where('assign_surveyer_mobile', $surveyer_mobile)->select('surveyer_assign_tbl.id', 'surveyer_assign_tbl.assign_surveyer_mobile', 'surveyer_assign_tbl.assign_campaign_id' , 'surveyer_assign_tbl.assign_campaign_name', 'surveyer_assign_tbl.assign_target', 'surveyer_assign_tbl.complete_target', 'surveyer_assign_tbl.surveyer_prize_amount', 'surveyer_assign_tbl.validate_refference', 'surveyer_assign_tbl.assign_status', 'surveyer_assign_tbl.success_status')->orderby('id','desc')->get();
+                $response['surveyer_assign_info'] =  \App\SurveyerAssign::where('assign_surveyer_mobile', $surveyer_mobile)->select('surveyer_assign_tbl.id', 'surveyer_assign_tbl.assign_surveyer_mobile', 'surveyer_assign_tbl.assign_campaign_id' , 'surveyer_assign_tbl.assign_campaign_name', 'surveyer_assign_tbl.assign_target', 'surveyer_assign_tbl.complete_target', 'surveyer_assign_tbl.surveyer_prize_amount', 'surveyer_assign_tbl.validate_refference', 'surveyer_assign_tbl.assign_status', 'surveyer_assign_tbl.success_status')->orderby('id','desc')->get();
 
 
                 $response["success"]= [
