@@ -12,14 +12,17 @@ class SurveyerAssign extends Model
     protected $fillable = [
         'assign_surveyer_id',
         'assign_surveyer_name',
+        'assign_surveyer_mobile', #new
         'assign_campaign_id',
         'assign_campaign_name',
         'assign_zone',
         'assign_target',
+        'complete_target', #new
         'surveyer_prize_amount',
         'validate_refference',
         'assign_campaign_complain',
         'assign_campaign_description',
+        'success_status', #new
         'assign_status',
         'assign_created_by',
         'assign_updated_by'
