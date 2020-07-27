@@ -3450,9 +3450,9 @@ class ApiControllerV2 extends Controller
                 $campaign_id=$campaigninfo['campaign_id'];
 
                 $response['select_campaign'] = \DB::table('campaign_tbl')
+                                        ->where('campaign_tbl.id',$campaign_id)
                                         ->join('category_tbl', 'campaign_tbl.campaign_category', '=', 'category_tbl.id')
                                         ->select('campaign_tbl.*','category_tbl.category_name','category_tbl.id AS category_id')
-                                        ->where('id',$campaign_id)
                                         ->first();
 
                 $response['all_question'] = \DB::table('question_tbl')->where('question_campaign_id',$campaign_id)->where('question_status','1')->orderby('question_position','asc')->get();
