@@ -279,7 +279,7 @@
                                                                 <strong>Is anonymous? </strong>
                                                             </div>
                                                             <div class="col-sm-9">
-                                                                <input type="checkbox" value="1"  class="form-check-input" class="grey" name="disclose_name">
+                                                                <input type="checkbox" value="1"  class="form-check-input" class="grey" name="disclose_name" {{!empty($participate_info->disclose_name) && ($participate_info->disclose_name == 1 )? 'checked':''}}>
 
                                                             </div>
                                                         </div>
