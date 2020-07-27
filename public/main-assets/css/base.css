@@ -2341,7 +2341,7 @@ label {
 }
 /* |––––––––––––––[ Text Styles ]––––––––––––––| */
 .color-green {
-  color: #ccccff !important;
+  color: #00a2ff !important;
 }
 .color-blue {
   color: #314555 !important;
@@ -2386,7 +2386,7 @@ label {
   color: #000 !important;
 }
 .color-h-green:hover {
-  color: #ccccff !important;
+  color: #00a2ff !important;
 }
 .color-h-blue:hover {
   color: #314555 !important;
@@ -2751,7 +2751,7 @@ label {
 }
 /* |––––––––––––––[ Background Colors ]––––––––––––––| */
 .bg-green {
-  background-color: #ccccff !important;
+  background-color: #00a2ff !important;
 }
 .bg-blue {
   background-color: #314555 !important;
@@ -2790,7 +2790,7 @@ label {
   background-color: #000 !important;
 }
 .bg-h-green:hover {
-  background-color: #ccccff !important;
+  background-color: #00a2ff !important;
 }
 .bg-h-blue:hover {
   background-color: #314555 !important;
@@ -3555,7 +3555,7 @@ label {
   color: #999;
 }
 .form-control:focus {
-  border-color: #ccccff;
+  border-color: #00a2ff;
   -webkit-box-shadow: none !important;
   box-shadow: none !important;
 }
@@ -3721,16 +3721,16 @@ fieldset[disabled] .btn {
 }
 /* |–––––––––––––[ Default Button ]––––––––––––| */
 .btn {
-  background-color: #ccccff;
+  background-color: #00a2ff;
   color: #fff;
 }
 .btn.btn-link,
 .btn.btn-o {
-  color: #ccccff;
+  color: #00a2ff;
   background-color: transparent;
 }
 .btn.btn-o {
-  border-color: #ccccff;
+  border-color: #00a2ff;
 }
 .btn:hover,
 .btn.hover,
@@ -3817,8 +3817,8 @@ fieldset[disabled] .btn {
 .btn.btn-gray:active,
 .btn.btn-gray.active {
   color: #fff;
-  background-color: #ccccff;
-  border-color: #ccccff;
+  background-color: #00a2ff;
+  border-color: #00a2ff;
 }
 .btn.btn-gray.btn-link:hover,
 .btn.btn-gray.btn-link.hover,
@@ -3826,7 +3826,7 @@ fieldset[disabled] .btn {
 .btn.btn-gray.btn-link.focus,
 .btn.btn-gray.btn-link:active,
 .btn.btn-gray.btn-link.active {
-  color: #ccccff;
+  color: #00a2ff;
 }
 .btn.btn-gray.btn-o:hover,
 .btn.btn-gray.btn-o.hover,
@@ -3834,11 +3834,11 @@ fieldset[disabled] .btn {
 .btn.btn-gray.btn-o.focus,
 .btn.btn-gray.btn-o:active,
 .btn.btn-gray.btn-o.active {
-  border-color: #ccccff;
+  border-color: #00a2ff;
 }
 .btn.btn-rev {
   background-color: #fff;
-  color: #ccccff;
+  color: #00a2ff;
 }
 .btn.btn-rev.btn-link,
 .btn.btn-rev.btn-o {
@@ -3854,7 +3854,7 @@ fieldset[disabled] .btn {
 .btn.btn-rev.focus,
 .btn.btn-rev:active,
 .btn.btn-rev.active {
-  color: #ccccff;
+  color: #00a2ff;
   background-color: #fff;
   border-color: #fff;
 }

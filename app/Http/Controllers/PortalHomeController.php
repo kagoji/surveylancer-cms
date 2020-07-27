@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use Exception;
 use App\Category;
+use App\Slider;
 use App\User;
 Use Crypt;
 use Db;
@@ -38,6 +39,8 @@ class PortalHomeController extends Controller
         $data['page_title'] = $this->page_title;
         $data['page_desc'] = $this->page_desc;
 
+        return redirect()->to('/portal/otp/verify');
+
         /*$participate_mobile='01821166777';
         \Cookie::forget($participate_mobile);*/
 
@@ -53,6 +56,55 @@ class PortalHomeController extends Controller
         // }
 
         return view('portal.pages.registration',$data);
+    }
+
+
+    /********************************************
+    ## Participate OTP Verify 
+    *********************************************/
+    public function ParticipateOTPVerify ()
+    {
+        $data['page_title'] = $this->page_title;
+        $data['page_desc'] = $this->page_desc;
+        return view('portal.pages.otp-verify',$data);
+    }
+
+
+    /********************************************
+    ## ParticipateFinalOTPVerify 
+    *********************************************/
+    public function ParticipateFinalOTPVerify ($participate_mobile)
+    {
+
+        $now = date('Y-m-d H:i:s');
+        $participate_mobile = "01".substr($participate_mobile, -9);
+        $participate_info=\DB::table('participate_tbl')->where('participate_mobile', $participate_mobile)->first();
+
+        if(empty($participate_info)){
+
+            $participate_name=$participate_mobile;
+            $slug=explode(' ', strtolower($participate_mobile));
+            $participate_name_slug=implode('-', $slug);
+
+            $data['participate_name']=$participate_mobile;
+            $data['participate_name_slug']=$participate_name_slug;
+            $data['participate_mobile']=$participate_mobile;
+            $data['created_at']=$now;
+            $data['updated_at']=$now;
+
+            $participate_info=\DB::table('participate_tbl')->insert($data);
+
+        }else{
+            $update_data['updated_at']=$now;
+            $participate_info=\DB::table('participate_tbl')->where('participate_mobile', $participate_mobile)->update($update_data);
+
+        }
+
+
+        \Cookie::queue('mobile', $participate_mobile, 144000); //100 days
+
+        return redirect()->to('/main/home')->with('message','Login successfully.');
+
     }
 
 
@@ -151,6 +203,95 @@ class PortalHomeController extends Controller
         }
 
     }
+
+
+    /********************************************
+    ## ParticipateEdit 
+    *********************************************/
+    public function ParticipateEdit()
+    {
+        if(\Cookie::has('mobile')){
+            $cookie_value = \Cookie::get('mobile');
+
+            $participate_info=\DB::table('participate_tbl')->where('participate_mobile', $cookie_value)->first();
+            $data['participate_info'] = $participate_info;
+            $data['all_zone']=\App\Zone::where('zone_status',1)->get();
+            $data['all_district']=\App\Common::AllDistrict();
+            $data['page_title'] = $this->page_title;
+            $data['page_desc'] = $this->page_desc;
+            return view('portal.pages.participate-update',$data);
+
+        }else{
+            return redirect()->to('/portal/participate/registration');
+        }
+    }
+
+
+    /********************************************
+    ##  ParticipateUpdate
+     *********************************************/
+    public function ParticipateUpdate(Request $request)
+    {
+        $v = \Validator::make($request->all(), [
+            'participate_name' => 'required',
+            // 'participate_email' => 'required|email',
+            'participate_mobile' => 'Required|regex:/^[^0-9]*(88)?0/|max:11',
+            /*'participate_age' => 'required',
+            'participate_district' => 'required',
+            'participate_post_code' => 'required',
+            'participate_address' => 'required',
+            'participate_nid' => 'required',
+            'participate_gender' => 'required',
+            'participate_religion' => 'required',
+            'participate_occupation' => 'required',*/
+        ]);
+
+        if($v->passes()){
+
+            try
+            {
+                $participate_mobile=$request->input('participate_mobile');
+
+                $current_data=  \App\Participate::where('participate_mobile', $participate_mobile)->first();
+
+                if(!empty($current_data)){
+
+                    $participate_profile_image='';
+                    $image_type='participate';
+
+                    $participate_name=$request->input('participate_name');
+                    $slug=explode(' ', strtolower($request->input('participate_name')));
+                    $participate_name_slug=implode('-', $slug);
+                    $data['participate_name_slug']=$participate_name_slug;
+
+                    $data['participate_name']=$request->input('participate_name');
+                    $data['participate_name_slug']=$participate_name_slug;
+                    $data['participate_email']=$request->input('participate_email');
+                    $data['participate_gender']=$request->input('participate_gender');
+                    $data['participate_age']=$request->input('participate_age');
+                    $data['participate_religion']=$request->input('participate_religion');
+                    $data['participate_occupation']=$request->input('participate_occupation');
+                    $data['participate_district']=$request->input('participate_district');
+                    $data['participate_post_code']=$request->input('participate_post_code');
+                    $data['participate_address']=$request->input('participate_address');
+                    $data['participate_nid']=$request->input('participate_nid');
+
+
+                    $update= \App\Participate::where('participate_mobile', $participate_mobile)->update($data);
+
+                    return redirect()->back()->with('message','Profile Updated Successfully !!');
+                    
+                }else return redirect()->back()->with('message','Content not found !!');
+
+            }catch (\Exception $e){
+
+                $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
+                return redirect()->back()->with('errormessage','Something wrong happend in Content Update !!');
+            }
+        }else return redirect()->back()->withErrors($v)->withInput();
+    }
+
+
 
     /********************************************
     ## Participate Cookie Remove 
@@ -290,6 +431,7 @@ class PortalHomeController extends Controller
                 ->orderBy('campaign_tbl.id','DESC')
                 ->take(5)
                 ->get();
+            $data['new_slider_info']= \App\Slider::getAllApiContent();
 
             $data['page_title'] = $this->page_title;
             $data['page_desc'] = $this->page_desc;

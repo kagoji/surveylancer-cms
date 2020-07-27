@@ -506,7 +506,7 @@ class AdminController extends Controller
                 ->withInput();
         }
 
-        // try{
+        try{
 
 
             $user_mail= isset($_REQUEST['user_mail']) ? $_REQUEST['user_mail'] : 'tarikltech@gmail.com';
@@ -589,11 +589,11 @@ class AdminController extends Controller
 
 
 
-        // } catch(\Exception $e) {
-        //     $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
-                // \App\System::ErrorLogWrite($message);
-        //     return \Redirect::to('/')->with('message',"Something wrong in send mail !");
-        // }
+        } catch(\Exception $e) {
+            $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
+                \App\System::ErrorLogWrite($message);
+            return \Redirect::to('/')->with('message',"Something wrong in send mail !");
+        }
 
     }
 

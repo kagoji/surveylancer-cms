@@ -3445,14 +3445,16 @@ class ApiControllerV2 extends Controller
             $imei_no= isset($accessinfo['imei_no']) ? trim($accessinfo['imei_no']):'';
             $access_token= isset($accessinfo['token']) ? trim($accessinfo['token']):'';
 
-
-
             if(!empty($campaigninfo)){
 
                 $campaign_id=$campaigninfo['campaign_id'];
 
+                $response['select_campaign'] = \DB::table('campaign_tbl')
+                                        ->join('category_tbl', 'campaign_tbl.campaign_category', '=', 'category_tbl.id')
+                                        ->select('campaign_tbl.*','category_tbl.category_name','category_tbl.id AS category_id')
+                                        ->where('id',$campaign_id)
+                                        ->first();
 
-                $response['select_campaign'] = \DB::table('campaign_tbl')->where('id',$campaign_id)->first();
                 $response['all_question'] = \DB::table('question_tbl')->where('question_campaign_id',$campaign_id)->where('question_status','1')->orderby('question_position','asc')->get();
                 $response['total_question'] = \DB::table('question_tbl')->where('question_campaign_id',$campaign_id)->where('question_status','1')->select(DB::raw('count(*) as user_count'))->count();
 

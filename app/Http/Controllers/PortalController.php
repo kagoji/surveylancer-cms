@@ -70,19 +70,6 @@ class PortalController extends Controller
         return view('portal.campaign.registration',$data);
     }
 
-    /********************************************
-    ## test 
-    *********************************************/
-    /*public function test()
-    {
-
-            // Use Crypt::decrypt();
-
-            $value = Crypt::decrypt('$2y$10$3fOEuruEkPyuF5SsRkKZ9eK094gBKwM3k7V3tw/KDv1a63qML.PYu');
-            // $value = 'ss';
-            echo $value;
-
-    }*/
 
 
     /********************************************

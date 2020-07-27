@@ -54,10 +54,6 @@
       Route::get('admin/change/user/status/{user_id}/{status}',array('as'=>'Change User Status' , 'uses' =>'AdminController@ChangeUserStatus'));
 
 
-      Route::get('/hello',array('as'=>'hello' , 'uses' =>'PortalQuestionController@getAllContent'));
-
-      // Route::get('/test',array('as'=>'test' , 'uses' =>'PortalController@test'));
-
 
       #mail
       Route::get('/send/general/mail',array('as'=>'mail' , 'uses' =>'AdminController@sendMail'));
@@ -68,7 +64,15 @@
 
 
       ######### FOR WEB ##########
+      Route::get('/portal/otp/verify',array('as'=>'Portal OTP Verify' , 'desc'=>'entry & Edit', 'uses' =>'PortalHomeController@ParticipateOTPVerify'));
+
+      Route::get('/portal/final/redirect/page-{number}',array('as'=>'Portal Final OTP Verify' , 'desc'=>'entry & Edit', 'uses' =>'PortalHomeController@ParticipateFinalOTPVerify'));
+
       Route::get('/portal/participate/registration',array('as'=>'Participate Registration' , 'desc'=>'entry & Edit', 'uses' =>'PortalHomeController@ParticipateRegistration'));
+
+      Route::get('/portal/participate/edit',array('as'=>'Participate Edit' , 'desc'=>'entry & Edit', 'uses' =>'PortalHomeController@ParticipateEdit'));
+
+      Route::post('/portal/participate/update',array('as'=>'Participate Update' , 'desc'=>'entry & Edit', 'uses' =>'PortalHomeController@ParticipateUpdate'));
 
       Route::get('/portal/ajax/get/zone/by/district-{district}',array('as'=>'Portal Ajax Get Zone' , 'desc'=>'entry & Edit', 'uses' =>'PortalHomeController@PortalAjaxGetZone'));
 
@@ -157,7 +161,6 @@
 
 
 
-Route::get('/dashboard',array('as'=>'Dashboard' , 'uses' =>'SystemAuthController@Dashboard'));
 
 
 
@@ -167,6 +170,8 @@ Route::get('/dashboard',array('as'=>'Dashboard' , 'uses' =>'SystemAuthController
 ######################
 */
 Route::group(['middleware' => ['admin_auth']], function () {
+
+      Route::get('/dashboard',array('as'=>'Dashboard' , 'uses' =>'SystemAuthController@Dashboard'));
 
       Route::get('/admin/dashboard',array('as'=>'Admin Dashboard' , 'uses' =>'SystemAuthController@Dashboard'));
 
@@ -590,8 +595,6 @@ Route::group(['middleware' => ['admin_auth']], function () {
 
       #Push List
       Route::get('/push/list', array('as' => 'Push list', 'desc'=>'Push Notification List','uses' => 'PushNotifyController@PushNotificationList'));
-
-      Route::get('/push/test', array('as' => 'Push Test', 'desc'=>'Push Notification Test','uses' => 'PushNotifyController@TestCustomPushNotificationSend'));
 
 
       #Category wise campaign Push Create

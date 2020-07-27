@@ -107,7 +107,7 @@
                                     <td  style="width:15%">
 
                                         <div class="header-wishlist ml-20 user_all_activity">
-                                            <a href="{{url('/portal/participate/logout'.\Auth::user()->mobile)}}">
+                                            <a href="{{url('/portal/participate/logout'.$cookie_value)}}">
                                             <span class="top_title header-icon fa fa-sign-out"></span>
                                             <span class="title top_title_text">Log Out</span>
                                             </a>
@@ -125,7 +125,8 @@
                                     </td> -->
                                     <td style="width:15%">
                                         <div class="header-wishlist ml-20 user_all_activity">
-                                            <a href="{{url('/portal/participate/registration')}}">
+                                            <!-- <a href="{{url('/portal/participate/registration')}}"> -->
+                                            <a href="{{url('/portal/otp/verify')}}">
                                                 <span class="top_title header-icon fa fa-user"></span>
                                                 <span class="title top_title_text">Sign Up</span>
                                             </a>
@@ -220,7 +221,8 @@
                                                 </a>
                                             </div> -->
                                             <div class="header-wishlist ml-20 user_all_activity">
-                                                <a href="{{url('/portal/participate/registration')}}">
+                                                <!-- <a href="{{url('/portal/participate/registration')}}"> -->
+                                                <a href="{{url('/portal/otp/verify')}}">
                                                     <span class="top_title header-icon fa fa-user"></span>
                                                     <span class="title top_title_text">Join Now</span>
                                                 </a>
