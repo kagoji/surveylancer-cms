@@ -64,7 +64,7 @@
                                                 <div class="user-image">
                                                     <div class="fileupload-new thumbnail profile_img_size">
                                                         @if($user_info->user_profile_image != '')
-                                                            <img src="{{asset($user_info->user_profile_image)}}" alt="User Profile Photo">
+                                                            <img width="150px" height="150px" src="{{asset($user_info->user_profile_image)}}" alt="User Profile Photo">
                                                         @else
                                                             <img width="150px" height="150px" src="{{asset('images/default.jpg')}}" alt="User Profile Photo">
                                                         @endif
@@ -187,7 +187,7 @@
                                         <div class="fileupload fileupload-new" data-provides="fileupload">
                                             <div class="fileupload-new thumbnail profile_img_size" >
                                                 @if ($user_info->user_profile_image !='')
-                                                    <img src="{{asset('images/user/admin/'.$user_info->user_profile_image)}}" alt="User Profile Photo">
+                                                    <img width="150px" height="150px" src="{{asset('images/user/admin/'.$user_info->user_profile_image)}}" alt="User Profile Photo">
                                                 @else
                                                     <img width="150px" height="150px" src="{{asset('images/default.jpg')}}" alt="User Profile Photo">
                                                 @endif
@@ -228,9 +228,9 @@
                             <div class="col-md-6 col-md-offset-3 change_password">
                                 <div class="col-md-4">
                                     @if (!empty($user_info->user_profile_image))
-                                        <img src="{{asset('assets/images/user/admin/'.$user_info->user_profile_image)}}" alt="User Profile Photo">
+                                        <img width="150px" height="150px" src="{{asset('assets/images/user/admin/'.$user_info->user_profile_image)}}" alt="User Profile Photo">
                                     @else
-                                        <img src="{{asset('assets/images/user/admin/profile.png')}}" alt="User Profile Photo">
+                                        <img width="150px" height="150px" src="{{asset('assets/images/user/admin/profile.png')}}" alt="User Profile Photo">
                                     @endif
                                 </div>
                                 <div class="col-md-8 info"><h1><i class="fa fa-lock"></i> {{isset($user_info->name) ? $user_info->name : ''}}</h1>
