@@ -263,6 +263,18 @@ class AdminSurveyerController extends Controller
 
             $data['total_valid_participate'] = $total_valid_participate;
 
+            $total_hidden_participate =  \App\CampaignParticipate::where(function($query){
+                if(isset($_GET['search_campaign_id'])){
+                    $query->where(function ($q){
+                        $q->where('participate_campaign_id', $_GET['search_campaign_id']);
+                    });
+                }
+            })
+                ->where('campaign_participate_surveyer_mobile', \Auth::user()->user_mobile)
+                ->where('campaign_participate_tbl.disclose_name','1')
+                ->count();
+
+            $data['total_hidden_participate'] = $total_hidden_participate;
 
             $numberOfQuestions = \DB::table('question_answer_tbl')
                 ->where(function($query){
@@ -680,6 +692,7 @@ class AdminSurveyerController extends Controller
                         $campaign_participate_data['campaign_participate_address']=$request->input('participate_address');
                         $campaign_participate_data['participate_prize_amount']=$request->input('participate_prize_amount');
                         $campaign_participate_data['campaign_participate_status']=1;
+                        $campaign_participate_data['disclose_name']= (!empty($request->input('disclose_name')) == '1') ? 1 : 0;
                         $campaign_participate_data['campaign_participate_created_by'] = \Auth::user()->id;
                         $campaign_participate_data['campaign_participate_updated_by'] = \Auth::user()->id;
                         $campaign_participate_data['updated_at'] = $now;

@@ -274,8 +274,15 @@
                                                             </div>
                                                         </div>
 
+                                                        <div class="form-group">
+                                                            <div class="col-sm-3 control-label">
+                                                                <strong>Is anonymous? </strong>
+                                                            </div>
+                                                            <div class="col-sm-9">
+                                                                <input type="checkbox" value="1"  class="form-check-input" class="grey" name="disclose_name">
 
-
+                                                            </div>
+                                                        </div>
 
                                                         <div class="form-group">
                                                             <label class="col-sm-3 control-label">
