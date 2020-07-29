@@ -209,7 +209,7 @@
                                 <strong>Description</strong>
                             </label>
                             <div class="col-sm-6">
-                                <textarea name="campaign_description" value="{{isset($edit->campaign_description)? $edit->campaign_description:''}}" class="form-control" cols="10" rows="7"></textarea>
+                                <textarea name="campaign_description" class="form-control" cols="10" rows="7">{{isset($edit->campaign_description)? $edit->campaign_description:''}}</textarea>
                             </div>
                         </div>
 
