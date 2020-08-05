@@ -266,6 +266,25 @@ class Admin extends Model
     }
 
 
+    /**
+     * Upload Partner image.
+     *
+     * @param string $img_location, $slug, $img_ext
+     * @return user profile image.
+     */
+    public static function partnerImageUpload($img_location, $img_ext_wide, $name)
+    {
+        $filename  = $name.'-'.time().'-'.rand(1111111,9999999).'.'.$img_ext_wide;
+        if (!file_exists('images/survey/partner/')) {
+            mkdir('images/survey/partner/', 0777, true);
+        }
+        $path2 = 'images/survey/partner/' . $filename;
+        Image::make($img_location)->resize(150, 150)->save($path2);
+
+        return $path2;
+    }
+
+
 
 
 	

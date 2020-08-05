@@ -613,6 +613,28 @@ Route::group(['middleware' => ['admin_auth']], function () {
 
 
 
+      /*################
+      ## Partner Settings
+      #################*/
+
+      #getAllContent
+      Route::get('/partner/list',array('as'=>'Partner List' , 'desc'=>'entry & Edit', 'uses' =>'PartnerController@getAllContent'));
+      #Create
+      Route::get('/partner/create',array('as'=>'Partner Create' , 'desc'=>'entry & edit', 'uses' =>'PartnerController@Create'));
+      #Store
+      Route::post('/partner/save',array('as'=>'Partner Save' , 'desc'=>'entry & edit', 'uses' =>'PartnerController@Store'));
+      #ChangeStatus
+      Route::get('/partner/change/status/{id}/{status}',array('as'=>'Partner Status Change' , 'desc'=>'entry & edit', 'uses' =>'PartnerController@ChangePublishStatus'));
+      #Edit
+      Route::get('/partner/edit/id-{id}',array('as'=>'Partner Edit' , 'desc'=>'entry & edit', 'uses' =>'PartnerController@Edit'));
+      #Update
+      Route::post('/partner/update/id-{id}',array('as'=>'Partner Update' , 'desc'=>'entry & edit', 'uses' =>'PartnerController@Update'));
+      #Delete
+      Route::get('/partner/delete/id-{id}',array('as'=>'Partner Delete' , 'desc'=>'entry & edit', 'uses' =>'PartnerController@Delete'));
+
+
+
+
 });
 
 
@@ -755,6 +777,34 @@ Route::group(['middleware' => ['surveyer_auth']], function () {
       #ChangeStatus
       Route::get('/surveyer/question/answer/change/status/{id}/{status}',array('as'=>'Question Answer Status Change' , 'desc'=>'entry & edit', 'uses' =>'AdminSurveyerController@ChangePublishStatus'));
  
+
+
+});
+
+/*
+#####################
+## Partner Module
+######################
+*/
+Route::group(['middleware' => ['partner_auth']], function () {
+
+      Route::get('/partner/dashboard',array('as'=>'Partner Dashboard' , 'uses' =>'AdminPartnerController@Dashboard'));
+
+      Route::get('/partner/profile',array('as'=>'Partner Profile' , 'uses' =>'AdminPartnerController@Profile'));
+
+      Route::post('/partner/profile/update',array('as'=>'Profile Update' , 'uses' =>'AdminPartnerController@ProfileUpdate'));
+
+      Route::post('/partner/profile/image/update',array('as'=>'Profile Image Update' , 'uses' =>'AdminPartnerController@ProfileImageUpdate'));
+
+      Route::post('/partner/change/password',array('as'=>'User Change Password' , 'uses' =>'AdminPartnerController@UserChangePassword'));
+
+
+
+      #Campaign Trafic Countdown
+      Route::get('/trafic/countdown',array('as'=>'Trafic Countdown' , 'desc'=>'entry & edit', 'uses' =>'AdminPartnerController@getAllContentCountdown'));
+
+      #Requester Payment List
+      Route::get('/Partner/campaign/excel/{campaign_id}',array('as'=>'Excel Report' , 'desc'=>'entry & edit', 'uses' =>'AdminPartnerController@RequesterCampaignExcelReport'));
 
 
 });

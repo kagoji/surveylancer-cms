@@ -43,6 +43,9 @@ class SystemAuthController extends Controller
                 }else if (\Auth::user()->user_role == "requester") {
                     \App\User::LogInStatusUpdate("login");
                     return redirect('/requester/dashboard');
+                }else if (\Auth::user()->user_role == "partner") {
+                    \App\User::LogInStatusUpdate("login");
+                    return redirect('/partner/dashboard');
                 } else {
                     \App\User::LogInStatusUpdate("login");
                     return redirect('/auth/login');
@@ -113,6 +116,11 @@ class SystemAuthController extends Controller
 
                 \App\User::LogInStatusUpdate("login");
                 return redirect('/requester/dashboard');
+
+            } else if(\Auth::user()->user_role=="partner") {
+
+                \App\User::LogInStatusUpdate("login");
+                return redirect('/partner/dashboard');
 
             } else {
 

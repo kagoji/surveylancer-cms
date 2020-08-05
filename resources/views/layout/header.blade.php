@@ -27,7 +27,7 @@
                                 @endif
                                 <span class="username">{{isset(\Auth::user()->name) ? \Auth::user()->name : ''}}</span>
                                 <i class="clip-chevron-down"></i>
-                            @elseif((\Auth::user()->user_role == "requester") || (\Auth::user()->user_role == "surveyer") )
+                            @elseif((\Auth::user()->user_role == "requester") || (\Auth::user()->user_role == "surveyer")  || (\Auth::user()->user_role == "partner"))
 
                                 @if((\Auth::user()->user_profile_image != ''))
                                     <img width="30px" height="30px;" src="{{asset(\Auth::user()->user_profile_image)}}" class="circle-img" >
@@ -43,7 +43,7 @@
                     <ul class="dropdown-menu">
                         <li>
                             @if(\Auth::check())
-                                @if((\Auth::user()->user_role == "admin") || (\Auth::user()->user_role == "requester") || (\Auth::user()->user_role == "surveyer"))
+                                @if((\Auth::user()->user_role == "admin") || (\Auth::user()->user_role == "requester") || (\Auth::user()->user_role == "surveyer") || (\Auth::user()->user_role == "partner"))
                                     <a href="{{url('admin/profile')}}">
                                         <i class="clip-user-2"></i>
                                         &nbsp;My Profile
@@ -55,7 +55,7 @@
                         <li class="divider"></li>
                         <li>
                             @if(\Auth::check())
-                                @if((\Auth::user()->user_role == "admin") || (\Auth::user()->user_role == "requester") || (\Auth::user()->user_role == "surveyer"))
+                                @if((\Auth::user()->user_role == "admin") || (\Auth::user()->user_role == "requester") || (\Auth::user()->user_role == "surveyer") || (\Auth::user()->user_role == "partner"))
                                     <a href="{{ url('admin/profile?tab=change_password') }}">
                                         <i class="fa fa-lock"></i>
                                         &nbsp;Change Password
@@ -75,6 +75,11 @@
                                     &nbsp;Log Out
                                 </a>
                             @elseif(\Auth::check() && \Auth::user()->user_role == "surveyer")
+                                <a href="{{url('auth/admin/logout',isset(\Auth::user()->email) ? \Auth::user()->email : '')}}">
+                                    <i class="clip-exit"></i>
+                                    &nbsp;Log Out
+                                </a>
+                            @elseif(\Auth::check() && \Auth::user()->user_role == "partner")
                                 <a href="{{url('auth/admin/logout',isset(\Auth::user()->email) ? \Auth::user()->email : '')}}">
                                     <i class="clip-exit"></i>
                                     &nbsp;Log Out

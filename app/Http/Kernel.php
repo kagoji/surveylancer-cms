@@ -65,6 +65,7 @@ class Kernel extends HttpKernel
         'participate_auth'=> \App\Http\Middleware\ParticipateAuth::class,
         'requester_auth'=> \App\Http\Middleware\RequesterAuth::class,
         'surveyer_auth'=> \App\Http\Middleware\SurveyerAuth::class,
+        'partner_auth'=> \App\Http\Middleware\PartnerAuth::class,
         // 'jwt.auth' => \Tymon\JWTAuth\Http\Middleware\Authenticate::class,
         'jwt-auth' => \App\Http\Middleware\authJWT::class,
         'jwt.refresh' => \Tymon\JWTAuth\Http\Middleware\RefreshToken::class,
