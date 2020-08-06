@@ -322,6 +322,8 @@ class AdminPartnerController extends Controller
 
                 }
             }
+            
+            \App\System::CustomLogWritter("trafic-summery-log",'errormessage',json_encode($date));
 
             return redirect()->back()->with('message','Trafic summery add successfully');
 
@@ -344,7 +346,7 @@ class AdminPartnerController extends Controller
             $date= date('Y-m-d');
             $final_date = date('Y-m-d', strtotime($date. ' - 0 days'));
             $data['click_date']=$final_date;
-            $data['publisher_id']='10';
+            $data['publisher_id']='1';
             $data['publisher_campaign_id']='1';
             $data['publisher_msisdn']='';
             $data['click_id']=$click_id;
