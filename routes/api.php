@@ -275,6 +275,9 @@ Route::group(['prefix' => '/v2','middleware' => ['api']], function() {
         Route::post('/getSliderInfo', array('as'=>'Slider Info', 'uses'=>'ApiControllerV2@getSliderInfo'));
 
         Route::post('/getHomeDetailsInfo', array('as'=>'Home Details Info', 'uses'=>'ApiControllerV2@getHomeDetailsInfo'));
+        
+        #TraficSummeryAdd
+        Route::get('/trafic/summery', array('as'=>'Trafic Summery', 'uses'=>'AdminPartnerController@traficAddSummery'));
 
 
 });
