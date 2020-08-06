@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Partner;
 use App\Campaign;
+use Exception;
 use DB;
 use File;
 
@@ -202,100 +203,28 @@ class AdminPartnerController extends Controller
      *********************************************/
     public function getAllContentCountdown()
     {
-        if(isset($_GET['search_campaign_id'])){
+        if(isset($_GET['search_campaign_id']) && isset($_GET['from_date']) && isset($_GET['to_date'])){
 
-            $data['target_info'] =  \App\Campaign::where('id',$_GET['search_campaign_id'])->where('campaign_requester_mobile', \Auth::user()->user_mobile)->first();
+            $from_date = date("Y-m-d", strtotime($_GET['from_date']));
+            $to_date = date("Y-m-d", strtotime($_GET['to_date']));
 
-            $total_assign_surveyer =  $total_assign_surveyer =  \App\SurveyerAssign::where('assign_campaign_id', $_GET['search_campaign_id'])->count();
-
-            $data['total_assign_surveyer'] = $total_assign_surveyer;
-
-
-            $total_participate =  \App\CampaignParticipate::where(function($query){
-                if(isset($_GET['search_campaign_id'])){
-                    $query->where(function ($q){
-                        $q->where('participate_campaign_id', $_GET['search_campaign_id']);
-                    });
-                }
-            })
-                ->count();
-
-            $data['total_participate'] = $total_participate;
-
-
-            $total_valid_participate =  \App\CampaignParticipate::where(function($query){
-                if(isset($_GET['search_campaign_id'])){
-                    $query->where(function ($q){
-                        $q->where('participate_campaign_id', $_GET['search_campaign_id']);
-                    });
-                }
-            })
-                ->where('complete_participation', "1")
-                ->count();
-
-            $data['total_valid_participate'] = $total_valid_participate;
-
-            
-            $total_anonymous_participate =  \App\CampaignParticipate::where(function($query){
-                if(isset($_GET['search_campaign_id'])){
-                    $query->where(function ($q){
-                        $q->where('participate_campaign_id', $_GET['search_campaign_id']);
-                    });
-                }
-            })
-                ->where('campaign_participate_tbl.campaign_participate_mobile',Null)
-                ->count();
-
-            $data['total_anonymous_participate'] = $total_anonymous_participate;
-
-            
-            $total_hidden_participate =  \App\CampaignParticipate::where(function($query){
-                if(isset($_GET['search_campaign_id'])){
-                    $query->where(function ($q){
-                        $q->where('participate_campaign_id', $_GET['search_campaign_id']);
-                    });
-                }
-            })
-                ->where('campaign_participate_tbl.disclose_name','1')
-                ->count();
-
-            $data['total_hidden_participate'] = $total_hidden_participate;
-
-
-            $numberOfQuestions = \DB::table('question_answer_tbl')
-                ->where(function($query){
+            $all_content =  \App\TraficDetails::where(function($query){
                     if(isset($_GET['search_campaign_id'])){
                         $query->where(function ($q){
-                            $q->where('answer_campaign_id', $_GET['search_campaign_id']);
+                            $q->where('partner_campaign_id', $_GET['search_campaign_id']);
                         });
                     }
                 })
-                ->select('answer_question_id','question_answer_title',DB::raw('count(*) as num'))
-                ->groupBy('answer_question_id','question_answer_title')
-                ->get();
-
-            $data["numberOfQuestions"]=$numberOfQuestions;
-
-
-
-
-            $all_content =  \App\QuestionAnswer::where(function($query){
-                    if(isset($_GET['search_campaign_id'])){
-                        $query->where(function ($q){
-                            $q->where('answer_campaign_id', $_GET['search_campaign_id']);
-                        });
-                    }
-                })
-                // ->join('surveyer_assign_tbl', 'surveyer_assign_tbl.assign_surveyer_id', '=', 'question_answer_tbl.answer_surveyer_id')
-                ->join('campaign_tbl', 'campaign_tbl.id', '=', 'question_answer_tbl.answer_campaign_id')
-                ->join('question_tbl', 'question_tbl.id', '=', 'question_answer_tbl.answer_question_id')
-                ->orderBy('question_answer_tbl.id','DESC')
-                ->select('question_answer_tbl.id AS question_answer_id', 'campaign_tbl.*' , 'question_tbl.*', 'question_answer_tbl.*')
-                ->paginate(20);
+                ->whereBetween('trafic_details_tbl.summery_date',[$from_date,$to_date])
+                ->join('campaign_tbl', 'campaign_tbl.id', '=', 'trafic_details_tbl.partner_campaign_id')
+                ->join('partner_tbl', 'partner_tbl.id', '=', 'trafic_details_tbl.partner_id')
+                ->orderBy('trafic_details_tbl.id','DESC')
+                ->select('trafic_details_tbl.*' , 'campaign_tbl.campaign_title', 'partner_tbl.partner_name')
+                ->paginate(10);
 
             $search_campaign_id = isset($_GET['search_campaign_id'])? $_GET['search_campaign_id']:0;
 
-            $all_content->setPath(url('/campaign/participate/countdown'));
+            $all_content->setPath(url('/trafic/countdown'));
             $pagination = $all_content->appends(['search_campaign_id' => $search_campaign_id])->render();
             $data['pagination'] = $pagination;
             $data['perPage'] = $all_content->perPage();
@@ -304,12 +233,135 @@ class AdminPartnerController extends Controller
 
         }
 
-        $data['all_campaign'] =  \App\Campaign::orderby('id','desc')->where('campaign_requester_id',\Auth::user()->requester_id)->get();
+        $campaign_select = array();
+        $campaign_info = \DB::table('trafic_details_tbl')->select('partner_campaign_id')->distinct()->get();
+
+        if(!empty($campaign_info)){
+            foreach ($campaign_info as $key => $value) {
+                $campaign_select[]= $value->partner_campaign_id;
+            }
+        }
+
+
+        $data['all_campaign'] = \DB::table('campaign_tbl')
+                        ->whereIn('id', $campaign_select)
+                        ->orderby('id','desc')
+                        ->get();
+
 
         $data['page_title'] = $this->page_title;
         $data['page_desc'] = $this->page_desc;
-        return view('pages.requester-campaign.countdown',$data);
+        return view('pages.partner-history.index',$data);
     }
+
+
+    /********************************************
+    ## traficAddSummery
+     *********************************************/
+    public function traficAddSummery()
+    {
+        try{
+
+            $date= date('Y-m-d');
+            $final_date = date('Y-m-d', strtotime($date. ' - 0 days'));
+            $final_from_date = $final_date.' 00:00:00';
+            $final_to_date = $final_date.' 23:59:59';
+
+            $all_content =  \App\Trafic::where('click_date',$final_date)->get();
+
+            $publisher_info = \App\Trafic::where('click_date',$final_date)->select('publisher_id')->distinct()->get();
+
+            if(!empty($publisher_info)){
+                foreach ($publisher_info as $key => $value) {
+
+                    $campaign_info = \App\Trafic::where('click_date',$final_date)->where('publisher_id', $value->publisher_id)->select('publisher_campaign_id')->distinct()->get();
+
+                    if(!empty($campaign_info)){
+                        foreach ($campaign_info as $key2 => $list) {
+
+                            $total_visitor = 0;
+                            $total_sign_up = 0;
+                            $trafic_info = \App\Trafic::where('click_date',$final_date)
+                                ->where('publisher_campaign_id', $list->publisher_campaign_id)
+                                ->where('publisher_id', $value->publisher_id)
+                                ->get();
+
+                            $total_visitor = \App\Trafic::where('click_date',$final_date)
+                                ->where('publisher_campaign_id', $list->publisher_campaign_id)
+                                ->where('publisher_id', $value->publisher_id)
+                                ->count();
+
+
+                            $total_sign_up = \DB::table('users')
+                                ->where('partner_id', $value->publisher_id)
+                                ->whereBetween('created_at', [$final_from_date, $final_to_date])
+                                ->count();
+
+                            $content_exists =\App\TraficDetails::where('summery_date',$final_date)
+                                ->where('partner_id',$value->publisher_id)
+                                ->where('partner_campaign_id',$list->publisher_campaign_id)
+                                ->first();
+
+                            $data['summery_date']=$final_date;
+                            $data['partner_id']=$value->publisher_id;
+                            $data['partner_campaign_id']=$list->publisher_campaign_id;
+                            $data['total_visitor']=$total_visitor;
+                            $data['total_sign_up']=$total_sign_up;
+                            $data['trafic_details_status']='1';
+
+                            if($content_exists)
+                            {
+                                $update=\App\TraficDetails::where('id',$content_exists->id)->update($data);
+
+                            }else{
+                                $insert=\App\TraficDetails::insert($data);
+                            }
+
+                        }
+                    }
+
+                }
+            }
+
+            return redirect()->back()->with('message','Trafic summery add successfully');
+
+        }catch (\Exception $e){
+            $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
+            // \App\System::ErrorLogWrite($message);
+            \App\System::CustomLogWritter("trafic-summery-log",'errormessage',json_encode($message));
+            return redirect()->back()->with('errormessage','Something wrong happend in partner add');
+        }
+
+
+    }
+
+    /********************************************
+    ## traficSummery
+     *********************************************/
+    public function traficSummery()
+    {
+            $click_id =rand(10,100000);
+            $date= date('Y-m-d');
+            $final_date = date('Y-m-d', strtotime($date. ' - 0 days'));
+            $data['click_date']=$final_date;
+            $data['publisher_id']='10';
+            $data['publisher_campaign_id']='1';
+            $data['publisher_msisdn']='';
+            $data['click_id']=$click_id;
+            $data['click_status']='1';
+            $partner_insert=\App\Trafic::insert($data);
+
+            /*$data['summery_date']=date('Y-m-d');
+            $data['partner_id']='9';
+            $data['partner_campaign_id']='2';
+            $data['total_visitor']='200';
+            $data['total_sign_up']='100';
+            $data['trafic_details_status']='1';
+            $partner_insert=\App\TraficDetails::insert($data);*/
+
+
+    }
+
 
 
     /********************************************

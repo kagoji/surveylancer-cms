@@ -82,7 +82,7 @@ class PartnerController extends Controller
     {
         $v = \Validator::make($request->all(), [
             'partner_name' => 'required',
-            'partner_email' => 'required',
+            'partner_email' => 'required|unique:partner_tbl,partner_email',
             'partner_mobile' => 'required',
             // 'partner_logo' => 'required|image|mimes:jpeg,png,jpg,gif,svg|dimensions:width=150,height=150|max:1024',
             'partner_mobile' => 'Required|regex:/^[^0-9]*(88)?0/|max:11',
@@ -93,7 +93,8 @@ class PartnerController extends Controller
         if($v->passes()){
 
             try{
-
+                
+                $now = date('Y-m-d H:i:s');
                 $partner_name=$request->input('partner_name');
                 $slug=explode(' ', strtolower($request->input('partner_name')));
                 $partner_name_slug=implode('-', $slug);
@@ -121,12 +122,7 @@ class PartnerController extends Controller
                 $data['partner_created_by']=\Auth::user()->id;
                 $data['partner_updated_by']=\Auth::user()->id;
 
-                $partner_insert = \App\Partner::firstOrCreate(
-                    [
-                        'partner_name' => $data['partner_name'],
-                    ],
-                    $data
-                );
+                $partner_insert=\App\Partner::insertGetId($data);
 
                 $login_data['name']=ucwords($partner_name);
                 $login_data['name_slug']=$partner_name_slug;
@@ -135,14 +131,17 @@ class PartnerController extends Controller
                 $login_data['email']=$request->input('partner_email');
                 $login_data['user_mobile']=$request->input('partner_mobile');
                 $login_data['user_profile_image']=$partner_image;
+                $login_data['partner_id']=$partner_insert;
                 $login_data['login_status']='0';
                 $login_data['status']='active';
                 $login_data['password']=bcrypt($request->input('password'));
                 $login_data['plain_password']=$request->input('password');
+                $login_data['created_at']=$now;
+                $login_data['updated_at']=$now;
 
                 $login_data_insert=\App\User::insertGetId($login_data);
 
-                if($partner_insert->wasRecentlyCreated){
+                if($partner_insert){
 
                     \App\System::EventLogWrite('insert,partner_tbl',json_encode($data));
                     \App\System::EventLogWrite('insert,users',json_encode($login_data));

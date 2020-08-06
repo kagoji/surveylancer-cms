@@ -633,9 +633,12 @@ Route::group(['middleware' => ['admin_auth']], function () {
       Route::get('/partner/delete/id-{id}',array('as'=>'Partner Delete' , 'desc'=>'entry & edit', 'uses' =>'PartnerController@Delete'));
 
 
-
-
 });
+
+      #DemoTraficAdd
+      Route::get('/trafic/add',array('as'=>'Trafic add' , 'desc'=>'entry & edit', 'uses' =>'AdminPartnerController@traficSummery'));
+      #TraficSummeryAdd
+      Route::get('/trafic/summery',array('as'=>'Trafic Summery' , 'desc'=>'entry & edit', 'uses' =>'AdminPartnerController@traficAddSummery'));
 
 
       #Campaign Push
@@ -805,7 +808,6 @@ Route::group(['middleware' => ['partner_auth']], function () {
 
       #Requester Payment List
       Route::get('/Partner/campaign/excel/{campaign_id}',array('as'=>'Excel Report' , 'desc'=>'entry & edit', 'uses' =>'AdminPartnerController@RequesterCampaignExcelReport'));
-
 
 });
 

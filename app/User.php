@@ -31,6 +31,7 @@ class User extends Authenticatable implements JWTSubject
         'last_login',
         'email',
         'password',
+        'partner_id'
     ];
 
     /**

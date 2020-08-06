@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 class TraficDetails extends Model
 {
 
-    protected $table='trafic_tbl';
+    protected $table='trafic_details_tbl';
 
     protected $fillable = [
         'summery_date',
