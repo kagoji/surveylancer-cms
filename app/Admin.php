@@ -211,7 +211,7 @@ class Admin extends Model
             mkdir('images/survey/slider/', 0777, true);
         }
         $path2 = 'images/survey/slider/' . $filename;
-        Image::make($img_location)->resize(1520, 500)->save($path2);
+        Image::make($img_location)->resize(325, 183)->save($path2);
 
         return $path2;
     }
@@ -285,6 +285,23 @@ class Admin extends Model
     }
 
 
+    /**
+     * Upload Slider Web image.
+     *
+     * @param string $img_location, $slug, $img_ext
+     * @return user profile image.
+     */
+    public static function sliderWebImageUpload($img_location, $img_ext_wide, $name)
+    {
+        $filename  = $name.'-'.time().'-'.rand(1111111,9999999).'.'.$img_ext_wide;
+        if (!file_exists('images/survey/slider/web/')) {
+            mkdir('images/survey/slider/web/', 0777, true);
+        }
+        $path2 = 'images/survey/slider/web/' . $filename;
+        Image::make($img_location)->resize(1520, 500)->save($path2);
+
+        return $path2;
+    }
 
 
 	

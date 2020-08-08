@@ -95,7 +95,8 @@
                                                     <option value="admin"> Administrator </option>
                                                     <option value="requester"> Requester </option>
                                                     <option value="surveyer"> Surveyer </option>
-                                                    <option value="participate"> Participate </option>
+                                                    <!-- <option value="participate"> Participate </option> -->
+                                                    <!-- <option value="partner"> Partner </option> -->
                                                 </select>
                                             </div>
                                             <div class="form-group">
@@ -108,7 +109,8 @@
                                                     <option value="admin"> Admin </option>
                                                     <option value="requester"> Requester </option>
                                                     <option value="surveyer"> Surveyer </option>
-                                                    <option value="participate"> Participate </option>
+                                                    <!-- <option value="participate"> Participate </option> -->
+                                                    <!-- <option value="partner"> Partner </option> -->
                                                 </select>
                                             </div>
                                         </div>

@@ -69,7 +69,7 @@
                     
                         <div class="form-group">
                             <label class="col-sm-2 control-label">
-                                <strong>Slider Image</strong>(Ratio: 480x270)
+                                <strong>Slider Image</strong>(Ratio: 325x183)
                             </label>
                             <div class="col-sm-9">
                                 <div class="fileupload fileupload-new" data-provides="fileupload">
@@ -95,6 +95,45 @@
                                                 Change
                                             </span>
                                             <input type="file" name="slider_image" value="{{ $edit->slider_image }}">
+                                        </span>
+                                        <a href="#" class="btn fileupload-exists btn-light-grey" data-dismiss="fileupload">
+                                            <i class="fa fa-times"></i> Remove
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+
+                    
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label">
+                                <strong>Slider Web Image</strong>(Ratio: 1520x500)
+                            </label>
+                            <div class="col-sm-9">
+                                <div class="fileupload fileupload-new" data-provides="fileupload">
+                                    <?php
+                                    if ($edit->slider_image != '') {
+                                        $slider_image = $edit->slider_image;
+                                    } else {
+                                        $slider_image = '/images/default.jpg';
+                                    }
+                                    ?>
+                                    <div class="fileupload-new thumbnail" style="width: 150px; height: 150px;">
+                                        <img  style="width: 150px; height: 150px;" src="{{asset($slider_image)}}" alt="">
+                                    </div>
+                                    <div class="fileupload-preview fileupload-exists"
+                                         style="max-width: 150px; max-height: 150px; line-height: 20px;">
+                                    </div>
+                                    <div class="user-edit-image-buttons">
+                                        <span class="btn btn-light-grey btn-file">
+                                            <span class="fileupload-new"><i class="fa fa-picture"></i>
+                                                Select image
+                                            </span>
+                                            <span class="fileupload-exists"><i class="fa fa-picture"></i>
+                                                Change
+                                            </span>
+                                            <input type="file" name="slider_web_image" value="{{ $edit->slider_web_image }}">
                                         </span>
                                         <a href="#" class="btn fileupload-exists btn-light-grey" data-dismiss="fileupload">
                                             <i class="fa fa-times"></i> Remove

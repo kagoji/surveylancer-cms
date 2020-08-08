@@ -516,6 +516,7 @@ class ApiControllerV2 extends Controller
                             // $login_data['user_profile_image']=$participate_profile_image;
                             $login_data['password']=bcrypt($userinfo['password']);
                             $login_data['plain_password']=$userinfo['password'];
+                            $login_data['partner_id']=isset($userinfo['publisher_id'])? $userinfo['publisher_id'] : '';
                             $login_data['login_status']='0';
                             $login_data['status']='active';
                             $login_data['created_at']=$now;
@@ -1931,6 +1932,8 @@ class ApiControllerV2 extends Controller
                             /*}else if(!empty($login_data_info)){
                                 $login_data_insert=\App\User::where('user_imei_info',$imei_no)->update($login_data);*/
                             }else{
+                                $login_data['partner_id']=isset($userinfo['publisher_id'])? $userinfo['publisher_id'] : '';
+                                $login_data['created_at']=$now;
                                 $login_data_insert=\App\User::insert($login_data);
                             }
 
@@ -3460,6 +3463,30 @@ class ApiControllerV2 extends Controller
 
                 $response['all_district']=\App\Common::AllDistrict();
                 $response['all_zone']=\App\Zone::where('zone_status',1)->get();
+
+                /*#trafic control
+                $publisher_id=isset($campaigninfo['publisher_id'])? $campaigninfo['publisher_id'] : '';
+                $click_id=isset($campaigninfo['click_id'])? $campaigninfo['click_id'] : '';
+                $click_date=date('Y-m-d');
+                if(!empty($campaign_id) && !empty($publisher_id) && !empty($click_id)){
+
+                    $trafic_data_info = \DB::table('trafic_tbl')->where('publisher_id',$publisher_id)->where('publisher_campaign_id',$publisher_campaign_id)->where('click_id',$click_id)->first();
+
+                    if(!empty($trafic_data_info)){
+
+                        $trafic_data['publisher_id']=$publisher_id;
+                        $trafic_data['click_id']=$click_id;
+                        $trafic_data['publisher_campaign_id'] = $campaign_id;
+                        $trafic_data['click_date']=$click_date;
+                        $trafic_data['click_status']='1';
+                        $trafic_data['created_at']=$now;
+                        $trafic_data['updated_at']=$now;
+
+                        $trafic_data_insert = \DB::table('trafic_tbl')->insert($trafic_data);
+                    }
+
+                }
+                #trafic control end*/
 
 
                 $response["success"]= [

@@ -82,8 +82,8 @@ class SliderController extends Controller
         $v = \Validator::make($request->all(), [
             'slider_title' => 'required',
             // 'slider_url' => 'required',
-            'slider_image' => 'required|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
-            // 'slider_image' => 'required|image|mimes:jpeg,png,jpg,gif,svg|dimensions:width=1520,height=500|max:2048',
+            'slider_web_image' => 'required|image|mimes:jpeg,png,jpg,gif,svg|dimensions:width=1520,height=500|max:2048',
+            'slider_image' => 'required|image|mimes:jpeg,png,jpg,gif,svg|dimensions:width=325,height=183|max:2048',
         ]);
 
 
@@ -96,7 +96,8 @@ class SliderController extends Controller
                 $slider_title=$request->input('slider_title');
                 $slug=explode(' ', strtolower($request->input('slider_title')));
                 $slider_name_slug=implode('-', $slug);
-
+                $slider_web_image = "";
+                $slider_image = "";
                 if($request->file('slider_image')!=null){
                     #ImageUpload
                     $image_wide = $request->file('slider_image');
@@ -105,10 +106,18 @@ class SliderController extends Controller
                     $slider_image=\App\Admin::sliderImageUpload($img_location_wide,$img_ext_wide,$slider_name_slug);
                 }
 
+                if($request->file('slider_web_image')!=null){
+                    #ImageUpload
+                    $image_wide = $request->file('slider_web_image');
+                    $img_location_wide=$image_wide->getRealPath();
+                    $img_ext_wide=$image_wide->getClientOriginalExtension();
+                    $slider_web_image=\App\Admin::sliderWebImageUpload($img_location_wide,$img_ext_wide,$slider_name_slug);
+                }
+
                 $data['slider_title']=$request->input('slider_title');
                 $data['slider_url']=$request->input('slider_url');
                 $data['slider_image']=$slider_image;
-                $data['slider_web_image']=$slider_image;
+                $data['slider_web_image']=$slider_web_image;
                 $data['slider_status']= 0;
                 $data['slider_created_by'] = \Auth::user()->id;
                 $data['slider_updated_by'] = \Auth::user()->id;
@@ -212,7 +221,8 @@ class SliderController extends Controller
         $v = \Validator::make($request->all(), [
             'slider_title' => 'required',
             // 'slider_url' => 'required',
-            // 'slider_image' => 'required|image|mimes:jpeg,png,jpg,gif,svg|dimensions:width=1520,height=500|max:2048',
+            'slider_image' => 'image|mimes:jpeg,png,jpg,gif,svg|dimensions:width=325,height=183|max:2048',
+            'slider_web_image' => 'image|mimes:jpeg,png,jpg,gif,svg|dimensions:width=1520,height=500|max:2048',
         ]);
 
         try{
@@ -241,10 +251,26 @@ class SliderController extends Controller
                     $slider_image = $slider_data->slider_image;
                 }
 
+
+                if($request->file('slider_web_image')!=null){
+                    #ImageUpload
+                    $image_wide = $request->file('slider_web_image');
+                    $img_location_wide=$image_wide->getRealPath();
+                    $img_ext_wide=$image_wide->getClientOriginalExtension();
+                    $slider_web_image=\App\Admin::sliderWebImageUpload($img_location_wide,$img_ext_wide,$slider_name_slug);
+
+                    if(File::exists($slider_data->slider_web_image))
+                    {
+                        unlink($slider_data->slider_web_image);
+                    }
+                } else{
+                    $slider_web_image = $slider_data->slider_web_image;
+                }
+
                 $data['slider_title']=$request->input('slider_title');
                 $data['slider_url']=$request->input('slider_url');
                 $data['slider_image']=$slider_image;
-                $data['slider_web_image']=$slider_image;
+                $data['slider_web_image']=$slider_web_image;
                 $data['slider_updated_by'] = \Auth::user()->id;
                 $data['updated_at'] = $now;
 
