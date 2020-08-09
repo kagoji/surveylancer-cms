@@ -92,7 +92,7 @@
     								<a href="#">Total Participate</a>
     							</p><br>
     							<p class="report_name">	
-    								<a href="#">{{isset($total_participate)? $total_participate : 0}}({{isset($total_assign_surveyer)? $total_assign_surveyer : '0'}})</a>
+    								<a href="#">{{isset($total_participate)? $total_participate : 0}} ({{isset($total_assign_surveyer)? $total_assign_surveyer : '0'}})</a>
     							</p>
     						</div>
     					</div>
