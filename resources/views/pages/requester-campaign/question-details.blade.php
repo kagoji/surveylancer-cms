@@ -199,7 +199,7 @@
     </div>
 
 
-    <div class="row">
+    <!-- <div class="row">
         <div class="col-md-12">
             <div style="min-height:100px;overflow-x:auto;">
                 <table class="table table-bordered table-hover" id="sample-table-1">
@@ -247,11 +247,7 @@
             </div>
             {{isset($pagination)?$pagination:''}}
         </div>
-
-        <!-- END PANEL FOR Album LIST -->
-        {{--<div class="text-center">
-            {!!$content_all->links()!!}
-        </div>--}}
+    </div> -->
 
 
 
