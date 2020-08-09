@@ -91,19 +91,43 @@
     								<a href="#">Total Participate</a>
     							</p><br>
     							<p class="report_name">	
-    								<a href="#">{{isset($total_participate)? $total_participate : '0'}}</a>
+    								<a href="#">{{isset($total_participate)? $total_participate : '0'}}({{isset($total_assign_surveyer)? $total_assign_surveyer : '0'}})</a>
     							</p>
     						</div>
     					</div>
 
 
-                        <div class="col-md-3" style="margin-top: 20px;  padding-left: 40px;">
+                        <!-- <div class="col-md-3" style="margin-top: 20px;  padding-left: 40px;">
                             <div class="report_view reprt_color_1 cursor dashborad_menus centered">
                                 <p class="report_name"> 
                                     <a href="#">Total Valid Participate</a>
                                 </p><br>
                                 <p class="report_name"> 
                                     <a href="#">{{isset($total_valid_participate)? $total_valid_participate : '0'}}</a>
+                                </p>
+                            </div>
+                        </div> -->
+
+
+                        <div class="col-md-3" style="margin-top: 20px;  padding-left: 40px;">
+                            <div class="report_view reprt_color_1 cursor dashborad_menus centered">
+                                <p class="report_name"> 
+                                    <a href="#">Total Field Participate</a>
+                                </p><br>
+                                <p class="report_name"> 
+                                    <a href="#">{{isset($total_field_participate)? $total_field_participate : '0'}}</a>
+                                </p>
+                            </div>
+                        </div>
+
+
+                        <div class="col-md-3" style="margin-top: 20px;  padding-left: 40px;">
+                            <div class="report_view reprt_color_1 cursor dashborad_menus centered">
+                                <p class="report_name"> 
+                                    <a href="#">Total Individual Participate</a>
+                                </p><br>
+                                <p class="report_name"> 
+                                    <a href="#">{{(isset($total_participate)? $total_participate : 0) - (isset($total_field_participate)? $total_field_participate : 0)}}</a>
                                 </p>
                             </div>
                         </div>
@@ -121,7 +145,7 @@
                         </div>
 
 
-                        <div class="col-md-3" style="margin-top: 20px;  padding-left: 40px;">
+                        <!-- <div class="col-md-3" style="margin-top: 20px;  padding-left: 40px;">
                             <div class="report_view reprt_color_1 cursor dashborad_menus centered">
                                 <p class="report_name"> 
                                     <a href="#">Total Hidden Participate</a>
@@ -130,9 +154,9 @@
                                     <a href="#">{{isset($total_hidden_participate)? $total_hidden_participate : '0'}}</a>
                                 </p>
                             </div>
-                        </div>
+                        </div> -->
                         
-                        <div class="col-md-3" style="margin-top: 20px;  padding-left: 40px;">
+                        <!-- <div class="col-md-3" style="margin-top: 20px;  padding-left: 40px;">
                             <div class="report_view reprt_color_1 cursor dashborad_menus centered">
                                 <p class="report_name"> 
                                     <a href="#">Total Assign Surveyer</a>
@@ -141,7 +165,7 @@
                                     <a href="#">{{isset($total_assign_surveyer)? $total_assign_surveyer : '0'}}</a>
                                 </p>
                             </div>
-                        </div>
+                        </div> -->
 
 
     					@if(!empty($numberOfQuestions))
@@ -173,7 +197,7 @@
     	</div>
 
 
-        <div class="row">
+        <!-- <div class="row">
             <div class="col-md-12">
                 <div style="min-height:100px;overflow-x:auto;">
                     <table class="table table-bordered table-hover" id="sample-table-1">
@@ -220,13 +244,7 @@
                 </div>
                 {{isset($pagination)?$pagination:''}}
             </div>
-
-            <!-- END PANEL FOR Album LIST -->
-            {{--<div class="text-center">
-                {!!$content_all->links()!!}
-            </div>--}}
-
-        </div>
+        </div> -->
 
     @endif
 

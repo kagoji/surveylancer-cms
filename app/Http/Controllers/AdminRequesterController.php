@@ -236,6 +236,17 @@ class AdminRequesterController extends Controller
 
             $data['total_valid_participate'] = $total_valid_participate;
 
+            $total_field_participate =  \App\CampaignParticipate::where(function($query){
+                if(isset($_GET['search_campaign_id'])){
+                    $query->where(function ($q){
+                        $q->where('participate_campaign_id', $_GET['search_campaign_id']);
+                    });
+                }
+            })
+                ->where('campaign_participate_tbl.campaign_participate_surveyer_mobile','!=',Null)
+                ->count();
+
+            $data['total_field_participate'] = $total_field_participate;
             
             $total_anonymous_participate =  \App\CampaignParticipate::where(function($query){
                 if(isset($_GET['search_campaign_id'])){
