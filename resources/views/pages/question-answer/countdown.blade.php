@@ -80,7 +80,7 @@
     				<div class="row page_row_dash">
 
 
-                        <div class="col-md-10 text-center" style="color: #000000;"><strong>Target : {{isset($target_info->campaign_target_user)? $target_info->campaign_target_user : ''}}<strong></div>
+                        <div class="col-md-10 text-center" style="color: #000000;"><strong><a class="btn btn-purple">Target : {{isset($target_info->campaign_target_user)? $target_info->campaign_target_user : ''}}</a><strong></div>
                         <div class="col-md-2 text-center">
                             <a href="{{url('/admin/campaign/excel/'.$_GET['search_campaign_id'])}}" class="btn btn-purple">
                                 <i class="fa fa-file-excel-o" aria-hidden="true"></i> Excel
