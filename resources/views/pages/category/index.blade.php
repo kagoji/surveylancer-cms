@@ -136,11 +136,11 @@
                                                             </a>
                                                         @endif
                                                     </li>
-                                                    <li>
+                                                    <!-- <li>
                                                         <a class="category-delete" data-category-id="{{ $category->id}}">
                                                             <i class="fa fa-trash-o" aria-hidden="true"></i> Delete
                                                         </a>
-                                                    </li>
+                                                    </li> -->
                                                 </ul>
                                             </div>
                                         </td>

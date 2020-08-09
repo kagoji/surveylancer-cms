@@ -205,7 +205,7 @@ Route::group(['middleware' => ['admin_auth']], function () {
       #Update
       Route::post('/category/update/id-{id}',array('as'=>'Category Update' , 'desc'=>'entry & edit', 'uses' =>'CategoryController@Update'));
       #Delete
-      Route::get('/category/delete/id-{id}',array('as'=>'Category Delete' , 'desc'=>'entry & edit', 'uses' =>'CategoryController@Delete'));
+      // Route::get('/category/delete/id-{id}',array('as'=>'Category Delete' , 'desc'=>'entry & edit', 'uses' =>'CategoryController@Delete'));
 
 
       /*################
