@@ -103,15 +103,14 @@ class SurveyerController extends Controller
     {
         $v = \Validator::make($request->all(), [
             'surveyer_name' => 'required',
-            'surveyer_email' => 'required|email',
-            'surveyer_mobile' => 'Required|regex:/^[^0-9]*(88)?0/|max:11',
+            'surveyer_email' => 'required|email|unique:surveyer_tbl',
+            'surveyer_mobile' => 'required|unique:surveyer_tbl|regex:/^[^0-9]*(88)?0/|max:11',
             'surveyer_join_date' => 'required',
             'surveyer_district' => 'required',
             'surveyer_post_code' => 'required',
             'surveyer_address' => 'required',
             'surveyer_nid' => 'required',
             'surveyer_zone' => 'required',
-            // 'surveyer_profile_image' => 'required',
         ]);
 
 
@@ -120,6 +119,10 @@ class SurveyerController extends Controller
             try{
                 
                 $success = \DB::transaction(function () use($request) {
+
+                    $now = date('Y-m-d H:i:s');
+                    $surveyer_mobile=$request->input('surveyer_mobile');
+                    $user_info=\App\User::where('user_mobile', $surveyer_mobile)->where('user_role', '!=', 'surveyer')->first();
 
             	    $surveyer_profile_image='';
             	    $image_type='surveyer';
@@ -169,25 +172,66 @@ class SurveyerController extends Controller
                     $login_data['user_type']='surveyer';
                     $login_data['user_role']='surveyer';
                     $login_data['email']=$request->input('surveyer_email');
-                    $login_data['user_mobile']=$request->input('surveyer_mobile');
                     $login_data['user_profile_image']=$surveyer_profile_image;
                     $login_data['surveyer_id']=$surveyer_insert;
-                    $login_data['login_status']='0';
-                    $login_data['status']='active';
                     $login_data['password']=bcrypt($request->input('password'));
                     $login_data['plain_password']=$request->input('password');
+                    $login_data['updated_at']=$now;
 
 
-                    $login_data_insert=\App\User::insertGetId($login_data);
+                    if(!empty($user_info)){
+                        $login_data_insert=\App\User::where('user_mobile'. $surveyer_mobile)->update($login_data);
+                    }else{
+                        $login_data['user_mobile']=$request->input('surveyer_mobile');
+                        $login_data['login_status']='0';
+                        $login_data['status']='active';
+                        $login_data['created_at']=$now;
+
+                        $login_data_insert=\App\User::insertGetId($login_data);
+                    }
 
 
-                    if(!$surveyer_insert || !$login_data_insert ){
+                    $participate_registration_data=array(
+                        'participate_name' => $surveyer_name,
+                        'participate_name_slug' => $surveyer_name_slug,
+                        'participate_email' => $request->input('surveyer_email'),
+                        'participate_mobile' =>$request->input('surveyer_mobile'),
+                        'participate_status' => 1,
+                        'participate_district' => $request->input('surveyer_district'),
+                        'participate_post_code' => $request->input('surveyer_post_code'),
+                        'participate_address' =>$request->input('surveyer_address'),
+                        'participate_nid' => $request->input('surveyer_nid'),
+                        'participate_zone' => $request->input('surveyer_zone'),
+                        'agreed_user' =>'0',
+                        'participate_profile_image' => $surveyer_profile_image,
+                        'updated_at' => $now,
+                    );
+
+
+                    $participate_info =  \App\Participate::where('participate_mobile',$surveyer_mobile)->first();
+
+                    if(empty($participate_info)){
+
+                        $participate_registration_data['participate_join_date']=$request->input('surveyer_join_date');
+                        $participate_registration_data['created_at']=$now;
+
+                        $participate_registration=\DB::table('participate_tbl')->insertGetId($participate_registration_data);
+
+                    }else{
+
+                        $participate_registration=\DB::table('participate_tbl')->where('participate_mobile',$surveyer_mobile)->update($participate_registration_data);
+
+                    }
+
+
+                    if(!$surveyer_insert || !$login_data_insert  || !$participate_registration){
                         $error=1;
                     }
 
                     if(!isset($error)){
                         \App\System::EventLogWrite('insert,surveyer_tbl',json_encode($data));
                         \App\System::EventLogWrite('insert,users',json_encode($login_data));
+                        \App\System::EventLogWrite('insert,participate_tbl',json_encode($participate_registration_data));
                         \DB::commit();
                     }else{
                         \DB::rollback();
@@ -266,15 +310,13 @@ class SurveyerController extends Controller
             'surveyer_post_code' => 'required',
             'surveyer_address' => 'required',
             'surveyer_nid' => 'required',
-            // 'surveyer_zone' => 'required',
-            // 'surveyer_profile_image' => 'required',
         ]);
 
         if($v->passes()){
 
-            try
-            {
-
+            try{
+            
+                $now = date('Y-m-d H:i:s');
                 $current_data= \App\Surveyer::where('id', $id)->first();
 
                 if(!empty($current_data)){
@@ -282,6 +324,7 @@ class SurveyerController extends Controller
 	        	    $surveyer_profile_image='';
 	        	    $image_type='surveyer';
 
+                    $surveyer_mobile=$request->input('surveyer_mobile');
 	                $surveyer_name=$request->input('surveyer_name');
 	                $slug=explode(' ', strtolower($request->input('surveyer_name')));
 	                $surveyer_name_slug=implode('-', $slug);
@@ -313,7 +356,37 @@ class SurveyerController extends Controller
 
 	                $update=\App\Surveyer::where('id', $id)->update($data);
 
-	                \App\System::EventLogWrite('update,surveyer_tbl',json_encode($data));
+
+                    $login_data['name']=ucwords($request->input('surveyer_name'));
+                    $login_data['name_slug']=$surveyer_name_slug;
+                    $login_data['email']=$request->input('surveyer_email');
+                    $login_data['user_mobile']=$request->input('surveyer_mobile');
+                    $login_data['user_profile_image']=$surveyer_profile_image;
+                    $login_data['updated_at']=$now;
+
+
+                    $login_data_insert=\App\User::where('user_mobile', $surveyer_mobile)->update($login_data);
+                    
+
+                    $participate_registration_data=array(
+                        'participate_name' => $surveyer_name,
+                        'participate_name_slug' => $surveyer_name_slug,
+                        'participate_email' => $request->input('surveyer_email'),
+                        'participate_mobile' =>$request->input('surveyer_mobile'),
+                        'participate_district' => $request->input('surveyer_district'),
+                        'participate_post_code' => $request->input('surveyer_post_code'),
+                        'participate_address' =>$request->input('surveyer_address'),
+                        'participate_nid' => $request->input('surveyer_nid'),
+                        'participate_zone' => $request->input('surveyer_zone'),
+                        'participate_profile_image' => $surveyer_profile_image,
+                        'updated_at' => $now,
+                    );
+
+                    $participate_registration=\DB::table('participate_tbl')->where('participate_mobile',$surveyer_mobile)->update($participate_registration_data);
+
+                    \App\System::EventLogWrite('update,surveyer_tbl',json_encode($data));
+                    \App\System::EventLogWrite('update,users',json_encode($login_data));
+	                \App\System::EventLogWrite('update,participate_tbl',json_encode($participate_registration_data));
 
 	                return redirect()->back()->with('message','Content Updated Successfully !!');
 	                
