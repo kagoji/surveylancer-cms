@@ -185,7 +185,11 @@ Route::group(['middleware' => ['admin_auth']], function () {
 
       Route::post('admin/profile/image/update',array('as'=>'Profile Image Update' , 'uses' =>'AdminController@ProfileImageUpdate'));
       
-      Route::post('admin/change/password',array('as'=>'User Change Password' , 'uses' =>'AdminController@UserChangePassword'));
+      Route::post('admin/change/password',array('as'=>'User  Password' , 'uses' =>'AdminController@UserChangePassword'));
+
+      Route::get('change/password/by/admin',array('as'=>'User Password Change By admin' , 'uses' =>'AdminController@PasswordChangePage'));
+
+      Route::post('change/password/by/admin',array('as'=>'User Password Change By admin' , 'uses' =>'AdminController@PasswordChangeByAdmin'));
 
 
       /*################

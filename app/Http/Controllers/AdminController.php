@@ -271,6 +271,85 @@ class AdminController extends Controller
         }
     }
 
+
+
+    /**
+     *
+     * @return HTML view Response.
+     */
+    public function PasswordChangePage()
+    {
+
+        $data['page_title'] = $this->page_title;
+        $user_info = \DB::table('users')
+            ->where('email', \Auth::user()->email)
+            ->first();
+        $data['user_info'] = $user_info;
+        return view('pages.admin.password-change',$data);
+    }
+
+    /**
+     * Update password for specific user
+     * checked validation, if failed redirect with error message.
+     *
+     * @param Request $request
+     * @return Response.
+     */
+    public function PasswordChangeByAdmin(Request $request)
+    {
+        try {
+
+            $now = date('Y-m-d H:i:s');
+
+            $rules = array(
+                'new_password' => 'required',
+                'confirm_password' => 'required',
+                'email' => 'required',
+            );
+
+            $v = \Validator::make(\Request::all(), $rules);
+
+            if ($v->fails()) {
+                return redirect()->back()->withErrors($v)->withInput();
+            }
+
+            $new_password = $request->input('new_password');
+            $confirm_password = $request->input('confirm_password');
+            $email = $request->input('email');
+
+            $user_info =  \DB::table('users')
+                        ->where('email', $email)
+                        ->first();
+
+            if (!empty($user_info)) {
+                
+                if ($new_password == $confirm_password) {
+
+                        $update_password=array(
+                            'password' => bcrypt($request->input('new_password')),
+                            'plain_password' => $request->input('new_password'),
+                            'updated_at' => $now
+                        );
+                        \DB::table('users')
+                            ->where('email', $email)
+                            ->update($update_password);
+                        return redirect()->back()->with('message',"Password updated successfully !");
+
+                } else {
+                    return redirect()->back()->with('errormessage',"Password Combination Doesn't Match !");
+                }
+
+            } else {
+                return redirect()->back()->with('errormessage',"Invalid User");
+            }
+
+        } catch(\Exception $e) {
+            $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
+            return redirect()->back()->with('errormessage',"Password update failed !");
+        }
+    }
+
+
     /**
      * Show the form for creating a new user
      * pass page title.

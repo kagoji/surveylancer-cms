@@ -49,6 +49,11 @@
                                     All Users
                                 </a>
                             </li>
+                            <li>
+                                <a href="{{url('change/password/by/admin')}}">
+                                    User Password Change
+                                </a>
+                            </li>
                         </ul>
                     </li>
                 </ul>
