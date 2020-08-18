@@ -49,11 +49,11 @@
                                     All Users
                                 </a>
                             </li>
-                            <li>
+                            <!-- <li>
                                 <a href="{{url('change/password/by/admin')}}">
                                     User Password Change
                                 </a>
-                            </li>
+                            </li> -->
                         </ul>
                     </li>
                 </ul>
