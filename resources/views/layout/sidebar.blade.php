@@ -154,14 +154,14 @@
                     <span class="selected"></span>
                 </a>
                 <ul class="sub-menu" style="display: {{( isset($page_title) && (strpos($page_title,'Surveyer') !== false) ) ? 'block':'active'}};">
-                    <li class="{{isset($page_title) && ($page_title=='Surveyer Create') ? 'active' : ''}}">
+                    <li class="{{isset($page_title) && ($page_title=='Surveyor Create') ? 'active' : ''}}">
                         <a href="{{url('/surveyer/create')}}">
                             <i class="clip-plus-circle"></i>
                             <span class="title"> Add Surveyor </span>
                             <span class="selected"></span>
                         </a>
                     </li>
-                    <li class="{{isset($page_title) && ($page_title=='Get All Surveyer Content') ? 'active' : ''}}">
+                    <li class="{{isset($page_title) && ($page_title=='Get All Surveyor Content') ? 'active' : ''}}">
                         <a href="{{url('/surveyer/list')}}">
                             <i class="fa fa-tasks" aria-hidden="true"></i>
                             <span class="title">Surveyor List</span>
@@ -169,14 +169,14 @@
                         </a>
                     </li>
 
-                    <li class="{{isset($page_title) && ($page_title=='Surveyer Assign') ? 'active' : ''}}">
+                    <li class="{{isset($page_title) && ($page_title=='Surveyor Assign') ? 'active' : ''}}">
                         <a href="{{url('/surveyer/assign')}}">
                             <i class="clip-plus-circle"></i>
                             <span class="title"> Surveyor Assign </span>
                             <span class="selected"></span>
                         </a>
                     </li>
-                    <li class="{{isset($page_title) && ($page_title=='Surveyer Assign List') ? 'active' : ''}}">
+                    <li class="{{isset($page_title) && ($page_title=='Surveyor Assign List') ? 'active' : ''}}">
                         <a href="{{url('/surveyer/assign/list')}}">
                             <i class="fa fa-tasks" aria-hidden="true"></i>
                             <span class="title">Surveyor Assign List</span>

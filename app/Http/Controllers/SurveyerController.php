@@ -240,12 +240,12 @@ class SurveyerController extends Controller
                     
                 });
 
-                return redirect()->back()->with('message','Surveyer Created Successfully');
+                return redirect()->back()->with('message','Surveyor Created Successfully');
 
             }catch (\Exception $e){
                 $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
                 \App\System::ErrorLogWrite($message);
-                return redirect()->back()->with('errormessage','Something wrong happend in surveyer Upload');
+                return redirect()->back()->with('errormessage','Something wrong happend in surveyor Upload');
             }
         } else{
             return redirect()->back()->withErrors($v)->withInput();

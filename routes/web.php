@@ -343,21 +343,21 @@ Route::group(['middleware' => ['admin_auth']], function () {
       #################*/
 
       #getAllContent
-      Route::get('/surveyer/list',array('as'=>'Get All Surveyer Content' , 'desc'=>'entry & Edit', 'uses' =>'SurveyerController@getAllContent'));
+      Route::get('/surveyer/list',array('as'=>'Get All Surveyor Content' , 'desc'=>'entry & Edit', 'uses' =>'SurveyerController@getAllContent'));
       #Create
-      Route::get('/surveyer/create',array('as'=>'Surveyer Create' , 'desc'=>'entry & edit', 'uses' =>'SurveyerController@Create'));
+      Route::get('/surveyer/create',array('as'=>'Surveyor Create' , 'desc'=>'entry & edit', 'uses' =>'SurveyerController@Create'));
       #AjaxGetZone
       Route::get('/surveyer/ajax/get/zone/by/district-{district}',array('as'=>'Get Zone' , 'desc'=>'entry & Edit', 'uses' =>'SurveyerController@AjaxGetZone'));
       #Store
-      Route::post('/surveyer/save',array('as'=>'Surveyer Save' , 'desc'=>'entry & edit', 'uses' =>'SurveyerController@Store'));
+      Route::post('/surveyer/save',array('as'=>'Surveyor Save' , 'desc'=>'entry & edit', 'uses' =>'SurveyerController@Store'));
       #ChangeStatus
-      Route::get('/surveyer/change/status/{id}/{status}',array('as'=>'Surveyer Status Change' , 'desc'=>'entry & edit', 'uses' =>'SurveyerController@ChangePublishStatus'));
+      Route::get('/surveyer/change/status/{id}/{status}',array('as'=>'Surveyor Status Change' , 'desc'=>'entry & edit', 'uses' =>'SurveyerController@ChangePublishStatus'));
       #Edit
-      Route::get('/surveyer/edit/id-{id}',array('as'=>'Surveyer Edit' , 'desc'=>'entry & edit', 'uses' =>'SurveyerController@Edit'));
+      Route::get('/surveyer/edit/id-{id}',array('as'=>'Surveyor Edit' , 'desc'=>'entry & edit', 'uses' =>'SurveyerController@Edit'));
       #Update
-      Route::post('/surveyer/update/id-{id}',array('as'=>'Surveyer Update' , 'desc'=>'entry & edit', 'uses' =>'SurveyerController@Update'));
+      Route::post('/surveyer/update/id-{id}',array('as'=>'Surveyor Update' , 'desc'=>'entry & edit', 'uses' =>'SurveyerController@Update'));
       #Delete
-      Route::get('/surveyer/delete/id-{id}',array('as'=>'Surveyer Delete' , 'desc'=>'entry & edit', 'uses' =>'SurveyerController@Delete'));
+      Route::get('/surveyer/delete/id-{id}',array('as'=>'Surveyor Delete' , 'desc'=>'entry & edit', 'uses' =>'SurveyerController@Delete'));
 
 
 
@@ -459,24 +459,24 @@ Route::group(['middleware' => ['admin_auth']], function () {
       #################*/
 
       #getAllContent
-      Route::get('/surveyer/assign/list',array('as'=>'Surveyer Assign List' , 'desc'=>'entry & edit', 'uses' =>'SurveyerAssignController@getAllContent'));
+      Route::get('/surveyer/assign/list',array('as'=>'Surveyor Assign List' , 'desc'=>'entry & edit', 'uses' =>'SurveyerAssignController@getAllContent'));
 
       #Create
-      Route::get('/surveyer/assign',array('as'=>'Surveyer Assign' , 'desc'=>'entry & edit', 'uses' =>'SurveyerAssignController@Create'));
+      Route::get('/surveyer/assign',array('as'=>'Surveyor Assign' , 'desc'=>'entry & edit', 'uses' =>'SurveyerAssignController@Create'));
 
       #Store
-      Route::post('/surveyer/assign/save',array('as'=>'Surveyer Assign Save' , 'desc'=>'entry & edit', 'uses' =>'SurveyerAssignController@Store'));
+      Route::post('/surveyer/assign/save',array('as'=>'Surveyor Assign Save' , 'desc'=>'entry & edit', 'uses' =>'SurveyerAssignController@Store'));
       #ChangeStatus
       Route::get('/surveyer/assign/change/status/{id}/{status}',array('as'=>'Surveyer Status Change' , 'desc'=>'entry & edit', 'uses' =>'SurveyerAssignController@ChangePublishStatus'));
       #Edit
-      Route::get('/surveyer/assign/edit/id-{id}',array('as'=>'Surveyer Assign Edit' , 'desc'=>'entry & edit', 'uses' =>'SurveyerAssignController@Edit'));
+      Route::get('/surveyer/assign/edit/id-{id}',array('as'=>'Surveyor Assign Edit' , 'desc'=>'entry & edit', 'uses' =>'SurveyerAssignController@Edit'));
       #Update
-      Route::post('/surveyer/assign/update/id-{id}',array('as'=>'Surveyer Assign Update' , 'desc'=>'entry & edit', 'uses' =>'SurveyerAssignController@Update'));
+      Route::post('/surveyer/assign/update/id-{id}',array('as'=>'Surveyor Assign Update' , 'desc'=>'entry & edit', 'uses' =>'SurveyerAssignController@Update'));
       #Delete
-      Route::get('/surveyer/assign/delete/id-{id}',array('as'=>'Surveyer Assign Delete' , 'desc'=>'entry & edit', 'uses' =>'SurveyerAssignController@Delete'));
+      Route::get('/surveyer/assign/delete/id-{id}',array('as'=>'Surveyor Assign Delete' , 'desc'=>'entry & edit', 'uses' =>'SurveyerAssignController@Delete'));
 
       #SuccessConfirm
-      Route::get('/surveyer/success/confirm/{id}/{status}',array('as'=>'Surveyer Success Confirme' , 'desc'=>'entry & edit', 'uses' =>'SurveyerAssignController@SuccessConfirm'));
+      Route::get('/surveyer/success/confirm/{id}/{status}',array('as'=>'Surveyer Success Confirm' , 'desc'=>'entry & edit', 'uses' =>'SurveyerAssignController@SuccessConfirm'));
 
 
 
