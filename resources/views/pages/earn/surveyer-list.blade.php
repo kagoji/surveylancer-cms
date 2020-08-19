@@ -45,7 +45,7 @@
                     </li>
                     <li class="active">
                         <a href="{{url('/surveyer/earn/payment/list')}}">
-                            <i class="green clip-feed"></i> Surveyer Payment List
+                            <i class="green clip-feed"></i> Surveyor Payment List
                         </a>
                     </li>
                 </ul>
@@ -82,7 +82,7 @@
                                         <thead>
                                         <tr class="text-center">
                                             <th class="text-center">#</th>
-                                            <th class="text-center">Surveyer Mobile</th>
+                                            <th class="text-center">Surveyor Mobile</th>
                                             <th class="text-center">Date</th>
                                             <th>Payment Type</th>
                                             <!-- <th class="text-center">Gift</th> -->

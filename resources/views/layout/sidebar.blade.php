@@ -150,21 +150,21 @@
             <li class="{{(isset($page_title) && (strpos($page_title,'Surveyer')!== false )) ? 'active' : ''}}">
                 <a href="javascript:void (0)">
                     <i class="fa fa-file-text" aria-hidden="true"></i>
-                    <span class="title"> Surveyer </span><i class="icon-arrow"></i>
+                    <span class="title"> Surveyor </span><i class="icon-arrow"></i>
                     <span class="selected"></span>
                 </a>
                 <ul class="sub-menu" style="display: {{( isset($page_title) && (strpos($page_title,'Surveyer') !== false) ) ? 'block':'active'}};">
                     <li class="{{isset($page_title) && ($page_title=='Surveyer Create') ? 'active' : ''}}">
                         <a href="{{url('/surveyer/create')}}">
                             <i class="clip-plus-circle"></i>
-                            <span class="title"> Add Surveyer </span>
+                            <span class="title"> Add Surveyor </span>
                             <span class="selected"></span>
                         </a>
                     </li>
                     <li class="{{isset($page_title) && ($page_title=='Get All Surveyer Content') ? 'active' : ''}}">
                         <a href="{{url('/surveyer/list')}}">
                             <i class="fa fa-tasks" aria-hidden="true"></i>
-                            <span class="title">Surveyer List</span>
+                            <span class="title">Surveyor List</span>
                             <span class="selected"></span>
                         </a>
                     </li>
@@ -172,14 +172,14 @@
                     <li class="{{isset($page_title) && ($page_title=='Surveyer Assign') ? 'active' : ''}}">
                         <a href="{{url('/surveyer/assign')}}">
                             <i class="clip-plus-circle"></i>
-                            <span class="title"> Surveyer Assign </span>
+                            <span class="title"> Surveyor Assign </span>
                             <span class="selected"></span>
                         </a>
                     </li>
                     <li class="{{isset($page_title) && ($page_title=='Surveyer Assign List') ? 'active' : ''}}">
                         <a href="{{url('/surveyer/assign/list')}}">
                             <i class="fa fa-tasks" aria-hidden="true"></i>
-                            <span class="title">Surveyer Assign List</span>
+                            <span class="title">Surveyor Assign List</span>
                             <span class="selected"></span>
                         </a>
                     </li>
@@ -391,7 +391,7 @@
                     <li class="{{isset($page_title) && ($page_title=='Survey Earn Payment List') ? 'active' : ''}}">
                         <a href="{{url('/surveyer/earn/payment/list')}}">
                             <i class="fa fa-tasks" aria-hidden="true"></i>
-                            <span class="title">Surveyer Earn List</span>
+                            <span class="title">Surveyor Earn List</span>
                             <span class="selected"></span>
                         </a>
                     </li>
@@ -700,7 +700,7 @@
                     <li class="{{isset($page_title) && ($page_title=='Surveyer Campaign Participate Countdown') ? 'active' : ''}}">
                         <a href="{{url('/surveyer/participate/countdown')}}">
                             <i class="fa fa-tasks" aria-hidden="true"></i>
-                            <span class="title">Surveyer Participate Countdown</span>
+                            <span class="title">Surveyor Participate Countdown</span>
                             <span class="selected"></span>
                         </a>
                     </li>
@@ -722,7 +722,7 @@
                     <li class="{{isset($page_title) && ($page_title=='Surveyer Payment List') ? 'active' : ''}}">
                         <a href="{{url('/surveyer/payment/list')}}">
                             <i class="fa fa-tasks" aria-hidden="true"></i>
-                            <span class="title">Surveyer Payment History</span>
+                            <span class="title">Surveyor Payment History</span>
                             <span class="selected"></span>
                         </a>
                     </li>

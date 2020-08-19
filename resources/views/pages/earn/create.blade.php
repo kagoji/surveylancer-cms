@@ -45,7 +45,7 @@
                     </li>
                     <li class="">
                         <a href="{{url('/surveyer/earn/payment/list')}}">
-                            <i class="green clip-feed"></i> Surveyer Payment List
+                            <i class="green clip-feed"></i> Surveyor Payment List
                         </a>
                     </li>
                 </ul>
@@ -67,7 +67,7 @@
                                         <div class="col-sm-4">
                                             <select id="form-field-select-3" class="form-control search-select user_type" name="earn_paid_user_type">
                                                 <option value="">&nbsp;Please Select a Type</option>
-                                                    <option value="surveyer">Surveyer</option>
+                                                    <option value="surveyer">Surveyor</option>
                                                     <option value="participate">Participater</option>
                                             </select>
                                         </div>

@@ -59,7 +59,7 @@
                                             <div class="col-md-3">
                                                 <div class="form-group has-feedback ">
                                                     <label for="search_from">
-                                                        <strong>Search by Surveyer : </strong>
+                                                        <strong>Search by Surveyor : </strong>
                                                     </label>
                                                     <select class="form-control search-select" name="answer_surveyer_mobile">
                                                         <option {{(isset($_GET['answer_surveyer_mobile']) && ($_GET['answer_surveyer_mobile']==0)) ? 'selected' : ''}} value="0"> All</option>
@@ -95,7 +95,7 @@
 	                            <tr>
 	                                <th class="text-center">#</th>
 	                                <th class="text-center">Campaign Name</th>
-	                                <th class="text-center">Surveyer Number</th>
+	                                <th class="text-center">Surveyor Number</th>
 	                                <th class="text-center">Participate Mobile</th>
 	                                <th class="text-center">Participate District</th>
 	                                <th class="text-center">Participate Zone</th>

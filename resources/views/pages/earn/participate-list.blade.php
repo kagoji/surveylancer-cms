@@ -45,7 +45,7 @@
                     </li>
                     <li class="">
                         <a href="{{url('/surveyer/earn/payment/list')}}">
-                            <i class="green clip-feed"></i> Surveyer Payment List
+                            <i class="green clip-feed"></i> Surveyor Payment List
                         </a>
                     </li>
                 </ul>

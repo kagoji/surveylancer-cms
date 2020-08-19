@@ -6,7 +6,7 @@
             <div class="panel panel-default btn-squared">
                 <div class="panel-heading">
                     <i class="fa fa-external-link-square"></i>
-                    Edit Surveyer Assign
+                    Edit Surveyor Assign
                     <div class="panel-tools">
                         <a class="btn btn-xs btn-link panel-collapse collapses" href="#">
                         </a>
@@ -21,12 +21,12 @@
                     <ul class="nav nav-tabs tab-bricky">
                         <li>
                             <a href="{{url('/surveyer/assign')}}">
-                                <i class="green fa fa-bell"></i> Assign Surveyer
+                                <i class="green fa fa-bell"></i> Assign Surveyor
                             </a>
                         </li>
                         <li>
                             <a href="{{url('/surveyer/assign/list')}}">
-                                <i class="green clip-feed"></i> Surveyer Assign List
+                                <i class="green clip-feed"></i> Surveyor Assign List
                             </a>
                         </li>
                     </ul>
@@ -87,7 +87,7 @@
 
                         <div class="form-group">
                             <label class="col-sm-3 control-label">
-                                <strong>Select Surveyer</strong>
+                                <strong>Select Surveyor</strong>
                                 <span class="symbol required" aria-required="true"></span>
                             </label>
                             <div class="col-sm-4">
@@ -129,7 +129,7 @@
 
                         <div class="form-group">
                             <label class="col-sm-3 control-label">
-                                <strong>Surveyer Target</strong>
+                                <strong>Surveyor Target</strong>
                                 <span class="symbol required" aria-required="true"></span>
                             </label>
                             <div class="col-sm-4">
@@ -138,7 +138,7 @@
                         </div>
                         <div class="form-group">
                             <label class="col-sm-3 control-label">
-                                <strong>Surveyer Prize Amount</strong>
+                                <strong>Surveyor Prize Amount</strong>
                                 <span class="symbol required" aria-required="true"></span>
                             </label>
                             <div class="col-sm-4">

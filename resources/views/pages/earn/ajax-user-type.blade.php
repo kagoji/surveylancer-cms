@@ -3,7 +3,7 @@
 
         <div class="form-group">
             <label class="col-sm-3 control-label">
-                <strong>Select Surveyer</strong>
+                <strong>Select Surveyor</strong>
                 <span class="symbol required" aria-required="true"></span>
             </label>
             <div class="col-sm-4">

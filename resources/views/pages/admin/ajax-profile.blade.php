@@ -22,13 +22,13 @@
 
 <div class="form-group">
     <label class="col-sm-2 control-label">
-        <strong>Surveyer Select</strong>
+        <strong>Surveyor Select</strong>
         <span class="symbol required" aria-required="true"></span>
     </label>
     <div class="col-sm-8">
         <select id="form-field-select-3" class="form-control search-select"
                 name="admin_surveyer_id">
-            <option value="">&nbsp;Please Select a Surveyer</option>
+            <option value="">&nbsp;Please Select a Surveyor</option>
 
             @if(!empty($all_surveyer))
             @foreach($all_surveyer as $key =>$list)

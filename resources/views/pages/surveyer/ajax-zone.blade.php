@@ -1,6 +1,6 @@
 <div class="form-group">
     <label class="col-sm-3 control-label">
-        <strong>Surveyer Zone</strong>
+        <strong>Surveyor Zone</strong>
         <span class="symbol required" aria-required="true"></span>
     </label>
     <div class="col-sm-4">

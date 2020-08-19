@@ -155,7 +155,7 @@
                             <div class="col-sm-4">
                                 <select id="form-field-select-3" class="form-control search-select" name="campaign_for">
                                     <option {{($edit->campaign_for == 'both')? 'selected' :''}} value="both">Both</option>
-                                    <option {{($edit->campaign_for == 'surveyer')? 'selected' :''}} value="surveyer">Surveyer</option>
+                                    <option {{($edit->campaign_for == 'surveyer')? 'selected' :''}} value="surveyer">Surveyor</option>
                                     <option {{($edit->campaign_for == 'individual')? 'selected' :''}} value="individual">Individual</option>
                                 </select>
                             </div>

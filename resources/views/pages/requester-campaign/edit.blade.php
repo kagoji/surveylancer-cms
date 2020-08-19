@@ -185,7 +185,7 @@
 
                         <!-- <div class="form-group">
                             <label class="col-sm-2 control-label">
-                                <strong>Campaign Surveyer Cost</strong>
+                                <strong>Campaign Surveyor Cost</strong>
                             </label>
                             <div class="col-sm-4">
                                 <input type="number" class="form-control" value="{{isset($edit->campaign_cost_for_surveyer)? $edit->campaign_cost_for_surveyer:''}}" name="campaign_cost_for_surveyer">

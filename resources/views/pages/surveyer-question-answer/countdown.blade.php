@@ -72,7 +72,7 @@
     		<div class="col-md-12 alert alert-success dash_pad_0">
     			<div class="row page_row_dash">
 
-                    <div class="col-md-12 text-center" style="color: #000000;"><strong>Surveyer Target : {{isset($surveyer_target_info->assign_target)? $surveyer_target_info->assign_target : ''}}<strong></div>
+                    <div class="col-md-12 text-center" style="color: #000000;"><strong>Surveyor Target : {{isset($surveyer_target_info->assign_target)? $surveyer_target_info->assign_target : ''}}<strong></div>
 
     				<div class="col-md-3" style="margin-top: 20px; padding-left: 50px;">
     					<div class="report_view reprt_color_1 cursor dashborad_menus centered">

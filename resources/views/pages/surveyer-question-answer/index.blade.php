@@ -92,7 +92,7 @@
                             <tr>
                                 <th class="text-center">#</th>
                                 <th class="text-center">Campaign Name</th>
-                                <th class="text-center">Surveyer Number</th>
+                                <th class="text-center">Surveyor Number</th>
                                 <th class="text-center">Participate Mobile</th>
                                 <th class="text-center">Question Title</th>
                                 <!-- <th class="text-center">Question Type</th> -->

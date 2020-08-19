@@ -6,7 +6,7 @@
             <div class="panel panel-default btn-squared">
                 <div class="panel-heading">
                     <i class="fa fa-external-link-square"></i>
-                    Edit Surveyer
+                    Edit Surveyor
                     <div class="panel-tools">
                         <a class="btn btn-xs btn-link panel-collapse collapses" href="#">
                         </a>
@@ -21,12 +21,12 @@
                     <ul class="nav nav-tabs tab-bricky">
                         <li>
                             <a href="{{url('/surveyer/create')}}">
-                                <i class="green fa fa-bell"></i> Add Surveyer
+                                <i class="green fa fa-bell"></i> Add Surveyor
                             </a>
                         </li>
                         <li>
                             <a href="{{url('/surveyer/list')}}">
-                                <i class="green clip-feed"></i> Surveyer List
+                                <i class="green clip-feed"></i> Surveyor List
                             </a>
                         </li>
                     </ul>
@@ -71,7 +71,7 @@
 
                         <div class="form-group">
                             <label class="col-sm-3 control-label">
-                                <strong>Surveyer Name</strong>
+                                <strong>Surveyor Name</strong>
                                 <span class="symbol required" aria-required="true"></span>
                             </label>
                             <div class="col-sm-6">
@@ -80,7 +80,7 @@
                         </div>
                         <div class="form-group">
                             <label class="col-sm-3 control-label">
-                                <strong>Surveyer Email</strong>
+                                <strong>Surveyor Email</strong>
                                 <span class="symbol required" aria-required="true"></span>
                             </label>
                             <div class="col-sm-6">
@@ -89,7 +89,7 @@
                         </div>
                         <div class="form-group">
                             <label class="col-sm-3 control-label">
-                                <strong>Surveyer Mobile</strong>
+                                <strong>Surveyor Mobile</strong>
                                 <span class="symbol required" aria-required="true"></span>
                             </label>
                             <div class="col-sm-4">
@@ -98,7 +98,7 @@
                         </div>
                         <div class="form-group">
                             <label class="col-sm-3 control-label">
-                                <strong>Surveyer Join Date</strong>
+                                <strong>Surveyor Join Date</strong>
                                 <span class="symbol required" aria-required="true"></span>
                             </label>
                             <div class="col-sm-4">
@@ -109,7 +109,7 @@
 
                         <div class="form-group">
                             <label class="col-sm-3 control-label">
-                                <strong>Surveyer District</strong>
+                                <strong>Surveyor District</strong>
                                 <span class="symbol required" aria-required="true"></span>
                             </label>
                             <div class="col-sm-4">
@@ -135,7 +135,7 @@
                         
                         <!-- <div class="form-group">
                             <label class="col-sm-3 control-label">
-                                <strong>Surveyer Zone</strong>
+                                <strong>Surveyor Zone</strong>
                                 <span class="symbol required" aria-required="true"></span>
                             </label>
                             <div class="col-sm-4">
@@ -156,7 +156,7 @@
 
                         <div class="form-group">
                             <label class="col-sm-3 control-label">
-                                <strong>Surveyer Post Code</strong>
+                                <strong>Surveyor Post Code</strong>
                                 <span class="symbol required" aria-required="true"></span>
                             </label>
                             <div class="col-sm-4">
@@ -167,7 +167,7 @@
 
                         <div class="form-group">
                             <label class="col-sm-3 control-label">
-                                <strong>Surveyer NID</strong>
+                                <strong>Surveyor NID</strong>
                                 <span class="symbol required" aria-required="true"></span>
                             </label>
                             <div class="col-sm-4">
@@ -178,7 +178,7 @@
 
                         <div class="form-group">
                             <label class="col-sm-3 control-label">
-                                <strong>Surveyer Address</strong>
+                                <strong>Surveyor Address</strong>
                                 <span class="symbol required" aria-required="true"></span>
                             </label>
                             <div class="col-sm-4">
@@ -188,7 +188,7 @@
 
                         <div class="form-group">
                             <label class="col-sm-3 control-label">
-                                <strong>Surveyer Image</strong>
+                                <strong>Surveyor Image</strong>
                             </label>
                             <div class="col-sm-4">
                                 <div class="fileupload fileupload-new" data-provides="fileupload">

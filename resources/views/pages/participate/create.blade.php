@@ -87,7 +87,7 @@
                                             </div>
                                             <div class="form-group">
                                                 <label class="col-sm-3 control-label">
-                                                    <strong>Surveyer Mobile</strong>
+                                                    <strong>Surveyor Mobile</strong>
                                                     <span class="symbol required" aria-required="true"></span>
                                                 </label>
                                                 <div class="col-sm-6">

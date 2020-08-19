@@ -17,7 +17,7 @@
             <div class="panel panel-default btn-squared">
                 <div class="panel-heading">
                     <i class="fa fa-external-link-square"></i>
-                    Surveyer
+                    Surveyor
                     <div class="panel-tools">
                         <a class="btn btn-xs btn-link panel-collapse collapses" href="#">
                         </a>
@@ -35,12 +35,12 @@
                         <ul id="myTab" class="nav nav-tabs tab-bricky">
                             <li>
                                 <a href="{{url('/surveyer/assign')}}">
-                                    <i class="green fa fa-bell"></i> Assign Surveyer
+                                    <i class="green fa fa-bell"></i> Assign Surveyor
                                 </a>
                             </li>
                             <li class="active">
                                 <a href="{{url('/surveyer/assign/list')}}">
-                                    <i class="green clip-feed"></i>Assign Surveyer List
+                                    <i class="green clip-feed"></i>Assign Surveyor List
                                 </a>
                             </li>
                         </ul>
@@ -105,8 +105,8 @@
                             <thead>
                             <tr>
                                 <th>#</th>
-                                <th>Surveyer Name</th>
-                                <th>Surveyer Mobile</th>
+                                <th>Surveyor Name</th>
+                                <th>Surveyor Mobile</th>
                                 <th>Campaign Name</th>
                                 <th>Zone</th>
                                 <th>Target</th>

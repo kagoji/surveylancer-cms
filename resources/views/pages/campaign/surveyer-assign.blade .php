@@ -156,7 +156,7 @@
 
                                     <div class="form-group">
                                         <label class="col-sm-2 control-label">
-                                            <strong>Campaign Surveyer Cost</strong>
+                                            <strong>Campaign Surveyor Cost</strong>
                                             <span class="symbol required" aria-required="true"></span>
                                         </label>
                                         <div class="col-sm-6">

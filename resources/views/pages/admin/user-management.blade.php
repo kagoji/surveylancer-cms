@@ -94,7 +94,7 @@
                                                     <option value="" selected="selected"> Please select user type</option>
                                                     <option value="admin"> Administrator </option>
                                                     <option value="requester"> Requester </option>
-                                                    <option value="surveyer"> Surveyer </option>
+                                                    <option value="surveyer"> Surveyor </option>
                                                     <!-- <option value="participate"> Participate </option> -->
                                                     <!-- <option value="partner"> Partner </option> -->
                                                 </select>
@@ -108,7 +108,7 @@
                                                     <option value="" selected="selected">Please select user role</option>
                                                     <option value="admin"> Admin </option>
                                                     <option value="requester"> Requester </option>
-                                                    <option value="surveyer"> Surveyer </option>
+                                                    <option value="surveyer"> Surveyor </option>
                                                     <!-- <option value="participate"> Participate </option> -->
                                                     <!-- <option value="partner"> Partner </option> -->
                                                 </select>

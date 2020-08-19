@@ -17,7 +17,7 @@
             <div class="panel panel-default btn-squared">
                 <div class="panel-heading">
                     <i class="fa fa-external-link-square"></i>
-                    Surveyer
+                    Surveyor
                     <div class="panel-tools">
                         <a class="btn btn-xs btn-link panel-collapse collapses" href="#">
                         </a>
@@ -35,12 +35,12 @@
                         <ul id="myTab" class="nav nav-tabs tab-bricky">
                             <li>
                                 <a href="{{url('/surveyer/create')}}">
-                                    <i class="green fa fa-bell"></i> Add Surveyer
+                                    <i class="green fa fa-bell"></i> Add Surveyor
                                 </a>
                             </li>
                             <li class="active">
                                 <a href="{{url('/surveyer/list')}}">
-                                    <i class="green clip-feed"></i> Surveyer List
+                                    <i class="green clip-feed"></i> Surveyor List
                                 </a>
                             </li>
                         </ul>
@@ -105,7 +105,7 @@
                             <thead>
                             <tr>
                                 <th>#</th>
-                                <th>Surveyer Name</th>
+                                <th>Surveyor Name</th>
                                 <th>Email</th>
                                 <th>Mobile</th>
                                 <th>Join date</th>
@@ -208,7 +208,7 @@
                 var id = $(this).data('surveyer-id');
                 if(status == 0) {
                     bootbox.dialog({
-                        message: "Are you sure you want to active this surveyer ?",
+                        message: "Are you sure you want to active this surveyor ?",
                         title: "<i class='glyphicon glyphicon-eye-close'></i> Active !",
                         buttons: {
                             danger: {
@@ -241,7 +241,7 @@
                     });
                 } else {
                     bootbox.dialog({
-                        message: "Are you sure to change  this surveyer status?",
+                        message: "Are you sure to change  this surveyor status?",
                         title: "<i class='glyphicon glyphicon-eye-open'></i> Publish !",
                         buttons: {
                             danger: {
@@ -278,7 +278,7 @@
                 e.preventDefault();
                 var id = $(this).data('surveyer-id');
                 bootbox.dialog({
-                    message: "Are you sure to delete this surveyer ?",
+                    message: "Are you sure to delete this surveyor ?",
                     title: "<i class='glyphicon glyphicon-trash'></i> Delete !",
                     buttons: {
                         success: {

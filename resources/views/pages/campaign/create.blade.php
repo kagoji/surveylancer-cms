@@ -172,7 +172,7 @@
                                         <div class="col-sm-4">
                                             <select id="form-field-select-3" class="form-control search-select" name="campaign_for">
                                                 <option value="both">Both</option>
-                                                <option value="surveyer">Surveyer</option>
+                                                <option value="surveyer">Surveyor</option>
                                                 <option value="individual">Individual</option>
                                             </select>
                                         </div>

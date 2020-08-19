@@ -100,7 +100,7 @@ class AdminPartnerController extends Controller
         $user_info_update_data = array(
             'name' => ucwords($request->input('name')),
             'email' => $request->input('email'),
-            'user_mobile' => $request->input('user_mobile'),
+            // 'user_mobile' => $request->input('user_mobile'),
             'user_profile_image' => $user_profile_image,
             'updated_at' => $now,
         );

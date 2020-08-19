@@ -30,7 +30,7 @@
                         </li>
                         <li class="">
                             <a href="{{url('/surveyer/earn/payment/list')}}">
-                                <i class="green clip-feed"></i> Surveyer Payment List
+                                <i class="green clip-feed"></i> Surveyor Payment List
                             </a>
                         </li>
                     </ul>
@@ -84,7 +84,7 @@
                                 <select id="form-field-select-3" class="form-control search-select user_type"
                                         name="earn_paid_user_type">
                                     <option value="">&nbsp;Please Select a Type</option>
-                                        <option {{($edit->earn_paid_user_type == 'surveyer') ? 'selected' : ''}} value="surveyer">Surveyer</option>
+                                        <option {{($edit->earn_paid_user_type == 'surveyer') ? 'selected' : ''}} value="surveyer">Surveyor</option>
                                         <option {{($edit->earn_paid_user_type == 'participate') ? 'selected' : ''}} value="participate">Participater</option>
                                 </select>
                             </div>
@@ -98,7 +98,7 @@
                         @if($edit->earn_paid_user_type == "surveyer")
                             <div class="form-group">
                                 <label class="col-sm-3 control-label">
-                                    <strong>Select Surveyer</strong>
+                                    <strong>Select Surveyor</strong>
                                     <span class="symbol required" aria-required="true"></span>
                                 </label>
                                 <div class="col-sm-4">

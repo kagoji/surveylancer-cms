@@ -83,7 +83,7 @@
 	                                                    </span>
 	                                                </td>
 	                                            @else
-                                                	<td class="text-center">For Surveyer</td>
+                                                	<td class="text-center">For Surveyor</td>
                                                 @endif
                                             </tr>
                                         @endforeach
