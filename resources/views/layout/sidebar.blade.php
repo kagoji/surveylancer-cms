@@ -147,13 +147,13 @@
             </li>
 
 
-            <li class="{{(isset($page_title) && (strpos($page_title,'Surveyer')!== false )) ? 'active' : ''}}">
+            <li class="{{(isset($page_title) && (strpos($page_title,'Surveyor')!== false )) ? 'active' : ''}}">
                 <a href="javascript:void (0)">
                     <i class="fa fa-file-text" aria-hidden="true"></i>
                     <span class="title"> Surveyor </span><i class="icon-arrow"></i>
                     <span class="selected"></span>
                 </a>
-                <ul class="sub-menu" style="display: {{( isset($page_title) && (strpos($page_title,'Surveyer') !== false) ) ? 'block':'active'}};">
+                <ul class="sub-menu" style="display: {{( isset($page_title) && (strpos($page_title,'Surveyor') !== false) ) ? 'block':'active'}};">
                     <li class="{{isset($page_title) && ($page_title=='Surveyor Create') ? 'active' : ''}}">
                         <a href="{{url('/surveyer/create')}}">
                             <i class="clip-plus-circle"></i>
