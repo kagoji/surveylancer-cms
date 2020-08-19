@@ -279,6 +279,8 @@ Route::group(['prefix' => '/v2','middleware' => ['api']], function() {
         #TraficSummeryAdd
         Route::get('/trafic/summery', array('as'=>'Trafic Summery', 'uses'=>'AdminPartnerController@traficAddSummery'));
 
+        Route::post('/webUserImageUpload', array('as'=>'User Image Upload', 'uses'=>'ApiControllerV2@userImageUpload'));
+
         Route::post('/testuserImageUpload', array('as'=>'User Image Upload', 'uses'=>'ApiControllerV2@testuserImageUpload'));
 
 
