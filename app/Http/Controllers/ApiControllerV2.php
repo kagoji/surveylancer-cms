@@ -1890,7 +1890,7 @@ class ApiControllerV2 extends Controller
                             $data['surveyer_name_slug']=$surveyer_name_slug;
                             $data['surveyer_email']=$userinfo['surveyer_email'];
                             $data['surveyer_mobile']=$userinfo['surveyer_mobile'];
-                            $data['surveyer_join_date']=$userinfo['surveyer_join_date'];
+                            $data['surveyer_join_date']=isset($userinfo['surveyer_join_date'])? $userinfo['surveyer_join_date']: date('Y-m-d');
                             $data['surveyer_district']=$userinfo['surveyer_district'];
                             $data['surveyer_post_code']=$userinfo['surveyer_post_code'];
                             $data['surveyer_address']=$userinfo['surveyer_address'];
@@ -1945,7 +1945,7 @@ class ApiControllerV2 extends Controller
                                 'participate_mobile' =>$userinfo['surveyer_mobile'],
                                 'participate_status' => 1,
                                 'participate_age' => $userinfo['surveyer_age'],
-                                'participate_join_date' =>$userinfo['surveyer_join_date'],
+                                'participate_join_date' =>isset($userinfo['surveyer_join_date'])? $userinfo['surveyer_join_date']: date('Y-m-d'),
                                 'participate_district' => $userinfo['surveyer_district'],
                                 'participate_post_code' => $userinfo['surveyer_post_code'],
                                 'participate_address' =>$userinfo['surveyer_address'],
@@ -1968,7 +1968,7 @@ class ApiControllerV2 extends Controller
                                 'participate_email' => $userinfo['surveyer_email'],
                                 'participate_mobile' =>$userinfo['surveyer_mobile'],
                                 'participate_age' => $userinfo['surveyer_age'],
-                                'participate_join_date' =>$userinfo['surveyer_join_date'],
+                                'participate_join_date' =>isset($userinfo['surveyer_join_date'])? $userinfo['surveyer_join_date']: date('Y-m-d'),
                                 'participate_district' => $userinfo['surveyer_district'],
                                 'participate_post_code' => $userinfo['surveyer_post_code'],
                                 'participate_address' =>$userinfo['surveyer_address'],
