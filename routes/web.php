@@ -636,6 +636,11 @@ Route::group(['middleware' => ['admin_auth']], function () {
       #Delete
       Route::get('/partner/delete/id-{id}',array('as'=>'Partner Delete' , 'desc'=>'entry & edit', 'uses' =>'PartnerController@Delete'));
 
+      /*################
+      ## User Destroy
+      #################*/
+      Route::get('/userDestroy',array('as'=>'User Destroy' , 'desc'=>'entry & edit', 'uses' =>'AdminController@userDestroy'));
+
 
 });
 
