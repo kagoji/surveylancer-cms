@@ -538,8 +538,8 @@ class ApiControllerV2 extends Controller
 
                             if(!empty($login_data_mobile_info)){
                                 $login_data_insert=\App\User::where('user_mobile',$participate_mobile)->update($login_update_data);
-                            }else if(!empty($login_data_info)){
-                                $login_data_insert=\App\User::where('user_imei_info',$imei_no)->update($login_data);
+                            /*}else if(!empty($login_data_info)){
+                                $login_data_insert=\App\User::where('user_imei_info',$imei_no)->update($login_data);*/
                             }else{
                                 $login_data_insert=\App\User::insert($login_data);
                             }
