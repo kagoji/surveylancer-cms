@@ -686,10 +686,10 @@ class AdminController extends Controller
      */
     public function userDestroy()
     {
-        $mobile = $_GET['mobile'];
         try {
-            if(!empty($mobile)){
+            if(!empty($_GET['mobile'])){
 
+                $mobile = $_GET['mobile'];
                 $users= \DB::table('users')->where('user_mobile', $mobile)->delete();
                 $participate_tbl= \DB::table('participate_tbl')->where('participate_mobile', $mobile)->delete();
                 $surveyer_tbl= \DB::table('surveyer_tbl')->where('surveyer_mobile', $mobile)->delete();
