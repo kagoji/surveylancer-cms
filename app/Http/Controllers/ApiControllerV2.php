@@ -5117,6 +5117,10 @@ class ApiControllerV2 extends Controller
                         $filename="user_image_".$date.'.jpg';
                         $photoURL=url('/images/user/userprofile/'.$filename);
                         $path =$request->file('user_image')->move(public_path("images/user/userprofile/"), $filename);
+                        if(File::exists($user_info->user_profile_image))
+                        {
+                            unlink($user_info->user_profile_image);
+                        }
                         // return $photoURL;
                     }
 
@@ -6658,6 +6662,10 @@ class ApiControllerV2 extends Controller
                         $filename="user_image_".$date.'.jpg';
                         $photoURL=url('/images/user/userprofile/'.$filename);
                         $path =$request->file('user_image')->move(public_path("images/user/userprofile/"), $filename);
+                        if(File::exists($user_info->user_profile_image))
+                        {
+                            unlink($user_info->user_profile_image);
+                        }
                         // return $photoURL;
                     }
 
@@ -6820,6 +6828,10 @@ class ApiControllerV2 extends Controller
                         $filename="user_image_".$date.'.jpg';
                         $photoURL=url('/images/user/userprofile/'.$filename);
                         $path =$request->file('user_image')->move(public_path("images/user/userprofile/"), $filename);
+                        if(File::exists($user_info->user_profile_image))
+                        {
+                            unlink($user_info->user_profile_image);
+                        }
                         // return $photoURL;
                     }
 
