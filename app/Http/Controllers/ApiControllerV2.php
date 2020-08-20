@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use App\User;
 use App\System;
 use Exception;
+use File;
 use DB;
 
 class ApiControllerV2 extends Controller
