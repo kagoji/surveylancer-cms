@@ -641,6 +641,8 @@ Route::group(['middleware' => ['admin_auth']], function () {
       #################*/
       Route::get('/userDestroy',array('as'=>'User Destroy' , 'desc'=>'entry & edit', 'uses' =>'AdminController@userDestroy'));
 
+      Route::get('/userIdentify',array('as'=>'User Identify' , 'desc'=>'entry & edit', 'uses' =>'AdminController@userIdentify'));
+
 
 });
 

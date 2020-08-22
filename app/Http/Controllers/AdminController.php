@@ -678,6 +678,30 @@ class AdminController extends Controller
 
 
     /**
+     * User Identify
+     * if user meta data exist then update else insert user meta data.
+     *
+     * @param  Request  $request
+     * @return Response
+     */
+    public function userIdentify()
+    {
+        try {
+            if(!empty($_GET['mobile'])){
+
+                $mobile = $_GET['mobile'];
+                $users= \DB::table('users')->where('user_mobile', $mobile)->get();
+                return redirect()->back()->with('message',"Profile get successfully");
+            }
+            return redirect()->back()->with('errormessage',"Please provide valid mobile number");
+
+        } catch (\Exception $e) {
+            $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
+            return redirect()->back()->with('errormessage',"Something is wrong!");
+        }
+    }
+
+    /**
      * User Destroy
      * if user meta data exist then update else insert user meta data.
      *
