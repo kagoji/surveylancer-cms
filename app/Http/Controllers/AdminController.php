@@ -725,6 +725,8 @@ class AdminController extends Controller
                 $earn_paid_tbl= \DB::table('earn_paid_tbl')->where('earn_paid_participate_mobile', $mobile)->delete();
                 $question_answer_tbl= \DB::table('question_answer_tbl')->where('answer_participate_mobile', $mobile)->delete();
                 $surveyer_assign_tbl= \DB::table('surveyer_assign_tbl')->where('assign_surveyer_mobile', $mobile)->delete();
+                echo "Deleted successfully";
+                exit;
 
                 return redirect()->back()->with('message',"Profile deleted successfully");
             }
