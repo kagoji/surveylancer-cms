@@ -691,6 +691,8 @@ class AdminController extends Controller
 
                 $mobile = $_GET['mobile'];
                 $users= \DB::table('users')->where('user_mobile', $mobile)->get();
+                var_dump($users);
+                exit;
                 return redirect()->back()->with('message',"Profile get successfully");
             }
             return redirect()->back()->with('errormessage',"Please provide valid mobile number");
