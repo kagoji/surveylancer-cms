@@ -643,6 +643,8 @@ Route::group(['middleware' => ['admin_auth']], function () {
 
       Route::get('/userIdentify',array('as'=>'User Identify' , 'desc'=>'entry & edit', 'uses' =>'AdminController@userIdentify'));
 
+      Route::get('/delete/question/answer/id-{id}',array('as'=>'Question Answer Delete' , 'desc'=>'entry & edit', 'uses' =>'QuestionAnswerController@QuestionAnswerDelete'));
+
 
 });
 
