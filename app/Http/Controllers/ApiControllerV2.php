@@ -2092,7 +2092,7 @@ class ApiControllerV2 extends Controller
 
             $response["errors"]= [
                     "statusCode"=> 501,
-                    "errorMessage"=> $e->getMessage(),
+                    "errorMessage"=> 'Missing or incorrect data, Sorry the requested resource does not exist',
                     "serverReferenceCode"=> $now,
                 ];
 
@@ -2341,8 +2341,8 @@ class ApiControllerV2 extends Controller
 
             $response["errors"]= [
                     "statusCode"=> 501,
-                    // "errorMessage"=> "Missing or incorrect data, Sorry the requested resource does not exist",
-                    "errorMessage"=> $e->getMessage(),
+                    "errorMessage"=> "Missing or incorrect data, Sorry the requested resource does not exist",
+                    // "errorMessage"=> $e->getMessage(),
                     "serverReferenceCode"=> $now,
                 ];
 
