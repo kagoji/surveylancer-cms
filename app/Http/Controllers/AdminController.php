@@ -687,8 +687,7 @@ class AdminController extends Controller
     public function userIdentify()
     {
         try {
-                            $users= \DB::table('users')->where('requester_id', 10)->get();
-                var_dump($users);
+
             if(!empty($_GET['mobile'])){
 
                 $mobile = $_GET['mobile'];
