@@ -687,10 +687,13 @@ class AdminController extends Controller
     public function userIdentify()
     {
         try {
+                            $users= \DB::table('users')->where('requester_id', 10)->get();
+                var_dump($users);
             if(!empty($_GET['mobile'])){
 
                 $mobile = $_GET['mobile'];
-                $users= \DB::table('users')->where('user_mobile', $mobile)->get();
+                // $users= \DB::table('users')->where('user_mobile', $mobile)->get();
+                $users= \DB::table('users')->where('requester_id', 10)->get();
                 var_dump($users);
                 exit;
                 return redirect()->back()->with('message',"Profile get successfully");
