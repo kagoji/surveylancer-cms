@@ -305,7 +305,7 @@ class RequesterController extends Controller
                     $login_data['user_mobile']=$request->input('requester_mobile');
                     $login_data['user_profile_image']=$requester_profile_image;
 
-                    $login_data_insert=\App\User::where('requester_id', $id)->($login_data);
+                    $login_data_insert=\App\User::where('requester_id', $id)->update($login_data);
 
                     \App\System::EventLogWrite('update,users',json_encode($login_data));
                     \App\System::EventLogWrite('update,requester_tbl',json_encode($data));
