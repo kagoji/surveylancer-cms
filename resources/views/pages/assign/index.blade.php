@@ -171,7 +171,6 @@
                                             <div class="btn-group">
                                                 <button type="button" class="btn btn-purple"><i class="fa fa-wrench"></i> Action</button><button data-toggle="dropdown" class="btn btn-purple dropdown-toggle"><span class="caret"></span></button>
                                                 <ul class="dropdown-menu" role="menu">
-                                                    <li><a href="{{url('/surveyer/assign/edit/id-'.$surveyer->id)}}"><i class="fa fa-pencil"></i> Edit</a></li>
                                                     <li>
                                                         @if($surveyer->assign_status == 1)
                                                             <a class="status-change"
@@ -185,17 +184,18 @@
                                                             </a>
                                                         @endif
                                                     </li>
+                                                    <li><a href="{{url('/surveyer/assign/edit/id-'.$surveyer->id)}}"><i class="fa fa-pencil"></i> Edit</a></li>
                                                     <li>
                                                         <a class="success-status" data-success-status="1" data-surveyer-id="{{ $surveyer->id}}" title="Click for unpublish"><i class="fa fa-pencil"></i> Prize Confirm</a>
                                                     </li>
                                                     <!-- <li>
                                                         <a data-toggle="modal" data-target="#RejectDetailsModal"  data-id="" class="text_none" href=""><i class="fa fa-external-link"></i> Prize Reject</a>
                                                     </li> -->
-                                                    <li>
+                                                    <!-- <li>
                                                         <a class="surveyer-delete" data-surveyer-id="{{ $surveyer->id}}">
                                                             <i class="fa fa-trash-o" aria-hidden="true"></i> Delete
                                                         </a>
-                                                    </li>
+                                                    </li> -->
                                                 </ul>
                                             </div>
                                         </td>
