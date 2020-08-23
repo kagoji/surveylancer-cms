@@ -229,7 +229,7 @@
                                 <td>{{ $list->question_answer_option_3 }}</td>
                                 <td>{{ $list->question_answer_option_4 }}</td>
                                 <td>{{ $list->question_answer_text_value }}</td>
-                                <td><a href="{{url('/delete/question/answer/id-'.$list->id)}}">Delete</a></td>
+                                <!-- <td><a href="{{url('/delete/question/answer/id-'.$list->id)}}">Delete</a></td> -->
                             </tr>
                         @endforeach
                     @else

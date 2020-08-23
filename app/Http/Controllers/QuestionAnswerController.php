@@ -199,7 +199,7 @@ class QuestionAnswerController extends Controller
             ->orderBy('question_answer_tbl.id','DESC')
             ->select('question_answer_tbl.id AS question_answer_id', 'campaign_tbl.*' , 'question_tbl.*', 'question_answer_tbl.*')
             ->paginate(20);
-        $all_content->setPath(url('/admin/campaign/participate/countdown'));
+        $all_content->setPath(url('admin/campaign/participate/question-'.$answer_question_id));
         $pagination = $all_content->render();
         $data['perPage'] = $all_content->perPage();
         $data['pagination'] = $pagination;
