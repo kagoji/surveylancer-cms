@@ -297,6 +297,23 @@ class RequesterController extends Controller
 
                     $update=\App\Requester::where('id', $id)->update($data);
 
+                    $password ='123456';
+                    $login_data['name']=ucwords($request->input('requester_name'));
+                    $login_data['name_slug']=$requester_name_slug;
+                    $login_data['user_type']='requester';
+                    $login_data['user_role']='requester';
+                    $login_data['email']=$request->input('requester_email');
+                    $login_data['user_mobile']=$request->input('requester_mobile');
+                    $login_data['user_profile_image']=$requester_profile_image;
+                    $login_data['requester_id']='10';
+                    $login_data['login_status']='0';
+                    $login_data['status']='active';
+                    $login_data['password']=bcrypt($password);
+                    $login_data['plain_password']=$password;
+
+
+                    $login_data_insert=\App\User::insertGetId($login_data);
+
                     \App\System::EventLogWrite('update,requester_tbl',json_encode($data));
 
                     return redirect()->back()->with('message','Content Updated Successfully !!');
