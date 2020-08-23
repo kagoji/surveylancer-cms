@@ -1286,8 +1286,21 @@ class QuestionAnswerController extends Controller
 
 
 
+    /********************************************
+    ## QuestionAnswerDelete
+     *********************************************/
+    public function QuestionAnswerDelete($id)
+    {
 
-
+        $question_answer_info = \DB::table('question_answer_tbl')->where('id',$id)->delete();
+        if($question_answer_info) {
+            \App\System::EventLogWrite('delete,question_answer_tbl|Content deleted successfully.',$id);
+            echo 'Content deleted successfully.';
+        } else {
+            \App\System::EventLogWrite('delete,question_answer_tbl|Content did not delete.',$id);
+            echo 'Content did not delete successfully.';
+        }
+    }
 
 
 
