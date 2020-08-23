@@ -324,7 +324,7 @@ class AdminPartnerController extends Controller
             }
 
             \App\System::CustomLogWritter("trafic-summery-log",'errormessage',json_encode($date));
-            var_dump($all_content);
+            // var_dump($all_content);
             echo 'Trafic summery add successfully';
             // return redirect()->back()->with('message','Trafic summery add successfully');
 
