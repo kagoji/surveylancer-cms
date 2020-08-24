@@ -112,6 +112,7 @@ class GiftController extends Controller
                 $data['gift_name_slug']=$gift_name_slug;
                 $data['gift_image']=$gift_image;
                 $data['gift_points']=$request->input('gift_points');
+                $data['gift_get']=$request->input('gift_get');
                 $data['gift_amount']=$request->input('gift_amount');
                 $data['gift_details']=$request->input('gift_details');
                 $data['gift_status']=0;
@@ -232,6 +233,7 @@ class GiftController extends Controller
 	                $data['gift_name']=$request->input('gift_name');
 	                $data['gift_name_slug']=$gift_name_slug;
 		            $data['gift_points']=$request->input('gift_points');
+                    $data['gift_get']=$request->input('gift_get');
 	                $data['gift_amount']=$request->input('gift_amount');
 	                $data['gift_details']=$request->input('gift_details');
 	                $data['gift_updated_by']=\Auth::user()->id;
