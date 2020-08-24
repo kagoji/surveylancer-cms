@@ -356,7 +356,12 @@ class AdminSurveyerController extends Controller
     {
 
         $valid_question= \DB::table('question_answer_tbl')->where('answer_question_id',$answer_question_id)->where('answer_surveyer_id',\Auth::user()->surveyer_id)->first();
+        
         if(!empty($valid_question)){
+
+            $question_info= \DB::table('question_tbl')
+            ->where('id',$answer_question_id)->first();
+            $data['question_info'] = $question_info;
 
             $total_content= \DB::table('question_answer_tbl')
                 ->where('answer_surveyer_id',\Auth::user()->surveyer_id)
@@ -365,21 +370,23 @@ class AdminSurveyerController extends Controller
 
             $question_answer_option_1 = \DB::table('question_answer_tbl')->where('answer_surveyer_id',\Auth::user()->surveyer_id)->where('answer_question_id', $answer_question_id)->where('question_answer_option_1','!=', '')->count();
             $data['question_answer_option_1'] = $question_answer_option_1;
+            $data['question_option_1'] = isset($question_info->question_option_1)? $question_info->question_option_1 : "Option 1";
 
             $question_answer_option_2 = \DB::table('question_answer_tbl')->where('answer_surveyer_id',\Auth::user()->surveyer_id)->where('answer_question_id', $answer_question_id)->where('question_answer_option_2','!=', '')->count();
             $data['question_answer_option_2'] = $question_answer_option_2;
-
+            $data['question_option_2'] = isset($question_info->question_option_2)? $question_info->question_option_2 : "Option 1";
 
             $question_answer_option_3 = \DB::table('question_answer_tbl')->where('answer_surveyer_id',\Auth::user()->surveyer_id)->where('answer_question_id', $answer_question_id)->where('question_answer_option_3','!=', '')->count();
             $data['question_answer_option_3'] = $question_answer_option_3;
-
+            $data['question_option_3'] = isset($question_info->question_option_3)? $question_info->question_option_3 : "Option 1";
 
             $question_answer_option_4 = \DB::table('question_answer_tbl')->where('answer_surveyer_id',\Auth::user()->surveyer_id)->where('answer_question_id', $answer_question_id)->where('question_answer_option_4','!=', '')->count();
             $data['question_answer_option_4'] = $question_answer_option_4;
-
+            $data['question_option_4'] = isset($question_info->question_option_4)? $question_info->question_option_4 : "Option 1";
 
             $question_answer_text_value = \DB::table('question_answer_tbl')->where('answer_surveyer_id',\Auth::user()->surveyer_id)->where('answer_question_id', $answer_question_id)->where('question_answer_text_value','!=', '')->count();
             $data['question_answer_text_value'] = $question_answer_text_value;
+            $data['question_option_new'] = isset($question_info->question_option_new)? $question_info->question_option_new : "Option 1";
 
             $all_content= \DB::table('question_answer_tbl')
                 ->where('answer_question_id',$answer_question_id)
