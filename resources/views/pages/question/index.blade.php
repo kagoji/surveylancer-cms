@@ -110,7 +110,7 @@
                                 <th>Option 3</th>
                                 <th>Option 4</th>
                                 <th>Special</th>
-                                <!-- <th>Points</th> -->
+                                <th>Points</th>
                                 <th>Publish Status</th>
                                 <th>Status</th>
                                 <th>Action</th>
@@ -131,7 +131,7 @@
                                         <td>{{$question->question_option_3}}</td>
                                         <td>{{$question->question_option_4}}</td>
                                         <td>{{$question->question_special}}</td>
-                                        <!-- <td>{{$question->question_points}}</td> -->
+                                        <td>{{$question->question_points}}</td>
                                         <td>{{$question->question_published_status}}</td>
                                         <td>
                                             @if($question->question_status == 1)
@@ -190,7 +190,7 @@
                                 @endforeach
                             @else
                                 <tr class="text-center">
-                                    <td colspan="11">No Data available</td>
+                                    <td colspan="14">No Data available</td>
                                 </tr>
                             @endif
                             </tbody>

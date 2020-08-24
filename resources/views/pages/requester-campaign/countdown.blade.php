@@ -176,16 +176,18 @@
     					@foreach($numberOfQuestions as $key => $list)
 
     						<div class="col-md-3" style="margin-top: 20px;  padding-left: 40px;">
-    							<div class="report_view reprt_color_1 cursor dashborad_menus centered">
+                                <a href="{{url('/campaign/participate/question-'.$list->answer_question_id)}}" class="btn">
+        							<div class="report_view reprt_color_1 cursor dashborad_menus centered">
 
-    								<p class="report_name">	
-    									<a href="{{url('/campaign/participate/question-'.$list->answer_question_id)}}">{{$list->question_answer_title}} </a>
-    								</p><br>
+        								<p class="report_name">	
+        									{{$list->question_answer_title}}
+        								</p><br>
 
-    								<p class="report_name">	
-    									<a href="#">{{$list->num}}</a>
-    								</p>
-    							</div>
+        								<p class="report_name">	
+        									<a href="#">{{$list->num}}</a>
+        								</p>
+        							</div>
+                                </a>
     						</div>
 
     					@endforeach
