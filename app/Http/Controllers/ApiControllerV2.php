@@ -5861,7 +5861,7 @@ class ApiControllerV2 extends Controller
                 $access_token= isset($accessinfo['token']) ? trim($accessinfo['token']):'';
 
                 $all_content= \App\Gift::where('gift_status',1)
-                ->select('id AS gift_id','gift_name','gift_points','gift_amount','gift_image','gift_details')
+                ->select('id AS gift_id','gift_name','gift_points','gift_amount','gift_image','gift_details','gift_get')
                 ->orderBy('id','DESC')
                 ->take(5)
                 ->get();
@@ -6073,7 +6073,7 @@ class ApiControllerV2 extends Controller
                             ->where('earn_paid_tbl.earn_paid_user_type', 'participate')
                             ->where('earn_paid_tbl.earn_paid_participate_mobile', $participate_mobile)
                             ->join('gift_tbl', 'gift_tbl.id', '=', 'earn_paid_tbl.request_gift_id')
-                            ->select('earn_paid_tbl.id','earn_paid_tbl.earn_paid_user_type','earn_paid_tbl.earn_paid_participate_mobile','earn_paid_tbl.request_gift_id','earn_paid_tbl.participate_paid_points','earn_paid_tbl.earn_paid_payment_type','earn_paid_tbl.earn_paid_description','earn_paid_tbl.earn_paid_date','earn_paid_tbl.earn_paid_status','gift_tbl.gift_name','gift_tbl.gift_points','gift_tbl.gift_amount','gift_tbl.gift_image')
+                            ->select('earn_paid_tbl.id','earn_paid_tbl.earn_paid_user_type','earn_paid_tbl.earn_paid_participate_mobile','earn_paid_tbl.request_gift_id','earn_paid_tbl.participate_paid_points','earn_paid_tbl.earn_paid_payment_type','earn_paid_tbl.earn_paid_description','earn_paid_tbl.earn_paid_date','earn_paid_tbl.earn_paid_status','gift_tbl.gift_name','gift_tbl.gift_points','gift_tbl.gift_amount','gift_tbl.gift_image','gift_tbl.gift_get')
                             ->orderBy('earn_paid_tbl.id','DESC')
                             // ->take(20)
                             // ->get();

@@ -86,6 +86,15 @@
                                                 </div>
                                             </div>
 
+                                            <div class="form-group">
+                                                <label class="col-sm-3 control-label">
+                                                    <strong>Gift Get After</strong>
+                                                    <span class="symbol required" aria-required="true"></span>
+                                                </label>
+                                                <div class="col-sm-6">
+                                                    <input type="number" class="form-control" name="gift_get" required="">
+                                                </div>
+                                            </div>
 
                                             <div class="form-group">
                                                 <label class="col-sm-3 control-label">

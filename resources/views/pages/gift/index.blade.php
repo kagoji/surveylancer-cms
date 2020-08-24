@@ -87,6 +87,7 @@
                                 <th>#</th>
                                 <th>Gift Name</th>
                                 <th>Points</th>
+                                <th>Gift Get After</th>
                                 <th>Image</th>
                                 <th>Details</th>
                                 <th>Status</th>
@@ -101,6 +102,7 @@
                                         <td>{{($key+1+($perPage*$page))}}</td>
                                         <td>{{$gift->gift_name}}</td>
                                         <td>{{$gift->gift_points}}</td>
+                                        <td>{{$gift->gift_get}}</td>
                                         <?php
                                             if (isset($gift->gift_image) && ($gift->gift_image != '')) {
                                                 $gift_image = $gift->gift_image;
@@ -152,7 +154,7 @@
                                 @endforeach
                             @else
                                 <tr class="text-center">
-                                    <td colspan="7">No Data available</td>
+                                    <td colspan="8">No Data available</td>
                                 </tr>
                             @endif
                             </tbody>

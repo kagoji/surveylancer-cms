@@ -82,6 +82,15 @@
                             </div>
                         </div>
 
+                        <div class="form-group">
+                            <label class="col-sm-3 control-label">
+                                <strong>Gift Get After</strong>
+                                <span class="symbol required" aria-required="true"></span>
+                            </label>
+                            <div class="col-sm-6">
+                                <input type="number" class="form-control" name="gift_get" value="{{isset($edit->gift_get)? $edit->gift_get :''}}">
+                            </div>
+                        </div>
 
                         <div class="form-group">
                             <label class="col-sm-3 control-label">

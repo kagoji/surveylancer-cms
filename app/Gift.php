@@ -16,6 +16,7 @@ class Gift extends Model
         'gift_amount',
         'gift_image',
         'gift_details',
+        'gift_get',
         'gift_status',
         'gift_created_by',
         'gift_updated_by'
