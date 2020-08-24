@@ -80,7 +80,7 @@
 					                @endif
 
 
-					                @if(!empty($question_answer_anonemous_count))
+					                @if(!empty($question_answer_anonymous_count))
 
 					                    <div class="col-md-3" style="margin-top: 20px; padding-left: 50px;">
 					                        <div class="report_view reprt_color_1 cursor dashborad_menus centered">
@@ -89,7 +89,7 @@
 					                                <a href="#">Anonymous</a>
 					                            </p><br>
 					                            @php
-					                                $category_percent = round((($question_answer_anonemous_count / $question_answer_count)*100), 2);
+					                                $category_percent = round((($question_answer_anonymous_count / $question_answer_count)*100), 2);
 					                            @endphp
 					                            <p class="report_name"> 
 					                                <a href="#">{{$category_percent}}%</a>
@@ -141,7 +141,7 @@
 					                    @endforeach
 					                @endif
 
-					                @if(!empty($question_answer_anonemous_count))
+					                @if(!empty($question_answer_anonymous_count))
 
 					                    <div class="col-md-3">
 					                        <div class="report_view reprt_color_1 cursor dashborad_menus centered">
@@ -150,7 +150,7 @@
 					                                <a href="#">Anonymous</a>
 					                            </p><br>
 					                            @php
-					                                $category2_percent = round((($question_answer_anonemous_count / $question_answer_count)*100), 2);
+					                                $category2_percent = round((($question_answer_anonymous_count / $question_answer_count)*100), 2);
 					                            @endphp
 					                            <p class="report_name"> 
 					                                <a href="#">{{$category2_percent}}%</a>
