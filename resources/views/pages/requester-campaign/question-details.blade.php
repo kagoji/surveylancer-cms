@@ -35,6 +35,11 @@
 
     <div class="row page_row">
         <div class="col-md-12 alert alert-success dash_pad_0">
+
+            <div class="row page_row_dash">
+                <div class="col-md-12 text-center" style="color: #000000;"><strong><a class="btn btn-teal"> {{isset($question_info->question_title)? $question_info->question_title : ''}}</a></strong></div>
+            </div>
+            
             <div class="row page_row_dash">
 
 
@@ -44,7 +49,7 @@
                         <div class="report_view reprt_color_1 cursor dashborad_menus centered">
 
                             <p class="report_name"> 
-                                <a href="#">Question Answer Option 1</a>
+                                <a href="#">{{$question_option_1}}</a>
                             </p><br>
                             @php
                                 $option_1_percent = round((($question_answer_option_1 / $total_content_check)*100), 2);
@@ -64,7 +69,7 @@
                         <div class="report_view reprt_color_1 cursor dashborad_menus centered">
 
                             <p class="report_name"> 
-                                <a href="#">Question Answer Option 2</a>
+                                <a href="#">{{$question_option_2}}</a>
                             </p><br>
                             @php
                                 $option_2_percent = round((($question_answer_option_2 / $total_content_check)*100), 2);
@@ -84,7 +89,7 @@
                         <div class="report_view reprt_color_1 cursor dashborad_menus centered">
 
                             <p class="report_name"> 
-                                <a href="#">Question Answer Option 3</a>
+                                <a href="#">{{$question_option_3}}</a>
                             </p><br>
                             @php
                                 $option_3_percent = round((($question_answer_option_3 / $total_content_check)*100), 2);
@@ -104,7 +109,7 @@
                         <div class="report_view reprt_color_1 cursor dashborad_menus centered">
 
                             <p class="report_name"> 
-                                <a href="#">Question Answer Option 4</a>
+                                <a href="#">{{$question_option_4}}</a>
                             </p><br>
                             @php
                                 $option_4_percent = round((($question_answer_option_4 / $total_content_check)*100), 2);
@@ -125,7 +130,7 @@
                         <div class="report_view reprt_color_1 cursor dashborad_menus centered">
 
                             <p class="report_name"> 
-                                <a href="#">Question Answer Text Option</a>
+                                <a href="#">{{$question_option_new}}</a>
                             </p><br>
                             @php
                                 $optional_percent = round((($question_answer_text_value / $total_content_check)*100), 2);
