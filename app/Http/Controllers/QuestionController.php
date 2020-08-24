@@ -55,7 +55,7 @@ class QuestionController extends Controller
             $data['all_content'] = $all_content;
 
         } else{
-            $all_content=\DB::table('question_tbl')->orderBy('id','DESC')->paginate(20);
+            $all_content=\DB::table('question_tbl')->orderBy('id','DESC')->paginate(30);
             $all_content->setPath(url('/questions/list'));
             $pagination = $all_content->render();
             $data['perPage'] = $all_content->perPage();
