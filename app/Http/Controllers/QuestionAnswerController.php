@@ -235,6 +235,7 @@ class QuestionAnswerController extends Controller
         if(!empty($option) && ($option ==1)){
 
             $data['question_answer_count'] = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_1','!=', '')->count();
+            $data['question_answer_anonemous_count'] = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_1','!=', '')->where('answer_participate_mobile', NULL)->count();
             $data['question_option'] = isset($question_info->question_option_1)? $question_info->question_option_1 : "Option 1";
 
             $question_answer_option_by_age = \DB::table('question_answer_tbl')
@@ -247,7 +248,10 @@ class QuestionAnswerController extends Controller
 
             $data['question_answer_option_by_age'] = $question_answer_option_by_age;
 
-
+/*var_dump($data['question_answer_anonemous_count']);
+var_dump($data['question_answer_count']);
+var_dump($question_answer_option_by_age);
+exit;*/
             $question_answer_option_by_profession = \DB::table('question_answer_tbl')
                                         ->where('question_answer_tbl.answer_question_id', $answer_question_id)
                                         ->where('question_answer_tbl.question_answer_option_1','!=', '')
@@ -261,6 +265,7 @@ class QuestionAnswerController extends Controller
         }elseif (!empty($option) && ($option ==2)) {
 
             $data['question_answer_count'] = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_2','!=', '')->count();
+            $data['question_answer_anonemous_count'] = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_1','!=', '')->where('answer_participate_mobile', NULL)->count();
             $data['question_option'] = isset($question_info->question_option_2)? $question_info->question_option_2 : "Option 2";
 
             $question_answer_option_by_age = \DB::table('question_answer_tbl')
@@ -287,6 +292,7 @@ class QuestionAnswerController extends Controller
         }elseif (!empty($option) && ($option ==3)) {
 
             $data['question_answer_count'] = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_3','!=', '')->count();
+            $data['question_answer_anonemous_count'] = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_1','!=', '')->where('answer_participate_mobile', NULL)->count();
             $data['question_option'] = isset($question_info->question_option_3)? $question_info->question_option_3 : "Option 3";
 
             $question_answer_option_by_age = \DB::table('question_answer_tbl')
@@ -313,6 +319,7 @@ class QuestionAnswerController extends Controller
         }elseif (!empty($option) && ($option ==4)) {
 
             $data['question_answer_count'] = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_4','!=', '')->count();
+            $data['question_answer_anonemous_count'] = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_1','!=', '')->where('answer_participate_mobile', NULL)->count();
             $data['question_option'] = isset($question_info->question_option_4)? $question_info->question_option_4 : "Option 4";
 
             $question_answer_option_by_age = \DB::table('question_answer_tbl')
@@ -339,6 +346,7 @@ class QuestionAnswerController extends Controller
         }elseif (!empty($option) && ($option == 5)) {
 
             $data['question_answer_count'] = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_text_value','!=', '')->count();
+            $data['question_answer_anonemous_count'] = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_1','!=', '')->where('answer_participate_mobile', NULL)->count();
             $data['question_option'] = isset($question_info->question_option_new)? $question_info->question_option_new : "Optional";
 
             $question_answer_option_by_age = \DB::table('question_answer_tbl')

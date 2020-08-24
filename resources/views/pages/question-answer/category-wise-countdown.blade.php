@@ -60,15 +60,13 @@
 					                @if(!empty($question_answer_option_by_age))
 								        @foreach ($question_answer_option_by_age as $key => $value)
 
-						                    <div class="col-md-3">
+						                    <div class="col-md-3" style="margin-top: 20px; padding-left: 50px;">
 						                        <div class="report_view reprt_color_1 cursor dashborad_menus centered">
 
 						                            <p class="report_name"> 
 						                                <a href="#">Age : {{$value->participate_age}}</a>
 						                            </p><br>
 						                            @php
-						                            	echo $question_answer_count.'---';
-						                            	echo $value->total;
 						                            	$age_count=$value->total;
 						                                $category_percent = round((($age_count / $question_answer_count)*100), 2);
 						                            @endphp
@@ -79,6 +77,26 @@
 						                    </div>
 
 					                    @endforeach
+					                @endif
+
+
+					                @if(!empty($question_answer_anonemous_count))
+
+					                    <div class="col-md-3" style="margin-top: 20px; padding-left: 50px;">
+					                        <div class="report_view reprt_color_1 cursor dashborad_menus centered">
+
+					                            <p class="report_name"> 
+					                                <a href="#">Anonymous</a>
+					                            </p><br>
+					                            @php
+					                                $category_percent = round((($question_answer_anonemous_count / $question_answer_count)*100), 2);
+					                            @endphp
+					                            <p class="report_name"> 
+					                                <a href="#">{{$category_percent}}%</a>
+					                            </p>
+					                        </div>
+					                    </div>
+
 					                @endif
 
 					            </div>
@@ -111,8 +129,6 @@
 						                                <a href="#">Occupation : {{$list->participate_occupation}}</a>
 						                            </p><br>
 						                            @php
-						                            	echo $question_answer_count.'---';
-						                            	echo $list->total;
 						                            	$occupation_count=$list->total;
 						                                $category2_percent = round((($occupation_count / $question_answer_count)*100), 2);
 						                            @endphp
@@ -123,6 +139,25 @@
 						                    </div>
 					                    
 					                    @endforeach
+					                @endif
+
+					                @if(!empty($question_answer_anonemous_count))
+
+					                    <div class="col-md-3">
+					                        <div class="report_view reprt_color_1 cursor dashborad_menus centered">
+
+					                            <p class="report_name"> 
+					                                <a href="#">Anonymous</a>
+					                            </p><br>
+					                            @php
+					                                $category2_percent = round((($question_answer_anonemous_count / $question_answer_count)*100), 2);
+					                            @endphp
+					                            <p class="report_name"> 
+					                                <a href="#">{{$category2_percent}}%</a>
+					                            </p>
+					                        </div>
+					                    </div>
+
 					                @endif
 
 
