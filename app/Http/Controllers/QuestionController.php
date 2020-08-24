@@ -48,15 +48,15 @@ class QuestionController extends Controller
             $question_name = isset($_GET['question_name'])? $_GET['question_name']:'';
             $question_campaign_id = isset($_GET['question_campaign_id'])? $_GET['question_campaign_id']:'';
 
-            $all_content->setPath(url('/questions/list'));
+            $all_content->setPath(url('/question/list'));
             $pagination = $all_content->appends(['question_status' => $question_status, 'question_campaign_id' => $question_campaign_id ])->render();
             $data['pagination'] = $pagination;
             $data['perPage'] = $all_content->perPage();
             $data['all_content'] = $all_content;
 
         } else{
-            $all_content=\DB::table('question_tbl')->orderBy('id','DESC')->paginate(30);
-            $all_content->setPath(url('/questions/list'));
+            $all_content=\DB::table('question_tbl')->orderBy('id','DESC')->paginate(20);
+            $all_content->setPath(url('/question/list'));
             $pagination = $all_content->render();
             $data['perPage'] = $all_content->perPage();
             $data['pagination'] = $pagination;
