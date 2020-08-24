@@ -580,6 +580,7 @@ Route::group(['middleware' => ['admin_auth']], function () {
 
       Route::get('/admin/campaign/excel/{campaign_id}',array('as'=>'Campaign Excel' , 'desc'=>'entry & edit', 'uses' =>'QuestionAnswerController@CampaignExcelReport'));
 
+      Route::get('/all/admin/campaign/participate/question-{question_id}',array('as'=>'Category Wise Participate Count' , 'desc'=>'entry & edit', 'uses' =>'QuestionAnswerController@getCategoryPercentForSingleQuestionAnswer'));
 
 
 
