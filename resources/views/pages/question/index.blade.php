@@ -111,7 +111,7 @@
                                 <th>Option 4</th>
                                 <th>Special</th>
                                 <th>Points</th>
-                                <th>Publish Status</th>
+                                <!-- <th>Publish Status</th> -->
                                 <th>Status</th>
                                 <th>Action</th>
                             </tr>
@@ -132,7 +132,7 @@
                                         <td>{{$question->question_option_4}}</td>
                                         <td>{{$question->question_special}}</td>
                                         <td>{{$question->question_points}}</td>
-                                        <td>{{$question->question_published_status}}</td>
+                                        <!-- <td>{{$question->question_published_status}}</td> -->
                                         <td>
                                             @if($question->question_status == 1)
                                                 <span class="label label-success">
