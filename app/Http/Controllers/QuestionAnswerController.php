@@ -210,6 +210,7 @@ class QuestionAnswerController extends Controller
         $data['perPage'] = $all_content->perPage();
         $data['pagination'] = $pagination;
         $data['all_content'] = $all_content;
+        $data['answer_question_id'] = $answer_question_id;
 
         $data['page_title'] = $this->page_title;
         $data['page_desc'] = $this->page_desc;
@@ -220,7 +221,7 @@ class QuestionAnswerController extends Controller
     /********************************************
     ## Show the list of Category Percent For single question Answer
      *********************************************/
-    public function getCategoryPercentForSingleQuestionAnswer($answer_question_id)
+    public function getCategoryPercentForSingleQuestionAnswer($answer_question_id, $option)
     {
         $question_info= \DB::table('question_tbl')
             ->where('id',$answer_question_id)->first();
@@ -230,7 +231,7 @@ class QuestionAnswerController extends Controller
             ->where('answer_question_id',$answer_question_id)->count();
         $data['total_content'] = $total_content;
         $data['total_content_check'] = ($total_content != 0 )? $total_content : 1;
-        $option =1;
+        // $option =1;
 
         if(!empty($option) && ($option ==1)){
 

@@ -555,6 +555,26 @@
             </li>
 
 
+            <li class="{{(isset($page_title) && (strpos($page_title,'Trafic')!== false )) ? 'active' : ''}}">
+                <a href="javascript:void (0)">
+                    <i class="fa fa-file-text" aria-hidden="true"></i>
+                    <span class="title"> Trafic </span><i class="icon-arrow"></i>
+                    <span class="selected"></span>
+                </a>
+                <ul class="sub-menu" style="display: {{( isset($page_title) && (strpos($page_title,'Trafic') !== false) ) ? 'block':'active'}};">
+
+                    <li class="{{isset($page_title) && ($page_title=='Trafic Countdown') ? 'active' : ''}}">
+                        <a href="{{url('/admin/trafic/countdown')}}">
+                            <i class="fa fa-tasks" aria-hidden="true"></i>
+                            <span class="title">Partner Countdown</span>
+                            <span class="selected"></span>
+                        </a>
+                    </li>
+
+
+                </ul>
+            </li>
+            
         @elseif(\Auth::user()->user_role == "requester")
 
             <li class="{{isset($page_title) && ($page_title=='Requester Dashboard') ? 'active' : ''}} ">

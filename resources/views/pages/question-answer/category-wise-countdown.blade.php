@@ -33,7 +33,7 @@
         <div class="col-sm-12">
             <div class="tabbable">
                 <ul class="nav nav-tabs tab-padding tab-space-3 tab-blue" id="myTab4">
-                    <li class="active'}}">
+                    <li class="active">
                         <a data-toggle="tab" href="#age">
                             Age Wise
                         </a>
@@ -46,13 +46,13 @@
                 </ul>
                 <div class="tab-content">
                     <!-- PANEL FOR CREATE USER -->
-                    <div id="age" class="tab-pane">
+                    <div id="age" class="tab-pane active">
 
 					    <div class="row page_row">
 					        <div class="col-md-12 alert alert-success dash_pad_0">
 
 					            <div class="row page_row_dash">
-					                <div class="col-md-12 text-center" style="color: #000000;"><strong><a class="btn btn-teal"> Question : {{isset($question_info->question_title)? $question_info->question_title : ''}}, Option : {{$question_option}}</a></strong></div>
+					                <div class="col-md-12 text-center" style="color: #000000;"><strong><a class="btn btn-teal"> Question : {{isset($question_info->question_title)? $question_info->question_title : ''}}<br/> Option : {{isset($question_option)? $question_option : ''}}</a></strong></div>
 					            </div>
 
 					            <div class="row page_row_dash">
@@ -114,7 +114,7 @@
 					        <div class="col-md-12 alert alert-success dash_pad_0">
 
 					            <div class="row page_row_dash">
-					                <div class="col-md-12 text-center" style="color: #000000;"><strong><a class="btn btn-teal"> Question : {{isset($question_info->question_title)? $question_info->question_title : ''}}, Option : {{$question_option}}</a></strong></div>
+					                <div class="col-md-12 text-center" style="color: #000000;"><strong><a class="btn btn-teal"> Question : {{isset($question_info->question_title)? $question_info->question_title : ''}}<br/> Option : {{isset($question_option)? $question_option : ''}}</a></strong></div>
 					            </div>
 
 					            <div class="row page_row_dash">

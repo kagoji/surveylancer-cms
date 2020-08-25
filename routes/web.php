@@ -580,7 +580,7 @@ Route::group(['middleware' => ['admin_auth']], function () {
 
       Route::get('/admin/campaign/excel/{campaign_id}',array('as'=>'Campaign Excel' , 'desc'=>'entry & edit', 'uses' =>'QuestionAnswerController@CampaignExcelReport'));
 
-      Route::get('/all/admin/campaign/participate/question-{question_id}',array('as'=>'Category Wise Participate Count' , 'desc'=>'entry & edit', 'uses' =>'QuestionAnswerController@getCategoryPercentForSingleQuestionAnswer'));
+      Route::get('/all/admin/campaign/participate/question-{question_id}/{option}',array('as'=>'Category Wise Participate Count' , 'desc'=>'entry & edit', 'uses' =>'QuestionAnswerController@getCategoryPercentForSingleQuestionAnswer'));
 
 
 
@@ -647,6 +647,9 @@ Route::group(['middleware' => ['admin_auth']], function () {
       Route::get('/delete/question/answer/id-{id}',array('as'=>'Question Answer Delete' , 'desc'=>'entry & edit', 'uses' =>'QuestionAnswerController@QuestionAnswerDelete'));
 
 
+      #trafic
+      Route::get('/admin/trafic/countdown',array('as'=>'Trafic Countdown' , 'desc'=>'entry & edit', 'uses' =>'AdminPartnerController@getAdminAllContentCountdown'));
+      
 });
 
       #DemoTraficAdd
@@ -657,7 +660,6 @@ Route::group(['middleware' => ['admin_auth']], function () {
 
       #Campaign Push
       Route::get('/campaign-push/{campaign_id}/send', array('as' => 'Campaign Push Notification', 'desc'=>'Campaign Push Notification','uses' => 'PushNotifyController@CampaignPushNotificationSend'));
-
 
 
 
@@ -711,6 +713,8 @@ Route::group(['middleware' => ['requester_auth']], function () {
       Route::get('/requester/payment/list',array('as'=>'Requester Payment List' , 'desc'=>'entry & edit', 'uses' =>'AdminRequesterController@RequesterPaymentList'));
 
       Route::get('/requester/campaign/excel/{campaign_id}',array('as'=>'Requester Excel Report' , 'desc'=>'entry & edit', 'uses' =>'AdminRequesterController@RequesterCampaignExcelReport'));
+
+      Route::get('/all/campaign/participate/question-{question_id}/{option}',array('as'=>'Category Wise Participate Count By Requester' , 'desc'=>'entry & edit', 'uses' =>'AdminRequesterController@getCategoryPercentForSingleQuestionAnswer'));
 
 
       /*################
@@ -825,6 +829,8 @@ Route::group(['middleware' => ['partner_auth']], function () {
 
 });
 
+      Route::get('/test/chart',array('as'=>'chart' , 'uses' =>'AdminController@chart'));
+      Route::get('/test/table',array('as'=>'table' , 'uses' =>'AdminController@table'));
 
 ##################### END OF Common Auth #######################################
 

@@ -741,5 +741,19 @@ class AdminController extends Controller
     }
 
 
+    public function chart()
+    {
+        $data['page_title'] = $this->page_title;
+        return view('pages.admin.charts', $data);
+    }
+
+
+    public function table()
+    {
+        $data['page_title'] = $this->page_title;
+        return view('pages.admin.table', $data);
+    }
+
+
 
 }

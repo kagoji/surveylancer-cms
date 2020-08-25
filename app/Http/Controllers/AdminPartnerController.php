@@ -234,7 +234,7 @@ class AdminPartnerController extends Controller
         }
 
         $campaign_select = array();
-        $campaign_info = \DB::table('trafic_details_tbl')->select('partner_campaign_id')->distinct()->get();
+        $campaign_info = \DB::table('trafic_details_tbl')->where('partner_id', \Auth::user()->partner_id)->select('partner_campaign_id')->distinct()->get();
 
         if(!empty($campaign_info)){
             foreach ($campaign_info as $key => $value) {
@@ -253,6 +253,64 @@ class AdminPartnerController extends Controller
         $data['page_desc'] = $this->page_desc;
         return view('pages.partner-history.index',$data);
     }
+
+
+    /********************************************
+    ## Show the list of admin all Content
+     *********************************************/
+    public function getAdminAllContentCountdown()
+    {
+        if(isset($_GET['search_campaign_id']) && isset($_GET['from_date']) && isset($_GET['to_date'])){
+
+            $from_date = date("Y-m-d", strtotime($_GET['from_date']));
+            $to_date = date("Y-m-d", strtotime($_GET['to_date']));
+
+            $all_content =  \App\TraficDetails::where(function($query){
+                    if(isset($_GET['search_campaign_id'])){
+                        $query->where(function ($q){
+                            $q->where('partner_campaign_id', $_GET['search_campaign_id']);
+                        });
+                    }
+                })
+                ->whereBetween('trafic_details_tbl.summery_date',[$from_date,$to_date])
+                ->join('campaign_tbl', 'campaign_tbl.id', '=', 'trafic_details_tbl.partner_campaign_id')
+                ->join('partner_tbl', 'partner_tbl.id', '=', 'trafic_details_tbl.partner_id')
+                ->orderBy('trafic_details_tbl.id','DESC')
+                ->select('trafic_details_tbl.*' , 'campaign_tbl.campaign_title', 'partner_tbl.partner_name')
+                ->paginate(10);
+
+            $search_campaign_id = isset($_GET['search_campaign_id'])? $_GET['search_campaign_id']:0;
+
+            $all_content->setPath(url('/admin/trafic/countdown'));
+            $pagination = $all_content->appends(['search_campaign_id' => $search_campaign_id])->render();
+            $data['pagination'] = $pagination;
+            $data['perPage'] = $all_content->perPage();
+            $data['all_content'] = $all_content;
+
+
+        }
+
+        $campaign_select = array();
+        $campaign_info = \DB::table('trafic_details_tbl')->select('partner_campaign_id')->distinct()->get();
+
+        if(!empty($campaign_info)){
+            foreach ($campaign_info as $key => $value) {
+                $campaign_select[]= $value->partner_campaign_id;
+            }
+        }
+
+
+        $data['all_campaign'] = \DB::table('campaign_tbl')
+                        ->whereIn('id', $campaign_select)
+                        ->orderby('id','desc')
+                        ->get();
+
+
+        $data['page_title'] = $this->page_title;
+        $data['page_desc'] = $this->page_desc;
+        return view('pages.partner-history.admin-index',$data);
+    }
+
 
 
     /********************************************

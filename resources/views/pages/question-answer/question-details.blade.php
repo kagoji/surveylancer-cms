@@ -46,16 +46,17 @@
 
                     <div class="col-md-3">
                         <div class="report_view reprt_color_1 cursor dashborad_menus centered">
-
-                            <p class="report_name"> 
-                                <a href="#">{{$question_option_1}}</a>
-                            </p><br>
-                            @php
-                                $option_1_percent = round((($question_answer_option_1 / $total_content_check)*100), 2);
-                            @endphp
-                            <p class="report_name"> 
-                                <a href="#">{{$question_answer_option_1}} ({{$option_1_percent}}%)</a>
-                            </p>
+                            <!-- <a href="{{url('/all/admin/campaign/participate/question-'.$answer_question_id.'/1')}}"> -->
+                                <p class="report_name"> 
+                                    <a href="{{url('/all/admin/campaign/participate/question-'.$answer_question_id.'/1')}}">{{$question_option_1}}</a>
+                                </p><br>
+                                @php
+                                    $option_1_percent = round((($question_answer_option_1 / $total_content_check)*100), 2);
+                                @endphp
+                                <p class="report_name"> 
+                                    <a href="#">{{$question_answer_option_1}} ({{$option_1_percent}}%)</a>
+                                </p>
+                            <!-- </a> -->
                         </div>
                     </div>
 
@@ -66,16 +67,17 @@
 
                     <div class="col-md-3">
                         <div class="report_view reprt_color_1 cursor dashborad_menus centered">
-
-                            <p class="report_name"> 
-                                <a href="#">{{$question_option_2}}</a>
-                            </p><br>
-                            @php
-                                $option_2_percent = round((($question_answer_option_2 / $total_content_check)*100), 2);
-                            @endphp
-                            <p class="report_name"> 
-                                <a href="#">{{$question_answer_option_2}} ({{$option_2_percent}}%)</a>
-                            </p>
+                            <a href="{{url('/all/admin/campaign/participate/question-'.$answer_question_id.'/2')}}">
+                                <p class="report_name"> 
+                                    <a href="#">{{$question_option_2}}</a>
+                                </p><br>
+                                @php
+                                    $option_2_percent = round((($question_answer_option_2 / $total_content_check)*100), 2);
+                                @endphp
+                                <p class="report_name"> 
+                                    <a href="#">{{$question_answer_option_2}} ({{$option_2_percent}}%)</a>
+                                </p>
+                            </a>
                         </div>
                     </div>
 
@@ -86,16 +88,17 @@
 
                     <div class="col-md-3">
                         <div class="report_view reprt_color_1 cursor dashborad_menus centered">
-
-                            <p class="report_name"> 
-                                <a href="#">{{$question_option_3}}</a>
-                            </p><br>
-                            @php
-                                $option_3_percent = round((($question_answer_option_3 / $total_content_check)*100), 2);
-                            @endphp
-                            <p class="report_name"> 
-                                <a href="#">{{$question_answer_option_3}} ({{$option_3_percent}}%)</a>
-                            </p>
+                            <a href="{{url('/all/admin/campaign/participate/question-'.$answer_question_id.'/3')}}">
+                                <p class="report_name"> 
+                                    <a href="#">{{$question_option_3}}</a>
+                                </p><br>
+                                @php
+                                    $option_3_percent = round((($question_answer_option_3 / $total_content_check)*100), 2);
+                                @endphp
+                                <p class="report_name"> 
+                                    <a href="#">{{$question_answer_option_3}} ({{$option_3_percent}}%)</a>
+                                </p>
+                            </a>
                         </div>
                     </div>
 
@@ -106,16 +109,17 @@
 
                     <div class="col-md-3">
                         <div class="report_view reprt_color_1 cursor dashborad_menus centered">
-
-                            <p class="report_name"> 
-                                <a href="#">{{$question_option_4}}</a>
-                            </p><br>
-                            @php
-                                $option_4_percent = round((($question_answer_option_4 / $total_content_check)*100), 2);
-                            @endphp
-                            <p class="report_name"> 
-                                <a href="#">{{$question_answer_option_4}} ({{$option_4_percent}}%)</a>
-                            </p>
+                            <a href="{{url('/all/admin/campaign/participate/question-'.$answer_question_id.'/4')}}">
+                                <p class="report_name"> 
+                                    <a href="#">{{$question_option_4}}</a>
+                                </p><br>
+                                @php
+                                    $option_4_percent = round((($question_answer_option_4 / $total_content_check)*100), 2);
+                                @endphp
+                                <p class="report_name"> 
+                                    <a href="#">{{$question_answer_option_4}} ({{$option_4_percent}}%)</a>
+                                </p>
+                            </a>
                         </div>
                     </div>
 
@@ -127,16 +131,17 @@
 
                     <div class="col-md-3" style="margin-top: 20px;">
                         <div class="report_view reprt_color_1 cursor dashborad_menus centered">
-
-                            <p class="report_name"> 
-                                <a href="#">{{$question_option_new}}</a>
-                            </p><br>
-                            @php
-                                $optional_percent = round((($question_answer_text_value / $total_content_check)*100), 2);
-                            @endphp
-                            <p class="report_name"> 
-                                <a href="#">{{$question_answer_text_value}} ({{$optional_percent}}%)</a>
-                            </p>
+                            <a href="{{url('/all/admin/campaign/participate/question-'.$answer_question_id.'/5')}}">
+                                <p class="report_name"> 
+                                    <a href="#">{{$question_option_new}}</a>
+                                </p><br>
+                                @php
+                                    $optional_percent = round((($question_answer_text_value / $total_content_check)*100), 2);
+                                @endphp
+                                <p class="report_name"> 
+                                    <a href="#">{{$question_answer_text_value}} ({{$optional_percent}}%)</a>
+                                </p>
+                            </a>
                         </div>
                     </div>
 
