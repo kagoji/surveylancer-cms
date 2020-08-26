@@ -649,6 +649,10 @@ Route::group(['middleware' => ['admin_auth']], function () {
 
       #trafic
       Route::get('/admin/trafic/countdown',array('as'=>'Trafic Countdown' , 'desc'=>'entry & edit', 'uses' =>'AdminPartnerController@getAdminAllContentCountdown'));
+
+      #Subscriber
+      Route::get('/subscriber/list',array('as'=>'Subscriber List' , 'desc'=>'entry & edit', 'uses' =>'SubscriberControleer@getAllContent'));
+
       
 });
 

@@ -267,6 +267,10 @@ Route::group(['prefix' => '/v2','middleware' => ['api']], function() {
 
         Route::post('/passwordChange', array('as'=>'Password Change', 'uses'=>'ApiControllerV2@passwordChange'));
 
+        #requester
+        Route::post('/requesterLogin', array('as'=>'Requester Login', 'uses'=>'RequesterApiController@requesterLogin'));
+        Route::post('/getRequesterCampaignInfo', array('as'=>'Get Requester Campaign Info', 'uses'=>'RequesterApiController@getRequesterCampaignInfo'));
+
     });
 
 
