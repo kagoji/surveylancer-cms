@@ -43,135 +43,108 @@ class CampaignCountdownSummeryController extends Controller
 
             $total_assign_surveyer =  $total_assign_surveyer =  \App\SurveyerAssign::where('assign_campaign_id', $_GET['search_campaign_id'])->count();
 
-            $total_participate =  \App\CampaignParticipate::where(function($query){
-                if(isset($_GET['search_campaign_id'])){
-                    $query->where(function ($q){
-                        $q->where('participate_campaign_id', $_GET['search_campaign_id']);
-                    });
-                }
-            })
-                ->whereBetween('created_at', [$final_from_date, $final_to_date])
-                ->count();
+	        if(!empty($campaign_info)){
 
-			$final_date = date('Y-m-d', strtotime($date. ' - 0 days'));
+        		$start_date = $campaign_info->campaign_start_date;
+				$end_date = $campaign_info->campaign_end_date;
 
+		        while (strtotime($start_date) <= strtotime($end_date)) {
 
-            $total_valid_participate =  \App\CampaignParticipate::where(function($query){
-                if(isset($_GET['search_campaign_id'])){
-                    $query->where(function ($q){
-                        $q->where('participate_campaign_id', $_GET['search_campaign_id']);
-                    });
-                }
-            })
-                ->where('complete_participation', "1")
-                // ->where('campaign_participate_tbl.campaign_participate_mobile','!=',Null)
-                ->whereBetween('created_at', [$final_from_date, $final_to_date])
-                ->count();
+			        $final_from_date = $start_date.' 00:00:00';
+			        $final_to_date = $start_date.' 23:59:59';
+					$start_date = date ("Y-m-d", strtotime("+1 day", strtotime($start_date)));
+				
+		            $total_participate =  \App\CampaignParticipate::where(function($query){
+		                if(isset($_GET['search_campaign_id'])){
+		                    $query->where(function ($q){
+		                        $q->where('participate_campaign_id', $_GET['search_campaign_id']);
+		                    });
+		                }
+		            })
+		                ->whereBetween('created_at', [$final_from_date, $final_to_date])
+		                ->count();
 
 
-
-            $total_field_participate =  \App\CampaignParticipate::where(function($query){
-                if(isset($_GET['search_campaign_id'])){
-                    $query->where(function ($q){
-                        $q->where('participate_campaign_id', $_GET['search_campaign_id']);
-                    });
-                }
-            })
-                ->where('campaign_participate_tbl.campaign_participate_surveyer_mobile','!=',Null)
-                ->whereBetween('created_at', [$final_from_date, $final_to_date])
-                ->count();
-
-
-            $total_anonymous_participate =  \App\CampaignParticipate::where(function($query){
-                if(isset($_GET['search_campaign_id'])){
-                    $query->where(function ($q){
-                        $q->where('participate_campaign_id', $_GET['search_campaign_id']);
-                    });
-                }
-            })
-                ->where('campaign_participate_tbl.campaign_participate_mobile',Null)
-                ->whereBetween('created_at', [$final_from_date, $final_to_date])
-                ->count();
+		            $total_valid_participate =  \App\CampaignParticipate::where(function($query){
+		                if(isset($_GET['search_campaign_id'])){
+		                    $query->where(function ($q){
+		                        $q->where('participate_campaign_id', $_GET['search_campaign_id']);
+		                    });
+		                }
+		            })
+		                ->where('complete_participation', "1")
+		                // ->where('campaign_participate_tbl.campaign_participate_mobile','!=',Null)
+		                ->whereBetween('created_at', [$final_from_date, $final_to_date])
+		                ->count();
 
 
 
-            $total_hidden_participate =  \App\CampaignParticipate::where(function($query){
-                if(isset($_GET['search_campaign_id'])){
-                    $query->where(function ($q){
-                        $q->where('participate_campaign_id', $_GET['search_campaign_id']);
-                    });
-                }
-            })
-                ->where('campaign_participate_tbl.disclose_name','1')
-                ->whereBetween('created_at', [$final_from_date, $final_to_date])
-                ->count();
+		            $total_field_participate =  \App\CampaignParticipate::where(function($query){
+		                if(isset($_GET['search_campaign_id'])){
+		                    $query->where(function ($q){
+		                        $q->where('participate_campaign_id', $_GET['search_campaign_id']);
+		                    });
+		                }
+		            })
+		                ->where('campaign_participate_tbl.campaign_participate_surveyer_mobile','!=',Null)
+		                ->whereBetween('created_at', [$final_from_date, $final_to_date])
+		                ->count();
 
 
-            $numberOfQuestions = \DB::table('question_answer_tbl')
-                ->where(function($query){
-                    if(isset($_GET['search_campaign_id'])){
-                        $query->where(function ($q){
-                            $q->where('answer_campaign_id', $_GET['search_campaign_id']);
-                        });
-                    }
-                })
-                ->select('answer_question_id','question_answer_title',DB::raw('count(*) as num'))
-                ->groupBy('answer_question_id','question_answer_title')
-                ->get();
-
-            $data['countdown_date']=$countdown_date;
-            $data['countdown_campaign_id']=$countdown_campaign_id;
-            $data['countdown_requester_id']=$countdown_requester_id;
-            $data['countdown_requester_mobile']=$countdown_requester_mobile;
-            $data['total_participate']=$total_participate;
-            $data['total_field_participate']=$total_field_participate;
-            $data['total_individual_participate']=$total_individual_participate;
-            $data['total_anonymous_participate']=$total_anonymous_participate;
-            $data['total_assign_surveyer']=$total_assign_surveyer;
-            $data['countdown_campaign_start_date']=$countdown_campaign_start_date;
-            $data['countdown_campaign_end_date']=$countdown_campaign_end_date;
-            $data['countdown_campaign_target']=$countdown_campaign_target;
-            $data['countdown_summery_status']=1;
-            $data['campaign_created_by'] = \Auth::user()->id;
-            $data['campaign_updated_by'] = \Auth::user()->id;
-
-            $campaign_insert = \App\CampaignCountdownSummery::insert($data);
-
-            if($campaign_insert){
-
-                \App\System::EventLogWrite('insert,campaign_countdown_summery_tbl',json_encode($data));
-                return redirect()->back()->with('message','Campaign day wise countdown Successfully');
-
-            }else return redirect()->back()->with('errormessage','Campaign day wise countdown already created.');
+		            $total_anonymous_participate =  \App\CampaignParticipate::where(function($query){
+		                if(isset($_GET['search_campaign_id'])){
+		                    $query->where(function ($q){
+		                        $q->where('participate_campaign_id', $_GET['search_campaign_id']);
+		                    });
+		                }
+		            })
+		                ->where('campaign_participate_tbl.campaign_participate_mobile',Null)
+		                ->whereBetween('created_at', [$final_from_date, $final_to_date])
+		                ->count();
 
 
 
+		            $total_hidden_participate =  \App\CampaignParticipate::where(function($query){
+		                if(isset($_GET['search_campaign_id'])){
+		                    $query->where(function ($q){
+		                        $q->where('participate_campaign_id', $_GET['search_campaign_id']);
+		                    });
+		                }
+		            })
+		                ->where('campaign_participate_tbl.disclose_name','1')
+		                ->whereBetween('created_at', [$final_from_date, $final_to_date])
+		                ->count();
 
-            /*$all_content =  \App\QuestionAnswer::where(function($query){
-                    if(isset($_GET['search_campaign_id'])){
-                        $query->where(function ($q){
-                            $q->where('answer_campaign_id', $_GET['search_campaign_id']);
-                        });
-                    }
-                })
-                // ->join('surveyer_assign_tbl', 'surveyer_assign_tbl.assign_surveyer_id', '=', 'question_answer_tbl.answer_surveyer_id')
-                ->join('campaign_tbl', 'campaign_tbl.id', '=', 'question_answer_tbl.answer_campaign_id')
-                ->join('question_tbl', 'question_tbl.id', '=', 'question_answer_tbl.answer_question_id')
-                ->orderBy('question_answer_tbl.id','DESC')
-                ->select('question_answer_tbl.id AS question_answer_id', 'campaign_tbl.*' , 'question_tbl.*', 'question_answer_tbl.*')
-                ->paginate(20);
+		            $data['countdown_date']=$countdown_date;
+		            $data['countdown_campaign_id']=$countdown_campaign_id;
+		            $data['countdown_requester_id']=$countdown_requester_id;
+		            $data['countdown_requester_mobile']=$countdown_requester_mobile;
+		            $data['total_participate']=$total_participate;
+		            $data['total_field_participate']=$total_field_participate;
+		            $data['total_individual_participate']=$total_individual_participate;
+		            $data['total_anonymous_participate']=$total_anonymous_participate;
+		            $data['total_assign_surveyer']=$total_assign_surveyer;
+		            $data['countdown_campaign_start_date']=$countdown_campaign_start_date;
+		            $data['countdown_campaign_end_date']=$countdown_campaign_end_date;
+		            $data['countdown_campaign_target']=$countdown_campaign_target;
+		            $data['countdown_summery_status']=1;
+		            $data['campaign_created_by'] = \Auth::user()->id;
+		            $data['campaign_updated_by'] = \Auth::user()->id;
 
-            $search_campaign_id = isset($_GET['search_campaign_id'])? $_GET['search_campaign_id']:0;
+		            $campaign_insert = \App\CampaignCountdownSummery::insert($data);
 
-            $all_content->setPath(url('/admin/campaign/participate/countdown'));
-            $pagination = $all_content->appends(['search_campaign_id' => $search_campaign_id])->render();
-            $data['pagination'] = $pagination;
-            $data['perPage'] = $all_content->perPage();
-            $data['all_content'] = $all_content;*/
+		            if($campaign_insert){
 
-        }
+		                \App\System::EventLogWrite('insert,campaign_countdown_summery_tbl',json_encode($data));
+		                return redirect()->back()->with('message','Campaign day wise countdown Successfully');
 
-        $data['all_campaign'] =  \App\Campaign::orderby('id','desc')->get();
+		            }else return redirect()->back()->with('errormessage','Campaign day wise countdown already created.');
+
+		        }
+
+	        }
+
+    	}
 
         $data['page_title'] = $this->page_title;
         $data['page_desc'] = $this->page_desc;

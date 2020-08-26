@@ -6947,6 +6947,77 @@ class ApiControllerV2 extends Controller
 
 
 
+    /********************************************
+    ## subscribeEmail
+    *********************************************/
+
+    public function subscribeEmail(){
+
+        $now=date('Y-m-d H:i:s');
+
+        try{
+
+            $userinfo = \Request::input('userinfo');
+            $subscribe_email = isset($userinfo['subscribe_email'])? $userinfo['subscribe_email'] : '';
+
+            if(!empty($userinfo) && !empty($subscribe_email)){
+
+                $update_data['subscribe_email']=$userinfo['subscribe_email'];
+                $update_data['subscriber_status']='1';
+                $update_data['created_at']=$now;
+                $update_data['updated_at']=$now;
+
+                $subscriber_insertOrUpdate = \App\SubscribeModel::updateOrCreate(
+                    [
+                        'subscribe_email' => $update_data['subscribe_email'],
+                    ],
+                    $update_data
+                );
+
+                $response["success"]= [
+                    "statusCode"=> 200,
+                    "successMessage"=> "Email subscribed successfully.",
+                    "serverReferenceCode"=>$now
+                ];
+                
+
+                \App\Api::ResponseLogWrite('Email subscribed successfully.',json_encode($response));
+                return \Response::json($response);
+
+            }else{
+
+                $response["errors"]= [
+                        "statusCode"=> 403,
+                        "errorMessage"=> "Invalid Email.",
+                        "serverReferenceCode"=> $now
+                    ];
+
+                \App\Api::ResponseLogWrite('Invalid Email.',json_encode($response));
+
+                return \Response::json($response);
+            } 
+
+
+
+        }catch(\Exception $e){
+
+            $response["errors"]= [
+                    "statusCode"=> 501,
+                    "errorMessage"=> "Missing or incorrect data, Sorry the requested resource does not exist",
+                    "serverReferenceCode"=> $now,
+                ];
+
+
+            $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
+
+            \App\System::ApiErrorLogWrite($message);
+            \App\Api::ResponseLogWrite($message,json_encode($response));
+            return \Response::json($response);
+        }
+
+
+    }
+
 
 
 

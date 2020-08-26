@@ -231,7 +231,6 @@ class QuestionAnswerController extends Controller
             ->where('answer_question_id',$answer_question_id)->count();
         $data['total_content'] = $total_content;
         $data['total_content_check'] = ($total_content != 0 )? $total_content : 1;
-        // $option =1;
 
         if(!empty($option) && ($option ==1)){
 

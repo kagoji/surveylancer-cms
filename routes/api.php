@@ -283,6 +283,8 @@ Route::group(['prefix' => '/v2','middleware' => ['api']], function() {
 
         Route::post('/testuserImageUpload', array('as'=>'User Image Upload', 'uses'=>'ApiControllerV2@testuserImageUpload'));
 
+        Route::post('/subscribeEmail', array('as'=>'Subscribe Email', 'uses'=>'ApiControllerV2@subscribeEmail'));
+
 
 });
 
