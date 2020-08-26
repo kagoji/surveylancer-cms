@@ -6973,16 +6973,20 @@ class ApiControllerV2 extends Controller
                     $update_data['created_at']=$now;
 
                     $subscriber_insert= \DB::table('subscriber_mail_tbl')->insert($update_data);
-                }else{
-                    $subscriber_update= \DB::table('subscriber_mail_tbl')->where('subscriber_email',$userinfo['subscriber_email'])->update($update_data);
-                }
+                    $response["success"]= [
+                        "statusCode"=> 200,
+                        "successMessage"=> "Email subscribed successfully.",
+                        "serverReferenceCode"=>$now
+                    ];
 
-                $response["success"]= [
-                    "statusCode"=> 200,
-                    "successMessage"=> "Email subscribed successfully.",
-                    "serverReferenceCode"=>$now
-                ];
-                
+                }else{
+                    // $subscriber_update= \DB::table('subscriber_mail_tbl')->where('subscriber_email',$userinfo['subscriber_email'])->update($update_data);
+                    $response["success"]= [
+                        "statusCode"=> 200,
+                        "successMessage"=> "Email already subscribed.",
+                        "serverReferenceCode"=>$now
+                    ];
+                }                
 
                 \App\Api::ResponseLogWrite('Email subscribed successfully.',json_encode($response));
                 return \Response::json($response);
