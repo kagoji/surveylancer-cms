@@ -6958,21 +6958,24 @@ class ApiControllerV2 extends Controller
         try{
 
             $userinfo = \Request::input('userinfo');
-            $subscribe_email = isset($userinfo['subscribe_email'])? $userinfo['subscribe_email'] : '';
+            $subscriber_email = isset($userinfo['subscriber_email'])? $userinfo['subscriber_email'] : '';
 
-            if(!empty($userinfo) && !empty($subscribe_email)){
+            if(!empty($userinfo) && !empty($subscriber_email)){
 
-                $update_data['subscribe_email']=$userinfo['subscribe_email'];
-                $update_data['subscriber_status']='1';
-                $update_data['created_at']=$now;
+                $update_data['subscriber_date']=date('Y-m-d');
+                $update_data['subscriber_email']=$userinfo['subscriber_email'];
                 $update_data['updated_at']=$now;
 
-                $subscriber_insertOrUpdate = \App\SubscribeModel::updateOrCreate(
-                    [
-                        'subscribe_email' => $update_data['subscribe_email'],
-                    ],
-                    $update_data
-                );
+                $subscriber_info= \App\SubscribeModel::where('subscriber_email',$userinfo['subscriber_email'])->first();
+
+                if(empty($subscriber_info)){
+                    $update_data['subscriber_status']='1';
+                    $update_data['created_at']=$now;
+
+                    $subscriber_insert= \DB::table('subscriber_mail_tbl')->insert($update_data);
+                }else{
+                    $subscriber_update= \DB::table('subscriber_mail_tbl')->where('subscriber_email',$userinfo['subscriber_email'])->update($update_data);
+                }
 
                 $response["success"]= [
                     "statusCode"=> 200,
@@ -6996,8 +6999,6 @@ class ApiControllerV2 extends Controller
 
                 return \Response::json($response);
             } 
-
-
 
         }catch(\Exception $e){
 
