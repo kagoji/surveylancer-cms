@@ -1533,5 +1533,185 @@ class QuestionAnswerController extends Controller
 
 
 
+    /********************************************
+    ## Show the list of all Content
+     *********************************************/
+    public function getAllQuestionContentCountdown()
+    {
+        if(isset($_GET['search_campaign_id'])){
+
+            $data['target_info'] =  \App\Campaign::where('id',$_GET['search_campaign_id'])->first();
+
+            $total_assign_surveyer =  $total_assign_surveyer =  \App\SurveyerAssign::where('assign_campaign_id', $_GET['search_campaign_id'])->count();
+
+            $data['total_assign_surveyer'] = $total_assign_surveyer;
+
+            $total_participate =  \App\CampaignParticipate::where(function($query){
+                if(isset($_GET['search_campaign_id'])){
+                    $query->where(function ($q){
+                        $q->where('participate_campaign_id', $_GET['search_campaign_id']);
+                    });
+                }
+            })
+                ->count();
+
+            $data['total_participate'] = $total_participate;
+
+
+            $total_valid_participate =  \App\CampaignParticipate::where(function($query){
+                if(isset($_GET['search_campaign_id'])){
+                    $query->where(function ($q){
+                        $q->where('participate_campaign_id', $_GET['search_campaign_id']);
+                    });
+                }
+            })
+                ->where('complete_participation', "1")
+                // ->where('campaign_participate_tbl.campaign_participate_mobile','!=',Null)
+                ->count();
+
+            $data['total_valid_participate'] = $total_valid_participate;
+
+
+            $total_field_participate =  \App\CampaignParticipate::where(function($query){
+                if(isset($_GET['search_campaign_id'])){
+                    $query->where(function ($q){
+                        $q->where('participate_campaign_id', $_GET['search_campaign_id']);
+                    });
+                }
+            })
+                ->where('campaign_participate_tbl.campaign_participate_surveyer_mobile','!=',Null)
+                ->count();
+
+            $data['total_field_participate'] = $total_field_participate;
+
+
+            $total_anonymous_participate =  \App\CampaignParticipate::where(function($query){
+                if(isset($_GET['search_campaign_id'])){
+                    $query->where(function ($q){
+                        $q->where('participate_campaign_id', $_GET['search_campaign_id']);
+                    });
+                }
+            })
+                ->where('campaign_participate_tbl.campaign_participate_mobile',Null)
+                ->count();
+
+            $data['total_anonymous_participate'] = $total_anonymous_participate;
+
+
+            $total_hidden_participate =  \App\CampaignParticipate::where(function($query){
+                if(isset($_GET['search_campaign_id'])){
+                    $query->where(function ($q){
+                        $q->where('participate_campaign_id', $_GET['search_campaign_id']);
+                    });
+                }
+            })
+                ->where('campaign_participate_tbl.disclose_name','1')
+                ->count();
+
+            $data['total_hidden_participate'] = $total_hidden_participate;
+
+            $numberOfQuestions = \DB::table('question_answer_tbl')
+                ->where(function($query){
+                    if(isset($_GET['search_campaign_id'])){
+                        $query->where(function ($q){
+                            $q->where('answer_campaign_id', $_GET['search_campaign_id']);
+                        });
+                    }
+                })
+                ->select('answer_question_id','question_answer_title',DB::raw('count(*) as num'))
+                ->groupBy('answer_question_id','question_answer_title')
+                ->get();
+
+            $data["numberOfQuestions"]=$numberOfQuestions;
+
+
+        }
+
+
+
+
+
+        $question_summery =array();
+        $all_question_info= \DB::table('question_tbl')
+            ->where('question_campaign_id',$_GET['search_campaign_id'])->get();
+
+        if(!empty($all_question_info)){
+            foreach ($all_question_info as $key => $value) {
+
+                $answer_question_id = $value->id;
+                $question_info= \DB::table('question_tbl')
+                    ->where('id',$answer_question_id)->first();
+                $data['question_info'] = $question_info;
+
+                $total_content= \DB::table('question_answer_tbl')
+                    ->where('answer_question_id',$answer_question_id)->count();
+                $data['total_content'] = $total_content;
+                $total_content_check = ($total_content != 0 )? $total_content : 1;
+                $data['total_content_check'] = ($total_content != 0 )? $total_content : 1;
+
+                $question_answer_option_1 = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_1','!=', '')->count();
+                $data['question_answer_option_1'] = $question_answer_option_1;
+                $data['question_option_1'] = isset($question_info->question_option_1)? $question_info->question_option_1 : "Option 1";
+
+                $question_answer_option_2 = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_2','!=', '')->count();
+                $data['question_answer_option_2'] = $question_answer_option_2;
+                $data['question_option_2'] = isset($question_info->question_option_2)? $question_info->question_option_2 : "Option 2";
+
+
+                $question_answer_option_3 = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_3','!=', '')->count();
+                $data['question_answer_option_3'] = $question_answer_option_3;
+                $data['question_option_3'] = isset($question_info->question_option_3)? $question_info->question_option_3 : "Option 3";
+
+
+                $question_answer_option_4 = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_4','!=', '')->count();
+                $data['question_answer_option_4'] = $question_answer_option_4;
+                $data['question_option_4'] = isset($question_info->question_option_4)? $question_info->question_option_4 : "Option 4";
+
+
+                $question_answer_text_value = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_text_value','!=', '')->count();
+                $data['question_answer_text_value'] = $question_answer_text_value;
+                $data['question_option_new'] = isset($question_info->question_option_new)? $question_info->question_option_new : "Optional";
+
+                $data['answer_question_id'] = $answer_question_id;
+
+                $question_summery[$key+1] =[
+                    'question_title' =>$value->question_title,
+                    'question_option_1' =>$value->question_option_1,
+                    'question_option_2' =>$value->question_option_2,
+                    'question_option_3' =>$value->question_option_3,
+                    'question_option_4' =>$value->question_option_4,
+                    'question_option_new' =>$value->question_option_new,
+                    'total_content_check'=>$total_content_check,
+                    'question_answer_option_1'=>$question_answer_option_1,
+                    'question_answer_option_2'=>$question_answer_option_2,
+                    'question_answer_option_3'=>$question_answer_option_3,
+                    'question_answer_option_4'=>$question_answer_option_4,
+                    'question_answer_text_value'=>$question_answer_text_value,
+                    'option_1_percent'=>round((($question_answer_option_1 / $total_content_check)*100), 2),
+                    'option_2_percent'=>round((($question_answer_option_2 / $total_content_check)*100), 2),
+                    'option_3_percent'=>round((($question_answer_option_3 / $total_content_check)*100), 2),
+                    'option_4_percent'=>round((($question_answer_option_4 / $total_content_check)*100), 2),
+                    'optional_percent'=>round((($question_answer_text_value / $total_content_check)*100), 2),
+                ];
+
+
+            }
+        }
+
+
+        $data['question_summery'] = $question_summery;
+
+        $target_user = isset($target_info->campaign_target_user)? $target_info->campaign_target_user : 1;
+        $total_count_participate = isset($total_participate) && ($total_participate != 0)? $total_participate : 1;
+        $data['response_rate'] = round((($target_user / $total_count_participate)*100), 2);
+        $data['all_campaign'] =  \App\Campaign::orderby('id','desc')->get();
+        $data['page_title'] = $this->page_title;
+        $data['page_desc'] = $this->page_desc;
+        return view('pages.question-answer.countdown2',$data);
+    }
+
+
+
+
 
 }

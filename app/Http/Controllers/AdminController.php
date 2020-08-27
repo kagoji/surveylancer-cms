@@ -744,7 +744,7 @@ class AdminController extends Controller
     public function chart()
     {
         $data['page_title'] = $this->page_title;
-        return view('pages.admin.charts', $data);
+        return view('pages.admin.charts2', $data);
     }
 
 

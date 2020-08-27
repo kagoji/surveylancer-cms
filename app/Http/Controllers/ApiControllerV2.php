@@ -5974,14 +5974,16 @@ class ApiControllerV2 extends Controller
 
                         });
 
+                            $success_message = "Congratulations!  You have successfully claimed".isset($gift_info->gift_name)? $gift_info->gift_name : ''." ".isset($gift_info->gift_points)? $gift_info->gift_points : '' ." Points have been deducted from your account. Typically it requires" .isset($gift_info->gift_get)? $gift_info->gift_get : '' . "days to get the gift. Keep in touch."
 
                             $response["success"]= [
                                 "statusCode"=> 200,
-                                "successMessage"=> "Earn Paid request Successfully.",
+                                // "successMessage"=> "Earn Paid request Successfully.",
+                                "successMessage"=> $$success_message,
                                 "serverReferenceCode"=>$now
                             ];
 
-                            \App\Api::ResponseLogWrite('Earn Paid request Successfully.',json_encode($response));
+                            \App\Api::ResponseLogWrite($$success_message, json_encode($response));
                             return \Response::json($response);
 
                         

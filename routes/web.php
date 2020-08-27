@@ -653,6 +653,10 @@ Route::group(['middleware' => ['admin_auth']], function () {
       #Subscriber
       Route::get('/subscriber/list',array('as'=>'Subscriber List' , 'desc'=>'entry & edit', 'uses' =>'SubscriberControleer@getAllContent'));
 
+
+      Route::get('/question/campaign/participate/countdown',array('as'=>'Campaign Survey Countdown' , 'desc'=>'entry & edit', 'uses' =>'QuestionAnswerController@getAllQuestionContentCountdown'));
+
+
       
 });
 
