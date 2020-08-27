@@ -5978,11 +5978,11 @@ class ApiControllerV2 extends Controller
                             $response["success"]= [
                                 "statusCode"=> 200,
                                 // "successMessage"=> "Earn Paid request Successfully.",
-                                "successMessage"=> $$success_message,
+                                "successMessage"=> $success_message,
                                 "serverReferenceCode"=>$now
                             ];
 
-                            \App\Api::ResponseLogWrite($$success_message, json_encode($response));
+                            \App\Api::ResponseLogWrite($success_message, json_encode($response));
                             return \Response::json($response);
 
                         
