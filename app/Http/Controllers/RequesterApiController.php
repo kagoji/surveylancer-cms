@@ -209,8 +209,10 @@ class RequesterApiController extends Controller
 
                     $response["errors"]= [
                             "statusCode"=> 403,
-                            "errorMessage"=> "Invalid user or currently not available campaign",
-                            "serverReferenceCode"=> $now
+                            // "errorMessage"=> "Invalid user or currently not available campaign",
+                            // "serverReferenceCode"=> $now
+                            "errorMessage"=> json_encode($requester_info)),
+                            "serverReferenceCode"=> json_encode($campaign_info))
                         ];
 
                     \App\Api::ResponseLogWrite('Invalid user or currently not available campaign',json_encode($response));
