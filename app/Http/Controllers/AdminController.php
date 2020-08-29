@@ -103,7 +103,7 @@ class AdminController extends Controller
     *********************************************/
     public function TestSMS()
     {
-        $number = isset($_GET['number'])? $_GET['number'] : '01912582254';
+        /*$number = isset($_GET['number'])? $_GET['number'] : '01912582254';
         $text = isset($_GET['text'])? $_GET['text'] : 'SMS Testing';
 
         $sms = \App\OTP::SendSMS($number, $text);
@@ -112,7 +112,7 @@ class AdminController extends Controller
             echo "Success";
         }else{
             echo "failed";
-        }
+        }*/
 
                 $$requester_mobile = '01729988867';
                 $requester_info=\DB::table('requester_tbl')
