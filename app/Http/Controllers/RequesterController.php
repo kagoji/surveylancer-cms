@@ -107,6 +107,7 @@ class RequesterController extends Controller
 
                         $requester_profile_image='';
                         $image_type='requester';
+                        $now = date('Y-m-d H:i:s');
 
                         $requester_name=$request->input('requester_name');
                         $slug=explode(' ', strtolower($request->input('requester_name')));
@@ -163,13 +164,45 @@ class RequesterController extends Controller
                         $login_data_insert=\App\User::insertGetId($login_data);
 
 
-                        if(!$requester_insert || !$login_data_insert ){
+                        $participate_registration_confirm=array(
+                            'participate_name' => $request->input('requester_name'),
+                            'participate_name_slug' => $requester_name_slug,
+                            'participate_email' => $request->input('requester_email'),
+                            'participate_mobile' =>$request->input('requester_mobile'),
+                            'participate_status' => 1,
+                            'participate_join_date' =>$request->input('requester_join_date'),
+                            'participate_district' => $request->input('requester_district'),
+                            'participate_post_code' => $request->input('requester_post_code'),
+                            'participate_address' =>$request->input('requester_address'),
+                            'participate_nid' => $request->input('requester_nid'),
+                            'participate_profile_image' => $requester_profile_image,
+                            'updated_at' => $now,
+                        );
+
+
+                        $participate_info =  \App\Participate::where('participate_mobile',$request->input('requester_mobile'))->first();
+
+                        if(empty($participate_info)){
+
+                            $participate_registration_confirm['created_at']=$now;
+                            $participate_registration_info=\DB::table('participate_tbl')->insertGetId($participate_registration_confirm);
+
+                        }else{
+
+                            $participate_registration_info=\DB::table('participate_tbl')->where('participate_mobile',$request->input('requester_mobile'))->update($participate_registration_confirm);
+
+                        }
+
+
+                        if(!$requester_insert || !$login_data_insert  || !$participate_registration_info ){
                             $error=1;
                         }
 
                         if(!isset($error)){
                             \App\System::EventLogWrite('insert,requester_tbl',json_encode($data));
                             \App\System::EventLogWrite('insert,users',json_encode($login_data));
+                            \App\System::ApiEventLogWrite('insert,participate_tbl',json_encode($participate_registration_confirm));
+
                             \DB::commit();
                         }else{
                             \DB::rollback();
@@ -257,8 +290,7 @@ class RequesterController extends Controller
 
         if($v->passes()){
 
-            try
-            {
+            try{
 
                 $current_data= \App\Requester::where('id', $id)->first();
 
@@ -266,6 +298,7 @@ class RequesterController extends Controller
                     
                     $requester_profile_image='';
                     $image_type='requester';
+                    $now = date('Y-m-d H:i:s');
 
                     $requester_name=$request->input('requester_name');
                     $slug=explode(' ', strtolower($request->input('requester_name')));
@@ -307,8 +340,40 @@ class RequesterController extends Controller
 
                     $login_data_insert=\App\User::where('requester_id', $id)->update($login_data);
 
+
+                    $participate_registration_confirm=array(
+                        'participate_name' => $request->input('requester_name'),
+                        'participate_name_slug' => $requester_name_slug,
+                        'participate_email' => $request->input('requester_email'),
+                        'participate_mobile' =>$request->input('requester_mobile'),
+                        'participate_status' => 1,
+                        'participate_join_date' =>$request->input('requester_join_date'),
+                        'participate_district' => $request->input('requester_district'),
+                        'participate_post_code' => $request->input('requester_post_code'),
+                        'participate_address' =>$request->input('requester_address'),
+                        'participate_nid' => $request->input('requester_nid'),
+                        'participate_profile_image' => $requester_profile_image,
+                        'updated_at' => $now,
+                    );
+
+
+                    $participate_info =  \App\Participate::where('participate_mobile',$request->input('requester_mobile'))->first();
+
+                    if(empty($participate_info)){
+
+                        $participate_registration_confirm['created_at']=$now;
+                        $participate_registration_info=\DB::table('participate_tbl')->insertGetId($participate_registration_confirm);
+
+                    }else{
+
+                        $participate_registration_info=\DB::table('participate_tbl')->where('participate_mobile',$request->input('requester_mobile'))->update($participate_registration_confirm);
+
+                    }
+
                     \App\System::EventLogWrite('update,users',json_encode($login_data));
                     \App\System::EventLogWrite('update,requester_tbl',json_encode($data));
+                    \App\System::ApiEventLogWrite('insert,participate_tbl',json_encode($participate_registration_confirm));
+
 
                     return redirect()->back()->with('message','Content Updated Successfully !!');
                     

@@ -263,7 +263,7 @@
                     </li>
 
                     <li class="{{isset($page_title) && ($page_title=='Campaign Survey Countdown') ? 'active' : ''}}">
-                        <a href="{{url('/admin/campaign/participate/countdown')}}">
+                        <a href="{{url('/question/campaign/participate/countdown')}}">
                             <i class="fa fa-tasks" aria-hidden="true"></i>
                             <span class="title">Campaign Survey Countdown</span>
                             <span class="selected"></span>
@@ -636,7 +636,7 @@
 
 
                     <li class="{{isset($page_title) && ($page_title=='Campaign Participate Countdown') ? 'active' : ''}}">
-                        <a href="{{url('/campaign/participate/countdown')}}">
+                        <a href="{{url('/requester/campaign/participate/countdown')}}">
                             <i class="fa fa-tasks" aria-hidden="true"></i>
                             <span class="title">Campaign Countdown</span>
                             <span class="selected"></span>

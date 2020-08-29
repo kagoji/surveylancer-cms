@@ -575,12 +575,15 @@ Route::group(['middleware' => ['admin_auth']], function () {
       #Campaign Participate Countdown
       Route::get('/admin/campaign/participate/countdown',array('as'=>'Campaign Survey Countdown' , 'desc'=>'entry & edit', 'uses' =>'QuestionAnswerController@getAllContentCountdown'));
 
+      Route::get('/question/campaign/participate/countdown',array('as'=>'Campaign Survey Countdown' , 'desc'=>'entry & edit', 'uses' =>'QuestionAnswerController@getAllQuestionContentCountdown'));
+
+
       #Campaign Answer Question
       Route::get('/admin/campaign/participate/question-{question_id}',array('as'=>'Campaign Participate' , 'desc'=>'entry & edit', 'uses' =>'QuestionAnswerController@getAllSingleQuestionAnswer'));
 
       Route::get('/admin/campaign/excel/{campaign_id}',array('as'=>'Campaign Excel' , 'desc'=>'entry & edit', 'uses' =>'QuestionAnswerController@CampaignExcelReport'));
 
-      Route::get('/all/admin/campaign/participate/question-{question_id}/{option}',array('as'=>'Category Wise Participate Count' , 'desc'=>'entry & edit', 'uses' =>'QuestionAnswerController@getCategoryPercentForSingleQuestionAnswer'));
+      Route::get('/all/admin/campaign/participate/question-{question_id}/{option}',array('as'=>'Campaign Wise Participate Count' , 'desc'=>'entry & edit', 'uses' =>'QuestionAnswerController@getCategoryPercentForSingleQuestionAnswer'));
 
 
 
@@ -654,8 +657,6 @@ Route::group(['middleware' => ['admin_auth']], function () {
       Route::get('/subscriber/list',array('as'=>'Subscriber List' , 'desc'=>'entry & edit', 'uses' =>'SubscriberControleer@getAllContent'));
 
 
-      Route::get('/question/campaign/participate/countdown',array('as'=>'Campaign Survey Countdown' , 'desc'=>'entry & edit', 'uses' =>'QuestionAnswerController@getAllQuestionContentCountdown'));
-
 
       
 });
@@ -714,6 +715,11 @@ Route::group(['middleware' => ['requester_auth']], function () {
       #Campaign Participate Countdown
       Route::get('/campaign/participate/countdown',array('as'=>'Campaign Participate Countdown' , 'desc'=>'entry & edit', 'uses' =>'AdminRequesterController@getAllContentCountdown'));
 
+      Route::get('/requester/campaign/participate/countdown',array('as'=>'Campaign Participate Countdown' , 'desc'=>'entry & edit', 'uses' =>'AdminRequesterController@getAllQuestionContentCountdown'));
+
+      Route::get('/requester/campaign/participate/question-{question_id}/{option}',array('as'=>'Category Wise Participate Count By Requester' , 'desc'=>'entry & edit', 'uses' =>'AdminRequesterController@getCategoryPercentForSingleQuestionAnswer'));
+
+
       #Campaign Answer Question
       Route::get('/campaign/participate/question-{question_id}',array('as'=>'Campaign Participate' , 'desc'=>'entry & edit', 'uses' =>'AdminRequesterController@getAllSingleQuestionAnswer'));
 
@@ -750,7 +756,7 @@ Route::group(['middleware' => ['requester_auth']], function () {
 
 /*
 #####################
-## Requester Module
+## Surveyer Module
 ######################
 */
 Route::group(['middleware' => ['surveyer_auth']], function () {
