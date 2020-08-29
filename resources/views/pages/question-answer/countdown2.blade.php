@@ -219,7 +219,10 @@
 			           },
 			          axes: {
 			            x: {
-			              0: { side: 'top', label: 'Option'}
+			              0: { 
+			              	side: 'top', 
+			              	label: 'Option'
+			              }
 			            }
 			          },
 			          bar: { groupWidth: "90%" }
@@ -300,6 +303,8 @@
 												</tr>
 											</thead>
 											<tbody>
+
+    										@if(isset($list['question_option_1']) && !empty($list['question_option_1']))
 												
 												<tr>
 													<td class="hidden-xs">1</td>
@@ -307,30 +312,47 @@
 													<td>{{isset($list['question_answer_option_1'])? $list['question_answer_option_1'] : ''}}</td>
 													<td>{{isset($list['option_1_percent'])? $list['option_1_percent'] : '0'}}%</td>
 												</tr>
+
+											@endif
+    										@if(isset($list['question_option_2']) && !empty($list['question_option_2']))
+
 												<tr>
 													<td class="hidden-xs">2</td>
 													<td><a href="{{url('all/admin/campaign/participate/question-'.$answer_question_id.'/1')}}" target="_blank">{{isset($list['question_option_2'])? $list['question_option_2'] : ''}}</a></td>
 													<td>{{isset($list['question_answer_option_2'])? $list['question_answer_option_2'] : ''}}</td>
 													<td>{{isset($list['option_2_percent'])? $list['option_2_percent'] : '0'}}%</td>
 												</tr>
+
+											@endif
+    										@if(isset($list['question_option_3']) && !empty($list['question_option_3']))
+
 												<tr>
 													<td class="hidden-xs">3</td>
 													<td><a href="{{url('all/admin/campaign/participate/question-'.$answer_question_id.'/1')}}" target="_blank">{{isset($list['question_option_3'])? $list['question_option_3'] : ''}}</a></td>
 													<td>{{isset($list['question_answer_option_3'])? $list['question_answer_option_3'] : ''}}</td>
 													<td>{{isset($list['option_3_percent'])? $list['option_3_percent'] : '0'}}%</td>
 												</tr>
+
+											@endif
+    										@if(isset($list['question_option_4']) && !empty($list['question_option_4']))
+    										
 												<tr>
 													<td class="hidden-xs">4</td>
 													<td><a href="{{url('all/admin/campaign/participate/question-'.$answer_question_id.'/1')}}" target="_blank">{{isset($list['question_option_4'])? $list['question_option_4'] : ''}}</a></td>
 													<td>{{isset($list['question_answer_option_4'])? $list['question_answer_option_4'] : ''}}</td>
 													<td>{{isset($list['option_4_percent'])? $list['option_4_percent'] : '0'}}%</td>
 												</tr>
+
+											@endif
+    										@if(isset($list['question_option_new']) && !empty($list['question_option_new']))
 												<!-- <tr>
 													<td class="hidden-xs">5</td>
 													<td><a href="{{url('all/admin/campaign/participate/question-'.$answer_question_id.'/1')}}" target="_blank">{{isset($list['question_option_new'])? $list['question_option_new'] : ''}}</a></td>
 													<td>{{isset($list['question_answer_text_value'])? $list['question_answer_text_value'] : ''}}</td>
 													<td>{{isset($list['optional_percent'])? $list['optional_percent'] : '0'}}%</td>
 												</tr> -->
+											@endif
+
 											</tbody>
 										</table>
 									</div>
