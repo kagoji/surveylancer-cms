@@ -114,7 +114,7 @@ class AdminController extends Controller
             echo "failed";
         }*/
 
-                $$requester_mobile = '01729988867';
+                $requester_mobile = '01729988867';
                 $requester_info=\DB::table('requester_tbl')
                     ->where('requester_mobile', $requester_mobile)
                     ->first();
