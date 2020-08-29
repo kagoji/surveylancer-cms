@@ -103,7 +103,7 @@ class AdminController extends Controller
     *********************************************/
     public function TestSMS()
     {
-        /*$number = isset($_GET['number'])? $_GET['number'] : '01912582254';
+        $number = isset($_GET['number'])? $_GET['number'] : '01912582254';
         $text = isset($_GET['text'])? $_GET['text'] : 'SMS Testing';
 
         $sms = \App\OTP::SendSMS($number, $text);
@@ -112,23 +112,7 @@ class AdminController extends Controller
             echo "Success";
         }else{
             echo "failed";
-        }*/
-
-                $requester_mobile = '01729988867';
-                $requester_info=\DB::table('requester_tbl')
-                    ->where('requester_mobile', $requester_mobile)
-                    ->first();
-
-                $campaign_info= \App\Campaign::where('campaign_status','1')
-                    // ->where('campaign_tbl.campaign_requester_mobile',$requester_mobile)
-                    // ->where('campaign_tbl.campaign_requester_id',$requester_info->id)
-                    ->join('category_tbl', 'campaign_tbl.campaign_category', '=', 'category_tbl.id')
-                    ->select('campaign_tbl.campaign_category','campaign_tbl.campaign_title','campaign_tbl.campaign_name','campaign_tbl.campaign_requester_name','campaign_tbl.campaign_requester_mobile','campaign_tbl.id AS campaign_id','campaign_tbl.campaign_start_date','campaign_tbl.campaign_end_date','campaign_tbl.campaign_image','campaign_tbl.campaign_description','campaign_tbl.campaign_target_user','campaign_tbl.campaign_for','campaign_tbl.campaign_status','campaign_tbl.campaign_is_in_general','campaign_tbl.is_disclose','category_tbl.id','category_tbl.category_name')
-                    // ->orderBy('campaign_tbl.id','DESC')
-                    ->get();
-
-                    var_dump($requester_info);
-                    var_dump($campaign_info);
+        }
     }
 
 
