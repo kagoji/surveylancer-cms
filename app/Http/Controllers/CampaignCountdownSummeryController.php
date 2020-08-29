@@ -26,6 +26,19 @@ class CampaignCountdownSummeryController extends Controller
     }
 
 
+
+    /********************************************
+    ##  Create View
+     *********************************************/
+    public function Create()
+    {
+        $data['all_requester'] = \App\Requester::where('requester_status','1')->orderby('id','desc')->get();
+        $data['all_category'] = \App\Category::where('category_status','1')->orderby('id','desc')->get();
+        $data['page_title'] = $this->page_title;
+        $data['page_desc'] = $this->page_desc;
+        return view('pages.campaign.create',$data);
+    }
+
     /********************************************
     ## Show the list of all Content
      *********************************************/
@@ -33,9 +46,6 @@ class CampaignCountdownSummeryController extends Controller
     {
 
         $date= date('Y-m-d');
-        $final_date = date('Y-m-d', strtotime($date. ' - 0 days'));
-        $final_from_date = $final_date.' 00:00:00';
-        $final_to_date = $final_date.' 23:59:59';
 
         if(isset($_GET['search_campaign_id'])){
 
@@ -53,6 +63,9 @@ class CampaignCountdownSummeryController extends Controller
 			        $final_from_date = $start_date.' 00:00:00';
 			        $final_to_date = $start_date.' 23:59:59';
 					$start_date = date ("Y-m-d", strtotime("+1 day", strtotime($start_date)));
+
+                    $campaign_summery_info = \App\CampaignCountdownSummery::where('countdown_date', $start_date)->where('countdown_campaign_id', $_GET['search_campaign_id'])->insert($data);
+
 				
 		            $total_participate =  \App\CampaignParticipate::where(function($query){
 		                if(isset($_GET['search_campaign_id'])){
@@ -133,6 +146,8 @@ class CampaignCountdownSummeryController extends Controller
 
 		            $campaign_insert = \App\CampaignCountdownSummery::insert($data);
 
+                    // $update= \App\Campaign::where('id', $id)->update($data);
+
 		            if($campaign_insert){
 
 		                \App\System::EventLogWrite('insert,campaign_countdown_summery_tbl',json_encode($data));
@@ -151,239 +166,6 @@ class CampaignCountdownSummeryController extends Controller
         return view('pages.question-answer.countdown',$data);
     }
 
-
-    /********************************************
-    ##  Create View
-     *********************************************/
-    public function Create()
-    {
-        $data['all_requester'] = \App\Requester::where('requester_status','1')->orderby('id','desc')->get();
-        $data['all_category'] = \App\Category::where('category_status','1')->orderby('id','desc')->get();
-        $data['page_title'] = $this->page_title;
-        $data['page_desc'] = $this->page_desc;
-        return view('pages.campaign.create',$data);
-    }
-
-    /********************************************
-    ##  Store
-     *********************************************/
-    public function Store(Request $request)
-    {
-        $v = \Validator::make($request->all(), [
-            'campaign_name' => 'required',
-            'campaign_category' => 'required',
-            'campaign_requester_id' => 'required',
-            'campaign_for' => 'required',
-            'campaign_create_date' => 'required',
-            'campaign_start_date' => 'required',
-            'campaign_end_date' => 'required',
-            'campaign_num_of_days' => 'required',
-            'campaign_total_cost' => 'required',
-            'campaign_target_user' => 'required',
-            // 'campaign_title' => 'required',
-            // 'campaign_cost_for_surveyer' => 'required',
-            // 'campaign_zone' => 'required',
-            // 'campaign_total_num_of_zone' => 'required',
-            // 'campaign_image' => 'required|image|mimes:jpeg,png,jpg,gif,svg|dimensions:width=480,height=270|max:1024',
-        ]);
-
-
-        if($v->passes()){
-            
-            $campaign_image="";
-            $image_type="campaign";
-
-            try{
-
-                $campaign_name=$request->input('campaign_name');
-
-
-                $campaign_requester_id=$request->input('campaign_requester_id');
-
-                $requester_info = \App\Requester::where('id',$campaign_requester_id)->first();
-
-                if(!empty($requester_info)){
-                    $campaign_requester_name=$requester_info->requester_name;
-                    $campaign_requester_mobile=$requester_info->requester_mobile;
-                }else{
-                    return redirect()->back()->with('errormessage','Something wrong happend in campaign Upload');
-                }
-
-
-                $data['campaign_name']=$request->input('campaign_name');
-                $slug=explode(' ', strtolower($request->input('campaign_name')));
-                $campaign_name_slug=implode('-', $slug);
-
-                if($request->file('campaign_image')!=null){
-                    #ImageUpload
-                    $image_wide = $request->file('campaign_image');
-                    $img_location_wide=$image_wide->getRealPath();
-                    $img_ext_wide=$image_wide->getClientOriginalExtension();
-                    $campaign_image=\App\Admin::campaignImageUpload($img_location_wide,$img_ext_wide,$image_type,$campaign_name_slug);
-
-                }
-
-                $data['campaign_name_slug']=$campaign_name_slug;
-                $data['campaign_title']=$request->input('campaign_title');
-                $data['campaign_category']=$request->input('campaign_category');
-                $data['campaign_requester_id']=$request->input('campaign_requester_id');
-                $data['campaign_for']=$request->input('campaign_for');
-                $data['campaign_requester_name']=$campaign_requester_name;
-                $data['campaign_requester_mobile']=$campaign_requester_mobile;
-                $data['campaign_create_date']=$request->input('campaign_create_date');
-                $data['campaign_start_date']=$request->input('campaign_start_date');
-                $data['campaign_end_date']=$request->input('campaign_end_date');
-                $data['campaign_num_of_days']=$request->input('campaign_num_of_days');
-                $data['campaign_unique_code']= time().'-'.mt_rand();
-                $data['campaign_total_cost']=$request->input('campaign_total_cost');
-                $data['campaign_total_cost_paid']=0;
-                $data['campaign_target_user']=$request->input('campaign_target_user');
-                $data['campaign_cost_for_surveyer']=$request->input('campaign_cost_for_surveyer');
-                $data['campaign_prize_amount']=$request->input('campaign_prize_amount');
-                $data['campaign_physical_prize']=$request->input('campaign_physical_prize');
-                $data['campaign_zone']=$request->input('campaign_zone');
-                $data['campaign_total_num_of_zone']=$request->input('campaign_total_num_of_zone');
-                $data['campaign_cost_for_surveyer']=$request->input('campaign_cost_for_surveyer');
-                $data['campaign_description']=$request->input('campaign_description');
-                $data['campaign_is_in_general']=$request->input('campaign_is_in_general');
-                $data['is_disclose']=$request->input('is_disclose');
-                $data['campaign_published_status']= 0;
-                $data['campaign_status']= 0;
-                $data['campaign_image'] = $campaign_image;
-                $data['campaign_created_by'] = \Auth::user()->id;
-                $data['campaign_updated_by'] = \Auth::user()->id;
-
-                // $insert=\DB::table('campaign_tbl')->insert($data);
-
-                $campaign_insert = \App\Campaign::firstOrCreate(
-                    [
-                        'campaign_name' => $data['campaign_name'],
-                    ],
-                    $data
-                );
-
-                if($campaign_insert->wasRecentlyCreated){
-
-                    \App\System::EventLogWrite('insert,campaign_tbl',json_encode($data));
-                    return redirect()->back()->with('message','Campaign Created Successfully');
-
-                }else return redirect()->back()->with('errormessage','Campaign already created.');
-
-            }catch (\Exception $e){
-                $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
-                \App\System::ErrorLogWrite($message);
-                return redirect()->back()->with('errormessage','Something wrong happend in campaign Upload');
-            }
-
-        } else{
-            return redirect()->back()->withErrors($v)->withInput();
-        }
-    }
-
-
-    /********************************************
-    ##  Update
-     *********************************************/
-    public function Update(Request $request, $id)
-    {
-        $v = \Validator::make($request->all(), [
-            'campaign_name' => 'required',
-            'campaign_category' => 'required',
-            'campaign_requester_id' => 'required',
-            'campaign_for' => 'required',
-            'campaign_start_date' => 'required',
-            'campaign_end_date' => 'required',
-            'campaign_num_of_days' => 'required',
-            'campaign_total_cost' => 'required',
-            'campaign_target_user' => 'required',
-            // 'campaign_title' => 'required',
-            // 'campaign_cost_for_surveyer' => 'required',
-            // 'campaign_zone' => 'required',
-            // 'campaign_total_num_of_zone' => 'required',
-            // 'campaign_image' => 'required|image|mimes:jpeg,png,jpg,gif,svg|dimensions:width=480,height=270|max:1024',
-        ]);
-
-        try{
-
-            if($v->passes()){
-
-                $campaign_image="";
-                $image_type="campaign";
-
-                $campaign_data=  \App\Campaign::where('id', $id)->first();
-
-                $campaign_name=$request->input('campaign_name');
-
-                $campaign_requester_id=$request->input('campaign_requester_id');
-
-                $requester_info = \App\Requester::where('id',$campaign_requester_id)->first();
-
-                if(!empty($requester_info)){
-                    $campaign_requester_name=$requester_info->requester_name;
-                    $campaign_requester_mobile=$requester_info->requester_mobile;
-                }else{
-                    return redirect()->back()->with('errormessage','Something wrong happend in campaign Upload');
-                }
-
-
-                $data['campaign_name']=$request->input('campaign_name');
-                $slug=explode(' ', strtolower($request->input('campaign_name')));
-                $campaign_name_slug=implode('-', $slug);
-
-                if($request->file('campaign_image')!=null){
-                    #PosterImageLong
-                    $image_wide = $request->file('campaign_image');
-                    $img_location_wide=$image_wide->getRealPath();
-                    $img_ext_wide=$image_wide->getClientOriginalExtension();
-                    $campaign_image=\App\Admin::campaignImageUpload($img_location_wide,$img_ext_wide,$image_type,$campaign_name_slug);
-                    if(File::exists($campaign_data->campaign_image))
-                    {
-                        unlink($campaign_data->campaign_image);
-                    }
-                } else{
-                    $campaign_image = $campaign_data->campaign_image;
-                }
-
-                $data['campaign_name_slug']=$campaign_name_slug;
-                $data['campaign_title']=$request->input('campaign_title');
-                $data['campaign_category']=$request->input('campaign_category');
-                $data['campaign_requester_id']=$request->input('campaign_requester_id');
-                $data['campaign_for']=$request->input('campaign_for');
-                $data['campaign_requester_name']=$campaign_requester_name;
-                $data['campaign_requester_mobile']=$campaign_requester_mobile;
-                $data['campaign_start_date']=$request->input('campaign_start_date');
-                $data['campaign_end_date']=$request->input('campaign_end_date');
-                $data['campaign_num_of_days']=$request->input('campaign_num_of_days');
-                $data['campaign_total_cost']=$request->input('campaign_total_cost');
-                $data['campaign_total_cost_paid']=0;
-                $data['campaign_target_user']=$request->input('campaign_target_user');
-                $data['campaign_cost_for_surveyer']=$request->input('campaign_cost_for_surveyer');
-                $data['campaign_prize_amount']=$request->input('campaign_prize_amount');
-                $data['campaign_physical_prize']=$request->input('campaign_physical_prize');
-                $data['campaign_zone']=$request->input('campaign_zone');
-                $data['campaign_total_num_of_zone']=$request->input('campaign_total_num_of_zone');
-                $data['campaign_cost_for_surveyer']=$request->input('campaign_cost_for_surveyer');
-                $data['campaign_description']=$request->input('campaign_description');
-                $data['campaign_is_in_general']=$request->input('campaign_is_in_general');
-                $data['is_disclose']=$request->input('is_disclose');
-                $data['campaign_image'] = $campaign_image;
-                $data['campaign_updated_by'] = \Auth::user()->id;
-
-                $update= \App\Campaign::where('id', $id)->update($data);
-
-                \App\System::EventLogWrite('update,campaign_tbl',json_encode($data));
-
-                return redirect()->back()->with('message','Content Updated Successfully !!');
-
-            }else return redirect()->back()->withErrors($v)->withInput();
-            
-        }catch (\Exception $e){
-
-            $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
-            \App\System::ErrorLogWrite($message);
-            return redirect()->back()->with('errormessage','Something wrong happend in Content Update !!');
-        }
-    }
 
 
 }

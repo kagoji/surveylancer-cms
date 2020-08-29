@@ -161,7 +161,7 @@ class RequesterApiController extends Controller
 
             $imei_no= isset($accessinfo['imei_no']) ? trim($accessinfo['imei_no']):'';
             $access_token= isset($accessinfo['token']) ? trim($accessinfo['token']):'';
-
+            $all_select_campaign =array();
 
             if(!empty($userinfo)){
 
