@@ -178,7 +178,7 @@ class RequesterApiController extends Controller
                     ->orderBy('id','DESC')
                     ->get();
 
-                if( !empty($campaign_info)){
+                if( !empty($campaign_info) && count($campaign_info)>0){
 
                     foreach ($campaign_info as $key => $campaign) {
 
