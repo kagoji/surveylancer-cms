@@ -657,7 +657,10 @@ Route::group(['middleware' => ['admin_auth']], function () {
       Route::get('/subscriber/list',array('as'=>'Subscriber List' , 'desc'=>'entry & edit', 'uses' =>'SubscriberControleer@getAllContent'));
 
 
+      #SurveyCountSummery
+      Route::get('/date/wise/survey/countdown',array('as'=>'Date Wise Campaign Countdown' , 'desc'=>'entry & edit', 'uses' =>'CampaignCountdownSummeryController@dateWiseList'));
 
+      Route::get('/add/date/wise/survey/countdown',array('as'=>'Add Date Wise Campaign Countdown' , 'desc'=>'entry & edit', 'uses' =>'CampaignCountdownSummeryController@getAllContentCountdown'));
       
 });
 
@@ -749,6 +752,12 @@ Route::group(['middleware' => ['requester_auth']], function () {
       Route::post('/requester/question/update/id-{id}',array('as'=>'Question Update' , 'desc'=>'entry & edit', 'uses' =>'AdminRequesterController@QuestionUpdate'));
       #Delete
       Route::get('/requester/question/delete/id-{id}',array('as'=>'Question Delete' , 'desc'=>'entry & edit', 'uses' =>'AdminRequesterController@QuestionDelete'));
+
+
+      #SurveyCountSummery
+      Route::get('/requester/date/wise/survey/countdown',array('as'=>'Date Wise Requester Campaign Countdown' , 'desc'=>'entry & edit', 'uses' =>'CampaignCountdownSummeryController@requesterList'));
+
+      Route::get('/requester/add/date/wise/survey/countdown',array('as'=>'Add Date Wise Requester Survey Countdown' , 'desc'=>'entry & edit', 'uses' =>'CampaignCountdownSummeryController@getRequesterAllContentCountdown'));
 
 
 });

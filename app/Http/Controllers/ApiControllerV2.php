@@ -1592,7 +1592,6 @@ class ApiControllerV2 extends Controller
 
                             // $campaign_participate_data['participate_prize_amount']=0;
                             $campaign_participate_data['campaign_participate_status']=1;
-                            $campaign_participate_data['created_at']=$now;
                             $campaign_participate_data['updated_at']=$now;
 
 
@@ -1604,6 +1603,7 @@ class ApiControllerV2 extends Controller
 
                             }else{
 
+                                $campaign_participate_data['created_at']=$now;
                                 $campaign_participate_insertOrUpdate=\DB::table('campaign_participate_tbl')->insert($campaign_participate_data);
 
                             }
@@ -3278,6 +3278,7 @@ class ApiControllerV2 extends Controller
 
                             }else{
 
+                                $campaign_participate_data['created_at']=$now;
                                 $campaign_participate_insertOrUpdate=\DB::table('campaign_participate_tbl')->insert($campaign_participate_data);
 
                             }
@@ -4953,6 +4954,7 @@ class ApiControllerV2 extends Controller
 
                         }else{
 
+                            $campaign_participate_data['created_at']=$now;
                             $campaign_participate_insertOrUpdate=\DB::table('campaign_participate_tbl')->insert($campaign_participate_data);
 
                         }

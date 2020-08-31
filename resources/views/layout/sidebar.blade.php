@@ -270,6 +270,16 @@
                         </a>
                     </li>
 
+                    
+                    <!-- <li class="{{isset($page_title) && ($page_title=='Date Wise Campaign Countdown') ? 'active' : ''}}">
+                        <a href="{{url('date/wise/survey/countdown')}}">
+                            <i class="fa fa-tasks" aria-hidden="true"></i>
+                            <span class="title">Date Wise Campaign Countdown</span>
+                            <span class="selected"></span>
+                        </a>
+                    </li> -->
+
+
                     <li class="{{isset($page_title) && ($page_title=='Campaign Participate List') ? 'active' : ''}}">
                         <a href="{{url('/campaign/participate/list')}}">
                             <i class="fa fa-tasks" aria-hidden="true"></i>
@@ -642,6 +652,15 @@
                             <span class="selected"></span>
                         </a>
                     </li>
+
+
+                    <!-- <li class="{{isset($page_title) && ($page_title=='Date Wise Requester Campaign Countdown') ? 'active' : ''}}">
+                        <a href="{{url('/requester/date/wise/survey/countdown')}}">
+                            <i class="fa fa-tasks" aria-hidden="true"></i>
+                            <span class="title">Date Wise Campaign Countdown</span>
+                            <span class="selected"></span>
+                        </a>
+                    </li> -->
 
 
                 </ul>
