@@ -87,6 +87,7 @@
                                             <th>Total Zone</th>
                                             <th>Campaign For</th>
                                             <th>Description</th>
+                                            <th>Paid Campaign</th>
                                             <th>Campaign Status</th>
                                             <th>Action</th>
                                             <th>Push</th>
@@ -110,6 +111,14 @@
                                                     <td>{{ $list->campaign_total_num_of_zone }}</td>
                                                     <td>{{ strtoupper($list->campaign_for) }}</td>
                                                     <td>{{ str_limit($list->campaign_description, 15)  }}</td>
+
+                                                    <td>
+                                                        @if($list->is_paid_campaign == 1)
+                                                            <span class="label label-success btn-squared">Yes</span>
+                                                        @else
+                                                            <span class="label label-danger btn-squared">NO</span>
+                                                        @endif
+                                                    </td>
 
                                                     <td>
                                                         @if($list->campaign_status == 1)

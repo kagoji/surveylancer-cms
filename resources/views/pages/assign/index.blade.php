@@ -111,10 +111,13 @@
                                 <th>Zone</th>
                                 <th>Target</th>
                                 <th>Total Complete</th>
+                                <th>Total Anonymous</th>
                                 <!-- <th>Valid Complete</th> -->
                                 <th>Prize</th>
+                                <th>Partial</th>
+                                <th>Non verified</th>
                                 <th>Description</th>
-                                <th>Prize</th>
+                                <th>Prize Status</th>
                                 <th>Status</th>
                                 <th>Action</th>
                             </tr>
@@ -127,6 +130,7 @@
                                         @php
 
                                             $total_participate =  \App\CampaignParticipate::getAllParticipate($surveyer->assign_campaign_id, $surveyer->assign_surveyer_mobile);
+                                            $total_anonymous_participate =  \App\CampaignParticipate::getAllAnonymousParticipate($surveyer->assign_campaign_id, $surveyer->assign_surveyer_mobile);
                                             
                                             $total_valid_participate =  \App\CampaignParticipate::getAllValidParticipate($surveyer->assign_campaign_id, $surveyer->assign_surveyer_mobile);
 
@@ -138,13 +142,24 @@
                                         <td>{{$surveyer->assign_zone}}</td>
                                         <td>{{$surveyer->assign_target}}</td>
                                         <td>{{$total_participate}}</td>
+                                        <td>{{$total_anonymous_participate}}</td>
                                         <!-- <td>{{$total_valid_participate}}</td> -->
                                         <td>{{$surveyer->surveyer_prize_amount}}</td>
+                                        <td>{{$surveyer->surveyer_partial_amount}}</td>
+                                        <td>{{$surveyer->surveyer_non_verified_amount}}</td>
                                         <td>{{ str_limit($surveyer->assign_campaign_description, 15)  }}</td>
                                         <td>
                                             @if($surveyer->success_status == 1)
                                                 <span class="label label-success">
                                                     Complete
+                                                </span>
+                                            @elseif($surveyer->success_status == 2)
+                                                <span class="label label-success">
+                                                    Partial Complete
+                                                </span>
+                                            @elseif($surveyer->success_status == 3)
+                                                <span class="label label-success">
+                                                    Non Verified Complete
                                                 </span>
                                             @elseif($surveyer->success_status == -1)
                                                 <span class="label label-danger">
@@ -185,9 +200,23 @@
                                                         @endif
                                                     </li>
                                                     <li><a href="{{url('/surveyer/assign/edit/id-'.$surveyer->id)}}"><i class="fa fa-pencil"></i> Edit</a></li>
-                                                    <li>
-                                                        <a class="success-status" data-success-status="1" data-surveyer-id="{{ $surveyer->id}}" title="Click for unpublish"><i class="fa fa-pencil"></i> Prize Confirm</a>
-                                                    </li>
+
+                                                    @if(($surveyer->success_status == 0) || ($surveyer->success_status == -1))
+
+                                                        <li>
+                                                            <a class="success-status" data-success-status="1" data-surveyer-id="{{ $surveyer->id}}" title="Click for confirm"><i class="fa fa-pencil"></i> Prize Confirm</a>
+                                                        </li>
+                                                        <li>
+                                                            <a class="partial-success-status" data-success-status="1" data-surveyer-id="{{ $surveyer->id}}" title="Click for confirm"><i class="fa fa-pencil"></i> Partial Prize Confirm</a>
+                                                        </li>
+                                                        <li>
+                                                            <a class="non-verified-success-status" data-success-status="1" data-surveyer-id="{{ $surveyer->id}}" title="Click for confirm"><i class="fa fa-pencil"></i> Non Verified Prize Confirm</a>
+                                                        </li>
+                                                    @else
+                                                       <li>
+                                                            <a class="undo-success-status" data-success-status="{{ $surveyer->success_status}}" data-surveyer-id="{{ $surveyer->id}}" title="Click for Undo"><i class="fa fa-pencil"></i> Undo Prize</a>
+                                                        </li>
+                                                    @endif
                                                     <!-- <li>
                                                         <a data-toggle="modal" data-target="#RejectDetailsModal"  data-id="" class="text_none" href=""><i class="fa fa-external-link"></i> Prize Reject</a>
                                                     </li> -->
@@ -203,7 +232,7 @@
                                 @endforeach
                             @else
                                 <tr class="text-center">
-                                    <td colspan="13">No Data available</td>
+                                    <td colspan="15">No Data available</td>
                                 </tr>
                             @endif
                             </tbody>
@@ -404,6 +433,127 @@
                     });
 
             });
+
+            $('.partial-success-status').on('click', function (e) {
+                e.preventDefault();
+                var status = $(this).data('success-status');
+                var id = $(this).data('surveyer-id');
+                    bootbox.dialog({
+                        message: "Are you sure to confirm surveyer prize?",
+                        title: "<i class='glyphicon glyphicon-eye-close'></i> Unpublish !",
+                        buttons: {
+                            danger: {
+                                label: "No!",
+                                className: "btn-danger btn-squared",
+                                callback: function() {
+                                    $('.bootbox').modal('hide');
+                                }
+                            },
+                            success: {
+                                label: "Yes!",
+                                className: "btn-success btn-squared",
+                                callback: function() {
+                                    $.ajax({
+                                        type: 'GET',
+                                        url: site_url+'/surveyer/partial/success/confirm/'+id+'/'+status
+                                    }).done(function(response){
+                                        bootbox.alert(response,
+                                            function(){
+                                                location.reload(true);
+                                            }
+                                        );
+
+                                    }).fail(function(response){
+                                        bootbox.alert(response);
+                                    })
+                                }
+                            }
+                        }
+                    });
+
+            });
+
+
+
+            $('.non-verified-success-status').on('click', function (e) {
+                e.preventDefault();
+                var status = $(this).data('success-status');
+                var id = $(this).data('surveyer-id');
+                    bootbox.dialog({
+                        message: "Are you sure to confirm surveyer prize?",
+                        title: "<i class='glyphicon glyphicon-eye-close'></i> Unpublish !",
+                        buttons: {
+                            danger: {
+                                label: "No!",
+                                className: "btn-danger btn-squared",
+                                callback: function() {
+                                    $('.bootbox').modal('hide');
+                                }
+                            },
+                            success: {
+                                label: "Yes!",
+                                className: "btn-success btn-squared",
+                                callback: function() {
+                                    $.ajax({
+                                        type: 'GET',
+                                        url: site_url+'/surveyer/non-verified/success/confirm/'+id+'/'+status
+                                    }).done(function(response){
+                                        bootbox.alert(response,
+                                            function(){
+                                                location.reload(true);
+                                            }
+                                        );
+
+                                    }).fail(function(response){
+                                        bootbox.alert(response);
+                                    })
+                                }
+                            }
+                        }
+                    });
+
+            });
+
+
+            $('.undo-success-status').on('click', function (e) {
+                e.preventDefault();
+                var status = $(this).data('success-status');
+                var id = $(this).data('surveyer-id');
+                    bootbox.dialog({
+                        message: "Are you sure to undo surveyer prize?",
+                        title: "<i class='glyphicon glyphicon-eye-close'></i> Unpublish !",
+                        buttons: {
+                            danger: {
+                                label: "No!",
+                                className: "btn-danger btn-squared",
+                                callback: function() {
+                                    $('.bootbox').modal('hide');
+                                }
+                            },
+                            success: {
+                                label: "Yes!",
+                                className: "btn-success btn-squared",
+                                callback: function() {
+                                    $.ajax({
+                                        type: 'GET',
+                                        url: site_url+'/surveyer/undo/success/confirm/'+id+'/'+status
+                                    }).done(function(response){
+                                        bootbox.alert(response,
+                                            function(){
+                                                location.reload(true);
+                                            }
+                                        );
+
+                                    }).fail(function(response){
+                                        bootbox.alert(response);
+                                    })
+                                }
+                            }
+                        }
+                    });
+
+            });
+
 
 
 

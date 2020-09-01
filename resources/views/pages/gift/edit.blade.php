@@ -104,6 +104,25 @@
 
                         <div class="form-group">
                             <label class="col-sm-3 control-label">
+                                <strong>Campaign (Optional)</strong>
+                            </label>
+                            <div class="col-sm-6">
+                                <select id="form-field-select-3" class="form-control search-select" name="gift_campaign_id">
+                                    <option value="">&nbsp;Please Select a Campaign</option>
+
+                                    @if(!empty($campaign_info))
+                                    @foreach($campaign_info as $key =>$list)
+                                        <option {{($edit->gift_campaign_id == $list->id) ? "selected" :''}}  value="{{$list->id}}">{{$list->campaign_name}}</option>
+                                    @endforeach
+                                    @endif
+
+                                </select>
+                            </div>
+                        </div>
+
+
+                        <div class="form-group">
+                            <label class="col-sm-3 control-label">
                                 <strong>Gift Details</strong>
                             </label>
                             <div class="col-sm-6">
@@ -147,8 +166,15 @@
                                 </div>
                             </div>
                         </div>
-                       
-                       
+
+                        <div class="form-group">
+                            <div class="col-sm-2">
+                            </div>
+                            <label class="checkbox-inline col-sm-9">
+                                <input type="checkbox" value="1" class="grey" name="is_virtual" {{!empty($edit->is_virtual) && ($edit->is_virtual == 1 )? 'checked':''}}>
+                                <strong>Is virtual gift? </strong>
+                            </label>
+                        </div>
 
                         <div class="form-group">
                             <div class="col-sm-4">

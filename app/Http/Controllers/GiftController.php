@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Campaign;
 use App\Gift;
 use Exception;
 use File;
@@ -70,6 +71,7 @@ class GiftController extends Controller
      *********************************************/
     public function Create()
     {
+        $data['campaign_info']=\App\Campaign::getAllPaidCampaign();
         $data['page_title'] = $this->page_title;
         $data['page_desc'] = $this->page_desc;
         return view('pages.gift.create',$data);
@@ -114,6 +116,8 @@ class GiftController extends Controller
                 $data['gift_points']=$request->input('gift_points');
                 $data['gift_get']=$request->input('gift_get');
                 $data['gift_amount']=$request->input('gift_amount');
+                $data['gift_campaign_id']=$request->input('gift_campaign_id');
+                $data['is_virtual']=$request->input('is_virtual');
                 $data['gift_details']=$request->input('gift_details');
                 $data['gift_status']=0;
                 $data['gift_created_by']=\Auth::user()->id;
@@ -180,6 +184,7 @@ class GiftController extends Controller
      *********************************************/
     public function Edit($id)
     {
+        $data['campaign_info']=\App\Campaign::getAllPaidCampaign();
         $data['edit'] = \App\Gift::where('id', $id)->first();
         $data['page_title'] = $this->page_title;
         $data['page_desc'] = $this->page_desc;
@@ -235,6 +240,8 @@ class GiftController extends Controller
 		            $data['gift_points']=$request->input('gift_points');
                     $data['gift_get']=$request->input('gift_get');
 	                $data['gift_amount']=$request->input('gift_amount');
+                    $data['gift_campaign_id']=$request->input('gift_campaign_id');
+                    $data['is_virtual']=$request->input('is_virtual');
 	                $data['gift_details']=$request->input('gift_details');
 	                $data['gift_updated_by']=\Auth::user()->id;
 

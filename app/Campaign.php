@@ -38,6 +38,7 @@ class Campaign extends Model
         'campaign_is_in_general',
         'campaign_target_user',
         'is_disclose',
+        'is_paid_campaign',
         'campaign_created_by',
         'campaign_updated_by'
     ];
@@ -53,6 +54,22 @@ class Campaign extends Model
         $data = Campaign::where('campaign_status',1)
             ->orderBy('id','desc')
             ->paginate($count);
+        return $data;
+    }
+
+    /**
+     * get all paid Campaign.
+     *
+     * @param int $count
+     * @return mixed
+     */
+    public static function getAllPaidCampaign()
+    {
+        $data = Campaign::
+        // where('is_paid_campaign',1)
+        //     ->
+            orderBy('id','desc')
+            ->get();
         return $data;
     }
 }

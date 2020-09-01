@@ -478,6 +478,12 @@ Route::group(['middleware' => ['admin_auth']], function () {
       #SuccessConfirm
       Route::get('/surveyer/success/confirm/{id}/{status}',array('as'=>'Surveyer Success Confirm' , 'desc'=>'entry & edit', 'uses' =>'SurveyerAssignController@SuccessConfirm'));
 
+      Route::get('/surveyer/partial/success/confirm/{id}/{status}',array('as'=>'Surveyer partial Success Confirm' , 'desc'=>'entry & edit', 'uses' =>'SurveyerAssignController@partialSuccessConfirm'));
+
+      Route::get('/surveyer/non-verified/success/confirm/{id}/{status}',array('as'=>'Surveyer Non Verified Success Confirm' , 'desc'=>'entry & edit', 'uses' =>'SurveyerAssignController@nonVerifiedSuccessConfirm'));
+
+      Route::get('/surveyer/undo/success/confirm/{id}/{status}',array('as'=>'Surveyer Undo Success Confirm' , 'desc'=>'entry & edit', 'uses' =>'SurveyerAssignController@UndoSuccessConfirm'));
+
 
 
 

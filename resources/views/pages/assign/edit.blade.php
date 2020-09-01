@@ -136,6 +136,7 @@
                                 <input type="number" class="form-control" name="assign_target" value="{{isset($edit)? $edit->assign_target :''}}">
                             </div>
                         </div>
+
                         <div class="form-group">
                             <label class="col-sm-3 control-label">
                                 <strong>Surveyor Prize Amount</strong>
@@ -143,6 +144,24 @@
                             </label>
                             <div class="col-sm-4">
                                 <input type="number" class="form-control" name="surveyer_prize_amount" value="{{isset($edit)? $edit->surveyer_prize_amount :''}}">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="col-sm-3 control-label">
+                                <strong>Surveyor Partial Prize Amount</strong>
+                            </label>
+                            <div class="col-sm-4">
+                                <input type="number" class="form-control" name="surveyer_partial_amount" value="{{isset($edit->surveyer_partial_amount)? $edit->surveyer_partial_amount :''}}">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="col-sm-3 control-label">
+                                <strong>Surveyor Non Verified Prize Amount</strong>
+                            </label>
+                            <div class="col-sm-4">
+                                <input type="number" class="form-control" name="surveyer_non_verified_amount" value="{{isset($edit->surveyer_non_verified_amount)? $edit->surveyer_non_verified_amount :''}}">
                             </div>
                         </div>
 

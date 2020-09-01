@@ -5863,6 +5863,7 @@ class ApiControllerV2 extends Controller
                 $access_token= isset($accessinfo['token']) ? trim($accessinfo['token']):'';
 
                 $all_content= \App\Gift::where('gift_status',1)
+                ->where('gift_campaign_id', NULL)
                 ->select('id AS gift_id','gift_name','gift_points','gift_amount','gift_image','gift_details','gift_get')
                 ->orderBy('id','DESC')
                 ->take(5)
@@ -5920,7 +5921,7 @@ class ApiControllerV2 extends Controller
                 $earn_paid_description = $userinfo['earn_paid_description'];
 
                 $existing_participate_info=\DB::table('participate_tbl')->where('participate_mobile', $participate_mobile)->first();
-                $gift_info= \App\Gift::where('gift_status',1)->where('id', $request_gift_id)->first();
+                $gift_info= \App\Gift::where('gift_status',1)->where('id', $request_gift_id)->where('gift_campaign_id', NULL)->first();
 
                 if(!empty($participate_mobile) && !empty($existing_participate_info) && !empty($gift_info)){
 
@@ -6077,7 +6078,8 @@ class ApiControllerV2 extends Controller
                             ->where('earn_paid_tbl.earn_paid_user_type', 'participate')
                             ->where('earn_paid_tbl.earn_paid_participate_mobile', $participate_mobile)
                             ->join('gift_tbl', 'gift_tbl.id', '=', 'earn_paid_tbl.request_gift_id')
-                            ->select('earn_paid_tbl.id','earn_paid_tbl.earn_paid_user_type','earn_paid_tbl.earn_paid_participate_mobile','earn_paid_tbl.request_gift_id','earn_paid_tbl.participate_paid_points','earn_paid_tbl.earn_paid_payment_type','earn_paid_tbl.earn_paid_description','earn_paid_tbl.earn_paid_date','earn_paid_tbl.earn_paid_status','gift_tbl.gift_name','gift_tbl.gift_points','gift_tbl.gift_amount','gift_tbl.gift_image','gift_tbl.gift_get')
+                            ->select('earn_paid_tbl.id','earn_paid_tbl.earn_paid_user_type','earn_paid_tbl.earn_paid_participate_mobile','earn_paid_tbl.request_gift_id','earn_paid_tbl.participate_paid_points','earn_paid_tbl.earn_paid_payment_type','earn_paid_tbl.earn_paid_description','earn_paid_tbl.earn_paid_date','earn_paid_tbl.earn_paid_status','gift_tbl.gift_name','gift_tbl.gift_points','gift_tbl.gift_amount','gift_tbl.gift_image','gift_tbl.gift_get','gift_tbl.gift_campaign_id')
+                            ->where('gift_campaign_id', NULL)
                             ->orderBy('earn_paid_tbl.id','DESC')
                             // ->take(20)
                             // ->get();

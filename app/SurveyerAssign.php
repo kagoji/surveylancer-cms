@@ -19,6 +19,8 @@ class SurveyerAssign extends Model
         'assign_target',
         'complete_target', #new
         'surveyer_prize_amount',
+        'surveyer_partial_amount', #new
+        'surveyer_non_verified_amount', #new
         'validate_refference',
         'assign_campaign_complain',
         'assign_campaign_description',

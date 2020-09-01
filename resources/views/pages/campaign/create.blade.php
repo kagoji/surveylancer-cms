@@ -261,6 +261,15 @@
                                             </div>
                                         </div>
                                     </div>
+
+                                    <div class="form-group">
+                                        <div class="col-sm-2">
+                                        </div>
+                                        <label class="checkbox-inline col-sm-9">
+                                            <input type="checkbox" value="1" class="grey" name="is_paid_campaign">
+                                            <strong>Is paid campaign? </strong>
+                                        </label>
+                                    </div>
                                     
                                     <div class="form-group">
                                         <div class="col-sm-2">

@@ -17,6 +17,8 @@ class Gift extends Model
         'gift_image',
         'gift_details',
         'gift_get',
+        'gift_campaign_id',
+        'is_virtual',
         'gift_status',
         'gift_created_by',
         'gift_updated_by'

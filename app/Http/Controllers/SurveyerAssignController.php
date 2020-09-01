@@ -127,6 +127,9 @@ class SurveyerAssignController extends Controller
                 $data['assign_zone']=$request->input('surveyer_zone');
                 $data['assign_target']=$request->input('assign_target');
                 $data['surveyer_prize_amount']=$request->input('surveyer_prize_amount');
+                $data['surveyer_partial_amount']=$request->input('surveyer_partial_amount');
+                $data['surveyer_non_verified_amount']=$request->input('surveyer_non_verified_amount');
+                $data['surveyer_prize_amount']=$request->input('surveyer_prize_amount');
                 $data['assign_campaign_description']=$request->input('assign_campaign_description');
                 $data['assign_status']= 0;
                 $data['assign_created_by'] = \Auth::user()->id;
@@ -243,6 +246,199 @@ class SurveyerAssignController extends Controller
     }
 
 
+    /********************************************
+    ## Success partial Confirm for individual.
+     *********************************************/
+    public function partialSuccessConfirm($id, $status)
+    {
+
+        $now = date('Y-m-d H:i:s');
+
+        $current_data =\DB::table('surveyer_assign_tbl')->where('id',$id)->first();
+
+        if($current_data)
+        {
+            try{
+
+                $success = \DB::transaction(function () use($id, $status, $current_data){
+
+                    $assign_surveyer_id=$current_data->assign_surveyer_id;
+                    $surveyer_preivious_earn=$current_data->surveyer_partial_amount;
+                    $current_surveyer_data =\DB::table('surveyer_tbl')->where('id',$assign_surveyer_id)->first();
+
+
+                    $data['success_status']=2;
+                    $surveyer_data['surveyer_total_earn']=$surveyer_preivious_earn + $current_surveyer_data->surveyer_total_earn;
+                    $surveyer_data['surveyer_total_success_participate']=$current_surveyer_data->surveyer_total_success_participate + 1;
+
+                    
+                    $surveyer_assign_update=\DB::table('surveyer_assign_tbl')->where('id',$id)->update($data);
+                    $surveyer_update=\DB::table('surveyer_tbl')->where('id',$assign_surveyer_id)->update($surveyer_data);
+
+
+
+                    if(!$surveyer_assign_update || !$surveyer_update ){
+                        $error=1;
+                    }
+
+                    if(!isset($error)){
+                        \App\System::EventLogWrite('update,surveyer_assign_tbl',json_encode($data));
+                        \App\System::EventLogWrite('update,surveyer_tbl',json_encode($surveyer_data));
+                        \DB::commit();
+                    }else{
+                        \DB::rollback();
+                        throw new Exception("Error Processing Request", 1);
+                    }
+                });
+
+                echo 'Success Status updated successfully.';
+
+            }catch (\Exception $e){
+                $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
+                \App\System::ErrorLogWrite($message);
+                echo 'Something wrong happend in Success Published.';
+
+            }
+
+        } else{
+            echo 'There is no assign content for this campaign. Please assign any campaign to publish this ststus.';
+        }
+
+    }
+
+
+    /********************************************
+    ## Success Non Verified Confirm for individual.
+     *********************************************/
+    public function nonVerifiedSuccessConfirm($id, $status)
+    {
+
+        $now = date('Y-m-d H:i:s');
+
+        $current_data =\DB::table('surveyer_assign_tbl')->where('id',$id)->first();
+
+        if($current_data)
+        {
+            try{
+
+                $success = \DB::transaction(function () use($id, $status, $current_data){
+
+                    $assign_surveyer_id=$current_data->assign_surveyer_id;
+                    $surveyer_preivious_earn=$current_data->surveyer_non_verified_amount;
+                    $current_surveyer_data =\DB::table('surveyer_tbl')->where('id',$assign_surveyer_id)->first();
+
+
+                    $data['success_status']=3;
+                    $surveyer_data['surveyer_total_earn']=$surveyer_preivious_earn + $current_surveyer_data->surveyer_total_earn;
+                    $surveyer_data['surveyer_total_success_participate']=$current_surveyer_data->surveyer_total_success_participate + 1;
+
+                    
+                    $surveyer_assign_update=\DB::table('surveyer_assign_tbl')->where('id',$id)->update($data);
+                    $surveyer_update=\DB::table('surveyer_tbl')->where('id',$assign_surveyer_id)->update($surveyer_data);
+
+
+
+                    if(!$surveyer_assign_update || !$surveyer_update ){
+                        $error=1;
+                    }
+
+                    if(!isset($error)){
+                        \App\System::EventLogWrite('update,surveyer_assign_tbl',json_encode($data));
+                        \App\System::EventLogWrite('update,surveyer_tbl',json_encode($surveyer_data));
+                        \DB::commit();
+                    }else{
+                        \DB::rollback();
+                        throw new Exception("Error Processing Request", 1);
+                    }
+                });
+
+                echo 'Success Status updated successfully.';
+
+            }catch (\Exception $e){
+                $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
+                \App\System::ErrorLogWrite($message);
+                echo 'Something wrong happend in Success Published.';
+
+            }
+
+        } else{
+            echo 'There is no assign content for this campaign. Please assign any campaign to publish this ststus.';
+        }
+
+    }
+
+
+    /********************************************
+    ## Success Undo Confirm for individual.
+     *********************************************/
+    public function UndoSuccessConfirm($id, $success_status)
+    {
+
+        $now = date('Y-m-d H:i:s');
+
+        $current_data =\DB::table('surveyer_assign_tbl')->where('id',$id)->first();
+
+        if($current_data)
+        {
+            try{
+
+                $success = \DB::transaction(function () use($id, $success_status, $current_data, $now){
+
+                    $assign_surveyer_id=$current_data->assign_surveyer_id;
+
+                    $current_surveyer_data =\DB::table('surveyer_tbl')->where('id',$assign_surveyer_id)->first();
+
+                    if($success_status == 1){
+                        $surveyer_preivious_earn=$current_data->surveyer_prize_amount;
+                        $surveyer_data['surveyer_total_earn']=$current_surveyer_data->surveyer_total_earn -$surveyer_preivious_earn;
+                        $surveyer_data['surveyer_total_success_participate']=$current_surveyer_data->surveyer_total_success_participate - 1;
+                    }elseif($success_status == 2){  
+                        $surveyer_preivious_earn=$current_data->surveyer_partial_amount;
+                        $surveyer_data['surveyer_total_earn']=$current_surveyer_data->surveyer_total_earn - $surveyer_preivious_earn;
+                        $surveyer_data['surveyer_total_success_participate']=$current_surveyer_data->surveyer_total_success_participate - 1;
+                    }elseif($success_status == 3){  
+                        $surveyer_preivious_earn=$current_data->surveyer_non_verified_amount;
+                        $surveyer_data['surveyer_total_earn']=$current_surveyer_data->surveyer_total_earn - $surveyer_preivious_earn;
+                        $surveyer_data['surveyer_total_success_participate']=$current_surveyer_data->surveyer_total_success_participate - 1;
+                    }
+
+                    $data['success_status']=0;
+                    $surveyer_data['updated_at']=$now;
+                    
+                    $surveyer_assign_update=\DB::table('surveyer_assign_tbl')->where('id',$id)->update($data);
+                    $surveyer_update=\DB::table('surveyer_tbl')->where('id',$assign_surveyer_id)->update($surveyer_data);
+
+
+                    if(!$surveyer_assign_update || !$surveyer_update ){
+                        $error=1;
+                    }
+
+                    if(!isset($error)){
+                        \App\System::EventLogWrite('update,surveyer_assign_tbl',json_encode($data));
+                        \App\System::EventLogWrite('update,surveyer_tbl',json_encode($surveyer_data));
+                        \DB::commit();
+                    }else{
+                        \DB::rollback();
+                        throw new Exception("Error Processing Request", 1);
+                    }
+                });
+
+                echo 'Success Status updated successfully.';
+
+            }catch (\Exception $e){
+                $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
+                \App\System::ErrorLogWrite($message);
+                echo 'Something wrong happend in Success Published.';
+
+            }
+
+        } else{
+            echo 'There is no assign content for this campaign. Please assign any campaign to publish this ststus.';
+        }
+
+    }
+
+
 
     /********************************************
     ##  Edit View
@@ -298,6 +494,8 @@ class SurveyerAssignController extends Controller
                 $data['assign_zone']=$request->input('assign_zone');
                 $data['assign_target']=$request->input('assign_target');
                 $data['surveyer_prize_amount']=$request->input('surveyer_prize_amount');
+                $data['surveyer_partial_amount']=$request->input('surveyer_partial_amount');
+                $data['surveyer_non_verified_amount']=$request->input('surveyer_non_verified_amount');
                 $data['assign_campaign_description']=$request->input('assign_campaign_description');
                 $data['assign_updated_by'] = \Auth::user()->id;
 

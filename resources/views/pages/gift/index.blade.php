@@ -90,6 +90,7 @@
                                 <th>Gift Get After</th>
                                 <th>Image</th>
                                 <th>Details</th>
+                                <th>Digital</th>
                                 <th>Status</th>
                                 <th>Action</th>
                             </tr>
@@ -114,6 +115,17 @@
                                             <img width="50px" height="50px" src="{{asset($gift_image)}}" alt="Image">
                                         </td>
                                         <td>{{str_limit($gift->gift_details, 40)}}</td>
+                                        <td>
+                                            @if($gift->is_virtual == 1)
+                                                <span class="label label-success">
+                                                    Yes
+                                                </span>
+                                            @else
+                                                <span class="label label-danger">
+                                                    No
+                                                </span>
+                                            @endif
+                                        </td>
                                         <td>
                                             @if($gift->gift_status == 1)
                                                 <span class="label label-success">
