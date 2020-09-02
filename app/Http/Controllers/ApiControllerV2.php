@@ -439,14 +439,13 @@ class ApiControllerV2 extends Controller
                 if(!empty($otp) && is_numeric($user_mobile) && strlen($user_mobile)==11){
 
                     $client_otp_info =\DB::table('otp_tbl')->where('msisdn', $user_mobile)
-                    ->where('secret_key', $otp)
                     ->where('expired_time', '>=', $now)
                     ->orderBy('id','desc')
                     ->first();
 
                     $response["client_otp_info"]= $client_otp_info;
 
-                    if(!empty($client_otp_info)){
+                    if(isset($client_otp_info) && !empty($client_otp_info) && ($client_otp_info->secret_key == $otp)){
 
                         $response["success"]= [
                             "statusCode"=> 200,
