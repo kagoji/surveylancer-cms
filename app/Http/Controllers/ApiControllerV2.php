@@ -318,7 +318,7 @@ class ApiControllerV2 extends Controller
 
                     $client_otp_info =\DB::table('otp_tbl')->where('msisdn', $user_mobile)->where('send_date', $today)->count();
 
-                    if($client_otp_info <= 10){
+                    if($client_otp_info <= 5){
 
                         $client_otp=mt_rand(1000, 9999);
                         // $message= 'Your verification code is '.$client_otp.', Please submit this code for verify your mobile number.';
@@ -439,8 +439,10 @@ class ApiControllerV2 extends Controller
                 if(!empty($otp) && is_numeric($user_mobile) && strlen($user_mobile)==11){
 
                     $client_otp_info =\DB::table('otp_tbl')->where('msisdn', $user_mobile)->where('secret_key', $otp)
-                    // ->where('expired_time', '>=', $now)
+                    ->where('expired_time', '>=', $now)
                     ->orderBy('id','DESC')->first();
+
+                    $response["client_otp_info"]= $client_otp_info;
 
                     if(!empty($client_otp_info)){
 
