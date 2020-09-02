@@ -439,7 +439,7 @@ class ApiControllerV2 extends Controller
                 if(!empty($otp) && is_numeric($user_mobile) && strlen($user_mobile)==11){
 
                     $client_otp_info =\DB::table('otp_tbl')->where('msisdn', $user_mobile)
-                    // ->where('secret_key', $otp)
+                    ->where('secret_key', $otp)
                     ->where('expired_time', '>=', $now)
                     ->orderBy('id','desc')->first();
 
