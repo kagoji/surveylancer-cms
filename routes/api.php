@@ -157,6 +157,8 @@ Route::group(['prefix' => '/v2','middleware' => ['api']], function() {
 
         Route::post('/otpSend', array('as'=>'OTP Send', 'uses'=>'ApiControllerV2@otpSend'));
 
+        Route::post('/otpVerify', array('as'=>'OTP Verify', 'uses'=>'ApiControllerV2@otpVerify'));
+
         Route::post('/participateRegistration', array('as'=>'Participate Registration', 'uses'=>'ApiControllerV2@participateRegistration'));
 
         Route::post('/participateProfileUpdate', array('as'=>'Participate Update', 'uses'=>'ApiControllerV2@participateProfileUpdate'));
