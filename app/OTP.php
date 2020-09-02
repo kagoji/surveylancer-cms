@@ -7,6 +7,21 @@ use App\Classes\CustomLogger;
 
 class OTP extends Model
 {
+
+    protected $table='otp_tbl';
+
+    protected $fillable = [
+        'msisdn',
+        'operator',
+        'otp_for',
+        'secret_key',
+        'send_time',
+        'send_date',
+        'expired_time',
+        'verify_status',
+        'otp_status',
+        'otp_desc'
+    ];
     
 
 	/************************
