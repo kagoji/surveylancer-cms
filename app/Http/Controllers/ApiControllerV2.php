@@ -302,7 +302,6 @@ class ApiControllerV2 extends Controller
         try{
             $now=date('Y-m-d H:i:s');
             $today=date('Y-m-d');
-            // $expired_time = date("Y-m-d H:i:s", strtotime('+5 minutes', $now));
             $expired_time = date("Y-m-d H:i:s",strtotime(date("Y-m-d H:i:s")." +5 minutes"));
 
             $accessinfo = \Request::input('accessinfo');
@@ -318,7 +317,7 @@ class ApiControllerV2 extends Controller
 
                     $client_otp_info =\DB::table('otp_tbl')->where('msisdn', $user_mobile)->where('send_date', $today)->count();
 
-                    if($client_otp_info <= 50){
+                    if($client_otp_info <= 10){
 
                         $client_otp=mt_rand(1000, 9999);
                         // $message= 'Your verification code is '.$client_otp.', Please submit this code for verify your mobile number.';
