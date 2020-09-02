@@ -443,9 +443,9 @@ class ApiControllerV2 extends Controller
                     ->orderBy('id','desc')
                     ->first();
 
-                    $response["client_otp_info"]= $client_otp_info;
-
                     if(isset($client_otp_info) && !empty($client_otp_info) && ($client_otp_info->secret_key == $otp)){
+
+                    // $response["client_otp_info"]= $client_otp_info;
 
                         $response["success"]= [
                             "statusCode"=> 200,
