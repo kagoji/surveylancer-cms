@@ -302,7 +302,8 @@ class ApiControllerV2 extends Controller
         try{
             $now=date('Y-m-d H:i:s');
             $today=date('Y-m-d');
-            $expired_time = date("Y-m-d H:i:s", strtotime('+5 minutes', $now));
+            // $expired_time = date("Y-m-d H:i:s", strtotime('+5 minutes', $now));
+            $expired_time = date("Y-m-d H:i:s",strtotime(date("Y-m-d H:i:s")." +5 minutes"));
 
             $accessinfo = \Request::input('accessinfo');
             $userinfo = \Request::input('userinfo');
@@ -317,13 +318,16 @@ class ApiControllerV2 extends Controller
 
                     $client_otp_info =\DB::table('otp_tbl')->where('msisdn', $user_mobile)->where('send_date', $today)->count();
 
-                    if($client_otp_info <= 5){
+                    if($client_otp_info <= 10){
 
                         $client_otp=mt_rand(1000, 9999);
+                        // $message= 'Your verification code is '.$client_otp.', Please submit this code for verify your mobile number.';
+                        $message= 'Verification code is '.$client_otp;
 
-                        $otp_send=\App\OTP::SendSMSForRegistration($user_mobile,$client_otp);
+                        // $otp_send=\App\OTP::SendSMSForRegistration($user_mobile,$client_otp);
+                        $otp_send=\App\OTP::SendSMS($user_mobile,$message);
 
-
+                        $verify_status = ($otp_send)? 1: 0;
                         $client_otp_data_info=array(
                             'msisdn' =>$user_mobile,
                             'operator' => '',
@@ -332,7 +336,7 @@ class ApiControllerV2 extends Controller
                             'send_date' =>date('Y-m-d'),
                             'send_time' =>$now,
                             'expired_time' =>$expired_time,
-                            'verify_status' =>$otp_send,
+                            'verify_status' =>$verify_status,
                             'otp_status' =>'1',
                             'created_at' => $now,
                             'updated_at' => $now,
@@ -434,7 +438,9 @@ class ApiControllerV2 extends Controller
 
                 if(!empty($otp) && is_numeric($user_mobile) && strlen($user_mobile)==11){
 
-                    $client_otp_info =\DB::table('otp_tbl')->where('msisdn', $user_mobile)->where('secret_key', $otp)->where('expired_time', '>=', $now)->orderBy('id','DESC')->first();
+                    $client_otp_info =\DB::table('otp_tbl')->where('msisdn', $user_mobile)->where('secret_key', $otp)
+                    // ->where('expired_time', '>=', $now)
+                    ->orderBy('id','DESC')->first();
 
                     if(!empty($client_otp_info)){
 
