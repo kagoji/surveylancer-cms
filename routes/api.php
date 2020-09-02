@@ -146,7 +146,7 @@ Route::group(['prefix' => '/v2','middleware' => ['api']], function() {
     });
 
 
-    Route::group(['middleware' => 'jwt-auth'], function () {
+    // Route::group(['middleware' => 'jwt-auth'], function () {
         
 
         Route::post('hello',function (){
@@ -273,7 +273,7 @@ Route::group(['prefix' => '/v2','middleware' => ['api']], function() {
         Route::post('/requesterLogin', array('as'=>'Requester Login', 'uses'=>'RequesterApiController@requesterLogin'));
         Route::post('/getRequesterCampaignInfo', array('as'=>'Get Requester Campaign Info', 'uses'=>'RequesterApiController@getRequesterCampaignInfo'));
 
-    });
+    // });
 
 
         Route::post('/getNewsInfo', array('as'=>'News Info', 'uses'=>'ApiControllerV2@getNewsInfo'));
