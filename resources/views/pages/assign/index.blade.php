@@ -111,6 +111,7 @@
                                 <th>Zone</th>
                                 <th>Target</th>
                                 <th>Total Complete</th>
+                                <th>Total Verified</th>
                                 <th>Total Anonymous</th>
                                 <!-- <th>Valid Complete</th> -->
                                 <th>Prize</th>
@@ -130,7 +131,10 @@
                                         @php
 
                                             $total_participate =  \App\CampaignParticipate::getAllParticipate($surveyer->assign_campaign_id, $surveyer->assign_surveyer_mobile);
+
                                             $total_anonymous_participate =  \App\CampaignParticipate::getAllAnonymousParticipate($surveyer->assign_campaign_id, $surveyer->assign_surveyer_mobile);
+
+                                            $total_verified_participate =  \App\CampaignParticipate::getAllVerifiedParticipate($surveyer->assign_campaign_id, $surveyer->assign_surveyer_mobile);
                                             
                                             $total_valid_participate =  \App\CampaignParticipate::getAllValidParticipate($surveyer->assign_campaign_id, $surveyer->assign_surveyer_mobile);
 
@@ -142,6 +146,7 @@
                                         <td>{{$surveyer->assign_zone}}</td>
                                         <td>{{$surveyer->assign_target}}</td>
                                         <td>{{$total_participate}}</td>
+                                        <td>{{$total_verified_participate}}</td>
                                         <td>{{$total_anonymous_participate}}</td>
                                         <!-- <td>{{$total_valid_participate}}</td> -->
                                         <td>{{$surveyer->surveyer_prize_amount}}</td>
@@ -232,7 +237,7 @@
                                 @endforeach
                             @else
                                 <tr class="text-center">
-                                    <td colspan="15">No Data available</td>
+                                    <td colspan="16">No Data available</td>
                                 </tr>
                             @endif
                             </tbody>

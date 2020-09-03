@@ -65,10 +65,8 @@ class Campaign extends Model
      */
     public static function getAllPaidCampaign()
     {
-        $data = Campaign::
-        // where('is_paid_campaign',1)
-        //     ->
-            orderBy('id','desc')
+        $data = Campaign::where('is_paid_campaign',1)
+            ->orderBy('id','desc')
             ->get();
         return $data;
     }

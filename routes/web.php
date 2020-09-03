@@ -494,6 +494,9 @@ Route::group(['middleware' => ['admin_auth']], function () {
 
       #getAllContent
       Route::get('/participate/earn/payment/list',array('as'=>'Participate Earn Payment List' , 'desc'=>'entry & edit', 'uses' =>'EarnPaidController@getParticipateAllContent'));
+
+      Route::get('/participate/campaign-wise/payment/list',array('as'=>'Participate Direct Earn List' , 'desc'=>'entry & edit', 'uses' =>'EarnPaidController@getParticipateCampaignWiseAllContent'));
+
       Route::get('/surveyer/earn/payment/list',array('as'=>'Survey Earn Payment List' , 'desc'=>'entry & edit', 'uses' =>'EarnPaidController@getSurveyerAllContent'));
 
       #Create

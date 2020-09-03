@@ -15,6 +15,8 @@ class EarnPaid extends Model
         'earn_paid_surveyer_mobile',
         'earn_paid_participate_id',
         'earn_paid_participate_mobile',
+        'earn_paid_for',
+        'earn_paid_campaign_id',
         'request_gift_id',
         'earn_paid_date',
         'earn_paid_payment_type',

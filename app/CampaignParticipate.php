@@ -81,7 +81,7 @@ class CampaignParticipate extends Model
 
 
     /**
-     * get all Participate.
+     * get all Anonymous Participate.
      *
      * @param $assign_campaign_id
      * @param $assign_surveyer_mobile
@@ -96,6 +96,25 @@ class CampaignParticipate extends Model
             ->count();
         return $total_participate;
     }
+
+
+    /**
+     * get all verified Participate.
+     *
+     * @param $assign_campaign_id
+     * @param $assign_surveyer_mobile
+     * @return mixed
+     */
+    public static function getAllVerifiedParticipate($assign_campaign_id, $assign_surveyer_mobile)
+    {
+
+        $total_participate =  \App\CampaignParticipate::where('participate_campaign_id', $assign_campaign_id)
+            ->where('campaign_participate_surveyer_mobile', $assign_surveyer_mobile)
+            ->where('campaign_participate_mobile','!=', NULL)
+            ->count();
+        return $total_participate;
+    }
+
 
 
 

@@ -37,6 +37,7 @@ class EarnPaidController extends Controller
                 }
             })
                 ->where('earn_paid_user_type', 'participate')
+                ->where('earn_paid_campaign_id', NULL)
                 ->orderBy('earn_paid_tbl.id','DESC')
                 ->paginate(20);
 
@@ -51,6 +52,7 @@ class EarnPaidController extends Controller
         } else{
             $all_content=\DB::table('earn_paid_tbl')
                         ->where('earn_paid_user_type', 'participate')
+                        ->where('earn_paid_campaign_id', NULL)
                         ->orderBy('earn_paid_tbl.id','DESC')
                         ->paginate(20);
             $all_content->setPath(url('/participate/earn/payment/list'));
@@ -63,11 +65,62 @@ class EarnPaidController extends Controller
 
         $data['all_data'] = \DB::table('earn_paid_tbl')
                         ->where('earn_paid_user_type', 'participate')
+                        ->where('earn_paid_campaign_id', NULL)
                         ->orderby('earn_paid_tbl.id','desc')
                         ->get();
         $data['page_title'] = $this->page_title;
         $data['page_desc'] = $this->page_desc;
         return view('pages.earn.participate-list',$data);
+    }
+
+
+    /********************************************
+    ## Show the list of participate campaign wise all Content
+     *********************************************/
+    public function getParticipateCampaignWiseAllContent()
+    {
+        if(isset($_GET['earn_paid_campaign_id'])){
+            $all_content =  \DB::table('earn_paid_tbl')->where(function($query){
+                if(isset($_GET['earn_paid_campaign_id']) && !empty($_GET['earn_paid_campaign_id'])){
+                    $query->where(function ($q){
+                        $q->where('earn_paid_tbl.earn_paid_campaign_id', $_GET['earn_paid_campaign_id']);
+                    });
+                }
+            })
+                ->where('earn_paid_tbl.earn_paid_user_type', 'participate')
+                ->where('earn_paid_tbl.earn_paid_campaign_id', '!=', NULL)
+                ->join('campaign_tbl', 'campaign_tbl.id', '=', 'earn_paid_tbl.earn_paid_campaign_id')
+                ->select('earn_paid_tbl.*','campaign_tbl.id AS campaign_id','campaign_tbl.campaign_title')
+                ->orderBy('earn_paid_tbl.id','DESC')
+                ->paginate(2);
+
+            $earn_paid_campaign_id = isset($_GET['earn_paid_campaign_id'])? $_GET['earn_paid_campaign_id']:0;
+
+            $all_content->setPath(url('/participate/campaign-wise/payment/list'));
+            $pagination = $all_content->appends(['earn_paid_campaign_id' => $earn_paid_campaign_id ])->render();
+            $data['pagination'] = $pagination;
+            $data['perPage'] = $all_content->perPage();
+            $data['all_content'] = $all_content;
+
+        } else{
+            $all_content=\DB::table('earn_paid_tbl')
+                        ->where('earn_paid_tbl.earn_paid_user_type', 'participate')
+                        ->where('earn_paid_tbl.earn_paid_campaign_id', '!=', NULL)
+                        ->join('campaign_tbl', 'campaign_tbl.id', '=', 'earn_paid_tbl.earn_paid_campaign_id')
+                        ->select('earn_paid_tbl.*','campaign_tbl.id AS campaign_id','campaign_tbl.campaign_title')
+                        ->orderBy('earn_paid_tbl.id','DESC')
+                        ->paginate(2);
+            $all_content->setPath(url('/participate/campaign-wise/payment/list'));
+            $pagination = $all_content->render();
+            $data['perPage'] = $all_content->perPage();
+            $data['pagination'] = $pagination;
+            $data['all_content'] = $all_content;
+
+        }
+        $data['campaign_info'] = \App\Campaign::getAllPaidCampaign();
+        $data['page_title'] = $this->page_title;
+        $data['page_desc'] = $this->page_desc;
+        return view('pages.earn.participate-campaign-wise-list',$data);
     }
 
     /********************************************

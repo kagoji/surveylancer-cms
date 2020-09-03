@@ -2631,7 +2631,11 @@ class ApiControllerV2 extends Controller
 
                         $campaign_participate[] = array(
                             'id' =>  $list->id,
-                            'total_participate' => $total_participate
+                            'title' =>  isset($list->campaign_title)? $list->campaign_title : '',
+                            'target_participate' =>isset($list->assign_target)? $list->assign_target : '',
+                            'total_participate' => \App\CampaignParticipate::getAllParticipate($list->id, $surveyer_mobile),
+                            'total_verified_participate' =>  \App\CampaignParticipate::getAllVerifiedParticipate($list->id, $surveyer_mobile),
+                            'total_anonymous_participate' =>  \App\CampaignParticipate::getAllAnonymousParticipate($list->id, $surveyer_mobile)
                         );
 
                     }
@@ -3686,7 +3690,7 @@ class ApiControllerV2 extends Controller
 
                     $select_campaign = \DB::table('campaign_tbl')->where('id',$campaign_id)->where('campaign_status','1')->orderby('id','desc')->first();
 
-                    $campaign_participate_count = \DB::table('campaign_participate_tbl')->where('participate_campaign_id',$campaign_id)->where('campaign_participate_surveyer_mobile',$userinfo['surveyer_mobile'])->count();
+                    $campaign_participate_count = \DB::table('campaign_participate_tbl')->where('participate_campaign_id',$campaign_id)->where('campaign_participate_surveyer_mobile',$userinfo['surveyer_mobile'])->where('campaign_participate_mobile','!=', NULL)->count();
 
                     $assign_surveyer_info =  \App\SurveyerAssign::where('assign_campaign_id', $campaign_id)->where('assign_surveyer_mobile',$userinfo['surveyer_mobile'])->first();
 
@@ -3718,7 +3722,7 @@ class ApiControllerV2 extends Controller
 
                                 $surveyer_mobile=$userinfo['surveyer_mobile'];
                                 $participate_mobile=$campaigninfo['participate_mobile'];
-
+                                $campaign_participate_anonymous=uniqid();
 
 
                                 $participate_info = \App\Participate::where('participate_mobile', $participate_mobile)->first();
@@ -3783,7 +3787,8 @@ class ApiControllerV2 extends Controller
 
                                     $campaign_participate_data['campaign_participate_mobile']=$participate_mobile;
                                     $campaign_participate_data['campaign_participate_surveyer_mobile']=$surveyer_mobile;
-                                    $campaign_participate_data['campaign_participate_anonymous'] = $imei_no.date('Y-m-d H');
+                                    // $campaign_participate_data['campaign_participate_anonymous'] = $imei_no.date('Y-m-d H');
+                                    $campaign_participate_data['campaign_participate_anonymous'] = $campaign_participate_anonymous;
                                     $campaign_participate_data['campaign_participate_occupation']=$participate_details_info->participate_occupation;
                                     $campaign_participate_data['campaign_participate_age']=$participate_details_info->participate_age;
                                     $campaign_participate_data['campaign_participate_district']=$participate_details_info->participate_district;
@@ -3829,9 +3834,11 @@ class ApiControllerV2 extends Controller
                                             $data['earn_paid_date']=date('Y-m-d');
                                             $data['earn_paid_payment_type']='gift';
                                             $data['request_gift_id']=$gift_info->id;
+                                            $data['earn_paid_campaign_id']=$campaign_id;
                                             $data['earn_paid_amount']=!empty($gift_info->gift_amount)? $gift_info->gift_amount : 0;
                                             $data['payment_transaction_id']='';
-                                            $data['earn_paid_description']='Paid campaign gift.';
+                                            $data['earn_paid_for']='Paid campaign gift';
+                                            $data['earn_paid_description']='Paid campaign gift';
                                             $data['earn_paid_status']= 1;
                                             $data['earn_paid_created_by'] = \Auth::user()->id;
                                             $data['earn_paid_updated_by'] = \Auth::user()->id;
@@ -3874,6 +3881,7 @@ class ApiControllerV2 extends Controller
                             });
 
                             $response["participate_mobile"]= $participate_mobile_no;
+                            $response["campaign_participate_anonymous"]=  $campaign_participate_anonymous;
 
                             $response["success"]= [
                                 "statusCode"=> 200,
@@ -3961,7 +3969,8 @@ class ApiControllerV2 extends Controller
 
                 $surveyer_mobile=$userinfo['surveyer_mobile'];
                 $campaign_id=$answerinfo['answer_campaign_id'];
-                $participate_mobile=$campaigninfo['participate_mobile'];
+                $participate_mobile=isset($campaigninfo['participate_mobile'])? $campaigninfo['participate_mobile'] : '';
+                $campaign_participate_anonymous=isset($campaigninfo['campaign_participate_anonymous'])? $campaigninfo['campaign_participate_anonymous'] : '';
                 $question_position = $answerinfo['answer_question_position'];
             
 
@@ -3969,7 +3978,9 @@ class ApiControllerV2 extends Controller
                 $participate_info = \DB::table('participate_tbl')->where('participate_mobile',$participate_mobile)->first();
                 $campaign_participate_info = \DB::table('campaign_participate_tbl')->where('campaign_participate_mobile',$participate_mobile)->where('participate_campaign_id',$campaign_id)->first();
 
-                $campaign_participate_anonymous_info = \DB::table('campaign_participate_tbl')->where('campaign_participate_anonymous',$imei_no.date('Y-m-d H'))->where('participate_campaign_id', $campaign_id)->first();
+                // $campaign_participate_anonymous_info = \DB::table('campaign_participate_tbl')->where('campaign_participate_anonymous',$imei_no.date('Y-m-d H'))->where('participate_campaign_id', $campaign_id)->first();
+
+                $campaign_participate_anonymous_info = \DB::table('campaign_participate_tbl')->where('campaign_participate_anonymous', $campaign_participate_anonymous)->where('participate_campaign_id', $campaign_id)->first();
 
                 $select_surveyer = \DB::table('surveyer_tbl')
                                 ->where('surveyer_tbl.surveyer_mobile', $surveyer_mobile)
@@ -4091,9 +4102,7 @@ class ApiControllerV2 extends Controller
 
                         $total_question = \DB::table('question_tbl')->where('question_campaign_id',$campaign_id)->where('question_status','1')->select(DB::raw('count(*) as user_count'))->get();
 
-                        $participate_mobile = $campaigninfo['participate_mobile'];
-
-                        $success = \DB::transaction(function () use($total_question, $participate_mobile, $campaigninfo, $answerinfo, $userinfo, $accessinfo, $question_info, $now, $imei_no, $surveyer_mobile) {
+                        $success = \DB::transaction(function () use($total_question, $participate_mobile, $campaigninfo, $answerinfo, $userinfo, $accessinfo, $question_info, $now, $imei_no, $surveyer_mobile, $campaign_participate_anonymous) {
 
                             $campaign_id = $answerinfo['answer_campaign_id'];
                             $question_position = $answerinfo['answer_question_position'];
@@ -4118,11 +4127,11 @@ class ApiControllerV2 extends Controller
                                 $question_answer_data['answer_surveyer_id']=$surveyer_id;
                                 $question_answer_data['answer_question_id']=$question_id;
 
-                                $question_answer_data['answer_participate_mobile'] = $participate_mobile;
-                                $question_answer_data['answer_participate_anonymous'] = $imei_no.date('Y-m-d H');
+                                // $question_answer_data['answer_participate_mobile'] = $participate_mobile;
+                                // $question_answer_data['answer_participate_anonymous'] = $imei_no.date('Y-m-d H');
+                                $question_answer_data['answer_participate_anonymous'] = $campaign_participate_anonymous;
                                 $question_answer_data['question_answer_type'] = $select_question->question_type;
                                 $question_answer_data['question_answer_title']= $select_question->question_title;
-                                // $question_answer_data['question_answer_title'] = $answerinfo['question_answer_title'];
                                 $question_answer_data['question_answer_option_1'] = $answerinfo['question_option_1'];
                                 $question_answer_data['question_answer_option_2'] = $answerinfo['question_option_2'];
                                 $question_answer_data['question_answer_option_3'] = $answerinfo['question_option_3'];
@@ -4132,7 +4141,9 @@ class ApiControllerV2 extends Controller
                                 $question_answer_data['question_answer_updated_by']=$user_id;
                                 $question_answer_data['updated_at']=$now;
 
-                                $question_answer_info = \DB::table('question_answer_tbl')->where('answer_question_id',$question_id)->where('answer_campaign_id',$campaign_id)->where('answer_participate_anonymous',$imei_no.date('Y-m-d H'))->first();
+                                // $question_answer_info = \DB::table('question_answer_tbl')->where('answer_question_id',$question_id)->where('answer_campaign_id',$campaign_id)->where('answer_participate_anonymous',$imei_no.date('Y-m-d H'))->first();
+
+                                $question_answer_info = \DB::table('question_answer_tbl')->where('answer_question_id',$question_id)->where('answer_campaign_id',$campaign_id)->where('answer_participate_anonymous',$campaign_participate_anonymous)->first();
                                 
                                 if(!empty($question_answer_info)){
 
@@ -4150,7 +4161,8 @@ class ApiControllerV2 extends Controller
                                 if(($last_question_info->id) == ($question_info->id)){
 
                                     
-                                    $campaign_participation_complete = \DB::table('campaign_participate_tbl')->where('participate_campaign_id',$campaign_id)->where('campaign_participate_anonymous',$imei_no.date('Y-m-d H'))->update(array( 'complete_participation' => '1'));
+                                    // $campaign_participation_complete = \DB::table('campaign_participate_tbl')->where('participate_campaign_id',$campaign_id)->where('campaign_participate_anonymous',$imei_no.date('Y-m-d H'))->update(array( 'complete_participation' => '1'));
+                                    $campaign_participation_complete = \DB::table('campaign_participate_tbl')->where('participate_campaign_id',$campaign_id)->where('campaign_participate_anonymous',$campaign_participate_anonymous)->update(array( 'complete_participation' => '1'));
 
 
                                 }
@@ -4242,16 +4254,6 @@ class ApiControllerV2 extends Controller
 
 
     }
-
-
-
-
-
-
-
-
-
-
 
 
 
@@ -5155,6 +5157,7 @@ class ApiControllerV2 extends Controller
 
                         $question_answer_data['answer_campaign_id']=$answer_campaign_id;
                         $question_answer_data['answer_question_id']=$question_id;
+                        $question_answer_data['answer_participate_anonymous']=$campaign_participate_anonymous; #new
                         $question_answer_data['question_answer_type']=$select_question->question_type;
                         $question_answer_data['question_answer_title']= $select_question->question_title;
                         // $question_answer_data['question_answer_title']=$questionanswerinfo['question_answer_title'];
@@ -6051,7 +6054,7 @@ class ApiControllerV2 extends Controller
                 ->where('gift_campaign_id', NULL)
                 ->select('id AS gift_id','gift_name','gift_points','gift_amount','gift_image','gift_details','gift_get')
                 ->orderBy('id','DESC')
-                ->take(5)
+                // ->take(5)
                 ->get();
 
                 $response["success"]= [
