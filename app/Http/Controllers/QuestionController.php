@@ -144,6 +144,9 @@ class QuestionController extends Controller
                 $data['question_option_new']=$request->input('question_option_new');
                 $data['question_points']=$request->input('question_points');
                 $data['question_description']=$request->input('question_description');
+                $data['is_nps']=$request->input('is_nps');
+                $data['is_ces']=$request->input('is_ces');
+                $data['is_csat']=$request->input('is_csat');
                 $data['question_image']=$question_image;
                 $data['question_published_status']=0;
                 $data['question_status']=1;
@@ -247,8 +250,7 @@ class QuestionController extends Controller
 
         if($v->passes()){
 
-            try
-            {
+            try{
 
                 $question_campaign_id=$request->input('question_campaign_id');
 
@@ -291,6 +293,9 @@ class QuestionController extends Controller
                 $data['question_option_new']=$request->input('question_option_new');
                 $data['question_points']=$request->input('question_points');
                 $data['question_description']=$request->input('question_description');
+                $data['is_nps']=$request->input('is_nps');
+                $data['is_ces']=$request->input('is_ces');
+                $data['is_csat']=$request->input('is_csat');
                 $data['question_image']=$question_image;
                 $data['question_updated_by'] = \Auth::user()->id;
 

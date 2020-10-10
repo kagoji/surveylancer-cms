@@ -291,6 +291,8 @@ Route::group(['prefix' => '/v2','middleware' => ['api']], function() {
 
         Route::post('/subscribeEmail', array('as'=>'Subscribe Email', 'uses'=>'ApiControllerV2@subscribeEmail'));
 
+        Route::post('/requirementInfo', array('as'=>'Requirement Info', 'uses'=>'ApiControllerV2@requirementInfo'));
+
 
 });
 

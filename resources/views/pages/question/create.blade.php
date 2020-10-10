@@ -232,6 +232,33 @@
                                             </div>
 
                                             <div class="form-group">
+                                                <div class="col-sm-3 control-label">
+                                                </div>
+                                                <label class="checkbox-inline col-sm-8">
+                                                    <input type="checkbox" value="1" class="grey" name="is_nps">
+                                                    <strong>Is NPS? </strong>
+                                                </label>
+                                            </div>
+
+                                            <div class="form-group">
+                                                <div class="col-sm-3 control-label">
+                                                </div>
+                                                <label class="checkbox-inline col-sm-8">
+                                                    <input type="checkbox" value="1" class="grey" name="is_ces">
+                                                    <strong>Is CES? </strong>
+                                                </label>
+                                            </div>
+
+                                            <div class="form-group">
+                                                <div class="col-sm-3 control-label">
+                                                </div>
+                                                <label class="checkbox-inline col-sm-8">
+                                                    <input type="checkbox" value="1" class="grey" name="is_csat">
+                                                    <strong>Is CSAT? </strong>
+                                                </label>
+                                            </div>
+
+                                            <div class="form-group">
                                                 <div class="col-sm-4">
                                                 </div>
                                                 <div class="col-sm-4">

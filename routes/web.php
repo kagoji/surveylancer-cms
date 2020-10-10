@@ -25,7 +25,9 @@
 
       Route::get('/test/sms',array('as'=>'Excel' , 'uses' =>'AdminController@TestSMS'));
       Route::get('/hello/excel',array('as'=>'Excel' , 'uses' =>'AdminController@TestExcel'));
-      Route::get('/hello/pdf',array('as'=>'PDF' , 'uses' =>'AdminController@TestPdf'));
+      Route::get('/test/pdf',array('as'=>'PDF' , 'uses' =>'AdminController@TestPdf'));
+      Route::get('/test/map',array('as'=>'PDF' , 'Map' =>'AdminController@TestMap'));
+      Route::get('/test/postcode',array('as'=>'Postcode' , 'uses' =>'AdminController@TestPostcodes'));
 	// Route::get('/login',array('as'=>'LogIn' , 'uses' =>'SystemController@LoginPage'));
 	Route::post('/login',array('as'=>'LogIn' , 'uses' =>'SystemController@AuthenticationCheck'));
 
@@ -670,6 +672,16 @@ Route::group(['middleware' => ['admin_auth']], function () {
       Route::get('/date/wise/survey/countdown',array('as'=>'Date Wise Campaign Countdown' , 'desc'=>'entry & edit', 'uses' =>'CampaignCountdownSummeryController@dateWiseList'));
 
       Route::get('/add/date/wise/survey/countdown',array('as'=>'Add Date Wise Campaign Countdown' , 'desc'=>'entry & edit', 'uses' =>'CampaignCountdownSummeryController@getAllContentCountdown'));
+
+
+      Route::get('/nps/report',array('as'=>'NPS Report' , 'desc'=>'entry & edit', 'uses' =>'AnalyticReportController@NpsReport'));
+
+      Route::get('/ces/report',array('as'=>'CES Report' , 'desc'=>'entry & edit', 'uses' =>'AnalyticReportController@CesReport'));
+
+      Route::get('/csat/report',array('as'=>'CSAT Report' , 'desc'=>'entry & edit', 'uses' =>'AnalyticReportController@CsatReport'));
+
+      Route::get('/ajax/get/question/by/campaign-{campaign_id}',array('as'=>'Question List' , 'desc'=>'entry & edit', 'uses' =>'AnalyticReportController@AjaxGetQuestion'));
+
       
 });
 

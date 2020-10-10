@@ -43,6 +43,11 @@
                             <i class="green clip-feed"></i> Participate Payment List
                         </a>
                     </li>
+                    <li class="">
+                        <a href="{{url('/participate/campaign-wise/payment/list')}}">
+                            <i class="green clip-feed"></i> Campaign Wise Participate Payment List
+                        </a>
+                    </li>
                     <li class="active">
                         <a href="{{url('/surveyer/earn/payment/list')}}">
                             <i class="green clip-feed"></i> Surveyor Payment List

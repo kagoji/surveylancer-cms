@@ -234,6 +234,34 @@
                         </div>
 
                         <div class="form-group">
+                            <div class="col-sm-3 control-label">
+                            </div>
+                            <label class="checkbox-inline col-sm-8">
+                                <input type="checkbox" value="1" class="grey" name="is_nps" {{!empty($edit->is_nps) && ($edit->is_nps == 1 )? 'checked':''}}>
+                                <strong>Is NPS? </strong>
+                            </label>
+                        </div>
+
+                        <div class="form-group">
+                            <div class="col-sm-3 control-label">
+                            </div>
+                            <label class="checkbox-inline col-sm-8">
+                                <input type="checkbox" value="1" class="grey" name="is_ces" {{!empty($edit->is_ces) && ($edit->is_ces == 1 )? 'checked':''}}>
+                                <strong>Is CES? </strong>
+                            </label>
+                        </div>
+
+                        <div class="form-group">
+                            <div class="col-sm-3 control-label">
+                            </div>
+                            <label class="checkbox-inline col-sm-8">
+                                <input type="checkbox" value="1" class="grey" name="is_csat" {{!empty($edit->is_csat) && ($edit->is_csat == 1 )? 'checked':''}}>
+                                <strong>Is CSAT? </strong>
+                            </label>
+                        </div>
+
+
+                        <div class="form-group">
                             <div class="col-sm-4">
                             </div>
                             <div class="col-sm-4">

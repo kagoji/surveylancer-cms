@@ -7219,5 +7219,50 @@ class ApiControllerV2 extends Controller
 
 
 
+    /********************************************
+    ## requirementInfo
+    *********************************************/
+
+    public function requirementInfo(){
+
+        $now=date('Y-m-d H:i:s');
+
+        try{
+
+            $response["districtInfo"] = \App\Common::AllDistrict();
+            $response["upzillaInfo"] = \App\Common::allUpzillaInfo();
+            $response["postcodeInfo"] = \App\Common::postcodeInfo();
+
+            $response["success"]= [
+                "statusCode"=> 200,
+                "successMessage"=> "Get all requirement successfully.",
+                "serverReferenceCode"=>$now
+            ];
+
+            \App\Api::ResponseLogWrite('Get all requirement successfully.',json_encode($response));
+            return \Response::json($response);
+
+        }catch(\Exception $e){
+
+            $response["errors"]= [
+                    "statusCode"=> 501,
+                    "errorMessage"=> "Missing or incorrect data, Sorry the requested resource does not exist",
+                    "serverReferenceCode"=> $now,
+                ];
+
+
+            $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
+
+            \App\System::ApiErrorLogWrite($message);
+            \App\Api::ResponseLogWrite($message,json_encode($response));
+            return \Response::json($response);
+        }
+
+
+    }
+
+
+
+
 
 }

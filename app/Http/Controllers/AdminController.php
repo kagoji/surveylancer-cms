@@ -40,14 +40,6 @@ class AdminController extends Controller
         $pdf = \PDF::loadView('pages.pdf.hello', $data);
         $pdfname = time().'_hello.pdf';
         return $pdf->download($pdfname); 
-
-        /*$data = ['title' => 'Welcome to HDTuto.com'];
-        $pdf = PDF::loadView('myPDF', $data);
-  
-        return $pdf->download('itsolutionstuff.pdf');*/
-
-        // return $pdf->stream($pdfname); 
-        // return \View::make('dashboard.pages.pdf.coupon-transaction-pdf',$data);
     }
 
 
@@ -740,7 +732,11 @@ class AdminController extends Controller
         }
     }
 
-
+    /**
+     * chart
+     *
+     * @return Response
+     */
     public function chart()
     {
         $data['page_title'] = $this->page_title;
@@ -748,11 +744,286 @@ class AdminController extends Controller
     }
 
 
+    /**
+     * table
+     *
+     * @return Response
+     */
     public function table()
     {
         $data['page_title'] = $this->page_title;
         return view('pages.admin.table', $data);
     }
+
+
+
+    /**
+     * TestPostcodes
+     *
+     * @return Response
+     */
+    public function TestPostcodes()
+    {
+
+        #Bd post code start
+
+            $all_postcodes= \App\Common::postcodeInfo();
+
+            $a= \App\Common::singlePostcodeInfo('Satkhira', 'Satkhira Sadar');
+
+            var_dump($a);
+            // var_dump($all_postcodes);
+            exit;
+
+            $postcodes=array();
+
+
+            $all_content= \DB::table('tbl_districts')
+            // ->join('tbl_upazilas', 'tbl_districts.id', '=', 'tbl_upazilas.district_id')
+            // ->join('tbl_postcodes', 'tbl_districts.id', '=', 'tbl_postcodes.district_id')
+            // ->join('tbl_postcodes', 'tbl_upazilas.name', '=', 'tbl_postcodes.upazila')
+            // ->where('name','Barishal')
+            ->orderBy('tbl_districts.id','DESC')
+            ->get();
+
+            $all_upazilla= \DB::table('tbl_upazilas')->get();
+            print_r($all_upazilla );
+            exit;
+
+            /*foreach ($all_upazilla as $key3 => $er) {
+
+                $upazila = $er->name;
+                $slug=explode(' ', $upazila);
+                $slag2 = isset($slug[0]) && ($slug[0] != ' Upa')? $slug[0] : '';
+                $slag3 = isset($slug[1]) && ($slug[1] != ' Upa')? $slug[1] : '';
+                $slag4 = isset($slug[2]) && ($slug[2] != ' Upa')? $slug[2] : '';
+                $slag5 = isset($slug[3]) && ($slug[0] != ' Upa')? $slug[3] : '';
+                $upazilla_name_slug=implode('', $slug);
+                $data2['name']=$slag2.' '.$slag3.' '.$slag4.' '.$slag5;
+                $all_upazilla= \DB::table('tbl_upazilas')->where('id',$er->id)->update($data2);
+
+            }
+            exit;*/
+
+
+            $all_postcodes= \DB::table('tbl_postcodes')->get();
+            // print_r($all_postcodes );
+            // exit;
+
+
+
+            foreach ($all_content as $key => $list) {
+
+                $all_upazilla= \DB::table('tbl_upazilas')
+                    ->where('district_id',$list->id)
+                    ->get();
+
+                // print_r($all_upazilla);
+                // exit;
+
+                foreach ($all_upazilla as $key2 => $value) {
+
+                    $all_postcodes= \DB::table('tbl_postcodes')
+                        // ->where('upazila',$value->name)
+                        ->where('upazila',$value->name)
+                        ->get();
+
+                    // var_dump($all_postcodes);
+                    // echo "<br/>";
+
+                    foreach ($all_postcodes as $key3 => $test) {
+                        // $postcodes[$list->name][$value->name][]=$test->postCode;
+                        $postcodes[$list->name][$value->name][]=$test->postCode;
+                    }
+
+                }
+
+            }
+
+
+
+            echo json_encode($postcodes);
+
+            // var_dump($postcodes);
+            exit;
+
+        #Bd post code end
+
+    }
+
+
+    /**
+     * TestMap
+     *
+     * @return Response
+     */
+    public function TestMap()
+    {
+
+        /*$data['page_title'] = $this->page_title;
+
+        return view('pages.maps', $data);
+        exit;*/
+
+        /*$latitudeFrom = "23.803819";
+        $longitudeFrom = "90.361958";
+        $latitudeTo = "23.800483";
+        $longitudeTo = "90.371836";*/
+
+
+        #place to place lat lng value
+
+        /*$addressFrom = "Dhaka";
+        $addressTo = "Barishal";
+        $unit = "K";
+
+        $formattedAddrFrom = str_replace(' ','+',$addressFrom);
+        $formattedAddrTo = str_replace(' ','+',$addressTo);
+
+        $geocodeFrom = file_get_contents('https://maps.google.com/maps/api/geocode/json?address='.$formattedAddrFrom.'&sensor=false&key=AIzaSyBWtTYD3g8r_F9wVeVgNrZtv3_FRwHnMxQ');
+        $outputFrom = json_decode($geocodeFrom);
+
+        $geocodeTo = file_get_contents('https://maps.google.com/maps/api/geocode/json?address='.$formattedAddrTo.'&sensor=false&key=AIzaSyBWtTYD3g8r_F9wVeVgNrZtv3_FRwHnMxQ');
+        $outputTo = json_decode($geocodeTo);
+        
+        $latitudeFrom = isset($outputFrom->results[0]->geometry->location->lat)? $outputFrom->results[0]->geometry->location->lat : 0;
+        $longitudeFrom = isset($outputFrom->results[0]->geometry->location->lng)? $outputFrom->results[0]->geometry->location->lng : 0;
+        $latitudeTo = isset($outputTo->results[0]->geometry->location->lat)? $outputTo->results[0]->geometry->location->lat : 0;
+        $longitudeTo = isset($outputTo->results[0]->geometry->location->lng)? $outputTo->results[0]->geometry->location->lat : 0;
+
+        echo "From- lat: ".$latitudeFrom." lng: ".$longitudeFrom;
+        echo "<br/>";
+        echo "To- lat: ".$latitudeTo." lng: ".$longitudeTo;
+        exit;*/
+
+        #place to place lat lng value
+
+
+
+
+        #place to place distance and travel time
+
+        /*// $from = "erode";
+        // $to = "Chennai";
+
+        $from = "Dhaka";
+        $to = "Barishal";
+
+        $from = urlencode($from);
+        $to = urlencode($to);
+
+        $data = file_get_contents("https://maps.googleapis.com/maps/api/distancematrix/json?origins=$from&destinations=$to&mode=driving&language=en-EN&sensor=false&key=AIzaSyBWtTYD3g8r_F9wVeVgNrZtv3_FRwHnMxQ");
+        $data = json_decode($data);
+
+        // var_dump($data);
+        // exit;
+
+        $time = 0;
+        $distance = 0;
+        if(isset($data->rows[0]->elements)){
+            foreach($data->rows[0]->elements as $road) {
+                $time += $road->duration->value;
+                $distance += $road->distance->value;
+            }
+            $km=$distance/1000;
+
+            $sec=$time%60;
+            $main_minute=intdiv($time, 60);
+            $minute=$main_minute%60;
+            $hour=intdiv($main_minute, 60);
+
+            echo "To: ".$data->destination_addresses[0];
+            echo "<br/>";
+            echo "From: ".$data->origin_addresses[0];
+            echo "<br/>";
+            echo "Time: ".$time." seconds";
+            echo "<br/>";
+            echo "Hour: ".$hour." Minute ".$minute." Sec ".$sec;
+            echo "<br/>";
+            echo "Distance: ".$distance." meters";
+            echo "<br/>";
+            echo "Distance: ".$km." kilometers";
+        }
+
+
+        exit;*/
+
+        #place to place distance and travel time
+
+
+
+
+        #postcode to postcode distance and travel time
+
+        $postcode1='W1J0DB';
+        $postcode2='W23UW';
+
+        $result = array();
+
+        $url = "https://maps.googleapis.com/maps/api/distancematrix/json?origins=$postcode1&destinations=$postcode2&mode=drinving&language=en-EN&sensor=false&key=AIzaSyBWtTYD3g8r_F9wVeVgNrZtv3_FRwHnMxQ";
+
+        $data = @file_get_contents($url);
+
+        $result = json_decode($data, true);
+        print_r($result);
+
+        $dist = isset($result['rows'][0]['elements'][0]['distance']['text'])? $result['rows'][0]['elements'][0]['distance']['text'] : '';
+        $time = isset($result['rows'][0]['elements'][0]['duration']['text'])? $result['rows'][0]['elements'][0]['duration']['text'] : '';
+
+        echo $dist;
+        echo "<br/>";
+        echo $time;
+        exit;
+
+        #postcode to postcode distance and travel time end
+
+
+
+
+        #optional
+
+        $addressFrom = "Dhaka";
+        $addressTo = "Barishal";
+        $unit = "K";
+
+        //Change address format
+        $formattedAddrFrom = str_replace(' ','+',$addressFrom);
+        $formattedAddrTo = str_replace(' ','+',$addressTo);
+        
+        // $data = file_get_contents("https://maps.googleapis.com/maps/api/distancematrix/json?origins=$formattedAddrFrom&destinations=$addressTo&language=en-EN&sensor=false&key=AIzaSyBWtTYD3g8r_F9wVeVgNrZtv3_FRwHnMxQ");
+        
+        //Send request and receive json data
+        $geocodeFrom = file_get_contents('https://maps.google.com/maps/api/geocode/json?address='.$formattedAddrFrom.'&sensor=false&key=AIzaSyBWtTYD3g8r_F9wVeVgNrZtv3_FRwHnMxQ');
+        $outputFrom = json_decode($geocodeFrom);
+
+        $geocodeTo = file_get_contents('https://maps.google.com/maps/api/geocode/json?address='.$formattedAddrTo.'&sensor=false&key=AIzaSyBWtTYD3g8r_F9wVeVgNrZtv3_FRwHnMxQ');
+        $outputTo = json_decode($geocodeTo);
+        
+        //Get latitude and longitude from geo data
+        $latitudeFrom = isset($outputFrom->results[0]->geometry->location->lat)? $outputFrom->results[0]->geometry->location->lat : 0;
+        $longitudeFrom = isset($outputFrom->results[0]->geometry->location->lng)? $outputFrom->results[0]->geometry->location->lng : 0;
+        $latitudeTo = isset($outputTo->results[0]->geometry->location->lat)? $outputTo->results[0]->geometry->location->lat : 0;
+        $longitudeTo = isset($outputTo->results[0]->geometry->location->lng)? $outputTo->results[0]->geometry->location->lat : 0;
+
+        //Calculate distance from latitude and longitude
+        $theta = $longitudeFrom - $longitudeTo;
+        $dist = sin(deg2rad($latitudeFrom)) * sin(deg2rad($latitudeTo)) +  cos(deg2rad($latitudeFrom)) * cos(deg2rad($latitudeTo)) * cos(deg2rad($theta));
+        $dist = acos($dist);
+        $dist = rad2deg($dist);
+        $miles = $dist * 60 * 1.1515;
+        $unit = strtoupper($unit);
+        if ($unit == "K") {
+            return ($miles * 1.609344).' km';
+        } else if ($unit == "N") {
+            return ($miles * 0.8684).' nm';
+        } else {
+            return $miles.' mi';
+        }
+        
+        #optional end
+
+    }
+
 
 
 
