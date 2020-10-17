@@ -734,6 +734,7 @@ Route::group(['middleware' => ['requester_auth']], function () {
       #Delete
       Route::get('/requester/campaign/delete/id-{id}',array('as'=>'Campaign Delete' , 'desc'=>'entry & edit', 'uses' =>'AdminRequesterController@Delete'));
 
+      Route::get('/requester/campaign/change/status/{id}/{status}',array('as'=>'Requester Campaign Status Change' , 'desc'=>'entry & edit', 'uses' =>'AdminRequesterController@ChangePublishStatus'));
 
 
       #Campaign Participate Countdown

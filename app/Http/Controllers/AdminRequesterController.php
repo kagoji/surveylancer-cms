@@ -898,6 +898,8 @@ class AdminRequesterController extends Controller
                 $data['campaign_total_num_of_zone']=$request->input('campaign_total_num_of_zone');
                 $data['campaign_cost_for_surveyer']=$request->input('campaign_cost_for_surveyer');
                 $data['campaign_description']=$request->input('campaign_description');
+                $data['is_paid_campaign']=1;
+                $data['is_kiosk']=$request->input('is_kiosk');
                 $data['campaign_published_status']= 0;
                 $data['campaign_status']= 2;
                 $data['campaign_image'] = $campaign_image;
@@ -1010,6 +1012,8 @@ class AdminRequesterController extends Controller
                 $data['campaign_total_num_of_zone']=$request->input('campaign_total_num_of_zone');
                 $data['campaign_cost_for_surveyer']=$request->input('campaign_cost_for_surveyer');
                 $data['campaign_description']=$request->input('campaign_description');
+                $data['is_paid_campaign']=1;
+                $data['is_kiosk']=$request->input('is_kiosk');
                 $data['campaign_image'] = $campaign_image;
                 $data['campaign_updated_by'] = \Auth::user()->id;
 
@@ -1045,6 +1049,81 @@ class AdminRequesterController extends Controller
     }
 
 
+    /********************************************
+    ## Change publish status for individual.
+     *********************************************/
+    public function ChangePublishStatus($id, $status)
+    {
+
+        try{
+
+            //check if this campaign has any content published or not
+            $content_exists = \App\Campaign::where('id',$id)->first();
+            if($content_exists)
+            {
+
+                $success = \DB::transaction(function () use($content_exists, $id, $status) {
+
+
+                    $requester_info = \App\Requester::where('id',$content_exists->campaign_requester_id)->first();
+
+                    if($content_exists->campaign_status == '2'){
+
+                        $update_data['requester_total_invest']=$requester_info->requester_info + $content_exists->campaign_total_cost;
+                        $update_data['requester_number_of_campaign']=$requester_info->requester_number_of_campaign + 1;
+                        $requester_update= \App\Requester::where('id', $requester_info->id)->update($update_data);
+
+                        if(!$requester_update){
+                            $error=1;
+                        }
+
+                    }
+
+                    $now = date('Y-m-d H:i:s');
+
+                    if($status=='1'){
+                        $data['campaign_status']=1;
+                    } else if($status=='5'){
+                        $data['campaign_status']=5;
+                    } else{
+                        $data['campaign_status']=0;
+                    }
+
+                    $update=\App\Campaign::where('id',$id)->update($data);
+
+                    if(!$update){
+                        $error=1;
+                    }
+
+                    if(!isset($error)){
+                        \App\System::EventLogWrite('update,campaign_tbl',json_encode($data));
+                        \DB::commit();
+
+                    }else{
+                        \DB::rollback();
+
+                        throw new Exception("Error Processing Request", 1);
+                    }
+
+
+
+                });
+
+                echo 'Status updated successfully.';
+
+            } else{
+                echo 'There is no published content for this campaign. Please upload and publish any content to publish this content.';
+            }
+
+
+        }catch (\Exception $e){
+            $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
+            \App\System::ErrorLogWrite($message);
+            echo 'Something wrong happend in campaign Upload';
+        }
+
+
+    }
 
 
     /********************************************

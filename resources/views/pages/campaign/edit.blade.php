@@ -279,7 +279,17 @@
                                 <strong>Is anonymous? </strong>
                             </label>
                         </div>
-                       
+
+                        
+                        <div class="form-group">
+                            <div class="col-sm-2">
+                            </div>
+                            <label class="checkbox-inline col-sm-9">
+                                <input type="checkbox" value="1" class="grey" name="is_kiosk" {{!empty($edit->is_kiosk) && ($edit->is_kiosk == 1 )? 'checked':''}}>
+                                <strong>For Kiosk? </strong>
+                            </label>
+                        </div>
+           
                         <div class="form-group">
                             <div class="col-sm-5">
                             </div>

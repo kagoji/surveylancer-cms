@@ -26,6 +26,7 @@ class CampaignParticipate extends Model
         'participate_prize_amount',
         'complete_participation',
         'disclose_name',
+        'permission_for_analysis',
         'campaign_participate_status',
         'campaign_participate_created_by',
         'campaign_participate_updated_by'

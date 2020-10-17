@@ -39,6 +39,7 @@ class Campaign extends Model
         'campaign_target_user',
         'is_disclose',
         'is_paid_campaign',
+        'is_kiosk',
         'campaign_created_by',
         'campaign_updated_by'
     ];

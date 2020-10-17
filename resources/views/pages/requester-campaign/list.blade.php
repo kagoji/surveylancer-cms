@@ -70,7 +70,7 @@
                     <div id="album_list" class="tab-pane active">
                         <div class="row">
                             <div class="col-md-12">
-                                <div style="min-height:100px;overflow-x:auto;">
+                                <div>
                                     <table class="table table-bordered table-hover" id="sample-table-1">
                                         <thead>
                                         <tr>
@@ -113,22 +113,44 @@
                                                             <span class="label label-danger btn-squared">Unpublished</span>
                                                         @endif
                                                     </td>
+
                                                     <td style="width:14%">
                                                         <div class="btn-group">
-                                                            @if($list->campaign_status == 2)
-                                                                <button type="button" class="btn btn-purple"><i class="fa fa-wrench"></i> Action</button><button data-toggle="dropdown" class="btn btn-purple dropdown-toggle"><span class="caret"></span></button><ul class="dropdown-menu" role="menu">
+                                                            <button type="button" class="btn btn-purple"><i class="fa fa-wrench"></i> Action</button><button data-toggle="dropdown" class="btn btn-purple dropdown-toggle"><span class="caret"></span></button><ul class="dropdown-menu" role="menu">
+
+                                                                @if($list->campaign_status == 2)
                                                                     <li>
                                                                         <a href="{{url('/requester/campaign/edit/id-'.$list->id)}}">
                                                                             <i class="fa fa-pencil"></i> Edit
                                                                         </a>
                                                                     </li>
+                                                                @else
+                                                                    <li>
+                                                                        <a href="#">
+                                                                            <i class="fa fa-pencil"></i> Active
+                                                                        </a>
+                                                                    </li>
+                                                                @endif
 
-                                                                </ul>
-                                                            @else
-                                                                <button type="text" class="btn btn-success"> Active</button>
-                                                            @endif
+                                                                <li>
+                                                                    @if($list->campaign_status == 1)
+                                                                        <a class="status-change" data-campaign-publish-status="0" data-campaign-id="{{ $list->id}}" title="Click for unpublish">
+                                                                            <i class="fa fa-lock"></i> Unpublish
+                                                                        </a>
+                                                                    @elseif($list->campaign_status == 5)
+                                                                        <a class="status-change" data-campaign-publish-status="1" data-campaign-id="{{ $list->id}}" title="Click for unpublish">
+                                                                            <i class="fa fa-lock"></i> Republish
+                                                                        </a>
+                                                                    @else
+                                                                        <a class="status-change " title="Click for publish" data-campaign-publish-status="1" data-campaign-id="{{ $list->id}}">
+                                                                            <i class="fa fa-unlock"></i> Publish
+                                                                        </a>
+                                                                    @endif
+                                                                </li>
+
                                                         </div>
                                                     </td>
+
                                                 </tr>
                                             @endforeach
                                         @else
@@ -233,43 +255,6 @@
                 }
             });
 
-
-            // campaign delete
-            /*$('.campaign-delete').on('click', function (e) {
-                e.preventDefault();
-                var id = $(this).data('campaign-id');
-                bootbox.dialog({
-                    message: "Are you sure you want to delete this campaign ?",
-                    title: "<i class='glyphicon glyphicon-trash'></i> Delete !",
-                    buttons: {
-                        success: {
-                            label: "No",
-                            className: "btn-success btn-squared",
-                            callback: function() {
-                                $('.bootbox').modal('hide');
-                            }
-                        },
-                        danger: {
-                            label: "Delete!",
-                            className: "btn-danger btn-squared",
-                            callback: function() {
-                                $.ajax({
-                                    type: 'GET',
-                                    url: site_url+'/requester/campaign/delete/id-'+id,
-                                }).done(function(response){
-                                    bootbox.alert(response,
-                                        function(){
-                                            location.reload(true);
-                                        }
-                                    );
-                                }).fail(function(response){
-                                    bootbox.alert(response);
-                                })
-                            }
-                        }
-                    }
-                });
-            });*/
             
         })
     </script>

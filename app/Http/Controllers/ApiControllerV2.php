@@ -1711,6 +1711,7 @@ class ApiControllerV2 extends Controller
                             $campaign_participate_data['campaign_participate_longitude']= isset($campaigninfo['campaign_participate_longitude']) ? $campaigninfo['campaign_participate_longitude'] : '';
                             $campaign_participate_data['campaign_participate_latitude'] = isset( $campaigninfo['campaign_participate_latitude'] ) ? $campaigninfo['campaign_participate_latitude'] : '';
                             $campaign_participate_data['disclose_name']= isset($campaigninfo['disclose_name']) && (($campaigninfo['disclose_name']) == '1') ? 1 : 0;
+                            $campaign_participate_data['permission_for_analysis']= isset($campaigninfo['permission_for_analysis']) && (($campaigninfo['permission_for_analysis']) == '1') ? 1 : 0;
 
                             // $campaign_participate_data['participate_prize_amount']=0;
                             $campaign_participate_data['campaign_participate_status']=1;
@@ -3392,6 +3393,7 @@ class ApiControllerV2 extends Controller
                             $campaign_participate_data['campaign_participate_status']=1;
                             $campaign_participate_data['campaign_participate_updated_by']=$surveyer_id;
                             $campaign_participate_data['updated_at']=$now;
+                            $campaign_participate_data['permission_for_analysis']= isset($answerinfo['permission_for_analysis']) && (($answerinfo['permission_for_analysis']) == '1') ? 1 : 0;
 
 
 
@@ -3801,6 +3803,7 @@ class ApiControllerV2 extends Controller
                                     $campaign_participate_data['campaign_participate_latitude'] = isset( $answerinfo['campaign_participate_latitude'] ) ? $answerinfo['campaign_participate_latitude'] : '';
 
                                     $campaign_participate_data['disclose_name']= isset($answerinfo['disclose_name']) && (($answerinfo['disclose_name']) == '1') ? 1 : 0;
+                                    $campaign_participate_data['permission_for_analysis']= isset($answerinfo['permission_for_analysis']) && (($answerinfo['permission_for_analysis']) == '1') ? 1 : 0;
                                     $campaign_participate_data['campaign_participate_status']=1;
                                     $campaign_participate_data['campaign_participate_updated_by']=$surveyer_info->id;
                                     $campaign_participate_data['updated_at']=$now;
@@ -5128,10 +5131,10 @@ class ApiControllerV2 extends Controller
 
                         $campaign_participate_data['campaign_participate_longitude']= isset($campaigninfo['campaign_participate_longitude']) ? $campaigninfo['campaign_participate_longitude'] : '';
                         $campaign_participate_data['campaign_participate_latitude'] = isset( $campaigninfo['campaign_participate_latitude'] ) ? $campaigninfo['campaign_participate_latitude'] : '';
-
                         $campaign_participate_data['disclose_name']=1;
                         $campaign_participate_data['campaign_participate_status']=1;
                         $campaign_participate_data['updated_at']=$now;
+                        $campaign_participate_data['permission_for_analysis']= isset($campaigninfo['permission_for_analysis']) && (($campaigninfo['permission_for_analysis']) == '1') ? 1 : 0;
 
                         $campaign_participate_info = \DB::table('campaign_participate_tbl')->where('participate_campaign_id',$answer_campaign_id)->where('campaign_participate_anonymous',$campaign_participate_anonymous)->first();
 
