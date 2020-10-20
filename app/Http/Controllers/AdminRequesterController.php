@@ -1399,6 +1399,25 @@ class AdminRequesterController extends Controller
                 $data['target_info'] =  \App\Campaign::where('id',$_GET['search_campaign_id'])->first();
 
                 if(!empty($data['target_info'])){
+
+                    $report_date =  date('Y-m-d');
+                    $start_date = isset($data['target_info']->campaign_start_date)? $data['target_info']->campaign_start_date : '';
+                    $end_date = isset($data['target_info']->campaign_end_date)? $data['target_info']->campaign_end_date : '';
+                    $today=date_create($report_date);
+                    $from=date_create($start_date);
+                    $to=date_create($end_date);
+
+                    $ago_diff=date_diff($from,$today);
+                    $data['ago'] = $ago_diff->format("%a");
+
+                    $left_diff=date_diff($today,$to);
+                    if($end_date > $report_date){ $left = $left_diff->format("%a"); }else{ $left = 0; }
+                    $data['left'] = $left;
+
+                    $data['report_date'] = $report_date;
+                    $data['total_num_of_surveyer'] =  \App\Surveyer::count();
+
+
                     $total_assign_surveyer =  $total_assign_surveyer =  \App\SurveyerAssign::where('assign_campaign_id', $_GET['search_campaign_id'])->count();
 
                     $data['total_assign_surveyer'] = $total_assign_surveyer;
@@ -1564,7 +1583,7 @@ class AdminRequesterController extends Controller
             $data['all_campaign'] =  \App\Campaign::orderby('id','desc')->where('campaign_requester_id',\Auth::user()->requester_id)->get();
             $data['page_title'] = $this->page_title;
             $data['page_desc'] = $this->page_desc;
-            return view('pages.requester-campaign.countdown2',$data);
+            return view('pages.requester-campaign.final-countdown',$data);
 
         }catch (\Exception $e){
             $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();

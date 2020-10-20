@@ -1554,7 +1554,26 @@ class QuestionAnswerController extends Controller
 
                 if(!empty($data['target_info'])){
 
-                    $total_assign_surveyer =  $total_assign_surveyer =  \App\SurveyerAssign::where('assign_campaign_id', $_GET['search_campaign_id'])->count();
+
+                    $report_date =  date('Y-m-d');
+                    $start_date = isset($data['target_info']->campaign_start_date)? $data['target_info']->campaign_start_date : '';
+                    $end_date = isset($data['target_info']->campaign_end_date)? $data['target_info']->campaign_end_date : '';
+                    $today=date_create($report_date);
+                    $from=date_create($start_date);
+                    $to=date_create($end_date);
+
+                    $ago_diff=date_diff($from,$today);
+                    $data['ago'] = $ago_diff->format("%a");
+
+                    $left_diff=date_diff($today,$to);
+                    if($end_date > $report_date){ $left = $left_diff->format("%a"); }else{ $left = 0; }
+                    $data['left'] = $left;
+
+                    $data['report_date'] = $report_date;
+                    $data['total_num_of_surveyer'] =  \App\Surveyer::count();
+
+
+                    $total_assign_surveyer =  \App\SurveyerAssign::where('assign_campaign_id', $_GET['search_campaign_id'])->count();
 
                     $data['total_assign_surveyer'] = $total_assign_surveyer;
 
