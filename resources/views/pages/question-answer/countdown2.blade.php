@@ -696,7 +696,8 @@
 												curveType: 'function',
 												legend: {
 													position: 'bottom'
-												}
+												},
+										        pointSize: 10,
 											};
 
 											var chart = new google.visualization.LineChart(document.getElementById('curve_chart<?php echo $key; ?>'));
