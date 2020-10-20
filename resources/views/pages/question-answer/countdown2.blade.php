@@ -453,7 +453,8 @@
 											<div class="col-md-6 col-sm-12 col-xs-12">
 												<div class="singleBox bgGray br20 p20">
 													<h1 class="singleBoxTitle">{{isset($response_rate)? $response_rate : 0}}%</h1>
-													<h5 class="singleBoxSubTitle">Response Rate</h5>
+													<!-- <h5 class="singleBoxSubTitle">Response Rate</h5> -->
+													<h5 class="singleBoxSubTitle">Completation Status</h5>
 													<div class="icon">
 														<img src="{{asset('assets/images/sustainability.png')}}" alt="icon" class="img-responsive">
 													</div>
@@ -514,22 +515,22 @@
 													</div>
 												</div>
 											</div>
-											<div class="col-md-3 col-sm-6 col-xs-12">
+											<div class="col-md-6 col-sm-6 col-xs-12">
 												<div class="singleBox bgGray br20 SurveyorCountBoxContent">
-													<div class="SurveyorCountBox">
+													<div class="SurveyorCountBox text-center">
 														<h3 class="SurveyorTitle">{{isset($target_info->campaign_target_user)? $target_info->campaign_target_user : ''}}</h3>
-														<p class="SurveyorType">Target Number <br> of Survey</p>
+														<p class="SurveyorType">Target Number of Survey</p>
 													</div>
 												</div>
 											</div>
-											<div class="col-md-3 col-sm-6 col-xs-12">
+											<!-- <div class="col-md-3 col-sm-6 col-xs-12">
 												<div class="singleBox bgGray br20 SurveyorCountBoxContent">
 													<div class="SurveyorCountBox">
 														<h3 class="SurveyorTitle">{{isset($response_rate)? $response_rate : 0}}%</h3>
 														<p class="SurveyorType">Completation <br> Status</p>
 													</div>
 												</div>
-											</div>
+											</div> -->
 										</div>
 									</div>
 									<div class="col-col-md-6 col-sm-6 col-12 p-35">
