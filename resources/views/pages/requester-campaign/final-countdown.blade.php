@@ -557,16 +557,16 @@
 										<div class="graphTypeWrap">
 											<h3 class="secTitle">Select Graph Type</h3>
 											<div class="graphTabContent">
-												<a href="{{url('question/campaign/participate/countdown?search_campaign_id='.$_GET['search_campaign_id'].'&chart=piechart')}}" class="btn graphTabItem {{(isset($_GET['chart'])) && ($_GET['chart'] == 'piechart')? 'active' : ((empty($_GET['chart']))? 'active' : '')}}">
+												<a href="{{url('/requester/campaign/participate/countdown?search_campaign_id='.$_GET['search_campaign_id'].'&chart=piechart')}}" class="btn graphTabItem {{(isset($_GET['chart'])) && ($_GET['chart'] == 'piechart')? 'active' : ((empty($_GET['chart']))? 'active' : '')}}">
 													<i class="fas fa-chart-pie"></i>Pie
 												</a>
-												<a href="{{url('question/campaign/participate/countdown?search_campaign_id='.$_GET['search_campaign_id'].'&chart=barchart')}}" class="btn graphTabItem {{(isset($_GET['chart'])) && ($_GET['chart'] == 'barchart')? 'active' : ''}}">
+												<a href="{{url('/requester/campaign/participate/countdown?search_campaign_id='.$_GET['search_campaign_id'].'&chart=barchart')}}" class="btn graphTabItem {{(isset($_GET['chart'])) && ($_GET['chart'] == 'barchart')? 'active' : ''}}">
 													<i class="fas fa-chart-bar"></i>Bar
 												</a>
-												<a href="{{url('question/campaign/participate/countdown?search_campaign_id='.$_GET['search_campaign_id'].'&chart=linechart')}}" class="btn graphTabItem {{(isset($_GET['chart'])) && ($_GET['chart'] == 'linechart')? 'active' : ''}}">
+												<a href="{{url('/requester/campaign/participate/countdown?search_campaign_id='.$_GET['search_campaign_id'].'&chart=linechart')}}" class="btn graphTabItem {{(isset($_GET['chart'])) && ($_GET['chart'] == 'linechart')? 'active' : ''}}">
 													<i class="fal fa-chart-line"></i> Line
 												</a>
-												<!-- <a href="{{url('/admin/campaign/excel/'.$_GET['search_campaign_id'])}}" class="btn graphTabItem">
+												<!-- <a href="{{url('/requester/campaign/excel/'.$_GET['search_campaign_id'])}}" class="btn graphTabItem">
 													<i class="fa fa-file-excel-o" aria-hidden="true"></i> 
 													Excel
 												</a> -->
