@@ -519,7 +519,7 @@
 												<div class="singleBox bgGray br20 SurveyorCountBoxContent">
 													<div class="SurveyorCountBox text-center">
 														<h3 class="SurveyorTitle">{{isset($target_info->campaign_target_user)? $target_info->campaign_target_user : ''}}</h3>
-														<p class="SurveyorType">Target Number <br> of Survey</p>
+														<p class="SurveyorType">Target Number of Survey</p>
 													</div>
 												</div>
 											</div>
