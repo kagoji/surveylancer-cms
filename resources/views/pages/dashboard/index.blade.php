@@ -29,7 +29,7 @@
         </div>
     </div>
     <!--END ERROR MESSAGE DIV-->
-    
+
     <div class="row ">
 
         <div class="col-md-12 dashboard_btn">
@@ -78,7 +78,7 @@
             <div class="col-md-3" onclick="location.href='{{url('/news/create')}}';">
                 <div class="core-box">
                     <div class="heading">
-                        <i class="clip-pencil circle-icon circle-green"></i>
+                        <i class="clip-pencil circle-icon circle-red"></i>
                         <h2>News</h2>
                     </div>
                 </div>
@@ -87,7 +87,7 @@
             <div class="col-md-3"  onclick="location.href='{{url('/zone/create')}}';">
                 <div class="core-box">
                     <div class="heading">
-                        <i class="fa fa-bars circle-icon circle-red" aria-hidden="true"></i>
+                        <i class="fa fa-bars circle-icon circle-green" aria-hidden="true"></i>
                         <h2>Zone</h2>
                     </div>
                 </div>

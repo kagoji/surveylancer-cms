@@ -80,7 +80,7 @@
             <div class="col-md-3"  onclick="location.href='{{url('/requester/campaign/participate/countdown')}}';" >
                 <div class="core-box">
                     <div class="heading">
-                        <i class="fa fa-tasks  circle-icon circle-green"></i>
+                        <i class="fa fa-tasks  circle-icon circle-teal"></i>
                         <h2>Campaign Report</h2>
                     </div>
                 </div>
@@ -89,7 +89,7 @@
             <div class="col-md-3" onclick="location.href='{{url('/requester/payment/list')}}';">
                 <div class="core-box">
                     <div class="heading">
-                        <i class="fa fa-list-alt circle-icon circle-teal"></i>
+                        <i class="fa fa-list-alt circle-icon circle-green"></i>
                         <h2>Campaign Payment</h2>
                     </div>
                 </div>
