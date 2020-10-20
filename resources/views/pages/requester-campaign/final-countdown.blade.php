@@ -385,7 +385,7 @@
 					<div class="col-sm-6 col-xs-12 p-35">
 						<div class="tabbable">
 							<div class="panel-body">
-								<form method="get" action="{{url('/question/campaign/participate/countdown')}}">
+								<form method="get" action="{{url('/requester/campaign/participate/countdown')}}">
 
 									<div class="col-md-8">
 										<div class="form-group has-feedback ">
