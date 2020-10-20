@@ -434,7 +434,7 @@ class AnalyticReportController extends Controller
             $data['all_campaign'] =  \App\Campaign::orderby('id','desc')->where('campaign_requester_mobile', \Auth::user()->user_mobile)->get();
             $data['page_title'] = $this->page_title;
             $data['page_desc'] = $this->page_desc;
-            return view('pages.analytic-report.nps',$data);
+            return view('pages.requester-analytic-report.nps',$data);
  
         }catch (\Exception $e){
             $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
@@ -536,7 +536,7 @@ class AnalyticReportController extends Controller
             $data['all_campaign'] =  \App\Campaign::orderby('id','desc')->where('campaign_requester_mobile', \Auth::user()->user_mobile)->get();
             $data['page_title'] = $this->page_title;
             $data['page_desc'] = $this->page_desc;
-            return view('pages.analytic-report.ces',$data);
+            return view('pages.requester-analytic-report.ces',$data);
  
         }catch (\Exception $e){
             $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
@@ -636,7 +636,7 @@ class AnalyticReportController extends Controller
             $data['all_campaign'] =  \App\Campaign::orderby('id','desc')->where('campaign_requester_mobile', \Auth::user()->user_mobile)->get();
             $data['page_title'] = $this->page_title;
             $data['page_desc'] = $this->page_desc;
-            return view('pages.analytic-report.csat',$data);
+            return view('pages.requester-analytic-report.csat',$data);
  
         }catch (\Exception $e){
             $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();

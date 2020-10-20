@@ -550,11 +550,11 @@ class ApiControllerV2 extends Controller
                             $participate_profile_image='';
                             $image_type='participate';
 
-                            $participate_name=$userinfo['participate_name'];
+                            $participate_name=isset($userinfo['participate_name'])? $userinfo['participate_name'] : 'Unknown';
                             $participate_email=$userinfo['participate_email'];
-                            $slug=explode(' ', strtolower($userinfo['participate_name']));
+                            $slug=explode(' ', strtolower($participate_name));
                             $participate_name_slug=implode('-', $slug);
-
+                            $password=isset($userinfo['password'])? $userinfo['password'] : '123456';
 
                             $participate_info=\DB::table('participate_tbl')->where('participate_mobile',$userinfo['participate_mobile'])->first();
 
@@ -569,7 +569,7 @@ class ApiControllerV2 extends Controller
 
                             $join_points = \App\ParticipateJoinPoint::getCurrentPoint();
                             $participate_registration_confirm=array(
-                                'participate_name' => $userinfo['participate_name'],
+                                'participate_name' => $participate_name,
                                 'participate_name_slug' => $participate_name_slug,
                                 'participate_email' => $userinfo['participate_email'],
                                 'participate_mobile' =>$userinfo['participate_mobile'],
@@ -594,7 +594,7 @@ class ApiControllerV2 extends Controller
 
 
                             $participate_registration_update=array(
-                                'participate_name' => $userinfo['participate_name'],
+                                'participate_name' => $participate_name,
                                 'participate_name_slug' => $participate_name_slug,
                                 'participate_email' => $userinfo['participate_email'],
                                 'participate_mobile' =>$userinfo['participate_mobile'],
@@ -628,7 +628,7 @@ class ApiControllerV2 extends Controller
                             }
 
 
-                            $login_data['name']=ucwords($userinfo['participate_name']);
+                            $login_data['name']=ucwords($participate_name);
                             $login_data['name_slug']=$participate_name_slug;
                             $login_data['user_type']='app';
                             $login_data['user_role']='participate';
@@ -637,8 +637,8 @@ class ApiControllerV2 extends Controller
                             $login_data['user_mobile']=$participate_mobile;
                             // $login_data['user_mobile']=$userinfo['participate_mobile'];
                             // $login_data['user_profile_image']=$participate_profile_image;
-                            $login_data['password']=bcrypt($userinfo['password']);
-                            $login_data['plain_password']=$userinfo['password'];
+                            $login_data['password']=bcrypt($password);
+                            $login_data['plain_password']=$password;
                             $login_data['partner_id']=isset($userinfo['publisher_id'])? $userinfo['publisher_id'] : '';
                             $login_data['login_status']='0';
                             $login_data['status']='active';
@@ -646,7 +646,7 @@ class ApiControllerV2 extends Controller
                             $login_data['updated_at']=$now;
 
 
-                            $login_update_data['name']=ucwords($userinfo['participate_name']);
+                            $login_update_data['name']=ucwords($participate_name);
                             $login_update_data['name_slug']=$participate_name_slug;
                             $login_update_data['user_type']='app';
                             $login_update_data['user_imei_info']=$imei_no;
@@ -1066,10 +1066,13 @@ class ApiControllerV2 extends Controller
                         }
 
                         $participate_registration_info=\DB::table('participate_tbl')->where('participate_mobile',$userinfo['participate_mobile'])->update($participate_registration_update);
-
+                        
+                        #18-10-2020 start
+                        $login_data['password']=isset($userinfo['password'])? bcrypt($userinfo['password']) : $user_data_info->password;
+                        $login_data['plain_password']=isset($userinfo['plain_password'])? $userinfo['plain_password'] : $user_data_info->plain_password;
+                        #18-10-2020 end
 
                         $login_data['updated_at']=$now;
-
 
                         $login_data_insert=\App\User::where('user_mobile',$participate_mobile)->update($login_data);
 
@@ -1255,6 +1258,7 @@ class ApiControllerV2 extends Controller
                     ->first();
 
                 $campaign_info= \App\Campaign::where('campaign_status',1)
+                    ->where('campaign_tbl.is_kiosk', 0)
                     ->where('campaign_tbl.campaign_for','!=', 'surveyer')
                     ->join('category_tbl', 'campaign_tbl.campaign_category', '=', 'category_tbl.id')
                     ->select('campaign_tbl.campaign_category','campaign_tbl.campaign_title','campaign_tbl.campaign_name','campaign_tbl.campaign_requester_name','campaign_tbl.campaign_start_date','campaign_tbl.campaign_end_date','campaign_tbl.campaign_image','campaign_tbl.campaign_description','campaign_tbl.campaign_target_user','campaign_tbl.campaign_for','campaign_tbl.campaign_status','campaign_tbl.campaign_is_in_general','campaign_tbl.is_disclose','category_tbl.id','category_tbl.category_name')
@@ -1516,6 +1520,7 @@ class ApiControllerV2 extends Controller
                 $access_token= isset($accessinfo['token']) ? trim($accessinfo['token']):'';
 
                 $all_content= \App\Campaign::where('campaign_status',1)
+                ->where('campaign_tbl.is_kiosk', 0)
                 ->where('campaign_tbl.campaign_for','!=', 'surveyer')
                 ->select('id AS campaign_id','campaign_category','campaign_title','campaign_name','campaign_requester_name','campaign_start_date','campaign_end_date','campaign_image','campaign_description','campaign_target_user','campaign_for','campaign_status')
                 ->orderBy('id','DESC')->get();
@@ -2608,6 +2613,7 @@ class ApiControllerV2 extends Controller
                 if(!empty($surveyer_assign_info)){
 
                     $all_content =  \App\Campaign::orderby('campaign_tbl.id','desc')
+                    ->where('campaign_tbl.is_kiosk', 0)
                     ->join('surveyer_assign_tbl', 'surveyer_assign_tbl.assign_campaign_id', '=', 'campaign_tbl.id')
                     ->join('category_tbl', 'campaign_tbl.campaign_category', '=', 'category_tbl.id')
                     ->whereIn('campaign_tbl.id',$surveyer_assign_info)
@@ -2794,6 +2800,7 @@ class ApiControllerV2 extends Controller
                     if(!empty($surveyer_assign_info)){
 
                         $all_campaign =  \App\Campaign::orderby('id','desc')
+                        ->where('campaign_tbl.is_kiosk', 0)
                         ->whereIn('campaign_tbl.id',$surveyer_assign_info)
                         ->get();
                         $response["all_campaign"]=$all_campaign;
@@ -3109,6 +3116,7 @@ class ApiControllerV2 extends Controller
                     if(!empty($surveyer_assign_info)){
 
                         $response['all_campaign'] =  \App\Campaign::orderby('id','desc')
+                        ->where('campaign_tbl.is_kiosk', 0)
                         ->where('campaign_tbl.campaign_for','!=', 'individual')
                         ->whereIn('campaign_tbl.id',$surveyer_assign_info)
                         ->get();
@@ -5842,7 +5850,10 @@ class ApiControllerV2 extends Controller
                 	foreach ($category_info as $key => $value) {
 
                 		$total_campaign =\App\Campaign::where('campaign_tbl.campaign_category', $value->id)->count();
-                		$total_active_campaign =\App\Campaign::where('campaign_status',1)->where('campaign_tbl.campaign_category', $value->id)->count();
+                		$total_active_campaign =\App\Campaign::where('campaign_status',1)
+                                                ->where('campaign_tbl.campaign_category', $value->id)
+                                                ->where('campaign_tbl.is_kiosk', 0)
+                                                ->count();
 
                 		$category_details_info[] = array(
                 			'id' => $value->id,
@@ -5913,6 +5924,7 @@ class ApiControllerV2 extends Controller
 	                $all_content= \App\Campaign::where('campaign_status',1)
 	                ->where('campaign_tbl.campaign_category', $category_id)
 	                ->where('campaign_tbl.campaign_for','!=', 'surveyer')
+                    ->where('campaign_tbl.is_kiosk', 0)
                     ->join('category_tbl', 'campaign_tbl.campaign_category', '=', 'category_tbl.id')
 	                ->select('campaign_tbl.id AS campaign_id','campaign_tbl.campaign_category','campaign_tbl.campaign_title','campaign_tbl.campaign_name','campaign_tbl.campaign_requester_name','campaign_tbl.campaign_start_date','campaign_tbl.campaign_end_date','campaign_tbl.campaign_image','campaign_tbl.campaign_description','campaign_tbl.campaign_target_user','campaign_tbl.campaign_for','campaign_tbl.campaign_status','campaign_tbl.is_disclose','category_tbl.category_name','category_tbl.id AS category_id')
 	                ->orderBy('campaign_tbl.id','DESC')->get();
@@ -5999,6 +6011,7 @@ class ApiControllerV2 extends Controller
 
                 $all_content= \App\Campaign::where('campaign_tbl.campaign_status',1)
                 ->where('campaign_tbl.campaign_for','!=', 'surveyer')
+                ->where('campaign_tbl.is_kiosk', 0)
                 ->join('category_tbl', 'campaign_tbl.campaign_category', '=', 'category_tbl.id')
                 ->select('campaign_tbl.id AS campaign_id','campaign_tbl.campaign_category','campaign_tbl.campaign_title','campaign_tbl.campaign_name','campaign_tbl.campaign_image','category_tbl.id','category_tbl.category_name')
                 ->orderBy('campaign_tbl.id','DESC')
@@ -6439,6 +6452,7 @@ class ApiControllerV2 extends Controller
 
             $campaign_info= \App\Campaign::where('campaign_status',1)
                 ->where('campaign_tbl.campaign_is_in_general', 1)
+                ->where('campaign_tbl.is_kiosk', 0)
                 ->join('category_tbl', 'campaign_tbl.campaign_category', '=', 'category_tbl.id')
                 ->select('campaign_tbl.campaign_category','campaign_tbl.campaign_title','campaign_tbl.campaign_name','campaign_tbl.campaign_requester_name','campaign_tbl.campaign_start_date','campaign_tbl.campaign_end_date','campaign_tbl.campaign_image','campaign_tbl.campaign_description','campaign_tbl.campaign_target_user','campaign_tbl.campaign_for','campaign_tbl.campaign_status','category_tbl.id','category_tbl.category_name')
                 ->orderBy('id','DESC')
