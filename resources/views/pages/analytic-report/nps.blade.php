@@ -111,9 +111,6 @@
         align-items: flex-end;
     }
 
-    .FollowUpTable {}
-
-    .FollowUpTable tr {}
 
     .FollowUpWrap .FollowUpTable tr td {
         font-size: 16px;
@@ -133,7 +130,6 @@
         margin-bottom: 0;
     }
     .FollowUpWrap .FollowUpTable tr td h5 {
-        /* color: #333; */
         font-weight: 600;
         font-size: 20px;
         margin: 0;
