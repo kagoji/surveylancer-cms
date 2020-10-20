@@ -88,13 +88,13 @@
 	                        	<strong>
 	                        </div>
 	                        <div class="col-md-3 text-right">
-	                            <a href="{{url('question/campaign/participate/countdown?search_campaign_id='.$_GET['search_campaign_id'].'&chart=piechart')}}" class="btn btn-purple">
+	                            <a href="{{url('requester/campaign/participate/countdown?search_campaign_id='.$_GET['search_campaign_id'].'&chart=piechart')}}" class="btn btn-purple">
 	                                <i class="fas fa-chart-pie"></i>Pie
 	                            </a>
-	                            <a href="{{url('question/campaign/participate/countdown?search_campaign_id='.$_GET['search_campaign_id'].'&chart=barchart')}}" class="btn btn-purple">
+	                            <a href="{{url('requester/campaign/participate/countdown?search_campaign_id='.$_GET['search_campaign_id'].'&chart=barchart')}}" class="btn btn-purple">
 	                                <i class="fas fa-chart-bar"></i>Bar
 	                            </a>
-	                            <a href="{{url('question/campaign/participate/countdown?search_campaign_id='.$_GET['search_campaign_id'].'&chart=linechart')}}" class="btn btn-purple">
+	                            <a href="{{url('requester/campaign/participate/countdown?search_campaign_id='.$_GET['search_campaign_id'].'&chart=linechart')}}" class="btn btn-purple">
 	                                <i class="fal fa-chart-line"></i> Line
 	                            </a>
 	                            <a href="{{url('/requester/campaign/excel/'.$_GET['search_campaign_id'])}}" class="btn btn-purple">
