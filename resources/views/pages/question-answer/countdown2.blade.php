@@ -682,7 +682,7 @@
 												['Option', 'Answer'],
 												["<?php echo $list['question_option_1']; ?>", <?php echo $list['question_answer_option_1']; ?>],
 												["<?php echo $list['question_option_2']; ?>", <?php echo $list['question_answer_option_2']; ?>],
-												<?php if(isset($list['question_option_4']) && !empty($list['question_option_4'])){ ?>
+												<?php if(isset($list['question_option_3']) && !empty($list['question_option_3'])){ ?>
 												["<?php echo $list['question_option_3']; ?>", <?php echo $list['question_answer_option_3']; ?>],
 												<?php } ?>
 												<?php if(isset($list['question_option_4']) && !empty($list['question_option_4'])){ ?>
