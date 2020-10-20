@@ -378,7 +378,7 @@
 
 
 	<div class="campBody">
-		
+
 		<div class="campTabBody">
 			<div class="container">
 				<div class="row m-35">
@@ -682,8 +682,12 @@
 												['Option', 'Answer'],
 												["<?php echo $list['question_option_1']; ?>", <?php echo $list['question_answer_option_1']; ?>],
 												["<?php echo $list['question_option_2']; ?>", <?php echo $list['question_answer_option_2']; ?>],
+												<?php if(isset($list['question_option_4']) && !empty($list['question_option_4'])){ ?>
 												["<?php echo $list['question_option_3']; ?>", <?php echo $list['question_answer_option_3']; ?>],
-												["<?php echo $list['question_option_4']; ?>", <?php echo $list['question_answer_option_4']; ?>]
+												<?php } ?>
+												<?php if(isset($list['question_option_4']) && !empty($list['question_option_4'])){ ?>
+												["<?php echo $list['question_option_4']; ?>", <?php echo $list['question_answer_option_4']; ?>] 
+												<?php } ?>
 												// ["<?php echo $list['question_option_new']; ?>", <?php echo $list['question_answer_text_value']; ?>]
 											]);
 
