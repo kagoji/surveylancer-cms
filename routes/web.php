@@ -736,6 +736,8 @@ Route::group(['middleware' => ['requester_auth']], function () {
 
       Route::get('/requester/campaign/change/status/{id}/{status}',array('as'=>'Requester Campaign Status Change' , 'desc'=>'entry & edit', 'uses' =>'AdminRequesterController@ChangePublishStatus'));
 
+      Route::get('/ajax/get/campaign/details/{id}',array('as'=>'Requester Campaign Details' , 'desc'=>'entry & edit', 'uses' =>'AdminRequesterController@AjaxCampaignDetails'));
+
 
       #Campaign Participate Countdown
       Route::get('/campaign/participate/countdown',array('as'=>'Campaign Participate Countdown' , 'desc'=>'entry & edit', 'uses' =>'AdminRequesterController@getAllContentCountdown'));

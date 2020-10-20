@@ -40,6 +40,8 @@ class Campaign extends Model
         'is_disclose',
         'is_paid_campaign',
         'is_kiosk',
+        'answer_editable',
+        'target_user_type',
         'campaign_created_by',
         'campaign_updated_by'
     ];

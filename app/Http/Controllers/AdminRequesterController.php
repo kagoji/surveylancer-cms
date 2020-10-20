@@ -900,6 +900,7 @@ class AdminRequesterController extends Controller
                 $data['campaign_description']=$request->input('campaign_description');
                 $data['is_paid_campaign']=1;
                 $data['is_kiosk']=$request->input('is_kiosk');
+                $data['target_user_type']=$request->input('target_user_type');
                 $data['campaign_published_status']= 0;
                 $data['campaign_status']= 2;
                 $data['campaign_image'] = $campaign_image;
@@ -1014,6 +1015,7 @@ class AdminRequesterController extends Controller
                 $data['campaign_description']=$request->input('campaign_description');
                 $data['is_paid_campaign']=1;
                 $data['is_kiosk']=$request->input('is_kiosk');
+                $data['target_user_type']=$request->input('target_user_type');
                 $data['campaign_image'] = $campaign_image;
                 $data['campaign_updated_by'] = \Auth::user()->id;
 
@@ -1569,6 +1571,18 @@ class AdminRequesterController extends Controller
             \App\System::ErrorLogWrite($message);
             return redirect()->back()->with('errormessage','Something wrong happend');
         }
+    }
+
+
+    /********************************************
+    ##  AjaxCampaignDetails
+     *********************************************/
+    public function AjaxCampaignDetails($id)
+    {
+        $data['campaign_info'] = \App\Campaign::where('id', $id)->where('campaign_requester_id',\Auth::user()->requester_id)->first();
+        $data['page_title'] = $this->page_title;
+        $data['page_desc'] = $this->page_desc;
+        return view('pages.requester-campaign.ajax-modal',$data);
     }
 
 

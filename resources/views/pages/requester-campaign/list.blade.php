@@ -85,6 +85,7 @@
                                             <th>Cost Paid</th>
                                             <th>Target User</th>
                                             <th>Description</th>
+                                            <th>View</th>
                                             <th>Campaign Status</th>
                                             <th>Action</th>
                                         </tr>
@@ -105,6 +106,12 @@
                                                     <td>{{ $list->campaign_total_cost_paid }}</td>
                                                     <td>{{ $list->campaign_target_user }}</td>
                                                     <td>{{ str_limit($list->campaign_description, 15)  }}</td>
+
+                                                    <td>
+                                                        <a href="#campaigndetails" data-toggle="modal" class="demo btn btn-success select_campaign" data-id={{$list->id}}>
+                                                            <i class="fa fa-eye"></i>
+                                                        </a>
+                                                    </td>
 
                                                     <td>
                                                         @if($list->campaign_status == 1)
@@ -152,10 +159,18 @@
                                                     </td>
 
                                                 </tr>
+
+
+                                                <div id="campaigndetails" class="modal fade campaign_details" tabindex="-1" data-width="760" style="display: none;">
+
+
+                                                </div>
+
+
                                             @endforeach
                                         @else
                                             <tr>
-                                                <td colspan="13">
+                                                <td colspan="14">
                                                     <div class="alert alert-success" role="alert">
                                                         <h4>No Data Available !</h4>
                                                     </div>
@@ -172,6 +187,8 @@
                     {{--<div class="text-center">
                         {!!$content_all->links()!!}
                     </div>--}}
+
+
                 </div>
             </div>
         </div>
@@ -254,6 +271,31 @@
                     });
                 }
             });
+
+
+            /* ===============================
+                Ajax campaign  details
+           * ============================= */
+
+            jQuery('.select_campaign').on('click',function(){
+
+                var campaign = jQuery(this).data('id');
+                var site_url = jQuery('.site_url').val();
+
+                    var request_url = site_url+'/ajax/get/campaign/details/'+campaign;
+
+                    jQuery.ajax({
+                        url: request_url,
+                        type: "get",
+                        success:function(data){
+
+                            jQuery('.campaign_details').html(data);
+                        }
+                    });
+
+
+            });
+
 
             
         })

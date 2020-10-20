@@ -151,6 +151,19 @@
                             </div>
                         </div>
 
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label">
+                                <strong>Target User Type </strong>
+                                <span class="symbol required" aria-required="true"></span>
+                            </label>
+                            <div class="col-sm-4">
+                                <select id="form-field-select-3" class="form-control search-select" name="target_user_type">
+                                    <option {{($edit->target_user_type == 'all') ? 'selected' : ''}} value="all">All</option>
+                                    <option {{($edit->target_user_type == 'msisdn') ? 'selected' : ''}} value="msisdn">Msisdn</option>
+                                    <option {{($edit->target_user_type == 'verified-msisdn') ? 'selected' : ''}} value="verified-msisdn">Verified Msisdn</option>
+                                </select>
+                            </div>
+                        </div>
 
                         <div class="form-group">
                             <label class="col-sm-2 control-label">
