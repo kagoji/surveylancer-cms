@@ -423,7 +423,7 @@
 								</label>
 								<ul class="nav nav-tabs" role="tablist">
 									<li role="presentation" class="active"><a href="#General" aria-controls="home" role="tab" data-toggle="tab">General</a></li>
-									<li role="presentation"><a href="#Analytical" aria-controls="Analytical" role="tab" data-toggle="tab">Analytical</a></li>
+									<li role="presentation"><a href="{{url('#')}}" aria-controls="Analytical" role="tab" data-toggle="tab">Analytical</a></li>
 								</ul>
 							</div>
 						</div>
