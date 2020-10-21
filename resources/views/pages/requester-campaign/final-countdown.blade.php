@@ -512,7 +512,7 @@
 												<div class="singleBox bgGray br20 SurveyorCountBoxContent">
 													<div class="SurveyorCountBox">
 														<h3 class="SurveyorTitle">{{isset($left)? $left : ''}}</h3>
-														<p class="SurveyorType">Days <br> Time Left</p>
+														<p class="SurveyorType">Days Time Left</p>
 													</div>
 												</div>
 											</div>
