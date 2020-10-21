@@ -481,7 +481,7 @@
 
             if (campaign.length != 0) {
 
-                var request_url = site_url + '/ajax/get/question/by/campaign-' + campaign;
+                var request_url = site_url + '/ajax/get/question/by/requester/campaign-' + campaign;
 
                 jQuery.ajax({
                     url: request_url,

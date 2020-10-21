@@ -790,6 +790,7 @@ Route::group(['middleware' => ['requester_auth']], function () {
 
       Route::get('/requester/csat/report',array('as'=>'Requester CSAT Report' , 'desc'=>'entry & edit', 'uses' =>'AnalyticReportController@RequesterCsatReport'));
 
+      Route::get('/ajax/get/question/by/requester/campaign-{campaign_id}',array('as'=>'Question List' , 'desc'=>'entry & edit', 'uses' =>'AnalyticReportController@AjaxGetQuestion'));
 
 });
  
