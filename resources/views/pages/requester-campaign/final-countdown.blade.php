@@ -504,7 +504,7 @@
 												<div class="singleBox bgGray br20 SurveyorCountBoxContent">
 													<div class="SurveyorCountBox">
 														<h3 class="SurveyorTitle">{{isset($ago)? $ago : ''}}</h3>
-														<p class="SurveyorType">Days ago <br> Survey Started</p>
+														<p class="SurveyorType">Days Ago Survey Started</p>
 													</div>
 												</div>
 											</div>
