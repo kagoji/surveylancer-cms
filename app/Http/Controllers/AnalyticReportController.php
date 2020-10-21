@@ -200,7 +200,7 @@ class AnalyticReportController extends Controller
                     $second_customer_score= $question_answer_option_2*2;
                     $third_customer_score= $question_answer_option_3*1;
                     $total_customer_score= $first_customer_score+$second_customer_score+$third_customer_score;
-                    $ces_value = ($total_customer_score / $number_of_responses);
+                    $ces_value = round(($total_customer_score / $number_of_responses) ,2);
 
                     $question_summery =[
                         'question_title' =>$question_info->question_title,
@@ -509,7 +509,7 @@ class AnalyticReportController extends Controller
                     $second_customer_score= $question_answer_option_2*2;
                     $third_customer_score= $question_answer_option_3*1;
                     $total_customer_score= $first_customer_score+$second_customer_score+$third_customer_score;
-                    $ces_value = ($total_customer_score / $number_of_responses);
+                    $ces_value = round(($total_customer_score / $number_of_responses), 2);
 
                     $question_summery =[
                         'question_title' =>$question_info->question_title,
