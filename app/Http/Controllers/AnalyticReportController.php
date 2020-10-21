@@ -48,6 +48,8 @@ class AnalyticReportController extends Controller
 
             if(!empty($_GET['search_campaign_id']) && !empty($_GET['search_question_id'])){
 
+                $select_campaign_info =  \App\Campaign::where('id',$_GET['search_campaign_id'])->first();
+
                 $question_info= \DB::table('question_tbl')
                                 ->where('id', $_GET['search_question_id'])
                                 ->first();
@@ -59,6 +61,7 @@ class AnalyticReportController extends Controller
                     $answer_question_id = $question_info->id;
 
                     $data['question_info'] = $question_info;
+                    $data['campaign_info'] = $select_campaign_info;
 
                     $total_content= \DB::table('question_answer_tbl')
                         ->where('answer_question_id',$answer_question_id)
@@ -149,6 +152,8 @@ class AnalyticReportController extends Controller
 
             if(!empty($_GET['search_campaign_id']) && !empty($_GET['search_question_id'])){
 
+                $select_campaign_info =  \App\Campaign::where('id',$_GET['search_campaign_id'])->first();
+
                 $question_info= \DB::table('question_tbl')
                                 ->where('id', $_GET['search_question_id'])
                                 ->first();
@@ -160,6 +165,7 @@ class AnalyticReportController extends Controller
                     $answer_question_id = $question_info->id;
 
                     $data['question_info'] = $question_info;
+                    $data['campaign_info'] = $select_campaign_info;
 
                     $total_content= \DB::table('question_answer_tbl')
                         ->where('answer_question_id',$answer_question_id)
@@ -249,6 +255,8 @@ class AnalyticReportController extends Controller
 
             if(!empty($_GET['search_campaign_id']) && !empty($_GET['search_question_id'])){
 
+                $select_campaign_info =  \App\Campaign::where('id',$_GET['search_campaign_id'])->first();
+
                 $question_info= \DB::table('question_tbl')
                                 ->where('id', $_GET['search_question_id'])
                                 ->first();
@@ -260,6 +268,7 @@ class AnalyticReportController extends Controller
                     $answer_question_id = $question_info->id;
 
                     $data['question_info'] = $question_info;
+                    $data['campaign_info'] = $select_campaign_info;
 
                     $total_content= \DB::table('question_answer_tbl')
                         ->where('answer_question_id',$answer_question_id)
@@ -290,7 +299,7 @@ class AnalyticReportController extends Controller
                     $data['answer_question_id'] = $answer_question_id;
 
                     $number_of_responses = $total_check_content;
-                    $csat_value = ($question_answer_option_1 / $number_of_responses)*100;
+                    $csat_value = round(($question_answer_option_1 / $number_of_responses)*100 );
 
 
                     $question_summery =[
@@ -301,9 +310,9 @@ class AnalyticReportController extends Controller
                         'question_option_4' =>$question_option_4,
                         'question_option_new' =>$question_option_new,
                         'total_check_content'=>$total_check_content,
-                        'question_answer_option_1'=>$question_answer_option_1, //a. 9-10
-                        'question_answer_option_2'=>$question_answer_option_2, //b. 7 - 8
-                        'question_answer_option_3'=>$question_answer_option_3, //c. 0 - 6
+                        'question_answer_option_1'=>$question_answer_option_1, //a. Satisfied 67-100
+                        'question_answer_option_2'=>$question_answer_option_2, //b. Neutral 34-66
+                        'question_answer_option_3'=>$question_answer_option_3, //c. Dissatisfied 0-33
                         'question_answer_option_4'=>$question_answer_option_4,
                         'question_answer_text_value'=>$question_answer_text_value,
                         'option_1_percent'=>round((($question_answer_option_1 / $total_check_content)*100), 2),
@@ -568,6 +577,7 @@ class AnalyticReportController extends Controller
                     $answer_question_id = $question_info->id;
 
                     $data['question_info'] = $question_info;
+                    $data['campaign_info'] = $select_campaign_info;
 
                     $total_content= \DB::table('question_answer_tbl')
                         ->where('answer_question_id',$answer_question_id)

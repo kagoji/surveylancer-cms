@@ -539,6 +539,36 @@
                 </ul>
             </li>
 
+            <li class="{{(isset($page_title) && (strpos($page_title,'Report')!== false )) ? 'active' : ''}}">
+                <a href="javascript:void (0)">
+                    <i class="fa fa-file-text" aria-hidden="true"></i>
+                    <span class="title"> Analytics Report </span><i class="icon-arrow"></i>
+                    <span class="selected"></span>
+                </a>
+                <ul class="sub-menu" style="display: {{( isset($page_title) && (strpos($page_title,'Partner') !== false) ) ? 'block':'active'}};">
+                    <li class="{{isset($page_title) && ($page_title=='NPS Report') ? 'active' : ''}}">
+                        <a href="{{url('/nps/report')}}">
+                            <i class="clip-plus-circle"></i>
+                            <span class="title"> NPS Report </span>
+                            <span class="selected"></span>
+                        </a>
+                    </li>
+                    <li class="{{isset($page_title) && ($page_title=='CES Report') ? 'active' : ''}}">
+                        <a href="{{url('/ces/report')}}">
+                            <i class="fa fa-tasks" aria-hidden="true"></i>
+                            <span class="title">CES Report</span>
+                            <span class="selected"></span>
+                        </a>
+                    </li>
+                    <li class="{{isset($page_title) && ($page_title=='CSAT Report') ? 'active' : ''}}">
+                        <a href="{{url('/csat/report')}}">
+                            <i class="fa fa-tasks" aria-hidden="true"></i>
+                            <span class="title">CSAT Report</span>
+                            <span class="selected"></span>
+                        </a>
+                    </li>
+                </ul>
+            </li>
 
             <li class="{{(isset($page_title) && (strpos($page_title,'Partner')!== false )) ? 'active' : ''}}">
                 <a href="javascript:void (0)">
@@ -685,6 +715,38 @@
                         <a href="{{url('/requester/question/list')}}">
                             <i class="fa fa-tasks" aria-hidden="true"></i>
                             <span class="title">Question List</span>
+                            <span class="selected"></span>
+                        </a>
+                    </li>
+                </ul>
+            </li>
+
+
+            <li class="{{(isset($page_title) && (strpos($page_title,'Report')!== false )) ? 'active' : ''}}">
+                <a href="javascript:void (0)">
+                    <i class="fa fa-file-text" aria-hidden="true"></i>
+                    <span class="title"> Analytics Report </span><i class="icon-arrow"></i>
+                    <span class="selected"></span>
+                </a>
+                <ul class="sub-menu" style="display: {{( isset($page_title) && (strpos($page_title,'Partner') !== false) ) ? 'block':'active'}};">
+                    <li class="{{isset($page_title) && ($page_title=='Requester NPS Report') ? 'active' : ''}}">
+                        <a href="{{url('/requester/nps/report')}}">
+                            <i class="clip-plus-circle"></i>
+                            <span class="title"> NPS Report </span>
+                            <span class="selected"></span>
+                        </a>
+                    </li>
+                    <li class="{{isset($page_title) && ($page_title=='Requester CES Report') ? 'active' : ''}}">
+                        <a href="{{url('/requester/ces/report')}}">
+                            <i class="fa fa-tasks" aria-hidden="true"></i>
+                            <span class="title">CES Report</span>
+                            <span class="selected"></span>
+                        </a>
+                    </li>
+                    <li class="{{isset($page_title) && ($page_title=='Requester CSAT Report') ? 'active' : ''}}">
+                        <a href="{{url('/requester/csat/report')}}">
+                            <i class="fa fa-tasks" aria-hidden="true"></i>
+                            <span class="title">CSAT Report</span>
                             <span class="selected"></span>
                         </a>
                     </li>

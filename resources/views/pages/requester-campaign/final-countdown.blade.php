@@ -65,7 +65,8 @@
 		.chartMainBody,
 		.surveyResultBody,
 		.campTabBody {
-			padding: 0 70px;
+			/*padding: 0 70px;*/
+			padding: 0 35px;
 		}
 
 		.Title {
