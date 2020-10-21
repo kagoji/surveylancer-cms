@@ -304,19 +304,19 @@
                     <div class="FollowUpWrap">
                         <table class="table FollowUpTable">
                             <tr>
-                                <td class="text-center" style="background: none;"></td>
-                                <td class="text-center" style="background: none;"></td>
-                                <td class="text-center" style="background: none;"></td>
-                                <td class="text-center" style="background: none;"></td>
-                                <td class="text-center" style="background: none;"></td>
-                                <td class="text-center" style="background: none;"></td>
-                                <td class="text-center" style="background: none;"></td>
-                                <td class="text-center" style="background: none;"></td>
-                                <td class="text-center" style="background: none;"></td>
-                                <td class="text-center" style="background: none;"></td>
-                                <td class="text-center" style="background: none;"></td>
-                                <td class="text-center" style="background: none;"></td>
-                                <td class="text-center" style="background: none;"></td>
+                                <td class="text-center" style="background: none; border-bottom: none;"></td>
+                                <td class="text-center" style="background: none; border-bottom: none;"></td>
+                                <td class="text-center" style="background: none; border-bottom: none;"></td>
+                                <td class="text-center" style="background: none; border-bottom: none;"></td>
+                                <td class="text-center" style="background: none; border-bottom: none;"></td>
+                                <td class="text-center" style="background: none; border-bottom: none;"></td>
+                                <td class="text-center" style="background: none; border-bottom: none;"></td>
+                                <td class="text-center" style="background: none; border-bottom: none;"></td>
+                                <td class="text-center" style="background: none; border-bottom: none;"></td>
+                                <td class="text-center" style="background: none; border-bottom: none;"></td>
+                                <td class="text-center" style="background: none; border-bottom: none;"></td>
+                                <td class="text-center" style="background: none; border-bottom: none;"></td>
+                                <td class="text-center" style="background: none; border-bottom: none;"></td>
                             </tr>
                             <tr>
                                 <td colspan="{{round(isset($question_summery['option_1_percent'])? $question_summery['option_1_percent']/10 : 0)+1}}" class="text-center">
