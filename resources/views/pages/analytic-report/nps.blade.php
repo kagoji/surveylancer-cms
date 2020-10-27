@@ -59,11 +59,11 @@
     }
 
     .m-35 {
-        margin: 0 -35px;
+        /* margin: 0 -35px; */
     }
 
     .p-35 {
-        padding: 0 35px;
+        /* padding: 0 35px; */
     }
 
     .qTitle {
@@ -264,7 +264,7 @@
     };
 </script>
 
-<div class="npsWrap p-70">
+<div class="npsWrap">
     <div class="container">
         <div class="row m-35">
             <div class="col-md-6 col-sm-6 col-xs-12 p-35">
@@ -340,7 +340,7 @@
 
 
 
-<div class="row page_row">
+<!-- <div class="row page_row">
     <div class="col-md-12">
         <div class="col-md-12 alert alert-success dash_pad_0">
             <div class="row page_row_dash">
@@ -412,7 +412,7 @@
 
         </div>
     </div>
-</div>
+</div> -->
 
 @elseif(!empty($_GET['search_campaign_id']))
 
