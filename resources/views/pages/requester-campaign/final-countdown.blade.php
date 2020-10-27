@@ -65,7 +65,8 @@
 		.chartMainBody,
 		.surveyResultBody,
 		.campTabBody {
-			padding: 0 70px;
+			/*padding: 0 70px;*/
+			padding: 0 35px;
 		}
 
 		.Title {
@@ -422,7 +423,7 @@
 								</label>
 								<ul class="nav nav-tabs" role="tablist">
 									<li role="presentation" class="active"><a href="#General" aria-controls="home" role="tab" data-toggle="tab">General</a></li>
-									<li role="presentation"><a href="#Analytical" aria-controls="Analytical" role="tab" data-toggle="tab">Analytical</a></li>
+									<li role="presentation"><a href="{{url('#')}}" aria-controls="Analytical" role="tab" data-toggle="tab">Analytical</a></li>
 								</ul>
 							</div>
 						</div>
@@ -503,7 +504,7 @@
 												<div class="singleBox bgGray br20 SurveyorCountBoxContent">
 													<div class="SurveyorCountBox">
 														<h3 class="SurveyorTitle">{{isset($ago)? $ago : ''}}</h3>
-														<p class="SurveyorType">Days ago <br> Survey Started</p>
+														<p class="SurveyorType">Days Ago Survey Started</p>
 													</div>
 												</div>
 											</div>
@@ -511,7 +512,7 @@
 												<div class="singleBox bgGray br20 SurveyorCountBoxContent">
 													<div class="SurveyorCountBox">
 														<h3 class="SurveyorTitle">{{isset($left)? $left : ''}}</h3>
-														<p class="SurveyorType">Days <br> Time Left</p>
+														<p class="SurveyorType">Days Time Left</p>
 													</div>
 												</div>
 											</div>

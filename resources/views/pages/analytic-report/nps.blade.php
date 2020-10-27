@@ -2,9 +2,6 @@
 @section('content')
 <!--SHOW ERROR MESSAGE DIV-->
 
-
-
-
 <div class="row page_row">
     <div class="col-md-12">
         @if ($errors->count() > 0 )
@@ -229,11 +226,11 @@
         var data = new google.visualization.arrayToDataTable([
             ['Opening Move', 'Percentage'],
             [" ", 0],
-            ["Detractors", 44],
+            ["Detractors", <?php echo isset($question_summery['option_3_percent'])? $question_summery['option_3_percent'] : 0 ;?>],
             [" ", 0],
-            ["Passives", 31],
+            ["Passives", <?php echo isset($question_summery['option_2_percent'])? $question_summery['option_2_percent'] : 0 ;?>],
             [" ", 0],
-            ["Promoters", 20],
+            ["Promoters", <?php echo isset($question_summery['option_1_percent'])? $question_summery['option_1_percent'] : 0 ;?>],
             [" ", 0],
         ]);
 
@@ -267,6 +264,8 @@
 <div class="npsWrap">
     <div class="container">
         <div class="row m-35">
+            <div class="col-md-6 col-sm-6 col-xs-12 p-35"><h3>Campaign : {{isset($campaign_info->campaign_title)? $campaign_info->campaign_title : ''}}</h3></div>
+            <div class="col-md-6 col-sm-6 col-xs-12 p-35"><h3>Question : {{isset($question_info->question_title)? $question_info->question_title : ''}}</h3></div>
             <div class="col-md-6 col-sm-6 col-xs-12 p-35">
                 <div class="npsSingleBox borderGray br20 p20">
                     <h3 class="qTitle text-center">
@@ -283,7 +282,7 @@
                         Net Promote Score
                     </h3>
                     <div class="PromoteScore">
-                        <p>70</p>
+                        <p>{{isset($question_summery['nps_value'])? $question_summery['nps_value'] : 0}}</p>
                     </div>
                 </div>
             </div>
@@ -319,15 +318,15 @@
                             <tr>
                                 <td colspan="6" class="text-center">
                                     <p>Detractors</p>
-                                    <h5>(11%)</h5>
+                                    <h5>({{isset($question_summery['option_3_percent'])? $question_summery['option_3_percent'] : 0}}%)</h5>
                                 </td>
                                 <td colspan="2" class="text-center Passives">
                                     <p>Passives</p>
-                                    <h5>(80%)</h5>
+                                    <h5>({{isset($question_summery['option_2_percent'])? $question_summery['option_2_percent'] : 0}}%)</h5>
                                 </td>
                                 <td colspan="2" class="text-center promoter">
                                     <p>Promoters</p>
-                                    <h5>(9%)</h5>
+                                    <h5>({{isset($question_summery['option_1_percent'])? $question_summery['option_1_percent'] : 0}}%)</h5>
                                 </td>
                             </tr>
                         </table>
@@ -339,6 +338,7 @@
 </div>
 
 
+<<<<<<< HEAD
 
 <!-- <div class="row page_row">
     <div class="col-md-12">
@@ -414,6 +414,8 @@
     </div>
 </div> -->
 
+=======
+>>>>>>> 8f0ed473e500aad48fa8fefe51557d867f7eaaed
 @elseif(!empty($_GET['search_campaign_id']))
 
 <div class="row page_row">
@@ -461,19 +463,15 @@
                         fontSize: 16,
                         rules: [{
                                 rule: '%v >= 100',
-                                text: '%v<br>EXCELLENT'
-                            },
-                            {
-                                rule: '%v < 65 ',
-                                text: '%v<br>Good'
-                            },
-                            {
-                                rule: '%v < 33',
-                                text: '%v<br>Fair'
+                                text: '%v<br>NPS'
                             },
                             {
                                 rule: '%v <=  0',
-                                text: '%v<br>Bad'
+                                text: '%v<br>NPS'
+                            },
+                            {
+                                rule: '%v >=  -100',
+                                text: '%v<br>NPS'
                             }
                         ]
                     }
@@ -483,9 +481,9 @@
                 },
                 scaleR: {
                     aperture: 180,
-                    minValue: 0,
-                    maxValue: 101,
-                    step: 50,
+                    minValue: -100,
+                    maxValue: 100,
+                    step: 100,
                     center: {
                         visible: false
                     },
@@ -499,27 +497,20 @@
                             offsetX: 15
                         }]
                     },
-                    labels: ['0', '33', '66', '100'],
+                    labels: ['-100', '0', '100'],
                     ring: {
                         size: 50,
-                        rules: [{
-                                rule: '%v <= 0',
-                                backgroundColor: 'green'
+                        rules: [
+                            {
+                                rule: '%v <= -100',
+                                backgroundColor: '#F16E64'
                             },
                             {
-                                rule: '%v > 33',
-                                backgroundColor: '#EF5350'
+                                rule: '%v >= 0',
+                                backgroundColor: '#3CC273'
                             },
                             {
-                                rule: '%v > 65',
-                                backgroundColor: '#FFA726'
-                            },
-                            {
-                                rule: '%v > 80',
-                                backgroundColor: '#29B6F6'
-                            },
-                            {
-                                rule: '%v > 100',
+                                rule: '%v >= 100',
                                 backgroundColor: '#29B6F6'
                             }
                         ]
@@ -533,9 +524,9 @@
                 //     resetTimeout:1000
                 // },
                 series: [{
-                    values: [100], // starting value
+                    values: [<?php echo isset($question_summery['nps_percent_value'])? $question_summery['nps_percent_value'] : 0; ?>], // starting value
                     backgroundColor: 'black',
-                    indicator: [5, 5, 5, 5, 0.5],
+                    indicator: [5, 0.5, 5, 5, 0.5],
                     animation: {
                         effect: 2,
                         method: 1,

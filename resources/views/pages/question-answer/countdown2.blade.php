@@ -427,6 +427,17 @@
 								<li role="presentation" class="active"><a href="#General" aria-controls="home" role="tab" data-toggle="tab">General</a></li>
 								<li role="presentation"><a href="#Analytical" aria-controls="Analytical" role="tab" data-toggle="tab">Analytical</a></li>
 							</ul>
+					<div class="col-sm-6 col-xs-12 p-35">
+						<div class="panel-body campainTab">
+							<div class="form-group">
+								<label for="search_from">
+									<strong> &nbsp; </strong>
+								</label>
+								<ul class="nav nav-tabs" role="tablist">
+									<li role="presentation" class="active"><a href="#General" aria-controls="home" role="tab" data-toggle="tab">General</a></li>
+									<li role="presentation"><a href="{{url('/')}}" aria-controls="Analytical" role="tab" data-toggle="tab">Analytical</a></li>
+								</ul>
+							</div>
 						</div>
 					</div>
 				</div>
@@ -523,6 +534,33 @@
 											<div class="SurveyorCountBox text-center">
 												<h3 class="SurveyorTitle">{{isset($target_info->campaign_target_user)? $target_info->campaign_target_user : ''}}</h3>
 												<p class="SurveyorType">Target Number of Survey</p>
+								</div>
+								<div class="row m-35">
+									<div class="col-md-6 col-sm-12 col-12 p-35">
+										<div class="row">
+											<div class="col-md-3 col-sm-6 col-xs-12">
+												<div class="singleBox bgGray br20 SurveyorCountBoxContent">
+													<div class="SurveyorCountBox">
+														<h3 class="SurveyorTitle">{{isset($ago)? $ago : ''}}</h3>
+														<p class="SurveyorType">Days Ago Survey Started</p>
+													</div>
+												</div>
+											</div>
+											<div class="col-md-3 col-sm-6 col-xs-12">
+												<div class="singleBox bgGray br20 SurveyorCountBoxContent">
+													<div class="SurveyorCountBox">
+														<h3 class="SurveyorTitle">{{isset($left)? $left : ''}}</h3>
+														<p class="SurveyorType">Days Time Left</p>
+													</div>
+												</div>
+											</div>
+											<div class="col-md-6 col-sm-6 col-xs-12">
+												<div class="singleBox bgGray br20 SurveyorCountBoxContent">
+													<div class="SurveyorCountBox text-center">
+														<h3 class="SurveyorTitle">{{isset($target_info->campaign_target_user)? $target_info->campaign_target_user : ''}}</h3>
+														<p class="SurveyorType">Target Number of Survey</p>
+													</div>
+												</div>
 											</div>
 										</div>
 									</div>

@@ -783,6 +783,14 @@ Route::group(['middleware' => ['requester_auth']], function () {
 
       Route::get('/requester/add/date/wise/survey/countdown',array('as'=>'Add Date Wise Requester Survey Countdown' , 'desc'=>'entry & edit', 'uses' =>'CampaignCountdownSummeryController@getRequesterAllContentCountdown'));
 
+      #analaytic report
+      Route::get('/requester/nps/report',array('as'=>'Requester NPS Report' , 'desc'=>'entry & edit', 'uses' =>'AnalyticReportController@RequesterNpsReport'));
+
+      Route::get('/requester/ces/report',array('as'=>'Requester CES Report' , 'desc'=>'entry & edit', 'uses' =>'AnalyticReportController@RequesterCesReport'));
+
+      Route::get('/requester/csat/report',array('as'=>'Requester CSAT Report' , 'desc'=>'entry & edit', 'uses' =>'AnalyticReportController@RequesterCsatReport'));
+
+      Route::get('/ajax/get/question/by/requester/campaign-{campaign_id}',array('as'=>'Question List' , 'desc'=>'entry & edit', 'uses' =>'AnalyticReportController@AjaxGetQuestion'));
 
 });
  
