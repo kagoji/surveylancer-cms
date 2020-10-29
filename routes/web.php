@@ -428,6 +428,10 @@ Route::group(['middleware' => ['admin_auth']], function () {
 
       Route::get('/campaign/participate/list',array('as'=>'Campaign Participate List' , 'desc'=>'entry & Edit', 'uses' =>'QuestionAnswerController@getCampaignParticipateList'));
 
+      #CreateFromDemo
+      Route::get('/demo/campaign/create',array('as'=>'Demo Campaign Create' , 'desc'=>'entry & edit', 'uses' =>'CampaignController@CreateFromDemo'));
+      #StoreForDemo
+      Route::post('/demo/campaign/save',array('as'=>'Campaign Save' , 'desc'=>'entry & edit', 'uses' =>'CampaignController@StoreForDemo'));
 
       /*################
       ## Campaign Payment Settings
@@ -681,6 +685,34 @@ Route::group(['middleware' => ['admin_auth']], function () {
       Route::get('/csat/report',array('as'=>'CSAT Report' , 'desc'=>'entry & edit', 'uses' =>'AnalyticReportController@CsatReport'));
 
       Route::get('/ajax/get/question/by/campaign-{campaign_id}',array('as'=>'Question List' , 'desc'=>'entry & edit', 'uses' =>'AnalyticReportController@AjaxGetQuestion'));
+
+
+
+
+
+      /*################
+      ## Demo Question Settings
+      #################*/
+
+      #getAllContent
+      Route::get('/demo/question/list',array('as'=>'Get All Demo Question Content' , 'desc'=>'entry & Edit', 'uses' =>'DemoQuestionController@getAllContent'));
+      #Create
+      Route::get('/demo/question/create',array('as'=>'Demo Question Create' , 'desc'=>'entry & edit', 'uses' =>'DemoQuestionController@Create'));
+      #Store
+      Route::post('/demo/question/save',array('as'=>'Demo Question Save' , 'desc'=>'entry & edit', 'uses' =>'DemoQuestionController@Store'));
+      #ChangeStatus
+      Route::get('/demo/question/change/status/{id}/{status}',array('as'=>'Demo Question Status Change' , 'desc'=>'entry & edit', 'uses' =>'DemoQuestionController@ChangePublishStatus'));
+      #Edit
+      Route::get('/demo/question/edit/id-{id}',array('as'=>'Demo Question Edit' , 'desc'=>'entry & edit', 'uses' =>'DemoQuestionController@Edit'));
+      #Update
+      Route::post('/demo/question/update/id-{id}',array('as'=>'Demo Question Update' , 'desc'=>'entry & edit', 'uses' =>'DemoQuestionController@Update'));
+      #Delete
+      Route::get('/demo/question/delete/id-{id}',array('as'=>'Demo Question Delete' , 'desc'=>'entry & edit', 'uses' =>'DemoQuestionController@Delete'));
+
+      #ChangeDescriptionStatus
+      Route::get('/demo/question/change/description/status/{id}/{status}',array('as'=>'Demo Question Description Status Change' , 'desc'=>'entry & edit', 'uses' =>'DemoQuestionController@ChangeDescriptionStatus'));
+
+
 
       
 });

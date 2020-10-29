@@ -104,6 +104,7 @@ class QuestionController extends Controller
 
             try{
 
+                $now = date('Y-m-d H:i:s');
                 $question_campaign_id=$request->input('question_campaign_id');
 
                 $campaign_info = \DB::table('campaign_tbl')->where('id',$question_campaign_id)->first();
@@ -144,6 +145,7 @@ class QuestionController extends Controller
                 $data['question_option_new']=$request->input('question_option_new');
                 $data['question_points']=$request->input('question_points');
                 $data['question_description']=$request->input('question_description');
+                $data['question_answer_editable']=$request->input('question_answer_editable');
                 $data['is_nps']=$request->input('is_nps');
                 $data['is_ces']=$request->input('is_ces');
                 $data['is_csat']=$request->input('is_csat');
@@ -152,6 +154,8 @@ class QuestionController extends Controller
                 $data['question_status']=1;
                 $data['question_created_by'] = \Auth::user()->id;
                 $data['question_updated_by'] = \Auth::user()->id;
+                $data['created_at'] = $now;
+                $data['updated_at'] = $now;
 
                 $question_insert=\DB::table('question_tbl')->insert($data);
 
@@ -251,7 +255,7 @@ class QuestionController extends Controller
         if($v->passes()){
 
             try{
-
+                $now = date('Y-m-d H:i:s');
                 $question_campaign_id=$request->input('question_campaign_id');
 
                 $campaign_info = \DB::table('campaign_tbl')->where('id',$question_campaign_id)->first();
@@ -293,11 +297,13 @@ class QuestionController extends Controller
                 $data['question_option_new']=$request->input('question_option_new');
                 $data['question_points']=$request->input('question_points');
                 $data['question_description']=$request->input('question_description');
+                $data['question_answer_editable']=$request->input('question_answer_editable');
                 $data['is_nps']=$request->input('is_nps');
                 $data['is_ces']=$request->input('is_ces');
                 $data['is_csat']=$request->input('is_csat');
                 $data['question_image']=$question_image;
                 $data['question_updated_by'] = \Auth::user()->id;
+                $data['updated_at'] = $now;
 
                 $update=\DB::table('question_tbl')->where('id', $id)->update($data);
 

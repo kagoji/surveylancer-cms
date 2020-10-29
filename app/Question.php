@@ -27,6 +27,7 @@ class Question extends Model
         'question_published_date',
         'question_published_status',
         'question_status',
+        'question_answer_editable',
         'is_ces',
         'is_nps',
         'is_csat',

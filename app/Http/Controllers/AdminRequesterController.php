@@ -1230,6 +1230,7 @@ class AdminRequesterController extends Controller
                 $data['question_option_new']=$request->input('question_option_new');
                 $data['question_points']=$request->input('question_points');
                 $data['question_description']=$request->input('question_description');
+                $data['question_answer_editable']=$request->input('question_answer_editable');
                 $data['question_published_status']=0;
                 $data['question_status']=1;
                 $data['question_created_by'] = \Auth::user()->id;
@@ -1351,6 +1352,7 @@ class AdminRequesterController extends Controller
                 $data['question_option_new']=$request->input('question_option_new');
                 $data['question_points']=$request->input('question_points');
                 $data['question_description']=$request->input('question_description');
+                $data['question_answer_editable']=$request->input('question_answer_editable');
                 $data['question_updated_by'] = \Auth::user()->id;
 
                 $update=\DB::table('question_tbl')->where('id', $id)->update($data);
