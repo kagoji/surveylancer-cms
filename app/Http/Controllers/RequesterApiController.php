@@ -293,7 +293,7 @@ class RequesterApiController extends Controller
                     $success = \DB::transaction(function () use($campaign_participate_mobile, $answer_question_position, $current_question_info, $question_position, $total_question, $answer_campaign_id, $now, $select_campaign, $questionanswerinfo, $campaigninfo, $userinfo) {
 
 
-                        $select_participate_info = \DB::table('participate_tbl')->where('participate_mobile',$userinfo['participate_mobile'])->first();
+                        $select_participate_info = \DB::table('participate_tbl')->where('participate_mobile',$campaign_participate_mobile)->first();
 
 
                         if(empty($select_participate_info)){
@@ -302,14 +302,14 @@ class RequesterApiController extends Controller
                             $slug=explode(' ', strtolower($participate_name));
                             $participate_name_slug=implode('-', $slug);
                             $password=isset($userinfo['password'])? $userinfo['password'] : '123456';
-                            $participate_mobile=isset($userinfo['participate_mobile'])? $userinfo['participate_mobile'] : '';
+                            $participate_mobile=$campaign_participate_mobile;
 
                             $join_points = \App\ParticipateJoinPoint::getCurrentPoint();
 
                             $participate_registration_confirm=array(
                                 'participate_name' => $participate_name,
                                 'participate_name_slug' => $participate_name_slug,
-                                'participate_mobile' =>$userinfo['participate_mobile'],
+                                'participate_mobile' =>$campaign_participate_mobile,
                                 'participate_status' => 1,
                                 'participate_total_earn_points' => $join_points,
                                 'created_at' => $now,
@@ -328,7 +328,7 @@ class RequesterApiController extends Controller
 
                             }else{
 
-                                $participate_registration_info=\DB::table('participate_tbl')->where('participate_mobile',$userinfo['participate_mobile'])->update($participate_registration_update);
+                                $participate_registration_info=\DB::table('participate_tbl')->where('participate_mobile',$campaign_participate_mobile)->update($participate_registration_update);
                                 \App\System::ApiEventLogWrite('update,participate_tbl',json_encode($participate_registration_update));
 
                             }
@@ -340,7 +340,7 @@ class RequesterApiController extends Controller
                             $login_data['user_role']='participate';
                             // $login_data['user_imei_info']=$imei_no;
                             // $login_data['email']=$userinfo['participate_email'];
-                            $login_data['user_mobile']=$userinfo['participate_mobile'];
+                            $login_data['user_mobile']=$campaign_participate_mobile;
                             $login_data['password']=bcrypt($password);
                             $login_data['plain_password']=$password;
                             $login_data['partner_id']=isset($userinfo['publisher_id'])? $userinfo['publisher_id'] : '';
