@@ -467,11 +467,11 @@ class RequesterApiController extends Controller
 
                                 $participate_points=($participate_info->participate_total_earn_points)+($select_question->question_points);
 
-                                // $participate_point_update = \DB::table('participate_tbl')->where('participate_mobile',$campaign_participate_mobile)->update(array( 'participate_total_earn_points' => $participate_points));
+                                /*$participate_point_update = \DB::table('participate_tbl')->where('participate_mobile',$campaign_participate_mobile)->update(array( 'participate_total_earn_points' => $participate_points));
 
                                 if(!$participate_point_update){
                                     $error=1;
-                                }
+                                }*/
                             }
 
 
