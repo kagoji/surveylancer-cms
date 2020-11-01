@@ -323,7 +323,8 @@ class RequesterApiController extends Controller
 
                             if(empty($select_participate_info)){
 
-                                $participate_registration_info=\DB::table('participate_tbl')->insertGetId($participate_registration_confirm);
+                                // $participate_registration_info=\DB::table('participate_tbl')->insertGetId($participate_registration_confirm);
+                                $participate_registration_info=\DB::table('participate_tbl')->insert($participate_registration_confirm);
                                 \App\System::ApiEventLogWrite('insert,participate_tbl',json_encode($participate_registration_confirm));
 
                             }else{
