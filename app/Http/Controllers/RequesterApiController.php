@@ -273,7 +273,7 @@ class RequesterApiController extends Controller
 
                 $participate_mobile=$userinfo['participate_mobile'];
 
-                $success = \DB::transaction(function () use($userinfo, $participate_mobile) {
+                $success = \DB::transaction(function () use($userinfo, $participate_mobile, $now) {
 
                     $participate_name=isset($userinfo['participate_name'])? $userinfo['participate_name'] : 'Unknown';
                     $slug=explode(' ', strtolower($participate_name));
