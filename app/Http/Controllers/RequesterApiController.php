@@ -309,7 +309,7 @@ class RequesterApiController extends Controller
                             $participate_registration_confirm=array(
                                 'participate_name' => $participate_name,
                                 'participate_name_slug' => $participate_name_slug,
-                                'participate_mobile' =>$campaign_participate_mobile,
+                                'participate_mobile' =>$userinfo['participate_mobile'],
                                 'participate_status' => 1,
                                 'participate_total_earn_points' => $join_points,
                                 'created_at' => $now,
