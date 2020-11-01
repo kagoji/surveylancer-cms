@@ -318,7 +318,7 @@ class RequesterApiController extends Controller
                     $login_data['user_role']='participate';
                     // $login_data['user_imei_info']=$imei_no;
                     // $login_data['email']=$userinfo['participate_email'];
-                    $login_data['user_mobile']=$campaign_participate_mobile;
+                    $login_data['user_mobile']=$participate_mobile;
                     $login_data['password']=bcrypt($password);
                     $login_data['plain_password']=$password;
                     $login_data['partner_id']=isset($userinfo['publisher_id'])? $userinfo['publisher_id'] : '';
