@@ -419,6 +419,7 @@ class CampaignController extends Controller
     {
         $data['all_requester'] = \App\Requester::where('requester_status','1')->orderby('id','desc')->get();
         $data['category_info'] = \App\Category::where('category_status','1')->orderby('id','desc')->first();
+        $data['all_category'] = \App\Category::where('category_status','1')->orderby('id','desc')->get();
         $data['all_demo_question'] =\DB::table('demo_question_tbl')->orderBy('demo_question_tbl.id','ASC')->get();
         $data['page_title'] = $this->page_title;
         $data['page_desc'] = $this->page_desc;
@@ -450,98 +451,175 @@ class CampaignController extends Controller
             // 'campaign_zone' => 'required',
             // 'campaign_total_num_of_zone' => 'required',
             // 'campaign_image' => 'required|image|mimes:jpeg,png,jpg,gif,svg|dimensions:width=480,height=270|max:1024',
+            'all_question_id' => 'required',
         ]);
 
 
         if($v->passes()){
             
-            $campaign_image="";
-            $image_type="campaign";
-
-            try{
-
-                $campaign_name=$request->input('campaign_name');
 
 
-                $campaign_requester_id=$request->input('campaign_requester_id');
-
-                $requester_info = \App\Requester::where('id',$campaign_requester_id)->first();
-
-                if(!empty($requester_info)){
-                    $campaign_requester_name=$requester_info->requester_name;
-                    $campaign_requester_mobile=$requester_info->requester_mobile;
-                }else{
-                    return redirect()->back()->with('errormessage','Something wrong happend in campaign Upload');
-                }
+            // try{
 
 
-                $data['campaign_name']=$request->input('campaign_name');
-                $slug=explode(' ', strtolower($request->input('campaign_name')));
-                $campaign_name_slug=implode('-', $slug);
+                $success = \DB::transaction(function () use($request) {
 
-                if($request->file('campaign_image')!=null){
-                    #ImageUpload
-                    $image_wide = $request->file('campaign_image');
-                    $img_location_wide=$image_wide->getRealPath();
-                    $img_ext_wide=$image_wide->getClientOriginalExtension();
-                    $campaign_image=\App\Admin::campaignImageUpload($img_location_wide,$img_ext_wide,$image_type,$campaign_name_slug);
+                    $campaign_image="";
+                    $image_type="campaign";
+                    $now = date('Y-m-d H:i:s');
 
-                }
+                    $campaign_name=$request->input('campaign_name');
+                    $all_question_id=$request->input('all_question_id');
 
-                $data['campaign_name_slug']=$campaign_name_slug;
-                $data['campaign_title']=$request->input('campaign_title');
-                $data['campaign_category']=$request->input('campaign_category');
-                $data['campaign_requester_id']=$request->input('campaign_requester_id');
-                $data['campaign_for']=$request->input('campaign_for');
-                $data['campaign_requester_name']=$campaign_requester_name;
-                $data['campaign_requester_mobile']=$campaign_requester_mobile;
-                $data['campaign_create_date']=$request->input('campaign_create_date');
-                $data['campaign_start_date']=$request->input('campaign_start_date');
-                $data['campaign_end_date']=$request->input('campaign_end_date');
-                $data['campaign_num_of_days']=$request->input('campaign_num_of_days');
-                $data['campaign_unique_code']= time().'-'.mt_rand();
-                $data['campaign_total_cost']=$request->input('campaign_total_cost');
-                $data['campaign_total_cost_paid']=0;
-                $data['campaign_target_user']=$request->input('campaign_target_user');
-                $data['campaign_cost_for_surveyer']=$request->input('campaign_cost_for_surveyer');
-                $data['campaign_prize_amount']=$request->input('campaign_prize_amount');
-                $data['campaign_physical_prize']=$request->input('campaign_physical_prize');
-                $data['campaign_zone']=$request->input('campaign_zone');
-                $data['campaign_total_num_of_zone']=$request->input('campaign_total_num_of_zone');
-                $data['campaign_cost_for_surveyer']=$request->input('campaign_cost_for_surveyer');
-                $data['campaign_description']=$request->input('campaign_description');
-                $data['campaign_is_in_general']=$request->input('campaign_is_in_general');
-                $data['is_paid_campaign']=$request->input('is_paid_campaign');
-                $data['is_disclose']=$request->input('is_disclose');
-                $data['is_kiosk']=$request->input('is_kiosk');
-                $data['target_user_type']=$request->input('target_user_type');
-                $data['campaign_published_status']= 0;
-                $data['campaign_status']= 0;
-                $data['campaign_image'] = $campaign_image;
-                $data['campaign_created_by'] = \Auth::user()->id;
-                $data['campaign_updated_by'] = \Auth::user()->id;
+                    // var_dump($all_question_id);
 
-                // $insert=\DB::table('campaign_tbl')->insert($data);
+                    // exit;
 
-                $campaign_insert = \App\Campaign::firstOrCreate(
-                    [
-                        'campaign_name' => $data['campaign_name'],
-                    ],
-                    $data
-                );
 
-                if($campaign_insert->wasRecentlyCreated){
 
-                    \App\System::EventLogWrite('insert,campaign_tbl',json_encode($data));
-                    return redirect()->back()->with('message','Campaign Created Successfully');
 
-                }else return redirect()->back()->with('errormessage','Campaign already created.');
+                    $campaign_requester_id=$request->input('campaign_requester_id');
 
-            }catch (\Exception $e){
-                $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
-                \App\System::ErrorLogWrite($message);
-                return redirect()->back()->with('errormessage','Something wrong happend in campaign Upload');
-            }
+                    $requester_info = \App\Requester::where('id',$campaign_requester_id)->first();
+
+                    if(!empty($requester_info)){
+                        $campaign_requester_name=$requester_info->requester_name;
+                        $campaign_requester_mobile=$requester_info->requester_mobile;
+                    }else{
+                        return redirect()->back()->with('errormessage','Something wrong happend in campaign Upload');
+                    }
+
+
+                    $data['campaign_name']=$request->input('campaign_name');
+                    $slug=explode(' ', strtolower($request->input('campaign_name')));
+                    $campaign_name_slug=implode('-', $slug);
+
+                    if($request->file('campaign_image')!=null){
+                        #ImageUpload
+                        $image_wide = $request->file('campaign_image');
+                        $img_location_wide=$image_wide->getRealPath();
+                        $img_ext_wide=$image_wide->getClientOriginalExtension();
+                        $campaign_image=\App\Admin::campaignImageUpload($img_location_wide,$img_ext_wide,$image_type,$campaign_name_slug);
+
+                    }
+
+                    $data['campaign_name_slug']=$campaign_name_slug;
+                    $data['campaign_title']=$request->input('campaign_title');
+                    $data['campaign_category']=$request->input('campaign_category');
+                    $data['campaign_requester_id']=$request->input('campaign_requester_id');
+                    $data['campaign_for']=$request->input('campaign_for');
+                    $data['campaign_requester_name']=$campaign_requester_name;
+                    $data['campaign_requester_mobile']=$campaign_requester_mobile;
+                    $data['campaign_create_date']=$request->input('campaign_create_date');
+                    $data['campaign_start_date']=$request->input('campaign_start_date');
+                    $data['campaign_end_date']=$request->input('campaign_end_date');
+                    $data['campaign_num_of_days']=$request->input('campaign_num_of_days');
+                    $data['campaign_unique_code']= time().'-'.mt_rand();
+                    $data['campaign_total_cost']=$request->input('campaign_total_cost');
+                    $data['campaign_total_cost_paid']=0;
+                    $data['campaign_target_user']=$request->input('campaign_target_user');
+                    $data['campaign_cost_for_surveyer']=$request->input('campaign_cost_for_surveyer');
+                    $data['campaign_prize_amount']=$request->input('campaign_prize_amount');
+                    $data['campaign_physical_prize']=$request->input('campaign_physical_prize');
+                    $data['campaign_zone']=$request->input('campaign_zone');
+                    $data['campaign_total_num_of_zone']=$request->input('campaign_total_num_of_zone');
+                    $data['campaign_cost_for_surveyer']=$request->input('campaign_cost_for_surveyer');
+                    $data['campaign_description']=$request->input('campaign_description');
+                    $data['campaign_is_in_general']=$request->input('campaign_is_in_general');
+                    $data['is_paid_campaign']=$request->input('is_paid_campaign');
+                    $data['is_disclose']=$request->input('is_disclose');
+                    $data['is_kiosk']=$request->input('is_kiosk');
+                    $data['target_user_type']=$request->input('target_user_type');
+                    $data['campaign_published_status']= 0;
+                    $data['campaign_status']= 0;
+                    $data['campaign_image'] = $campaign_image;
+                    $data['campaign_created_by'] = \Auth::user()->id;
+                    $data['campaign_updated_by'] = \Auth::user()->id;
+                    $data['created_at'] = $now;
+                    $data['updated_at'] = $now;
+
+                    $campaign_insert=\DB::table('campaign_tbl')->insertGetId($data);
+
+
+                    if(!$campaign_insert){
+                        $error=1;
+                    }
+
+                    /*$campaign_insert = \App\Campaign::firstOrCreate(
+                        [
+                            'campaign_name' => $data['campaign_name'],
+                        ],
+                        $data
+                    );*/
+
+                    #question insert
+
+                    if (!empty($all_question_id)) {
+                        foreach ($all_question_id as $key => $demo_question) {
+
+                            $demo_question_info=\DB::table('demo_question_tbl')->where('id',$demo_question)->first();
+
+                            if(!empty($demo_question_info)){
+
+                                // var_dump($demo_question_info);
+                                // echo $demo_question;
+                                // echo"<br/>";
+
+
+                                $question_data['question_campaign_name']=$campaign_name;
+                                $question_data['question_campaign_id']=$campaign_insert;
+
+                                $question_data['question_title']=$demo_question_info->question_title;
+                                $question_data['question_type']=$demo_question_info->question_type;
+                                $question_data['question_position']=$key+1;
+                                $question_data['question_option_1']=$demo_question_info->question_option_1;
+                                $question_data['question_option_2']=$demo_question_info->question_option_2;
+                                $question_data['question_option_3']=$demo_question_info->question_option_3;
+                                $question_data['question_option_4']=$demo_question_info->question_option_4;
+                                $question_data['question_points']=0;
+                                $question_data['question_description']=$demo_question_info->question_description;
+                                // $question_data['question_special']=1;
+                                // $question_data['question_answer_editable']=1;
+                                $question_data['question_image']=$demo_question_info->question_image;
+                                $question_data['question_published_status']=0;
+                                $question_data['question_status']=1;
+                                $question_data['question_created_by'] = \Auth::user()->id;
+                                $question_data['question_updated_by'] = \Auth::user()->id;
+                                $question_data['created_at'] = $now;
+                                $question_data['updated_at'] = $now;
+
+                                $question_insert=\DB::table('question_tbl')->insert($question_data);
+
+                                if(!$question_insert){
+                                    $error=1;
+                                }
+
+                            }
+
+                        }
+                    }
+
+                    if(!isset($error)){
+                        \App\System::EventLogWrite('insert,campaign_tbl',json_encode($data));
+                        \App\System::EventLogWrite('insert,question_tbl',json_encode($all_question_id));
+
+                        \DB::commit();
+
+                    }else{
+                        \DB::rollback();
+
+                        throw new Exception("Error Processing Request", 1);
+                    }
+
+                });
+
+                return redirect()->back()->with('message','Campaign Created Successfully');
+
+            // }catch (\Exception $e){
+            //     $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
+            //     \App\System::ErrorLogWrite($message);
+            //     return redirect()->back()->with('errormessage','Something wrong happend in campaign Upload');
+            // }
 
         } else{
             return redirect()->back()->withErrors($v)->withInput();

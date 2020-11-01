@@ -332,7 +332,7 @@
                                                         @if(!empty($all_demo_question))
                                                             @foreach ($all_demo_question as $key => $value)
                                                             <tr>
-                                                                <td><input type="checkbox" value="1" class="grey" name="all_question_id[]"></td>
+                                                                <td><input type="checkbox" value="{{isset($value->id)? $value->id : ''}}" class="grey" name="all_question_id[]"></td>
                                                                 <td>
                                                                     <strong>{{$key+1}}) {{isset($value->question_title)? $value->question_title : ''}}</strong><br/>
                                                                     <span style="padding: 20px;">{{isset($value->question_option_1)? 'a) '. $value->question_option_1 : ''}}</span><br/> 
@@ -444,7 +444,7 @@
         $(function () {
             $('#campaign').validate({
                 rules: {
-                    /*campaign_name: {
+                    campaign_name: {
                         required: true
                     },
                     campaign_category: {
@@ -467,7 +467,10 @@
                     },
                     campaign_total_cost:{
                         required: true
-                    }*/
+                    },
+                    all_question_id:{
+                        required: true
+                    }
                 },
                 highlight: function (element) {
                     $(element).closest('.form-group').removeClass('has-success').addClass('has-error');
