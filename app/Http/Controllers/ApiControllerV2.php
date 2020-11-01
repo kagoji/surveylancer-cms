@@ -5165,7 +5165,7 @@ class ApiControllerV2 extends Controller
                         }
 
                         if(!$campaign_participate_insertOrUpdate){
-                            $error=1;
+                            // $error=1;
                         }
 
                         if(!isset($error)){
