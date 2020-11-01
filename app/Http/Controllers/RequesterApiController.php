@@ -251,6 +251,162 @@ class RequesterApiController extends Controller
     }
 
     
+
+    /********************************************
+    ## kioskPerticipateAdd
+    *********************************************/
+
+    public function kioskPerticipateAdd(){
+
+        $now=date('Y-m-d H:i:s');
+
+        try{
+
+            $accessinfo = \Request::input('accessinfo');
+            $userinfo = \Request::input('userinfo');
+
+            $imei_no= isset($accessinfo['imei_no']) ? trim($accessinfo['imei_no']):'';
+            $access_token= isset($accessinfo['token']) ? trim($accessinfo['token']):'';
+
+
+            if( !empty($userinfo)){
+
+                $participate_mobile=$userinfo['participate_mobile'];
+
+                $success = \DB::transaction(function () use($$userinfo, $participate_mobile) {
+
+                    $participate_name=isset($userinfo['participate_name'])? $userinfo['participate_name'] : 'Unknown';
+                    $slug=explode(' ', strtolower($participate_name));
+                    $participate_name_slug=implode('-', $slug);
+                    $password=isset($userinfo['password'])? $userinfo['password'] : '123456';
+
+                    $select_participate_info = \DB::table('participate_tbl')->where('participate_mobile',$userinfo['participate_mobile'])->first();
+
+                    $join_points = \App\ParticipateJoinPoint::getCurrentPoint();
+
+                    $participate_registration_confirm=array(
+                        'participate_name' => $participate_name,
+                        'participate_name_slug' => $participate_name_slug,
+                        'participate_mobile' =>$userinfo['participate_mobile'],
+                        'participate_status' => 1,
+                        'participate_total_earn_points' => $join_points,
+                        'created_at' => $now,
+                        'updated_at' => $now,
+                    );
+
+
+                    $participate_registration_update=array(
+                        'updated_at' => $now,
+                    );
+
+                    if(empty($select_participate_info)){
+                        
+                        $participate_registration_info=\DB::table('participate_tbl')->insert($participate_registration_confirm);
+                        \App\System::ApiEventLogWrite('insert,participate_tbl',json_encode($participate_registration_confirm));
+
+                    }else{
+
+                        $participate_registration_info=\DB::table('participate_tbl')->where('participate_mobile',$participate_mobile)->update($participate_registration_update);
+                        \App\System::ApiEventLogWrite('update,participate_tbl',json_encode($participate_registration_update));
+
+                    }
+
+
+                    $login_data['name']=ucwords($participate_name);
+                    $login_data['name_slug']=$participate_name_slug;
+                    $login_data['user_type']='app';
+                    $login_data['user_role']='participate';
+                    // $login_data['user_imei_info']=$imei_no;
+                    // $login_data['email']=$userinfo['participate_email'];
+                    $login_data['user_mobile']=$campaign_participate_mobile;
+                    $login_data['password']=bcrypt($password);
+                    $login_data['plain_password']=$password;
+                    $login_data['partner_id']=isset($userinfo['publisher_id'])? $userinfo['publisher_id'] : '';
+                    $login_data['login_status']='0';
+                    $login_data['status']='active';
+                    $login_data['created_at']=$now;
+                    $login_data['updated_at']=$now;
+
+
+                    $login_update_data['name']=ucwords($participate_name);
+                    $login_update_data['name_slug']=$participate_name_slug;
+                    $login_update_data['user_type']='app';
+                    // $login_update_data['user_imei_info']=$imei_no;
+                    // $login_update_data['email']=$userinfo['participate_email'];
+                    $login_update_data['updated_at']=$now;
+
+
+                    $login_data_mobile_info=\App\User::where('user_mobile',$participate_mobile)->first();
+
+                    if(!empty($login_data_mobile_info)){
+                        $login_data_insert=\App\User::where('user_mobile',$participate_mobile)->update($login_update_data);
+                    }else{
+                        $login_data_insert=\App\User::insert($login_data);
+                    }
+
+
+                    if(!$participate_registration_info || !$login_data_insert){
+                        $error=1;
+                    }
+
+
+                    if(!isset($error)){
+
+                        \App\System::ApiEventLogWrite('updateOrCreate, participate_tbl',json_encode($participate_registration_confirm));
+                        \DB::commit();
+
+                        
+                    }else{
+                        \DB::rollback();
+                        throw new Exception("Error Processing Request", 1);
+                    }
+
+                });
+
+
+                $response["success"]= [
+                    "statusCode"=> 200,
+                    "successMessage"=> "Kiosk Participate Registration Successfully.",
+                    "serverReferenceCode"=>$now
+                ];
+
+                $response["participateinfo"] =\DB::table('participate_tbl')->where('participate_mobile',$participate_mobile)->first();
+
+                \App\Api::ResponseLogWrite('Kiosk Participate Registration Successfully',json_encode($response));
+                return \Response::json($response);
+
+
+            }else{
+
+                $response["errors"]= [
+                        "statusCode"=> 403,
+                        "errorMessage"=> "Invalid User Info",
+                        "serverReferenceCode"=> $now
+                    ];
+
+                \App\Api::ResponseLogWrite('Invalid User Info',json_encode($response));
+
+                return \Response::json($response);
+            }
+
+        }catch(\Exception $e){            
+
+            $response["errors"]= [
+                    "statusCode"=> 501,
+                    // "errorMessage"=> "Missing or incorrect data, Sorry the requested resource does not exist",
+                    "errorMessage"=> $e->getMessage(),
+                    "serverReferenceCode"=> $now,
+                ];
+
+
+            $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
+
+            \App\System::ApiErrorLogWrite($message);
+            \App\Api::ResponseLogWrite($message,json_encode($response));
+            return \Response::json($response);
+        }
+
+
     /********************************************
     ## kioskQuestionAnswerStore
     *********************************************/
@@ -296,7 +452,7 @@ class RequesterApiController extends Controller
                         $select_participate_info = \DB::table('participate_tbl')->where('participate_mobile',$userinfo['participate_mobile'])->first();
 
 
-                        if(empty($select_participate_info)){
+                        /*if(empty($select_participate_info)){
 
                             $participate_name=isset($userinfo['participate_name'])? $userinfo['participate_name'] : 'Unknown';
                             $slug=explode(' ', strtolower($participate_name));
@@ -322,7 +478,7 @@ class RequesterApiController extends Controller
                             );
 
                             if(empty($select_participate_info)){
-                                
+
                                 $participate_registration_info = \App\Participate::updateOrCreate(
                                     [
                                         'participate_mobile' => $userinfo['participate_mobile'],
@@ -382,7 +538,7 @@ class RequesterApiController extends Controller
 
                             \App\System::ApiEventLogWrite('updateOrCreate, participate_tbl',json_encode($participate_registration_confirm));
 
-                        }
+                        }*/
 
 
 
@@ -474,13 +630,13 @@ class RequesterApiController extends Controller
 
                             if(!empty($participate_info)){
 
-                                /*$participate_points=($participate_info->participate_total_earn_points)+($select_question->question_points);
+                                $participate_points=($participate_info->participate_total_earn_points)+($select_question->question_points);
 
                                 $participate_point_update = \DB::table('participate_tbl')->where('participate_mobile',$campaign_participate_mobile)->update(array( 'participate_total_earn_points' => $participate_points));
 
                                 if(!$participate_point_update){
                                     $error=1;
-                                }*/
+                                }
                             }
 
 
