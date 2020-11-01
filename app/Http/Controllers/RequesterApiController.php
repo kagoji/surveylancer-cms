@@ -273,7 +273,7 @@ class RequesterApiController extends Controller
 
                 $participate_mobile=$userinfo['participate_mobile'];
 
-                $success = \DB::transaction(function () use($$userinfo, $participate_mobile) {
+                $success = \DB::transaction(function () use($userinfo, $participate_mobile) {
 
                     $participate_name=isset($userinfo['participate_name'])? $userinfo['participate_name'] : 'Unknown';
                     $slug=explode(' ', strtolower($participate_name));
@@ -405,6 +405,7 @@ class RequesterApiController extends Controller
             \App\Api::ResponseLogWrite($message,json_encode($response));
             return \Response::json($response);
         }
+    }
 
 
     /********************************************
@@ -729,6 +730,11 @@ class RequesterApiController extends Controller
 
 
     }
+
+    public function test(){
+        echo "success";
+    }
+
 
 
 }

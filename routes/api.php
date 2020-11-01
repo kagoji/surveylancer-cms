@@ -296,6 +296,10 @@ Route::group(['prefix' => '/v2','middleware' => ['api']], function() {
         Route::post('/requirementInfo', array('as'=>'Requirement Info', 'uses'=>'ApiControllerV2@requirementInfo'));
 
 
+        Route::get('/test', array('as'=>'Kiosk Question Answer Store', 'uses'=>'RequesterApiController@test'));
+        
+
+
 });
 
 
