@@ -5153,7 +5153,7 @@ class ApiControllerV2 extends Controller
                         }else{
 
                             $campaign_participate_data['created_at']=$now;
-                            $campaign_participate_insertOrUpdate=\DB::table('campaign_participate_tbl')->insert($campaign_participate_data);
+                            $campaign_participate_insertOrUpdate=\DB::table('campaign_participate_tbl')->updateOrCreate($campaign_participate_data);
 
                         }
 
