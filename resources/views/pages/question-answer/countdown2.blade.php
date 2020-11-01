@@ -557,7 +557,7 @@
 							<div class="col-col-md-6 col-sm-6 col-12 p-35">
 								<h3 class="secTitle">Survey Report: Question pro: Sample Customer <br> Satisfaction Survey</h3>
 							</div>
-							<!-- <div class="col-col-md-6 col-sm-6 col-12 p-35">
+							<div class="col-col-md-6 col-sm-6 col-12 p-35">
 								<div class="graphTypeWrap">
 									<h3 class="secTitle">Select Graph Type</h3>
 									<div class="graphTabContent">
@@ -568,7 +568,7 @@
 										</ul>
 									</div>
 								</div>
-							</div> -->
+							</div>
 							<div class="col-col-md-6 col-sm-6 col-12 p-35">
 								<div class="graphTypeWrap">
 									<h3 class="secTitle">Select Graph Type</h3>
@@ -595,6 +595,465 @@
 
 
 				<script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
+				<div class="chartMainBody">
+					<div class="container">
+						<div class="row">
+							<div class="col-12">
+								<div class="tab-content">
+									<div role="tabpanel" class="tab-pane active" id="Pie">
+										<div class="row m-35">
+											@if(!empty($question_summery))
+											@foreach($question_summery as $key => $list)
+
+											<!-- ####piechart###### -->
+											<script type="text/javascript">
+												google.charts.load('current', {
+													'packages': ['corechart']
+												});
+												google.charts.setOnLoadCallback(drawChart<?php echo $key; ?>);
+
+												function drawChart<?php echo $key; ?>() {
+
+													var data = google.visualization.arrayToDataTable([
+														['Option', 'Answer'],
+														['<?php echo $list['question_option_1']; ?>', <?php echo $list['question_answer_option_1']; ?>],
+														['<?php echo $list['question_option_2']; ?>', <?php echo $list['question_answer_option_2']; ?>],
+														['<?php echo $list['question_option_3']; ?>', <?php echo $list['question_answer_option_3']; ?>],
+														['<?php echo $list['question_option_4']; ?>', <?php echo $list['question_answer_option_4']; ?>]
+														// ['<?php echo $list['question_option_new']; ?>',    <?php echo $list['question_answer_text_value']; ?>],
+													]);
+
+													var options = {
+														// title: '<?php echo $list['question_title']; ?>',
+														pieHole: 0.5,
+													};
+
+													var chart = new google.visualization.PieChart(document.getElementById('piechart<?php echo $key; ?>'));
+
+													chart.draw(data, options);
+												}
+											</script>
+											<!-- ####end piechart###### -->
+
+											<div class="col-md-6 col-sm-6 col-xs-12 p-35">
+
+												<div class="row">
+
+													<div class="col-md-12">
+														<div class="panel panel-default chartBody">
+															<div class="panel-heading">
+																<div class="qTitleWrap">
+																	<div class="qnumber">Q<?php echo $key; ?></div>
+																	<h3 class="qTitle">
+																		{{$list['question_title']}}
+																	</h3>
+																</div>
+															</div>
+															<div class="panel-body">
+																<div id="piechart<?php echo $key; ?>" style="width: 100%; height: 500px; align-content: center;"></div>
+
+
+
+																<!-- <table class="table table-striped table-bordered table-hover table-full-width" id="sample_<?php echo $key + 3; ?>"> -->
+																<table class="table table-striped table-bordered table-hover table-full-width">
+																	<thead>
+																		<tr>
+																			<th class="hidden-xs">Sl</th>
+																			<th>Option</th>
+																			<th>Answered</th>
+																			<th>Answer Percantage</th>
+																		</tr>
+																	</thead>
+																	<tbody>
+
+																		@if(isset($list['question_option_1']) && !empty($list['question_option_1']))
+
+																		<tr>
+																			<td class="hidden-xs">1</td>
+																			<td><a href="{{url('all/admin/campaign/participate/question-'.$answer_question_id.'/1')}}" target="_blank">{{isset($list['question_option_1'])? $list['question_option_1'] : ''}}</a></td>
+																			<td>{{isset($list['question_answer_option_1'])? $list['question_answer_option_1'] : ''}}</td>
+																			<td>
+																				<div class="ansPercen">
+																					<p style="width: {{isset($list['option_1_percent'])? $list['option_1_percent'] : '0'}}%;">&nbsp;</p> {{isset($list['option_1_percent'])? $list['option_1_percent'] : '0'}}%
+																				</div>
+																			</td>
+																		</tr>
+
+																		@endif
+																		@if(isset($list['question_option_2']) && !empty($list['question_option_2']))
+
+																		<tr>
+																			<td class="hidden-xs">2</td>
+																			<td><a href="{{url('all/admin/campaign/participate/question-'.$answer_question_id.'/1')}}" target="_blank">{{isset($list['question_option_2'])? $list['question_option_2'] : ''}}</a></td>
+																			<td>{{isset($list['question_answer_option_2'])? $list['question_answer_option_2'] : ''}}</td>
+																			<td>
+																				<div class="ansPercen">
+																					<p style="width: {{isset($list['option_2_percent'])? $list['option_2_percent'] : '0'}}%;">&nbsp;</p> {{isset($list['option_2_percent'])? $list['option_2_percent'] : '0'}}%
+																				</div>
+																			</td>
+																		</tr>
+
+																		@endif
+																		@if(isset($list['question_option_3']) && !empty($list['question_option_3']))
+
+																		<tr>
+																			<td class="hidden-xs">3</td>
+																			<td><a href="{{url('all/admin/campaign/participate/question-'.$answer_question_id.'/1')}}" target="_blank">{{isset($list['question_option_3'])? $list['question_option_3'] : ''}}</a></td>
+																			<td>{{isset($list['question_answer_option_3'])? $list['question_answer_option_3'] : ''}}</td>
+																			<td>
+																				<div class="ansPercen">
+																					<p style="width: {{isset($list['option_3_percent'])? $list['option_3_percent'] : '0'}}%;">&nbsp;</p> {{isset($list['option_3_percent'])? $list['option_3_percent'] : '0'}}%
+																				</div>
+																			</td>
+																		</tr>
+
+																		@endif
+																		@if(isset($list['question_option_4']) && !empty($list['question_option_4']))
+
+																		<tr>
+																			<td class="hidden-xs">4</td>
+																			<td><a href="{{url('all/admin/campaign/participate/question-'.$answer_question_id.'/1')}}" target="_blank">{{isset($list['question_option_4'])? $list['question_option_4'] : ''}}</a></td>
+																			<td>{{isset($list['question_answer_option_4'])? $list['question_answer_option_4'] : ''}}</td>
+																			<td>
+																				<div class="ansPercen">
+																					<p style="width: {{isset($list['option_4_percent'])? $list['option_4_percent'] : '0'}}%;">&nbsp;</p> {{isset($list['option_4_percent'])? $list['option_4_percent'] : '0'}}%
+																				</div>
+																			</td>
+																		</tr>
+
+																		@endif
+
+																	</tbody>
+																</table>
+															</div>
+														</div>
+														<!-- end: DYNAMIC TABLE PANEL -->
+													</div>
+												</div>
+
+											</div>
+
+
+
+
+											@endforeach
+											@endif
+
+										</div>
+									</div>
+									<div role="tabpanel" class="tab-pane" id="Bar">
+
+										<div class="row m-35">
+
+											@if(!empty($question_summery))
+											@foreach($question_summery as $key => $list)
+
+
+											<!-- ####columnbarchart###### -->
+
+											<script type="text/javascript">
+												google.charts.load('current', {
+													'packages': ['bar']
+												});
+												google.charts.setOnLoadCallback(drawStuff<?php echo $key; ?>);
+
+												function drawStuff<?php echo $key; ?>() {
+													var data = new google.visualization.arrayToDataTable([
+														['Option', 'Answer', {
+															role: "style"
+														}],
+														["<?php echo $list['question_option_1']; ?>", <?php echo $list['question_answer_option_1']; ?>, "#b87333"],
+														["<?php echo $list['question_option_2']; ?>", <?php echo $list['question_answer_option_2']; ?>, "silver"],
+														["<?php echo $list['question_option_3']; ?>", <?php echo $list['question_answer_option_3']; ?>, "gold"],
+														["<?php echo $list['question_option_4']; ?>", <?php echo $list['question_answer_option_4']; ?>, "#b87333"]
+														// ['<?php echo $list['question_option_new']; ?>', <?php echo $list['question_answer_text_value']; ?>, "#b87333"]
+													]);
+
+
+													var options = {
+														width: 450,
+														height: 400,
+														legend: {
+															position: 'none'
+														},
+														chart: {
+															// title: '<?php echo $list['question_title']; ?>'
+														},
+														axes: {
+															x: {
+																0: {
+																	side: 'bottom',
+																	label: 'Option'
+																}
+															}
+														},
+														bar: {
+															groupWidth: "30%"
+														}
+													};
+
+													var chart = new google.charts.Bar(document.getElementById('top_x_div<?php echo $key; ?>'));
+													chart.draw(data, google.charts.Bar.convertOptions(options));
+												};
+											</script>
+
+											<!-- ####end columnbarchart###### -->
+
+
+											<div class="col-md-6 col-sm-6 col-xs-12 p-35">
+
+												<div class="row">
+
+													<div class="col-md-12">
+														<div class="panel panel-default chartBody">
+															<div class="panel-heading">
+																<div class="qTitleWrap">
+																	<div class="qnumber">Q<?php echo $key; ?></div>
+																	<h3 class="qTitle">
+																		{{$list['question_title']}}
+																	</h3>
+																</div>
+
+															</div>
+															<div class="panel-body">
+																<div class="top_x_div_bar" id="top_x_div<?php echo $key; ?>" style="width: 100% !important; height: 500px; align-content: center;">barchart_values<?php echo $key; ?></div><br />
+																<!-- <table class="table table-striped table-bordered table-hover table-full-width" id="sample_<?php echo $key + 3; ?>"> -->
+																<table class="table table-striped table-bordered table-hover table-full-width">
+																	<thead>
+																		<tr>
+																			<th class="hidden-xs">Sl</th>
+																			<th>Option</th>
+																			<th>Answered</th>
+																			<th>Answer Percantage</th>
+																		</tr>
+																	</thead>
+																	<tbody>
+
+																		@if(isset($list['question_option_1']) && !empty($list['question_option_1']))
+
+																		<tr>
+																			<td class="hidden-xs">1</td>
+																			<td><a href="{{url('all/admin/campaign/participate/question-'.$answer_question_id.'/1')}}" target="_blank">{{isset($list['question_option_1'])? $list['question_option_1'] : ''}}</a></td>
+																			<td>{{isset($list['question_answer_option_1'])? $list['question_answer_option_1'] : ''}}</td>
+																			<td>
+																				<div class="ansPercen">
+																					<p style="width: {{isset($list['option_1_percent'])? $list['option_1_percent'] : '0'}}%;">&nbsp;</p> {{isset($list['option_1_percent'])? $list['option_1_percent'] : '0'}}%
+																				</div>
+																			</td>
+																		</tr>
+
+																		@endif
+																		@if(isset($list['question_option_2']) && !empty($list['question_option_2']))
+
+																		<tr>
+																			<td class="hidden-xs">2</td>
+																			<td><a href="{{url('all/admin/campaign/participate/question-'.$answer_question_id.'/1')}}" target="_blank">{{isset($list['question_option_2'])? $list['question_option_2'] : ''}}</a></td>
+																			<td>{{isset($list['question_answer_option_2'])? $list['question_answer_option_2'] : ''}}</td>
+																			<td>
+																				<div class="ansPercen">
+																					<p style="width: {{isset($list['option_2_percent'])? $list['option_2_percent'] : '0'}}%;">&nbsp;</p> {{isset($list['option_2_percent'])? $list['option_2_percent'] : '0'}}%
+																				</div>
+																			</td>
+																		</tr>
+
+																		@endif
+																		@if(isset($list['question_option_3']) && !empty($list['question_option_3']))
+
+																		<tr>
+																			<td class="hidden-xs">3</td>
+																			<td><a href="{{url('all/admin/campaign/participate/question-'.$answer_question_id.'/1')}}" target="_blank">{{isset($list['question_option_3'])? $list['question_option_3'] : ''}}</a></td>
+																			<td>{{isset($list['question_answer_option_3'])? $list['question_answer_option_3'] : ''}}</td>
+																			<td>
+																				<div class="ansPercen">
+																					<p style="width: {{isset($list['option_3_percent'])? $list['option_3_percent'] : '0'}}%;">&nbsp;</p> {{isset($list['option_3_percent'])? $list['option_3_percent'] : '0'}}%
+																				</div>
+																			</td>
+																		</tr>
+
+																		@endif
+																		@if(isset($list['question_option_4']) && !empty($list['question_option_4']))
+
+																		<tr>
+																			<td class="hidden-xs">4</td>
+																			<td><a href="{{url('all/admin/campaign/participate/question-'.$answer_question_id.'/1')}}" target="_blank">{{isset($list['question_option_4'])? $list['question_option_4'] : ''}}</a></td>
+																			<td>{{isset($list['question_answer_option_4'])? $list['question_answer_option_4'] : ''}}</td>
+																			<td>
+																				<div class="ansPercen">
+																					<p style="width: {{isset($list['option_4_percent'])? $list['option_4_percent'] : '0'}}%;">&nbsp;</p> {{isset($list['option_4_percent'])? $list['option_4_percent'] : '0'}}%
+																				</div>
+																			</td>
+																		</tr>
+																		@endif
+
+																	</tbody>
+																</table>
+															</div>
+														</div>
+														<!-- end: DYNAMIC TABLE PANEL -->
+													</div>
+												</div>
+											</div>
+											@endforeach
+											@endif
+
+										</div>
+									</div>
+									<div role="tabpanel" class="tab-pane" id="Line">
+
+										<div class="row m-35">
+
+
+											@if(!empty($question_summery))
+											@foreach($question_summery as $key => $list)
+
+											<!-- ####linechart###### -->
+											<script type="text/javascript">
+												google.charts.load('current', {
+													'packages': ['corechart']
+												});
+												google.charts.setOnLoadCallback(drawChart<?php echo $key; ?>);
+
+												function drawChart<?php echo $key; ?>() {
+													var data = google.visualization.arrayToDataTable([
+														['Option', 'Answer'],
+														["<?php echo $list['question_option_1']; ?>", <?php echo $list['question_answer_option_1']; ?>],
+														["<?php echo $list['question_option_2']; ?>", <?php echo $list['question_answer_option_2']; ?>],
+														<?php if (isset($list['question_option_3']) && !empty($list['question_option_3'])) { ?>["<?php echo $list['question_option_3']; ?>", <?php echo $list['question_answer_option_3']; ?>],
+														<?php } ?>
+														<?php if (isset($list['question_option_4']) && !empty($list['question_option_4'])) { ?>["<?php echo $list['question_option_4']; ?>", <?php echo $list['question_answer_option_4']; ?>]
+														<?php } ?>
+														// ["<?php echo $list['question_option_new']; ?>", <?php echo $list['question_answer_text_value']; ?>]
+													]);
+
+													var options = {
+														// title: '<?php echo $list['question_title']; ?>',
+														curveType: 'function',
+														legend: {
+															position: 'bottom'
+														},
+														pointSize: 10,
+													};
+
+													var chart = new google.visualization.LineChart(document.getElementById('curve_chart<?php echo $key; ?>'));
+
+													chart.draw(data, options);
+												}
+											</script>
+											<!-- ####end linechart###### -->
+
+
+											<div class="col-md-6 col-sm-6 col-xs-12 p-35">
+
+												<div class="row">
+
+													<div class="col-md-12">
+														<div class="panel panel-default chartBody">
+															<div class="panel-heading">
+																<div class="qTitleWrap">
+																	<div class="qnumber">Q<?php echo $key; ?></div>
+																	<h3 class="qTitle">
+																		{{$list['question_title']}}
+																	</h3>
+																</div>
+
+															</div>
+															<div class="panel-body">
+																<div id="curve_chart<?php echo $key; ?>" style="width: 100%; height: 500px"></div>
+
+
+																<!-- <table class="table table-striped table-bordered table-hover table-full-width" id="sample_<?php echo $key + 3; ?>"> -->
+																<table class="table table-striped table-bordered table-hover table-full-width">
+																	<thead>
+																		<tr>
+																			<th class="hidden-xs">Sl</th>
+																			<th>Option</th>
+																			<th>Answered</th>
+																			<th>Answer Percantage</th>
+																		</tr>
+																	</thead>
+																	<tbody>
+
+																		@if(isset($list['question_option_1']) && !empty($list['question_option_1']))
+
+																		<tr>
+																			<td class="hidden-xs">1</td>
+																			<td><a href="{{url('all/admin/campaign/participate/question-'.$answer_question_id.'/1')}}" target="_blank">{{isset($list['question_option_1'])? $list['question_option_1'] : ''}}</a></td>
+																			<td>{{isset($list['question_answer_option_1'])? $list['question_answer_option_1'] : ''}}</td>
+																			<td>
+																				<div class="ansPercen">
+																					<p style="width: {{isset($list['option_1_percent'])? $list['option_1_percent'] : '0'}}%;">&nbsp;</p> {{isset($list['option_1_percent'])? $list['option_1_percent'] : '0'}}%
+																				</div>
+																			</td>
+																		</tr>
+
+																		@endif
+																		@if(isset($list['question_option_2']) && !empty($list['question_option_2']))
+
+																		<tr>
+																			<td class="hidden-xs">2</td>
+																			<td><a href="{{url('all/admin/campaign/participate/question-'.$answer_question_id.'/1')}}" target="_blank">{{isset($list['question_option_2'])? $list['question_option_2'] : ''}}</a></td>
+																			<td>{{isset($list['question_answer_option_2'])? $list['question_answer_option_2'] : ''}}</td>
+																			<td>
+																				<div class="ansPercen">
+																					<p style="width: {{isset($list['option_2_percent'])? $list['option_2_percent'] : '0'}}%;">&nbsp;</p> {{isset($list['option_2_percent'])? $list['option_2_percent'] : '0'}}%
+																				</div>
+																			</td>
+																		</tr>
+
+																		@endif
+																		@if(isset($list['question_option_3']) && !empty($list['question_option_3']))
+
+																		<tr>
+																			<td class="hidden-xs">3</td>
+																			<td><a href="{{url('all/admin/campaign/participate/question-'.$answer_question_id.'/1')}}" target="_blank">{{isset($list['question_option_3'])? $list['question_option_3'] : ''}}</a></td>
+																			<td>{{isset($list['question_answer_option_3'])? $list['question_answer_option_3'] : ''}}</td>
+																			<td>
+																				<div class="ansPercen">
+																					<p style="width: {{isset($list['option_3_percent'])? $list['option_3_percent'] : '0'}}%;">&nbsp;</p> {{isset($list['option_3_percent'])? $list['option_3_percent'] : '0'}}%
+																				</div>
+																			</td>
+																		</tr>
+
+																		@endif
+																		@if(isset($list['question_option_4']) && !empty($list['question_option_4']))
+
+																		<tr>
+																			<td class="hidden-xs">4</td>
+																			<td><a href="{{url('all/admin/campaign/participate/question-'.$answer_question_id.'/1')}}" target="_blank">{{isset($list['question_option_4'])? $list['question_option_4'] : ''}}</a></td>
+																			<td>{{isset($list['question_answer_option_4'])? $list['question_answer_option_4'] : ''}}</td>
+																			<td>
+																				<div class="ansPercen">
+																					<p style="width: {{isset($list['option_4_percent'])? $list['option_4_percent'] : '0'}}%;">&nbsp;</p> {{isset($list['option_4_percent'])? $list['option_4_percent'] : '0'}}%
+																				</div>
+																			</td>
+																		</tr>
+
+																		@endif
+
+																	</tbody>
+																</table>
+															</div>
+														</div>
+														<!-- end: DYNAMIC TABLE PANEL -->
+													</div>
+												</div>
+
+											</div>
+
+
+
+
+											@endforeach
+											@endif
+
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+
 				<div class="chartMainBody">
 					<div class="container">
 						<div class="row m-35">
