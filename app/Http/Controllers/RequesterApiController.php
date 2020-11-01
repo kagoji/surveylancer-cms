@@ -323,7 +323,7 @@ class RequesterApiController extends Controller
 
                             if(empty($select_participate_info)){
                                 
-                                $participate_insertOrUpdate = \App\Participate::updateOrCreate(
+                                $participate_registration_info = \App\Participate::updateOrCreate(
                                     [
                                         'participate_mobile' => $userinfo['participate_mobile'],
                                     ],
