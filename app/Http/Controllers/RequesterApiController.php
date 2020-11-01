@@ -321,7 +321,9 @@ class RequesterApiController extends Controller
                                 'updated_at' => $now,
                             );
 
-                            if(empty($select_participate_info)){
+                            $select2_participate_info = \DB::table('participate_tbl')->where('participate_mobile',$userinfo['participate_mobile'])->first();
+
+                            if(empty($select2_participate_info)){
 
                                 // $participate_registration_info=\DB::table('participate_tbl')->insertGetId($participate_registration_confirm);
                                 $participate_registration_info=\DB::table('participate_tbl')->insert($participate_registration_confirm);
