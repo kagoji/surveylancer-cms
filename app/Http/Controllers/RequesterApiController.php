@@ -448,7 +448,7 @@ class RequesterApiController extends Controller
 
                     $select_participate_info = \DB::table('participate_tbl')->where('participate_mobile',$userinfo['participate_mobile'])->first();
 
-                    if(empty($select_participate_info)){
+                    if(!empty($select_participate_info)){
 
                         $success = \DB::transaction(function () use($campaign_participate_mobile, $answer_question_position, $current_question_info, $question_position, $total_question, $answer_campaign_id, $now, $select_campaign, $questionanswerinfo, $campaigninfo, $userinfo, $select_participate_info) {
 
