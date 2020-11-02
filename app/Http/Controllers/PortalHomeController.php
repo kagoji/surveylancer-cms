@@ -882,8 +882,8 @@ class PortalHomeController extends Controller
                 $email_address=$request->input('email_address');
                 $message=$request->input('message');
 
-                $sender = 'tarikltech@gmail.com';
-                $recipient = 'tarikul.islam8091@gmail.com';
+                $sender = '';
+                $recipient = '';
 
                 $subject = "php mail test";
                 $message = "php test message";
@@ -904,7 +904,7 @@ class PortalHomeController extends Controller
                 return redirect()->back()->with('message','Mail send successfully.');
 
 
-                /*$to = 'tarikul.islam8091@gmail.com';
+                /*$to = '';
                 $name=$request->input('user_name');
                 $email=$request->input('email_address');
                 $text=$request->input('message');

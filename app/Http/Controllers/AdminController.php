@@ -527,7 +527,7 @@ class AdminController extends Controller
 
         $data['message_info'] = "Testing mail";
 
-        $user_email= isset($_GET['user_mail']) ? $_GET['user_mail'] : 'tarikltech@gmail.com';
+        $user_email= isset($_GET['user_mail']) ? $_GET['user_mail'] : '';
         $user_name = "Tarik";
 
 
@@ -712,16 +712,19 @@ class AdminController extends Controller
 
         try{
 
-            $all_content = \App\SubscribeModel::orderBy('id','DESC')->get();
+            $all_content = \App\SubscribeModel::orderBy('id','DESC')->whereNotNull('subscriber_email')->get();
 
             if(!empty($all_content) && count($all_content) > 0){
                 foreach($all_content as $key => $list){
 
-                    $user_mail= isset($list->subscriber_email) ? $list->subscriber_email : 'tarikul.islam8091@gmail.com';
-                    $subject= isset($_REQUEST['subject']) ? $_REQUEST['subject'] : 'Welcome Message';
-                    $text= isset($_REQUEST['mail_text']) ? $_REQUEST['mail_text'] : 'Welcome to Surveylancer.';
+                    $user_mail= isset($list->subscriber_email) ? $list->subscriber_email : '';
 
-                    $send_mail = \App\Admin::AWSMail($user_mail,$subject,$text);
+                    if (filter_var($user_mail, FILTER_VALIDATE_EMAIL)) {
+                        $subject= isset($_REQUEST['subject']) ? $_REQUEST['subject'] : 'Welcome Message';
+                        $text= isset($_REQUEST['mail_text']) ? $_REQUEST['mail_text'] : 'Welcome to Surveylancer.';
+
+                        $send_mail = \App\Admin::AWSMail($user_mail,$subject,$text);
+                    }
 
                 }
 

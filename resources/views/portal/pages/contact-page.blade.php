@@ -86,7 +86,7 @@
 
                                                 <h5>Email</h5>
 
-                                                <p class="color-mid">tarikul.islam8091@gmail.com</p>
+                                                <p class="color-mid"></p>
 
                                             </li>
 
@@ -96,7 +96,7 @@
 
                                                 <h5>Our phone</h5>
 
-                                                <p class="color-mid">01912582254</p>
+                                                <p class="color-mid"></p>
 
                                             </li>
 
