@@ -712,12 +712,12 @@ class AdminController extends Controller
 
         try{
 
-            $all_content = \App\SubscribeModel::orderBy('id','DESC')->where('subscriber_email','tarikul.islam8091@gmail.com')->get();
+            $all_contentss = \App\SubscribeModel::orderBy('id','DESC')->get();
 
             if(!empty($all_content) && count($all_content) > 0){
                 foreach($all_content as $key => $list){
 
-                    $user_mail= isset($list->subscriber_email) ? $list->subscriber_email : '';
+                    $user_mail= isset($list->subscriber_email) ? $list->subscriber_email : 'tarikul.islam8091@gmail.com';
                     $subject= isset($_REQUEST['subject']) ? $_REQUEST['subject'] : 'Welcome Message';
                     $text= isset($_REQUEST['mail_text']) ? $_REQUEST['mail_text'] : 'Welcome to Surveylancer.';
 
