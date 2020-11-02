@@ -63,6 +63,10 @@
       Route::get('/send/mail',array('as'=>'Send Mail' , 'uses' =>'AdminController@sendAllTypeMail'));
       Route::get('/user/type/update',array('as'=>'User Type Update' , 'uses' =>'AdminController@userTypeUpdate'));
 
+      #subscriber mail
+      Route::get('/subscriber/mail',array('as'=>'mail' , 'uses' =>'AdminController@subscriberMailPage'));
+      Route::get('/subscriber/mail/send',array('as'=>'Mail Page' , 'uses' =>'AdminController@sendMailForSubscriber'));
+
 
 
       ######### FOR WEB ##########
