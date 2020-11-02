@@ -722,6 +722,7 @@ class AdminController extends Controller
                     $text= isset($_REQUEST['mail_text']) ? $_REQUEST['mail_text'] : 'Welcome to Surveylancer.';
 
                     $send_mail = \App\Admin::AWSMail($user_mail,$subject,$text);
+
                 }
 
                 return \Redirect::back()->with('message',"Mail Send Successfully.");
