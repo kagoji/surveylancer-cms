@@ -118,6 +118,20 @@
                             <span class="selected"></span>
                         </a>
                     </li>
+                    <li class="{{isset($page_title) && ($page_title=='Template Category Create') ? 'active' : ''}}">
+                        <a href="{{url('/template/category/create')}}">
+                            <i class="clip-plus-circle"></i>
+                            <span class="title"> Template Category Create</span>
+                            <span class="selected"></span>
+                        </a>
+                    </li>
+                    <li class="{{isset($page_title) && ($page_title=='Template Category List') ? 'active' : ''}}">
+                        <a href="{{url('/template/category/list')}}">
+                            <i class="fa fa-tasks" aria-hidden="true"></i>
+                            <span class="title">Template Category List</span>
+                            <span class="selected"></span>
+                        </a>
+                    </li>
                 </ul>
             </li>
 
@@ -319,6 +333,21 @@
                         <a href="{{url('/question/answer/list')}}">
                             <i class="fa fa-tasks" aria-hidden="true"></i>
                             <span class="title">Question Answer List</span>
+                            <span class="selected"></span>
+                        </a>
+                    </li>
+
+                    <li class="{{isset($page_title) && ($page_title=='Demo Question Create') ? 'active' : ''}}">
+                        <a href="{{url('/demo/question/create')}}">
+                            <i class="clip-plus-circle"></i>
+                            <span class="title">Demo Question Create</span>
+                            <span class="selected"></span>
+                        </a>
+                    </li>
+                    <li class="{{isset($page_title) && ($page_title=='Get All Demo Question Content') ? 'active' : ''}}">
+                        <a href="{{url('/demo/question/list')}}">
+                            <i class="fa fa-tasks" aria-hidden="true"></i>
+                            <span class="title">Demo Question List</span>
                             <span class="selected"></span>
                         </a>
                     </li>

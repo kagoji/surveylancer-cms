@@ -24,7 +24,7 @@
         </ol>
         <div class="page-header">
             <h1>
-                {{isset($page_title) ? $page_title:''}} <small>{{isset($page_desc) ? $page_desc:$page_title}} </small>
+                {{isset($page_title) ? $page_title:''}}
             </h1>
         </div>
         <!-- end: PAGE TITLE & BREADCRUMB -->

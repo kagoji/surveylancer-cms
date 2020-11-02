@@ -688,6 +688,25 @@ Route::group(['middleware' => ['admin_auth']], function () {
 
 
 
+      /*################
+      ## Template Category Settings
+      #################*/
+
+      #getAllContent
+      Route::get('/template/category/list',array('as'=>'Template Category List' , 'desc'=>'entry & Edit', 'uses' =>'TemplateCategoryController@getAllContent'));
+      #Create
+      Route::get('/template/category/create',array('as'=>'Template Category Create' , 'desc'=>'entry & edit', 'uses' =>'TemplateCategoryController@Create'));
+      #Store
+      Route::post('/template/category/save',array('as'=>'Template Category Save' , 'desc'=>'entry & edit', 'uses' =>'TemplateCategoryController@Store'));
+      #ChangeStatus
+      Route::get('/template/category/change/status/{id}/{status}',array('as'=>'Template Category Status Change' , 'desc'=>'entry & edit', 'uses' =>'TemplateCategoryController@ChangePublishStatus'));
+      #Edit
+      Route::get('/template/category/edit/id-{id}',array('as'=>'Template Category Edit' , 'desc'=>'entry & edit', 'uses' =>'TemplateCategoryController@Edit'));
+      #Update
+      Route::post('/template/category/update/id-{id}',array('as'=>'Template Category Update' , 'desc'=>'entry & edit', 'uses' =>'TemplateCategoryController@Update'));
+      #Delete
+      Route::get('/template/category/delete/id-{id}',array('as'=>'Template Category Delete' , 'desc'=>'entry & edit', 'uses' =>'TemplateCategoryController@Delete'));
+
 
 
       /*################
@@ -769,6 +788,13 @@ Route::group(['middleware' => ['requester_auth']], function () {
       Route::get('/requester/campaign/change/status/{id}/{status}',array('as'=>'Requester Campaign Status Change' , 'desc'=>'entry & edit', 'uses' =>'AdminRequesterController@ChangePublishStatus'));
 
       Route::get('/ajax/get/campaign/details/{id}',array('as'=>'Requester Campaign Details' , 'desc'=>'entry & edit', 'uses' =>'AdminRequesterController@AjaxCampaignDetails'));
+
+
+      #RequesterCreateFromDemo
+      Route::get('/requester/demo/campaign/create',array('as'=>'Requester Demo Campaign Create' , 'desc'=>'entry & edit', 'uses' =>'AdminRequesterController@CreateCampaignFromDemo'));
+      #RequesterStoreForDemo
+      Route::post('/requester/demo/campaign/save',array('as'=>'Requester Demo Campaign Save' , 'desc'=>'entry & edit', 'uses' =>'AdminRequesterController@StoreForDemo'));
+
 
 
       #Campaign Participate Countdown

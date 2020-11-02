@@ -43,273 +43,320 @@
                             <i class="green clip-feed"></i> Campaign List
                         </a>
                     </li>
+                    <!-- <li class="">
+                        <a href="{{url('/requester/demo/campaign/create')}}">
+                            <i class="green fa fa-bell"></i> Add Campaign From Demo
+                        </a>
+                    </li> -->
                 </ul>
                 <div class="tab-content">
                     <!-- PANEL FOR CREATE Blog -->
                     <div id="create_campaign" class="tab-pane active">
                         <div class="row">
-                            <div class="col-md-12">
-                                <form role="form" class="form-horizontal" action="{{ url('/requester/campaign/save') }}"
-                                      id="campaign" method="post" role="form" enctype="multipart/form-data">
-                                    <input type="hidden" name="_token" value="{{csrf_token()}}">
-                                    <div class="form-group">
-                                        <label class="col-sm-2 control-label">
-                                            <strong>Campaign Name</strong>
-                                            <span class="symbol required" aria-required="true"></span>
-                                        </label>
-                                        <div class="col-sm-8">
-                                            <input type="text" class="form-control" name="campaign_name">
-                                        </div>
-                                    </div>
 
 
-                                    <div class="form-group">
-                                        <label class="col-sm-2 control-label">
-                                            <strong>Campaign Title</strong>
-                                            <span class="symbol required" aria-required="true"></span>
-                                        </label>
-                                        <div class="col-sm-8">
-                                            <input type="text" class="form-control" name="campaign_title">
-                                        </div>
-                                    </div>
+                            <div class="col-md-3">
 
+                                <div class="panel panel-default btn-squared">
 
-                                    <div class="form-group">
-                                        <label class="col-sm-2 control-label">
-                                            <strong>Requster Select</strong>
-                                            <span class="symbol required" aria-required="true"></span>
-                                        </label>
-                                        <div class="col-sm-8">
-                                            <select id="form-field-select-3" class="form-control"
-                                                    name="campaign_requester_id">
+                                    <div class="panel-body">
 
-                                                @if(!empty($select_requester))
-                                                    <option value="{{$select_requester->id}}">{{$select_requester->requester_name}}  {{$select_requester->requester_mobile}}</option>
-                                                    <input type="hidden" class="form-control" name="campaign_requester_name" value="{{$select_requester->requester_name}}">
-                                                    <input type="hidden" class="form-control" name="campaign_requester_mobile" value="{{$select_requester->requester_mobile}}">
-                                                @endif
+                                        <div class="row" style="height: 940px; overflow: auto;">
+                                            <div class="col-md-12">
+                                                <table>
 
-                                            </select>
-                                        </div>
-                                    </div>
+                                                    <tr><td colspan="2" class="text-center"><h4 class="text-left">You can create your campaign from below templates.</h4></td></tr>
 
-                                    
-                                    <div class="form-group">
-                                        <label class="col-sm-2 control-label">
-                                            <strong>Campaign Category </strong>
-                                            <span class="symbol required" aria-required="true"></span>
-                                        </label>
-                                        <div class="col-sm-4">
-                                            <select id="form-field-select-3" class="form-control search-select" name="campaign_category">
-                                                <option value="">&nbsp;Please Select a Type</option>
-                                                @if(!empty($all_category))
-                                                @foreach($all_category as $key =>$value)
-                                                    <option value="{{$value->category_name}}">{{$value->category_name}}</option>
-                                                @endforeach
-                                                @endif
-                                            </select>
-                                        </div>
-                                    </div>
+                                                    @if(!empty($template_category))
+                                                        @foreach ($template_category as $key2 => $list)
+                                                            <tr>
+                                                                <td>
+                                                                    <h5><a href="{{url('/requester/demo/campaign/create?category='.$list->id)}}">{{isset($list->template_category_name)? $list->template_category_name : ''}}</a></h5>
+                                                                </td>
+                                                            </tr>
+                                                        @endforeach
+                                                    @endif
 
-                                    <div class="form-group">
-                                        <label class="col-sm-2 control-label">
-                                            <strong> Create Date</strong>
-                                            <span class="symbol required" aria-required="true"></span>
-                                        </label>
-                                        <div class="col-sm-4">
-                                            <input type="text" class="form-control" name="campaign_create_date" value="{{date("m-d-y")}}" readonly="">
-                                        </div>
-                                    </div>
+                                                </table>
 
-                                    <div class="form-group">
-                                        <label class="col-sm-2 control-label">
-                                            <strong> Start Date</strong>
-                                            <span class="symbol required" aria-required="true"></span>
-                                        </label>
-                                        <div class="col-sm-4">
-                                            <input type="date" class="form-control" name="campaign_start_date">
-                                        </div>
-                                    </div>
-
-                                    <div class="form-group">
-                                        <label class="col-sm-2 control-label">
-                                            <strong> End Date</strong>
-                                            <span class="symbol required" aria-required="true"></span>
-                                        </label>
-                                        <div class="col-sm-4">
-                                            <input type="date" class="form-control" name="campaign_end_date">
-                                        </div>
-                                    </div>
-
-                                    <div class="form-group">
-                                        <label class="col-sm-2 control-label">
-                                            <strong>Campaign Num of days</strong>
-                                            <span class="symbol required" aria-required="true"></span>
-                                        </label>
-                                        <div class="col-sm-4">
-                                            <input type="number" class="form-control" name="campaign_num_of_days">
-                                        </div>
-                                    </div>
-
-
-                                    <div class="form-group">
-                                        <label class="col-sm-2 control-label">
-                                            <strong>Target User Type </strong>
-                                            <span class="symbol required" aria-required="true"></span>
-                                        </label>
-                                        <div class="col-sm-4">
-                                            <select id="form-field-select-3" class="form-control search-select" name="target_user_type">
-                                                <option value="all">All</option>
-                                                <option value="msisdn">Msisdn</option>
-                                                <option value="verified-msisdn">Verified Msisdn</option>
-                                            </select>
-                                        </div>
-                                    </div>
-
-
-                                    <div class="form-group">
-                                        <label class="col-sm-2 control-label">
-                                            <strong>Campaign Target User</strong>
-                                            <span class="symbol required" aria-required="true"></span>
-                                        </label>
-                                        <div class="col-sm-4">
-                                            <input type="number" class="form-control" name="campaign_target_user" required>
-                                        </div>
-                                    </div>
-
-
-                                    <div class="form-group">
-                                        <label class="col-sm-2 control-label">
-                                            <strong>Campaign Total Cost</strong>
-                                            <span class="symbol required" aria-required="true"></span>
-                                        </label>
-                                        <div class="col-sm-4">
-                                            <input type="number" class="form-control" name="campaign_total_cost">
-                                        </div>
-                                    </div>
-
-
-                                    <!-- <div class="form-group">
-                                        <label class="col-sm-2 control-label">
-                                            <strong>Campaign Total Paid Cost</strong>
-                                            <span class="symbol required" aria-required="true"></span>
-                                        </label>
-                                        <div class="col-sm-4">
-                                            <input type="number" class="form-control" name="campaign_total_cost_paid">
-                                        </div>
-                                    </div> -->
-
-                                    <!-- <div class="form-group">
-                                        <label class="col-sm-2 control-label">
-                                            <strong>Campaign Surveyor Cost</strong>
-                                        </label>
-                                        <div class="col-sm-4">
-                                            <input type="number" class="form-control" name="campaign_cost_for_surveyer">
-                                        </div>
-                                    </div>
-
-
-                                    <div class="form-group">
-                                        <label class="col-sm-2 control-label">
-                                            <strong>Campaign Prize Amount</strong>
-                                        </label>
-                                        <div class="col-sm-4">
-                                            <input type="number" class="form-control" name="campaign_prize_amount">
-                                        </div>
-                                    </div> -->
-
-
-                                    <!-- <div class="form-group">
-                                        <label class="col-sm-2 control-label">
-                                            <strong>Campaign Physical Prize</strong>
-                                        </label>
-                                        <div class="col-sm-4">
-                                            <input type="text" class="form-control" name="campaign_physical_prize">
-                                        </div>
-                                    </div>
-
-
-                                    <div class="form-group">
-                                        <label class="col-sm-2 control-label">
-                                            <strong>Campaign Zone Dertails</strong>
-                                        </label>
-                                        <div class="col-sm-4">
-                                            <input type="text" class="form-control" name="campaign_zone">
-                                        </div>
-                                    </div>
-
-
-                                    <div class="form-group">
-                                        <label class="col-sm-2 control-label">
-                                            <strong>Campaign Number Of Zone</strong>
-                                        </label>
-                                        <div class="col-sm-4">
-                                            <input type="number" class="form-control" name="campaign_total_num_of_zone">
-                                        </div>
-                                    </div> -->
-
-
-
-                                    <div class="form-group">
-                                        <label class="col-sm-2 control-label">
-                                            <strong>Description</strong>
-                                        </label>
-                                        <div class="col-sm-6">
-                                            <textarea name="campaign_description" class="form-control" cols="10" rows="7"></textarea>
-                                        </div>
-                                    </div>
-
-                                    <div class="form-group">
-                                        <label class="col-sm-2 control-label">
-                                            <strong>Campaign Image </strong>(Ratio: 480x270)
-                                        </label>
-                                        <div class="col-sm-9">
-                                            <div class="fileupload fileupload-new" data-provides="fileupload">
-                                                <div class="fileupload-new thumbnail" style="width: 170px; height: 100px;">
-                                                    <img src="{{asset('images/default.jpg')}}" alt="">
-                                                </div>
-                                                <div class="fileupload-preview fileupload-exists"
-                                                     style="max-width: 150px; max-height: 150px; line-height: 20px;">
-                                                </div>
-                                                <div class="user-edit-image-buttons">
-                                                    <span class="btn btn-light-grey btn-file">
-                                                        <span class="fileupload-new"><i class="fa fa-picture"></i>
-                                                            Select image
-                                                        </span>
-                                                        <span class="fileupload-exists"><i class="fa fa-picture"></i>
-                                                            Change
-                                                        </span>
-                                                        <input type="file" name="campaign_image">
-                                                    </span>
-                                                    <a href="#" class="btn fileupload-exists btn-light-grey" data-dismiss="fileupload">
-                                                        <i class="fa fa-times"></i> Remove
-                                                    </a>
-                                                </div>
                                             </div>
                                         </div>
                                     </div>
+                                </div>
 
-                                    <div class="form-group">
-                                        <div class="col-sm-2">
-                                        </div>
-                                        <label class="checkbox-inline col-sm-9">
-                                            <input type="checkbox" value="1" class="grey" name="is_kiosk">
-                                            <strong>For Kiosk? </strong>
-                                        </label>
-                                    </div>
-
-                                    <div class="form-group">
-                                        <div class="col-sm-6">
-                                        </div>
-                                        <div class="col-sm-3">
-                                            <input class="btn btn-danger btn-squared" name="reset" value="Reset" type="reset">
-                                            <input class="btn btn-success btn-squared" name="submit" value="Save" type="submit">
-                                        </div>
-                                        <div class="col-sm-2">
-                                        </div>
-                                    </div>
-                                </form>
                             </div>
+
+                            <div class="col-md-9">
+
+                                <div class="panel panel-default btn-squared">
+
+                                    <div class="panel-body">
+                                        <form role="form" class="form-horizontal" action="{{ url('/requester/campaign/save') }}"
+                                              id="campaign" method="post" role="form" enctype="multipart/form-data">
+                                            <input type="hidden" name="_token" value="{{csrf_token()}}">
+                                            <div class="form-group">
+                                                <label class="col-sm-2 control-label">
+                                                    <strong>Campaign Name</strong>
+                                                    <span class="symbol required" aria-required="true"></span>
+                                                </label>
+                                                <div class="col-sm-7">
+                                                    <input type="text" class="form-control" name="campaign_name">
+                                                </div>
+                                            </div>
+
+
+                                            <div class="form-group">
+                                                <label class="col-sm-2 control-label">
+                                                    <strong>Campaign Title</strong>
+                                                    <span class="symbol required" aria-required="true"></span>
+                                                </label>
+                                                <div class="col-sm-7">
+                                                    <input type="text" class="form-control" name="campaign_title">
+                                                </div>
+                                            </div>
+
+
+                                            <div class="form-group">
+                                                <label class="col-sm-2 control-label">
+                                                    <strong>Requster Select</strong>
+                                                    <span class="symbol required" aria-required="true"></span>
+                                                </label>
+                                                <div class="col-sm-7">
+                                                    <select id="form-field-select-3" class="form-control"
+                                                            name="campaign_requester_id">
+
+                                                        @if(!empty($select_requester))
+                                                            <option value="{{$select_requester->id}}">{{$select_requester->requester_name}}  {{$select_requester->requester_mobile}}</option>
+                                                            <input type="hidden" class="form-control" name="campaign_requester_name" value="{{$select_requester->requester_name}}">
+                                                            <input type="hidden" class="form-control" name="campaign_requester_mobile" value="{{$select_requester->requester_mobile}}">
+                                                        @endif
+
+                                                    </select>
+                                                </div>
+                                            </div>
+
+                                            
+                                            <div class="form-group">
+                                                <label class="col-sm-2 control-label">
+                                                    <strong>Campaign Category </strong>
+                                                    <span class="symbol required" aria-required="true"></span>
+                                                </label>
+                                                <div class="col-sm-7">
+                                                    <select id="form-field-select-3" class="form-control search-select" name="campaign_category">
+                                                        <option value="">&nbsp;Please Select a Type</option>
+                                                        @if(!empty($all_category))
+                                                        @foreach($all_category as $key =>$value)
+                                                            <option value="{{$value->category_name}}">{{$value->category_name}}</option>
+                                                        @endforeach
+                                                        @endif
+                                                    </select>
+                                                </div>
+                                            </div>
+
+                                            <div class="form-group">
+                                                <label class="col-sm-2 control-label">
+                                                    <strong> Create Date</strong>
+                                                    <span class="symbol required" aria-required="true"></span>
+                                                </label>
+                                                <div class="col-sm-7">
+                                                    <input type="text" class="form-control" name="campaign_create_date" value="{{date("m-d-y")}}" readonly="">
+                                                </div>
+                                            </div>
+
+                                            <div class="form-group">
+                                                <label class="col-sm-2 control-label">
+                                                    <strong> Start Date</strong>
+                                                    <span class="symbol required" aria-required="true"></span>
+                                                </label>
+                                                <div class="col-sm-7">
+                                                    <input type="date" class="form-control" name="campaign_start_date">
+                                                </div>
+                                            </div>
+
+                                            <div class="form-group">
+                                                <label class="col-sm-2 control-label">
+                                                    <strong> End Date</strong>
+                                                    <span class="symbol required" aria-required="true"></span>
+                                                </label>
+                                                <div class="col-sm-7">
+                                                    <input type="date" class="form-control" name="campaign_end_date">
+                                                </div>
+                                            </div>
+
+                                            <div class="form-group">
+                                                <label class="col-sm-2 control-label">
+                                                    <strong>Campaign Num of days</strong>
+                                                    <span class="symbol required" aria-required="true"></span>
+                                                </label>
+                                                <div class="col-sm-7">
+                                                    <input type="number" class="form-control" name="campaign_num_of_days">
+                                                </div>
+                                            </div>
+
+
+                                            <div class="form-group">
+                                                <label class="col-sm-2 control-label">
+                                                    <strong>Target User Type </strong>
+                                                    <span class="symbol required" aria-required="true"></span>
+                                                </label>
+                                                <div class="col-sm-7">
+                                                    <select id="form-field-select-3" class="form-control search-select" name="target_user_type">
+                                                        <option value="all">All</option>
+                                                        <option value="msisdn">Msisdn</option>
+                                                        <option value="verified-msisdn">Verified Msisdn</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+
+
+                                            <div class="form-group">
+                                                <label class="col-sm-2 control-label">
+                                                    <strong>Campaign Target User</strong>
+                                                    <span class="symbol required" aria-required="true"></span>
+                                                </label>
+                                                <div class="col-sm-7">
+                                                    <input type="number" class="form-control" name="campaign_target_user" required>
+                                                </div>
+                                            </div>
+
+
+                                            <div class="form-group">
+                                                <label class="col-sm-2 control-label">
+                                                    <strong>Campaign Total Cost</strong>
+                                                    <span class="symbol required" aria-required="true"></span>
+                                                </label>
+                                                <div class="col-sm-7">
+                                                    <input type="number" class="form-control" name="campaign_total_cost">
+                                                </div>
+                                            </div>
+
+
+                                            <!-- <div class="form-group">
+                                                <label class="col-sm-2 control-label">
+                                                    <strong>Campaign Total Paid Cost</strong>
+                                                    <span class="symbol required" aria-required="true"></span>
+                                                </label>
+                                                <div class="col-sm-4">
+                                                    <input type="number" class="form-control" name="campaign_total_cost_paid">
+                                                </div>
+                                            </div> -->
+
+                                            <!-- <div class="form-group">
+                                                <label class="col-sm-2 control-label">
+                                                    <strong>Campaign Surveyor Cost</strong>
+                                                </label>
+                                                <div class="col-sm-4">
+                                                    <input type="number" class="form-control" name="campaign_cost_for_surveyer">
+                                                </div>
+                                            </div>
+
+
+                                            <div class="form-group">
+                                                <label class="col-sm-2 control-label">
+                                                    <strong>Campaign Prize Amount</strong>
+                                                </label>
+                                                <div class="col-sm-4">
+                                                    <input type="number" class="form-control" name="campaign_prize_amount">
+                                                </div>
+                                            </div> -->
+
+
+                                            <!-- <div class="form-group">
+                                                <label class="col-sm-2 control-label">
+                                                    <strong>Campaign Physical Prize</strong>
+                                                </label>
+                                                <div class="col-sm-4">
+                                                    <input type="text" class="form-control" name="campaign_physical_prize">
+                                                </div>
+                                            </div>
+
+
+                                            <div class="form-group">
+                                                <label class="col-sm-2 control-label">
+                                                    <strong>Campaign Zone Dertails</strong>
+                                                </label>
+                                                <div class="col-sm-4">
+                                                    <input type="text" class="form-control" name="campaign_zone">
+                                                </div>
+                                            </div>
+
+
+                                            <div class="form-group">
+                                                <label class="col-sm-2 control-label">
+                                                    <strong>Campaign Number Of Zone</strong>
+                                                </label>
+                                                <div class="col-sm-4">
+                                                    <input type="number" class="form-control" name="campaign_total_num_of_zone">
+                                                </div>
+                                            </div> -->
+
+
+
+                                            <div class="form-group">
+                                                <label class="col-sm-2 control-label">
+                                                    <strong>Description</strong>
+                                                </label>
+                                                <div class="col-sm-7">
+                                                    <textarea name="campaign_description" class="form-control" cols="10" rows="7"></textarea>
+                                                </div>
+                                            </div>
+
+                                            <div class="form-group">
+                                                <label class="col-sm-2 control-label">
+                                                    <strong>Campaign Image </strong>(Ratio: 480x270)
+                                                </label>
+                                                <div class="col-sm-9">
+                                                    <div class="fileupload fileupload-new" data-provides="fileupload">
+                                                        <div class="fileupload-new thumbnail" style="width: 170px; height: 100px;">
+                                                            <img src="{{asset('images/default.jpg')}}" alt="">
+                                                        </div>
+                                                        <div class="fileupload-preview fileupload-exists"
+                                                             style="max-width: 150px; max-height: 150px; line-height: 20px;">
+                                                        </div>
+                                                        <div class="user-edit-image-buttons">
+                                                            <span class="btn btn-light-grey btn-file">
+                                                                <span class="fileupload-new"><i class="fa fa-picture"></i>
+                                                                    Select image
+                                                                </span>
+                                                                <span class="fileupload-exists"><i class="fa fa-picture"></i>
+                                                                    Change
+                                                                </span>
+                                                                <input type="file" name="campaign_image">
+                                                            </span>
+                                                            <a href="#" class="btn fileupload-exists btn-light-grey" data-dismiss="fileupload">
+                                                                <i class="fa fa-times"></i> Remove
+                                                            </a>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="form-group">
+                                                <div class="col-sm-2">
+                                                </div>
+                                                <label class="checkbox-inline col-sm-9">
+                                                    <input type="checkbox" value="1" class="grey" name="is_kiosk">
+                                                    <strong>For Kiosk? </strong>
+                                                </label>
+                                            </div>
+
+                                            <div class="form-group">
+                                                <div class="col-sm-7">
+                                                </div>
+                                                <div class="col-sm-3">
+                                                    <input class="btn btn-danger btn-squared" name="reset" value="Reset" type="reset">
+                                                    <input class="btn btn-success btn-squared" name="submit" value="Save" type="submit">
+                                                </div>
+                                                <div class="col-sm-2">
+                                                </div>
+                                            </div>
+                                        </form>
+
+                                    </div>
+                                </div>
+
+                            </div>
+
                         </div>
                     </div>
                 </div>

@@ -33,7 +33,7 @@
         <div class="col-sm-12">
             <div class="tabbable">
                 <ul id="myTab" class="nav nav-tabs tab-bricky">
-                    <li class="active">
+                    <li class="">
                         <a href="{{url('/campaign/create')}}">
                             <i class="green fa fa-bell"></i> Add Campaign
                         </a>
@@ -41,6 +41,11 @@
                     <li class="">
                         <a href="{{url('/campaign/list')}}">
                             <i class="green clip-feed"></i> Campaign List
+                        </a>
+                    </li>
+                    <li class="active">
+                        <a href="{{url('/demo/campaign/create')}}">
+                            <i class="green fa fa-bell"></i> Add Campaign From Demo
                         </a>
                     </li>
                 </ul>
@@ -103,7 +108,7 @@
                                                     </label>
                                                     <div class="col-sm-8">
                                                         <select id="form-field-select-3" class="form-control search-select" name="campaign_category">
-                                                            <option value="">&nbsp;Please Select a Type</option>
+                                                            <!-- <option value="">&nbsp;Please Select a Type</option> -->
                                                             @if(!empty($all_category))
                                                             @foreach($all_category as $key =>$value)
                                                                 <option value="{{$value->id}}">{{$value->category_name}}</option>
@@ -327,7 +332,7 @@
                                                 <div class="col-md-12">
                                                     <table>
 
-                                                        <tr><td colspan="2" class="text-center"><h4>{{isset($category_info->category_name)? $category_info->category_name : ''}} Category Demo Question List</h4></td></tr>
+                                                        <tr><td colspan="2" class="text-center"><h4>{{isset($category_info->template_category_name)? $category_info->template_category_name." Category Demo Question List" : 'Please Select Valid Category For Question'}}</h4></td></tr>
 
                                                         @if(!empty($all_demo_question))
                                                             @foreach ($all_demo_question as $key => $value)
@@ -344,70 +349,7 @@
                                                             @endforeach
                                                         @endif
                                                         
-                                                        <!-- <tr>
-                                                            <td><input type="checkbox" value="1" class="grey" name="is_active"></td>
-                                                            <td>
-                                                                <strong>Campaign Total Cost</strong><br/>
-                                                                <span style="padding: 20px;">a) hello</span><br/> 
-                                                                <span style="padding: 20px;">b) hello</span><br/> 
-                                                                <span style="padding: 20px;">c) hello</span><br/>
-                                                                <span style="padding: 20px;">d) hello</span><br/><br/>
-                                                            </td>
-                                                        </tr>
-
-                                                        <tr>
-                                                            <td><input type="checkbox" value="1" class="grey" name="is_active"></td>
-                                                            <td>
-                                                                <strong>Campaign Total Cost</strong><br/>
-                                                                <span style="padding: 20px;">a) hello</span><br/> 
-                                                                <span style="padding: 20px;">b) hello</span><br/> 
-                                                                <span style="padding: 20px;">c) hello</span><br/>
-                                                                <span style="padding: 20px;">d) hello</span><br/><br/>
-                                                            </td>
-                                                        </tr>
-
-                                                        <tr>
-                                                            <td><input type="checkbox" value="1" class="grey" name="is_active"></td>
-                                                            <td>
-                                                                <strong>Campaign Total Cost</strong><br/>
-                                                                <span style="padding: 20px;">a) hello</span><br/> 
-                                                                <span style="padding: 20px;">b) hello</span><br/> 
-                                                                <span style="padding: 20px;">c) hello</span><br/>
-                                                                <span style="padding: 20px;">d) hello</span><br/><br/>
-                                                            </td>
-                                                        </tr>
-
-                                                        <tr>
-                                                            <td><input type="checkbox" value="1" class="grey" name="is_active"></td>
-                                                            <td>
-                                                                <strong>Campaign Total Cost</strong><br/>
-                                                                <span style="padding: 20px;">a) hello</span><br/> 
-                                                                <span style="padding: 20px;">b) hello</span><br/> 
-                                                                <span style="padding: 20px;">c) hello</span><br/>
-                                                                <span style="padding: 20px;">d) hello</span><br/><br/>
-                                                            </td>
-                                                        </tr> -->
-
-                                                        <!-- <tr class="col-md-12">
-                                                            <td><input type="checkbox" value="1" class="grey" name="is_active"></td>
-                                                            <td>&nbsp;&nbsp;&nbsp;&nbsp;</td>
-                                                            <td><strong>Campaign Total Cost</strong><br/>
-                                                            <span>a) hello &nbsp;&nbsp;&nbsp; b) hello &nbsp;&nbsp;&nbsp; b) hello &nbsp;&nbsp;&nbsp; b) hello &nbsp;&nbsp;&nbsp; b) hello</span></td>
-                                                        </tr> -->
-
                                                     </table>
-
-                                                   <!--  <div class="form-group">
-                                                        <label class="checkbox-inline col-sm-4">
-                                                           
-                                                        </label>
-
-                                                        <label class="checkbox-inline col-sm-8">
-                                                            <input type="checkbox" value="1" class="grey" name="is_kiosk"> &nbsp;&nbsp;&nbsp;
-                                                            <strong>Campaign Total Cost</strong><br/>&nbsp;&nbsp;&nbsp;&nbsp;
-                                                            <span>a) hello &nbsp;&nbsp;&nbsp; b) hello &nbsp;&nbsp;&nbsp; b) hello &nbsp;&nbsp;&nbsp; b) hello &nbsp;&nbsp;&nbsp; b) hello</span>
-                                                        </label>
-                                                    </div> -->
 
                                                 </div>
                                             </div>

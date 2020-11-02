@@ -75,7 +75,7 @@
 
                                                             @if(!empty($category_info))
                                                             @foreach($category_info as $key =>$list)
-                                                                <option {{(isset($_GET['question_category']) && ($_GET['question_category']== $list->id)) ? 'selected' : ''}} value="{{$list->id}}">{{$list->category_name}}</option>
+                                                                <option {{(isset($_GET['question_category']) && ($_GET['question_category']== $list->id)) ? 'selected' : ''}} value="{{$list->id}}">{{$list->template_category_name}}</option>
                                                             @endforeach
                                                             @endif
 
@@ -120,7 +120,7 @@
                                 @foreach($all_content as $key => $question)
                                     <tr>
                                         <td>{{($key+1+($perPage*$page))}}</td>
-                                        <td>{{$question->category_name}}</td>
+                                        <td>{{$question->template_category_name}}</td>
                                         <td>{{$question->question_title}}</td>
                                         <td>{{$question->question_option_1}}</td>
                                         <td>{{$question->question_option_2}}</td>

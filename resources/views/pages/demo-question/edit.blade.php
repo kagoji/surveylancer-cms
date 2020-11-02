@@ -69,7 +69,7 @@
 
                                     @if(!empty($category_info))
                                     @foreach($category_info as $key =>$list)
-                                        <option {{($edit->question_category == $list->id) ? "selected" :''}} value="{{$list->id}}">{{$list->category_name}}</option>
+                                        <option {{($edit->question_category == $list->id) ? "selected" :''}} value="{{$list->id}}">{{$list->template_category_name}}</option>
                                     @endforeach
                                     @endif
 

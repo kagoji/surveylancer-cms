@@ -74,6 +74,7 @@ class CampaignController extends Controller
     {
         $data['all_requester'] = \App\Requester::where('requester_status','1')->orderby('id','desc')->get();
         $data['all_category'] = \App\Category::where('category_status','1')->orderby('id','desc')->get();
+        $data['template_category'] = \App\TemplateCategory::where('template_category_status','1')->orderby('id','desc')->get();
         $data['page_title'] = $this->page_title;
         $data['page_desc'] = $this->page_desc;
         return view('pages.campaign.create',$data);
@@ -417,10 +418,11 @@ class CampaignController extends Controller
      *********************************************/
     public function CreateFromDemo()
     {
+        $category_id= isset($_GET['category'])? $_GET['category'] : '';
+        $data['category_info'] = \App\TemplateCategory::where('template_category_status','1')->where('id',$category_id)->first();
         $data['all_requester'] = \App\Requester::where('requester_status','1')->orderby('id','desc')->get();
-        $data['category_info'] = \App\Category::where('category_status','1')->orderby('id','desc')->first();
         $data['all_category'] = \App\Category::where('category_status','1')->orderby('id','desc')->get();
-        $data['all_demo_question'] =\DB::table('demo_question_tbl')->orderBy('demo_question_tbl.id','ASC')->get();
+        $data['all_demo_question'] =\DB::table('demo_question_tbl')->where('question_category', $category_id)->orderBy('demo_question_tbl.id','ASC')->get();
         $data['page_title'] = $this->page_title;
         $data['page_desc'] = $this->page_desc;
         return view('pages.campaign.create-with-question',$data);
@@ -431,9 +433,6 @@ class CampaignController extends Controller
      *********************************************/
     public function StoreForDemo(Request $request)
     {
-
-        /*var_dump($request->all());
-        exit;*/
 
         $v = \Validator::make($request->all(), [
             'campaign_name' => 'required',
@@ -457,10 +456,7 @@ class CampaignController extends Controller
 
         if($v->passes()){
             
-
-
-            // try{
-
+            try{
 
                 $success = \DB::transaction(function () use($request) {
 
@@ -470,13 +466,6 @@ class CampaignController extends Controller
 
                     $campaign_name=$request->input('campaign_name');
                     $all_question_id=$request->input('all_question_id');
-
-                    // var_dump($all_question_id);
-
-                    // exit;
-
-
-
 
                     $campaign_requester_id=$request->input('campaign_requester_id');
 
@@ -545,13 +534,6 @@ class CampaignController extends Controller
                         $error=1;
                     }
 
-                    /*$campaign_insert = \App\Campaign::firstOrCreate(
-                        [
-                            'campaign_name' => $data['campaign_name'],
-                        ],
-                        $data
-                    );*/
-
                     #question insert
 
                     if (!empty($all_question_id)) {
@@ -560,11 +542,6 @@ class CampaignController extends Controller
                             $demo_question_info=\DB::table('demo_question_tbl')->where('id',$demo_question)->first();
 
                             if(!empty($demo_question_info)){
-
-                                // var_dump($demo_question_info);
-                                // echo $demo_question;
-                                // echo"<br/>";
-
 
                                 $question_data['question_campaign_name']=$campaign_name;
                                 $question_data['question_campaign_id']=$campaign_insert;
@@ -615,11 +592,11 @@ class CampaignController extends Controller
 
                 return redirect()->back()->with('message','Campaign Created Successfully');
 
-            // }catch (\Exception $e){
-            //     $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
-            //     \App\System::ErrorLogWrite($message);
-            //     return redirect()->back()->with('errormessage','Something wrong happend in campaign Upload');
-            // }
+            }catch (\Exception $e){
+                $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
+                \App\System::ErrorLogWrite($message);
+                return redirect()->back()->with('errormessage','Something wrong happend in campaign Upload');
+            }
 
         } else{
             return redirect()->back()->withErrors($v)->withInput();
