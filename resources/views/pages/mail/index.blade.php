@@ -49,11 +49,11 @@
                                     <i class="green fa fa-bell"></i>  Send  mail
                                 </a>
                             </li>
-                            <li class="">
+                            <!-- <li class="">
                                 <a href="{{url('/subscriber/mail')}}">
                                     <i class="green fa fa-bell"></i> Subscriber  Mail
                                 </a>
-                            </li>
+                            </li> -->
                         </ul>
 
 
