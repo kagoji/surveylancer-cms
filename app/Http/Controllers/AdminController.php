@@ -588,7 +588,7 @@ class AdminController extends Controller
 
             #gmail mail start
 
-                $data['message_info'] = $text;
+                /*$data['message_info'] = $text;
                 $data['subject'] = $subject;
 
                 $user_name = "Surveylancer";
@@ -599,7 +599,7 @@ class AdminController extends Controller
 
                 });
 
-                return \Redirect::back()->with('message',"Mail Send Successfully");
+                return \Redirect::back()->with('message',"Mail Send Successfully");*/
 
             #gmail mail end
 
@@ -608,12 +608,12 @@ class AdminController extends Controller
             #aws mail start
 
                 #part 1
-                /*$send_mail = \App\Admin::AWSMail($user_mail,$subject,$text);
+                $send_mail = \App\Admin::AWSMail($user_mail,$subject,$text);
                 if ($send_mail) {
                     return \Redirect::back()->with('message',"Mail Send Successfully");
                 } else {
                     return \Redirect::back()->with('message',"Failed to Send Email");
-                }*/
+                }
 
 
                 #part 2
@@ -653,6 +653,16 @@ class AdminController extends Controller
                 MAIL_NAME=Surveylancer
                 MAIL_ENCRYPTION=ssl
                 #for .env file*/
+
+                /*#general
+                MAIL_DRIVER=smtp
+                MAIL_HOST=smtp.gmail.com
+                MAIL_PORT=587
+                MAIL_USERNAME=surveylancer.lt@gmail.com
+                MAIL_PASSWORD=fvtnhhpmixmpsylu
+                MAIL_FROM=surveylancer.lt@gmail.com
+                MAIL_NAME=Surveylancer
+                MAIL_ENCRYPTION=tls*/
 
 
             #aws mail end

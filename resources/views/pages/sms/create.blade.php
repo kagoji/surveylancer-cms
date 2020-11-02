@@ -50,6 +50,11 @@
                                 </a>
                             </li>
                             <li class="">
+                                <a href="{{url('/user/basis/sms/send')}}">
+                                    <i class="green fa fa-bell"></i> User Basis Send SMS
+                                </a>
+                            </li>
+                            <li class="">
                                 <a href="{{url('/sms/list')}}">
                                     <i class="green clip-feed"></i> SMS List
                                 </a>

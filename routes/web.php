@@ -291,7 +291,10 @@ Route::group(['middleware' => ['admin_auth']], function () {
       #Delete
       Route::get('/sms/delete/id-{id}',array('as'=>'SMS Delete' , 'desc'=>'entry & edit', 'uses' =>'OTPController@Delete'));
 
-      
+      #User Basis SMS Create
+      Route::get('/user/basis/sms/page',array('as'=>'User Basis SMS Page' , 'desc'=>'entry & edit', 'uses' =>'OTPController@UserBasisSMSPage'));
+      #Store
+      Route::post('/user/basis/send/sms',array('as'=>'User Basis Send SMS' , 'desc'=>'entry & edit', 'uses' =>'OTPController@UserBasisSendSMS'));
 
       /*################
       ## Join Point Settings
