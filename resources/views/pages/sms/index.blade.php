@@ -40,7 +40,7 @@
                                 </a>
                             </li>
                             <li class="">
-                                <a href="{{url('/user/basis/sms/send')}}">
+                                <a href="{{url('/user/basis/sms/page')}}">
                                     <i class="green fa fa-bell"></i> User Basis Send SMS
                                 </a>
                             </li>
