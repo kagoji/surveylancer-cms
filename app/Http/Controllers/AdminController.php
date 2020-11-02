@@ -712,7 +712,7 @@ class AdminController extends Controller
 
         try{
 
-            $all_content= \App\SubscribeModel::orderBy('id','DESC')->where('subscriber_email','tarikul.islam8091@gmail.com')->get();
+            $all_content = \App\SubscribeModel::orderBy('id','DESC')->where('subscriber_email','tarikul.islam8091@gmail.com')->get();
 
             if(!empty($all_content) && count($all_content) > 0){
                 foreach($all_content as $key => $list){
