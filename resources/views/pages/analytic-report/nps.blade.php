@@ -10,9 +10,9 @@
         <div class="col-xs-12">
             <div class="AnalyticalReportMenueItemWrap">
                 <div class="graphTabContent">
-                    <a href="{{url('nps/report?search_campaign_id=$_GET[`search_campaign_id`]&search_question_id=$_GET[`search_question_id`]')}}" class="btn graphTabItem active">NPS Net Promoter Score</a>
-                    <a href="{{url('ces/report?search_campaign_id=$_GET[`search_campaign_id`]&search_question_id=$_GET[`search_question_id`]')}}" class="btn graphTabItem">CSAT Customer Satisfaction</a>
-                    <a href="{{url('csat/report?search_campaign_id=$_GET[`search_campaign_id`]&search_question_id=$_GET[`search_question_id`]')}}" class="btn graphTabItem">CES Customer Satisfaction</a>
+                    <a href="{{url('nps/report')}}" class="btn graphTabItem active">NPS Net Promoter Score</a>
+                    <a href="{{url('csat/report')}}" class="btn graphTabItem">CSAT Customer Satisfaction</a>
+                    <a href="{{url('ces/report')}}" class="btn graphTabItem">CES Customer Satisfaction</a>
                 </div>
             </div>
         </div>
@@ -48,14 +48,6 @@
     </div>
 </div>
 <!--END ERROR MESSAGE DIV-->
-
-
-<style type="text/css">
-
-
-
-</style>
-
 
 <div class="campTabBody">
     <div class="container">
