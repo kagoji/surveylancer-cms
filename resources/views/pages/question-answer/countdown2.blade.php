@@ -34,11 +34,6 @@
 <!--END ERROR MESSAGE DIV-->
 
 
-<style type="text/css">
-
-</style>
-
-
 <div class="campBody">
 	<div class="campTabBody">
 		<div class="container">
