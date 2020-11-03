@@ -39,6 +39,11 @@
                                     <i class="green fa fa-bell"></i> Send SMS
                                 </a>
                             </li>
+                            <li class="">
+                                <a href="{{url('/user/basis/sms/page')}}">
+                                    <i class="green fa fa-bell"></i> User Basis Send SMS
+                                </a>
+                            </li>
                             <li class="active">
                                 <a href="{{url('/sms/list')}}">
                                     <i class="green clip-feed"></i> SMS List
@@ -88,6 +93,7 @@
                                 <th>#</th>
                                 <th>Mobile Number</th>
                                 <th>Text</th>
+                                <th>Time</th>
                                 <th>Status</th>
                                 <th>Action</th>
                             </tr>
@@ -100,6 +106,7 @@
                                         <td>{{($key+1+($perPage*$page))}}</td>
                                         <td>{{$list->msisdn}}</td>
                                         <td>{{$list->secret_key}}</td>
+                                        <td>{{$list->created_at}}</td>
                                         <td>
                                             @if($list->verify_status == 1)
                                                 <span class="label label-success">

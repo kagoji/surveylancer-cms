@@ -43,6 +43,11 @@
                             <i class="green clip-feed"></i> Campaign List
                         </a>
                     </li>
+                    <!-- <li class="">
+                        <a href="{{url('/requester/demo/campaign/create')}}">
+                            <i class="green fa fa-bell"></i> Add Campaign From Demo
+                        </a>
+                    </li> -->
                 </ul>
                 <!-- <div class="panel-body">
                     <form method="get"  action="{{url('/requester/campaign/list')}}">
@@ -133,7 +138,7 @@
                                                                     </li>
                                                                 @else
                                                                     <li>
-                                                                        <a href="#">
+                                                                        <a href="#" title="You can not edit these.">
                                                                             <i class="fa fa-pencil"></i> Active
                                                                         </a>
                                                                     </li>
@@ -147,6 +152,10 @@
                                                                     @elseif($list->campaign_status == 5)
                                                                         <a class="status-change" data-campaign-publish-status="1" data-campaign-id="{{ $list->id}}" title="Click for unpublish">
                                                                             <i class="fa fa-lock"></i> Republish
+                                                                        </a>
+                                                                    @elseif($list->campaign_status == 2)
+                                                                        <a href="{{url('#')}}" title="Waiting for admin">
+                                                                            <i class="fa fa-lock"></i> Pending
                                                                         </a>
                                                                     @else
                                                                         <a class="status-change " title="Click for publish" data-campaign-publish-status="1" data-campaign-id="{{ $list->id}}">

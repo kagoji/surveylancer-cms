@@ -142,11 +142,11 @@
                                                             </a>
                                                         @endif
                                                     </li>
-                                                    <li>
+                                                    <!-- <li>
                                                         <a class="requester-delete" data-Requester-id="{{ $Requester->id}}">
                                                             <i class="fa fa-trash-o" aria-hidden="true"></i> Delete
                                                         </a>
-                                                    </li>
+                                                    </li> -->
                                                 </ul>
                                             </div>
                                         </td>

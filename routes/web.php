@@ -63,6 +63,10 @@
       Route::get('/send/mail',array('as'=>'Send Mail' , 'uses' =>'AdminController@sendAllTypeMail'));
       Route::get('/user/type/update',array('as'=>'User Type Update' , 'uses' =>'AdminController@userTypeUpdate'));
 
+      #subscriber mail
+      Route::get('/subscriber/mail',array('as'=>'mail' , 'uses' =>'AdminController@subscriberMailPage'));
+      Route::get('/subscriber/mail/send',array('as'=>'Mail Page' , 'uses' =>'AdminController@sendMailForSubscriber'));
+
 
 
       ######### FOR WEB ##########
@@ -291,7 +295,10 @@ Route::group(['middleware' => ['admin_auth']], function () {
       #Delete
       Route::get('/sms/delete/id-{id}',array('as'=>'SMS Delete' , 'desc'=>'entry & edit', 'uses' =>'OTPController@Delete'));
 
-      
+      #User Basis SMS Create
+      Route::get('/user/basis/sms/page',array('as'=>'User Basis SMS Page' , 'desc'=>'entry & edit', 'uses' =>'OTPController@UserBasisSMSPage'));
+      #Store
+      Route::post('/user/basis/send/sms',array('as'=>'User Basis Send SMS' , 'desc'=>'entry & edit', 'uses' =>'OTPController@UserBasisSendSMS'));
 
       /*################
       ## Join Point Settings
@@ -428,6 +435,10 @@ Route::group(['middleware' => ['admin_auth']], function () {
 
       Route::get('/campaign/participate/list',array('as'=>'Campaign Participate List' , 'desc'=>'entry & Edit', 'uses' =>'QuestionAnswerController@getCampaignParticipateList'));
 
+      #CreateFromDemo
+      Route::get('/demo/campaign/create',array('as'=>'Demo Campaign Create' , 'desc'=>'entry & edit', 'uses' =>'CampaignController@CreateFromDemo'));
+      #StoreForDemo
+      Route::post('/demo/campaign/save',array('as'=>'Campaign Save' , 'desc'=>'entry & edit', 'uses' =>'CampaignController@StoreForDemo'));
 
       /*################
       ## Campaign Payment Settings
@@ -682,6 +693,53 @@ Route::group(['middleware' => ['admin_auth']], function () {
 
       Route::get('/ajax/get/question/by/campaign-{campaign_id}',array('as'=>'Question List' , 'desc'=>'entry & edit', 'uses' =>'AnalyticReportController@AjaxGetQuestion'));
 
+
+
+      /*################
+      ## Template Category Settings
+      #################*/
+
+      #getAllContent
+      Route::get('/template/category/list',array('as'=>'Template Category List' , 'desc'=>'entry & Edit', 'uses' =>'TemplateCategoryController@getAllContent'));
+      #Create
+      Route::get('/template/category/create',array('as'=>'Template Category Create' , 'desc'=>'entry & edit', 'uses' =>'TemplateCategoryController@Create'));
+      #Store
+      Route::post('/template/category/save',array('as'=>'Template Category Save' , 'desc'=>'entry & edit', 'uses' =>'TemplateCategoryController@Store'));
+      #ChangeStatus
+      Route::get('/template/category/change/status/{id}/{status}',array('as'=>'Template Category Status Change' , 'desc'=>'entry & edit', 'uses' =>'TemplateCategoryController@ChangePublishStatus'));
+      #Edit
+      Route::get('/template/category/edit/id-{id}',array('as'=>'Template Category Edit' , 'desc'=>'entry & edit', 'uses' =>'TemplateCategoryController@Edit'));
+      #Update
+      Route::post('/template/category/update/id-{id}',array('as'=>'Template Category Update' , 'desc'=>'entry & edit', 'uses' =>'TemplateCategoryController@Update'));
+      #Delete
+      Route::get('/template/category/delete/id-{id}',array('as'=>'Template Category Delete' , 'desc'=>'entry & edit', 'uses' =>'TemplateCategoryController@Delete'));
+
+
+
+      /*################
+      ## Demo Question Settings
+      #################*/
+
+      #getAllContent
+      Route::get('/demo/question/list',array('as'=>'Get All Demo Question Content' , 'desc'=>'entry & Edit', 'uses' =>'DemoQuestionController@getAllContent'));
+      #Create
+      Route::get('/demo/question/create',array('as'=>'Demo Question Create' , 'desc'=>'entry & edit', 'uses' =>'DemoQuestionController@Create'));
+      #Store
+      Route::post('/demo/question/save',array('as'=>'Demo Question Save' , 'desc'=>'entry & edit', 'uses' =>'DemoQuestionController@Store'));
+      #ChangeStatus
+      Route::get('/demo/question/change/status/{id}/{status}',array('as'=>'Demo Question Status Change' , 'desc'=>'entry & edit', 'uses' =>'DemoQuestionController@ChangePublishStatus'));
+      #Edit
+      Route::get('/demo/question/edit/id-{id}',array('as'=>'Demo Question Edit' , 'desc'=>'entry & edit', 'uses' =>'DemoQuestionController@Edit'));
+      #Update
+      Route::post('/demo/question/update/id-{id}',array('as'=>'Demo Question Update' , 'desc'=>'entry & edit', 'uses' =>'DemoQuestionController@Update'));
+      #Delete
+      Route::get('/demo/question/delete/id-{id}',array('as'=>'Demo Question Delete' , 'desc'=>'entry & edit', 'uses' =>'DemoQuestionController@Delete'));
+
+      #ChangeDescriptionStatus
+      Route::get('/demo/question/change/description/status/{id}/{status}',array('as'=>'Demo Question Description Status Change' , 'desc'=>'entry & edit', 'uses' =>'DemoQuestionController@ChangeDescriptionStatus'));
+
+
+
       
 });
 
@@ -737,6 +795,13 @@ Route::group(['middleware' => ['requester_auth']], function () {
       Route::get('/requester/campaign/change/status/{id}/{status}',array('as'=>'Requester Campaign Status Change' , 'desc'=>'entry & edit', 'uses' =>'AdminRequesterController@ChangePublishStatus'));
 
       Route::get('/ajax/get/campaign/details/{id}',array('as'=>'Requester Campaign Details' , 'desc'=>'entry & edit', 'uses' =>'AdminRequesterController@AjaxCampaignDetails'));
+
+
+      #RequesterCreateFromDemo
+      Route::get('/requester/demo/campaign/create',array('as'=>'Requester Demo Campaign Create' , 'desc'=>'entry & edit', 'uses' =>'AdminRequesterController@CreateCampaignFromDemo'));
+      #RequesterStoreForDemo
+      Route::post('/requester/demo/campaign/save',array('as'=>'Requester Demo Campaign Save' , 'desc'=>'entry & edit', 'uses' =>'AdminRequesterController@StoreForDemo'));
+
 
 
       #Campaign Participate Countdown

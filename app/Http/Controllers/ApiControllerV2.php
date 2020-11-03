@@ -5153,12 +5153,19 @@ class ApiControllerV2 extends Controller
                         }else{
 
                             $campaign_participate_data['created_at']=$now;
-                            $campaign_participate_insertOrUpdate=\DB::table('campaign_participate_tbl')->insert($campaign_participate_data);
+                            
+                            $campaign_participate_insertOrUpdate = \App\CampaignParticipate::updateOrCreate(
+                                [
+                                    'campaign_participate_anonymous' => $campaign_participate_anonymous,
+                                ],
+                                $campaign_participate_data
+                            );
+                            // $campaign_participate_insertOrUpdate=\DB::table('campaign_participate_tbl')->updateOrCreate($campaign_participate_data);
 
                         }
 
                         if(!$campaign_participate_insertOrUpdate){
-                            $error=1;
+                            // $error=1;
                         }
 
                         if(!isset($error)){
@@ -5253,7 +5260,8 @@ class ApiControllerV2 extends Controller
 
             $response["errors"]= [
                     "statusCode"=> 501,
-                    "errorMessage"=> "Missing or incorrect data, Sorry the requested resource does not exist",
+                    // "errorMessage"=> "Missing or incorrect data, Sorry the requested resource does not exist",
+                    "errorMessage"=> $e->getMessage(),
                     "serverReferenceCode"=> $now,
                 ];
 

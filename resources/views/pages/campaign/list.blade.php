@@ -43,6 +43,11 @@
                             <i class="green clip-feed"></i> Campaign List
                         </a>
                     </li>
+                    <!-- <li class="">
+                        <a href="{{url('/demo/campaign/create')}}">
+                            <i class="green fa fa-bell"></i> Add Campaign From Demo
+                        </a>
+                    </li> -->
                 </ul>
                 <div class="panel-body">
                     <form method="get"  action="{{url('/campaign/list')}}">

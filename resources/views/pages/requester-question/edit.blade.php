@@ -196,6 +196,17 @@
                             </div>
                         </div>
 
+                        
+                        <div class="form-group">
+                            <div class="col-sm-3 control-label">
+                            </div>
+                            <label class="checkbox-inline col-sm-8">
+                                <input type="checkbox" value="1" class="grey" name="question_answer_editable" {{!empty($edit->question_answer_editable) && ($edit->question_answer_editable == 1 )? 'checked':''}}>
+                                <strong>Question Answer Editable? </strong>
+                            </label>
+                        </div>
+                        
+
                         <div class="form-group">
                             <div class="col-sm-4">
                             </div>

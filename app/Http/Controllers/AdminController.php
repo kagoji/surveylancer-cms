@@ -527,7 +527,7 @@ class AdminController extends Controller
 
         $data['message_info'] = "Testing mail";
 
-        $user_email= isset($_GET['user_mail']) ? $_GET['user_mail'] : 'tarikltech@gmail.com';
+        $user_email= isset($_GET['user_mail']) ? $_GET['user_mail'] : '';
         $user_name = "Tarik";
 
 
@@ -580,7 +580,7 @@ class AdminController extends Controller
         try{
 
 
-            $user_mail= isset($_REQUEST['user_mail']) ? $_REQUEST['user_mail'] : 'tarikltech@gmail.com';
+            $user_mail= isset($_REQUEST['user_mail']) ? $_REQUEST['user_mail'] : '';
             $subject= isset($_REQUEST['subject']) ? $_REQUEST['subject'] : 'Welcome Message';
             $text= isset($_REQUEST['mail_text']) ? $_REQUEST['mail_text'] : 'Welcome to Surveylancer.';
 
@@ -588,7 +588,7 @@ class AdminController extends Controller
 
             #gmail mail start
 
-                $data['message_info'] = $text;
+                /*$data['message_info'] = $text;
                 $data['subject'] = $subject;
 
                 $user_name = "Surveylancer";
@@ -599,7 +599,7 @@ class AdminController extends Controller
 
                 });
 
-                return \Redirect::back()->with('message',"Mail Send Successfully");
+                return \Redirect::back()->with('message',"Mail Send Successfully");*/
 
             #gmail mail end
 
@@ -608,17 +608,17 @@ class AdminController extends Controller
             #aws mail start
 
                 #part 1
-                /*$send_mail = \App\Admin::AWSMail($user_mail,$subject,$text);
+                $send_mail = \App\Admin::AWSMail($user_mail,$subject,$text);
                 if ($send_mail) {
                     return \Redirect::back()->with('message',"Mail Send Successfully");
                 } else {
                     return \Redirect::back()->with('message',"Failed to Send Email");
-                }*/
+                }
 
 
                 #part 2
                 /*$now = date('Y-m-d H:i:s');
-                $user_mail= isset($_GET['user_mail']) ? $_GET['user_mail'] : 'tarikltech@gmail.com';
+                $user_mail= isset($_GET['user_mail']) ? $_GET['user_mail'] : '';
                 $text             = 'Welcome to Surveylancer.';
                 $mail             = new PHPMailer\PHPMailer(); // create a n
                 $mail->IsSMTP();
@@ -643,7 +643,7 @@ class AdminController extends Controller
                 // return \Redirect::to('/')->with('message',"Please Check Email !");
 
 
-                /*#for .env file
+                /*#for aws .env file
                 MAIL_DRIVER=smtp
                 MAIL_HOST=email-smtp.ap-south-1.amazonaws.com
                 MAIL_PORT=465
@@ -654,10 +654,85 @@ class AdminController extends Controller
                 MAIL_ENCRYPTION=ssl
                 #for .env file*/
 
+                /*#for general .env
+                MAIL_DRIVER=smtp
+                MAIL_HOST=smtp.gmail.com
+                MAIL_PORT=587
+                MAIL_USERNAME=surveylancer.lt@gmail.com
+                MAIL_PASSWORD=fvtnhhpmixmpsylu
+                MAIL_FROM=surveylancer.lt@gmail.com
+                MAIL_NAME=Surveylancer
+                MAIL_ENCRYPTION=tls*/
+
 
             #aws mail end
 
 
+
+
+        } catch(\Exception $e) {
+            $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
+                \App\System::ErrorLogWrite($message);
+            return \Redirect::to('/')->with('message',"Something wrong in send mail !");
+        }
+
+    }
+
+
+    /**
+     * Subscriber Mail Page
+     *
+     *@return HTML view Response.
+     */
+    public function subscriberMailPage()
+    {
+
+        $data['page_title'] = $this->page_title;
+        return view('pages.mail.subscriber',$data);
+    }
+
+    /**
+     * Send Mail For Subscriber
+     *
+     * @return Response.
+     */
+    public function sendMailForSubscriber(Request $request)
+    {
+
+        $rules = array(
+            'subject' => 'required',
+            'mail_text' => 'required',
+        );
+
+        $v = \Validator::make(\Request::all(), $rules);
+
+        if ($v->fails()) {
+            return redirect()->back()->withErrors($v)->withInput();
+        }
+
+        try{
+
+            $all_content = \App\SubscribeModel::orderBy('id','DESC')->whereNotNull('subscriber_email')->get();
+
+            if(!empty($all_content) && count($all_content) > 0){
+                foreach($all_content as $key => $list){
+
+                    $user_mail= isset($list->subscriber_email) ? $list->subscriber_email : '';
+
+                    if (filter_var($user_mail, FILTER_VALIDATE_EMAIL)) {
+                        $subject= isset($_REQUEST['subject']) ? $_REQUEST['subject'] : 'Welcome Message';
+                        $text= isset($_REQUEST['mail_text']) ? $_REQUEST['mail_text'] : 'Welcome to Surveylancer.';
+
+                        $send_mail = \App\Admin::AWSMail($user_mail,$subject,$text);
+                    }
+
+                }
+
+                return \Redirect::back()->with('message',"Mail Send Successfully.");
+
+            }else{
+                return \Redirect::back()->with('message',"Invalid Subscriber.");
+            }
 
 
         } catch(\Exception $e) {

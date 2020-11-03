@@ -111,6 +111,10 @@
                                 <th>Option 4</th>
                                 <th>Special</th>
                                 <th>Points</th>
+                                <th>Is Editable?</th>
+                                <th>Is NPS?</th>
+                                <th>Is CES?</th>
+                                <th>Is CSAT?</th>
                                 <!-- <th>Publish Status</th> -->
                                 <th>Status</th>
                                 <th>Action</th>
@@ -132,6 +136,50 @@
                                         <td>{{$question->question_option_4}}</td>
                                         <td>{{$question->question_special}}</td>
                                         <td>{{$question->question_points}}</td>
+                                        <td>
+                                            @if($question->question_answer_editable == 1)
+                                                <span class="label label-success">
+                                                    Yes
+                                                </span>
+                                            @else
+                                                <span class="label label-danger">
+                                                    No
+                                                </span>
+                                            @endif
+                                        </td>
+                                        <td>
+                                            @if($question->is_nps == 1)
+                                                <span class="label label-success">
+                                                    Yes
+                                                </span>
+                                            @else
+                                                <span class="label label-danger">
+                                                    No
+                                                </span>
+                                            @endif
+                                        </td>
+                                        <td>
+                                            @if($question->is_ces == 1)
+                                                <span class="label label-success">
+                                                    Yes
+                                                </span>
+                                            @else
+                                                <span class="label label-danger">
+                                                    No
+                                                </span>
+                                            @endif
+                                        </td>
+                                        <td>
+                                            @if($question->is_csat == 1)
+                                                <span class="label label-success">
+                                                    Yes
+                                                </span>
+                                            @else
+                                                <span class="label label-danger">
+                                                    No
+                                                </span>
+                                            @endif
+                                        </td>
                                         <!-- <td>{{$question->question_published_status}}</td> -->
                                         <td>
                                             @if($question->question_status == 1)
@@ -190,7 +238,7 @@
                                 @endforeach
                             @else
                                 <tr class="text-center">
-                                    <td colspan="14">No Data available</td>
+                                    <td colspan="17">No Data available</td>
                                 </tr>
                             @endif
                             </tbody>
