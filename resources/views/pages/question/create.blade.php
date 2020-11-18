@@ -89,6 +89,21 @@
 
                                             <div class="form-group">
                                                 <label class="col-sm-3 control-label">
+                                                    <strong>Question Answer Type</strong>
+                                                    <span class="symbol required" aria-required="true"></span>
+                                                </label>
+                                                <div class="col-sm-6">
+                                                    <select id="form-field-select-3" class="form-control search-select" name="question_answer_type">
+                                                        <option value="">&nbsp;Please Select a Type</option>
+                                                        <option value="mcq">MCQ</option>
+                                                        <option value="text">Text</option>
+                                                        <option value="audio">Audio</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+
+                                            <div class="form-group">
+                                                <label class="col-sm-3 control-label">
                                                     <strong>Question Type</strong>
                                                     <span class="symbol required" aria-required="true"></span>
                                                 </label>
@@ -100,7 +115,6 @@
                                                     </select>
                                                 </div>
                                             </div>
-
 
                                             <div class="form-group">
                                                 <label class="col-sm-3 control-label">
@@ -156,7 +170,7 @@
                                             <div class="form-group">
                                                 <label class="col-sm-3 control-label">
                                                     <strong>Option 1</strong>
-                                                    <span class="symbol required" aria-required="true"></span>
+                                                    <!-- <span class="symbol required" aria-required="true"></span> -->
                                                 </label>
                                                 <div class="col-sm-6">
                                                     <input type="text" class="form-control" name="question_option_1">
@@ -166,7 +180,7 @@
                                             <div class="form-group">
                                                 <label class="col-sm-3 control-label">
                                                     <strong>Option 2</strong>
-                                                    <span class="symbol required" aria-required="true"></span>
+                                                    <!-- <span class="symbol required" aria-required="true"></span> -->
                                                 </label>
                                                 <div class="col-sm-6">
                                                     <input type="text" class="form-control" name="question_option_2">
@@ -298,6 +312,9 @@
                     question_campaign_id: {
                         required: true
                     },
+                    question_answer_type: {
+                        required: true
+                    },
                     question_type: {
                         required: true
                     },
@@ -307,7 +324,7 @@
                     question_position: {
                         required: true
                     },
-                    question_option_1: {
+                    /*question_option_1: {
                         required: true
                     },
                     question_option_2: {
@@ -315,7 +332,7 @@
                     },
                     question_option_3: {
                         required: true
-                    },
+                    },*/
                     question_special: {
                         required: true
                     },

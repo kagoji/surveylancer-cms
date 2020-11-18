@@ -742,6 +742,420 @@ class RequesterApiController extends Controller
 
     }
 
+
+
+    /********************************************
+    ## kioskAudioQuestionAnswerStore
+    *********************************************/
+
+    public function kioskParticipateAddInCampaign(Request $request){
+
+        $now=date('Y-m-d H:i:s');
+        $date=date('Y-m-d H:i:s');
+
+        try{
+
+            $accessinfo = \Request::input('accessinfo');
+            $userinfo = \Request::input('userinfo');
+            $campaigninfo = \Request::input('campaigninfo');
+
+            $imei_no= isset($accessinfo['imei_no']) ? trim($accessinfo['imei_no']):'';
+            $access_token= isset($accessinfo['token']) ? trim($accessinfo['token']):'';
+
+            if( !empty($userinfo) &&  !empty($campaigninfo)){
+
+                $answer_campaign_id=$campaigninfo['campaign_id'];
+
+                $campaign_participate_mobile=$userinfo['participate_mobile'];
+
+                $total_question = \DB::table('question_tbl')->where('question_campaign_id',$answer_campaign_id)->where('question_status','1')->select(DB::raw('count(*) as user_count'))->get();
+
+                $select_campaign = \DB::table('campaign_tbl')->where('id',$answer_campaign_id)->where('campaign_status','1')
+                ->orderby('id','desc')->first();
+
+
+                if(isset($select_campaign)){
+
+                    $select_participate_info = \DB::table('participate_tbl')->where('participate_mobile',$userinfo['participate_mobile'])->first();
+
+                    if(!empty($select_participate_info)){
+
+
+                        $success = \DB::transaction(function () use($campaign_participate_mobile, $total_question, $answer_campaign_id, $now, $select_campaign, $campaigninfo, $userinfo, $select_participate_info) {
+
+                            $campaign_participate_info = \DB::table('campaign_participate_tbl')->where('participate_campaign_id',$answer_campaign_id)->where('campaign_participate_mobile',$campaign_participate_mobile)->first();
+
+                            $all_question = \DB::table('question_tbl')->where('question_campaign_id',$answer_campaign_id)->where('question_status','1')->orderby('question_position','asc')->get();
+
+                            $select_participate = \DB::table('participate_tbl')->where('participate_mobile',$campaign_participate_mobile)->first();
+
+
+                                $campaign_participate_data['participate_campaign_id']=$answer_campaign_id;
+                                $campaign_participate_data['participate_campaign_name']=$select_campaign->campaign_name;
+                                $campaign_participate_data['campaign_participate_mobile']=$campaign_participate_mobile;
+                                $campaign_participate_data['campaign_participate_occupation']=isset($select_participate->participate_occupation)? $select_participate->participate_occupation : '';
+                                $campaign_participate_data['campaign_participate_age']=isset($select_participate->participate_occupation)? $select_participate->participate_age : '';
+                                $campaign_participate_data['campaign_participate_district']=isset($select_participate->participate_occupation)? $select_participate->participate_district : '';
+                                $campaign_participate_data['campaign_participate_post_code']=isset($select_participate->participate_occupation)? $select_participate->participate_post_code : '';
+                                $campaign_participate_data['campaign_participate_zone']=isset($select_participate->participate_occupation)? $select_participate->participate_zone : '';
+                                $campaign_participate_data['campaign_participate_address']=isset($select_participate->participate_occupation)? $select_participate->participate_address : '';
+
+                                $campaign_participate_data['campaign_participate_longitude']= isset($campaigninfo['campaign_participate_longitude']) ? $campaigninfo['campaign_participate_longitude'] : '';
+                                $campaign_participate_data['campaign_participate_latitude'] = isset( $campaigninfo['campaign_participate_latitude'] ) ? $campaigninfo['campaign_participate_latitude'] : '';
+                                $campaign_participate_data['disclose_name']= isset($campaigninfo['disclose_name']) && (($campaigninfo['disclose_name']) == '1') ? 1 : 0;
+                                $campaign_participate_data['permission_for_analysis']= isset($campaigninfo['permission_for_analysis']) && (($campaigninfo['permission_for_analysis']) == '1') ? 1 : 0;
+
+                                // $campaign_participate_data['participate_prize_amount']=0;
+                                $campaign_participate_data['campaign_participate_status']=1;
+                                $campaign_participate_data['updated_at']=$now;
+
+
+                                $campaign_participate_info = \DB::table('campaign_participate_tbl')->where('participate_campaign_id',$answer_campaign_id)->where('campaign_participate_mobile',$campaign_participate_mobile)->first();
+
+                                if(!empty($campaign_participate_info)){
+
+                                    $campaign_participate_insertOrUpdate=\DB::table('campaign_participate_tbl')->where('id',$campaign_participate_info->id)->update($campaign_participate_data);
+
+                                }else{
+
+                                    $campaign_participate_data['created_at']=$now;
+                                    $campaign_participate_insertOrUpdate=\DB::table('campaign_participate_tbl')->insert($campaign_participate_data);
+
+                                }
+
+                                if(!$campaign_participate_insertOrUpdate){
+                                    $error=1;
+                                }
+
+
+                            if(!isset($error)){
+
+                                \App\System::ApiEventLogWrite('insert,campaign_participate_tbl',json_encode($campaign_participate_data));
+                                \DB::commit();
+
+                            }else{
+                                \DB::rollback();
+                                throw new Exception("Error Processing Request", 1);
+                            }
+
+
+
+                        });
+
+
+                        $response["success"]= [
+                            "statusCode"=> 200,
+                            "successMessage"=> "Participate assign in campaign successfully",
+                            "serverReferenceCode"=>$now
+                        ];
+
+
+                        \App\Api::ResponseLogWrite('Participate assign in campaign successfully',json_encode($response));
+                        return \Response::json($response);
+
+
+                    }else{
+
+                        $response["errors"]= [
+                                "statusCode"=> 403,
+                                "errorMessage"=> "Invalid Participate Info",
+                                "serverReferenceCode"=> $now
+                            ];
+
+                        \App\Api::ResponseLogWrite('Invalid Participate Info',json_encode($response));
+
+                        return \Response::json($response);
+                    }
+
+                }else{
+
+                    $response["errors"]= [
+                            "statusCode"=> 403,
+                            "errorMessage"=> "Invalid Campaign Info",
+                            "serverReferenceCode"=> $now
+                        ];
+
+                    \App\Api::ResponseLogWrite('Invalid Campaign Info',json_encode($response));
+
+                    return \Response::json($response);
+                }
+
+            }else{
+
+                $response["errors"]= [
+                        "statusCode"=> 403,
+                        "errorMessage"=> "Invalid User Info",
+                        "serverReferenceCode"=> $now
+                    ];
+
+                \App\Api::ResponseLogWrite('Invalid User Info',json_encode($response));
+
+                return \Response::json($response);
+            }
+
+        }catch(\Exception $e){            
+
+            $response["errors"]= [
+                    "statusCode"=> 501,
+                    // "errorMessage"=> "Missing or incorrect data, Sorry the requested resource does not exist",
+                    "errorMessage"=> $e->getMessage(),
+                    "serverReferenceCode"=> $now,
+                ];
+
+
+            $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
+
+            \App\System::ApiErrorLogWrite($message);
+            \App\Api::ResponseLogWrite($message,json_encode($response));
+            return \Response::json($response);
+        }
+
+
+    }
+
+
+
+    /********************************************
+    ## kioskAudioQuestionAnswerStore
+    *********************************************/
+
+    public function kioskAudioQuestionAnswerStore(Request $request){
+
+        $now=date('Y-m-d H:i:s');
+
+        try{
+
+            $accessinfo = \Request::input('accessinfo');
+            $userinfo = \Request::input('userinfo');
+
+            $imei_no= isset($accessinfo['imei_no']) ? trim($accessinfo['imei_no']):'';
+            $access_token= isset($accessinfo['token']) ? trim($accessinfo['token']):'';
+
+            $campaign_id =$request->input('campaign_id');
+            $question_id =$request->input('question_id');
+            $question_position =$request->input('question_position');
+            $participate_mobile =$request->input('participate_mobile');
+            $file_name =$request->file('question_answer_audio_value');
+
+            if(!empty($campaign_id) && !empty($question_id) && !empty($question_position) && !empty($participate_mobile)){
+
+
+                $current_question_info = \DB::table('question_tbl')->where('question_campaign_id',$campaign_id)->where('id',$question_id)->where('question_position',$question_position)->where('question_status','1')->orderby('id','desc')->first();
+
+                $total_question = \DB::table('question_tbl')->where('question_campaign_id',$campaign_id)->where('question_status','1')->select(DB::raw('count(*) as user_count'))->get();
+
+                $select_campaign = \DB::table('campaign_tbl')->where('id',$campaign_id)->where('campaign_status','1')
+                ->orderby('id','desc')->first();
+
+
+                if(isset($select_campaign) && !empty($select_campaign) && !empty($current_question_info)){
+
+                    $select_participate_info = \DB::table('participate_tbl')->where('participate_mobile',$participate_mobile)->first();
+
+                    if(!empty($select_participate_info)){
+
+                        $campaign_participate_info = \DB::table('campaign_participate_tbl')->where('participate_campaign_id',$campaign_id)->where('campaign_participate_mobile',$participate_mobile)->first();
+
+                        $current_question_answer_info = \DB::table('question_answer_tbl')->where('answer_question_id',$question_id)->where('answer_campaign_id',$campaign_id)->where('answer_participate_mobile',$participate_mobile)->first();
+
+                        if(!empty($campaign_participate_info)){
+
+
+                            $file_name =$request->file('question_answer_audio_value');
+                            // $file = $_FILES["question_answer_audio_value"]['tmp_name'];
+                            $ext = explode('.',$_FILES['question_answer_audio_value']['name']);
+                            $file_ext   = array('mp3','aac');
+                            $post_ext   = end($ext);
+                            $file_size = $_FILES['question_answer_audio_value']['size'];
+                            // list($width, $height, $type, $attr)= getimagesize($file_name);
+
+                            if((! in_array($post_ext, $file_ext)) && ($file_size >= 3145728)){
+
+                                // return null;
+
+                                $response["errors"]= [
+                                        "statusCode"=> 403,
+                                        "errorMessage"=> "Invalid Audio",
+                                        "serverReferenceCode"=> $now
+                                    ];
+
+                                \App\Api::ResponseLogWrite('Invalid Audio',json_encode($response));
+
+                                return \Response::json($response);
+
+                            }else{
+                                if (!file_exists('audio/question/answer/'))
+                                   mkdir('audio/question/answer/', 0777, true);
+
+                                $filename="user_audio_".time().'.mp3';
+                                $fileURL=url('/audio/question/answer/'.$filename);
+                                $path =$request->file('question_answer_audio_value')->move(public_path("audio/question/answer/"), $filename);
+                                if(File::exists($current_question_answer_info->question_answer_audio_value))
+                                {
+                                    unlink($current_question_answer_info->question_answer_audio_value);
+                                }
+                                // return $fileURL;
+                            }
+
+
+                            $success = \DB::transaction(function () use($participate_mobile, $current_question_info, $question_position, $total_question, $campaign_id, $now, $select_campaign, $question_id, $userinfo, $select_participate_info, $campaign_participate_info) {
+
+
+                                $select_question = \DB::table('question_tbl')->where('question_campaign_id',$campaign_id)->where('question_position',$question_position)->where('id',$question_id)->where('question_status','1')->orderby('id','desc')->first();
+
+                                $question_answer_data['answer_campaign_id']=$campaign_id;
+                                $question_answer_data['answer_question_id']=$question_id;
+                                $question_answer_data['answer_participate_mobile']=$participate_mobile;
+                                $question_answer_data['question_answer_type']=$select_question->question_type;
+                                $question_answer_data['question_answer_title']=$select_question->question_title;
+                                $question_answer_data['question_answer_audio_value']=isset($filename)? $filename : '';
+                                $question_answer_data['question_answer_status']=0;
+                                $question_answer_data['updated_at']=$now;
+
+
+                                $question_answer_info = \DB::table('question_answer_tbl')->where('answer_question_id',$question_id)->where('answer_campaign_id',$campaign_id)->where('answer_participate_mobile',$participate_mobile)->first();
+
+                                if(!empty($question_answer_info)){
+
+                                    $question_answer_insertOrUpdate=\DB::table('question_answer_tbl')->where('id',$question_answer_info->id)->update($question_answer_data);
+
+                                }else{
+
+                                    
+                                    $participate_info = \DB::table('participate_tbl')->where('participate_mobile',$participate_mobile)->first();
+
+                                    if(!empty($participate_info)){
+
+                                        $participate_points=($participate_info->participate_total_earn_points)+($select_question->question_points);
+
+                                        $participate_point_update = \DB::table('participate_tbl')->where('participate_mobile',$participate_mobile)->update(array( 'participate_total_earn_points' => $participate_points));
+
+                                        if(!$participate_point_update){
+                                            $error=1;
+                                        }
+                                    }
+
+
+                                    $question_answer_insertOrUpdate=\DB::table('question_answer_tbl')->insert($question_answer_data);
+
+                                }
+
+                                $last_question_info = \DB::table('question_tbl')->where('question_campaign_id',$campaign_id)->orderby('question_position','desc')->first();
+
+                                if(($last_question_info->id) == ($current_question_info->id)){
+
+                                    $campaign_participation_complete = \DB::table('campaign_participate_tbl')->where('participate_campaign_id',$campaign_id)->where('campaign_participate_mobile',$participate_mobile)->update(array( 'complete_participation' => '1'));
+
+                                }
+
+
+                                if(!$question_answer_insertOrUpdate){
+                                    $error=1;
+                                }
+
+
+                                if(!isset($error)){
+
+                                    \App\System::ApiEventLogWrite('insert,question_answer_tbl',json_encode($question_answer_data));
+                                    \DB::commit();
+
+                                    
+                                }else{
+                                    \DB::rollback();
+                                    throw new Exception("Error Processing Request", 1);
+                                }
+
+
+
+                            });
+
+
+                            $response["success"]= [
+                                "statusCode"=> 200,
+                                "successMessage"=> "Question answer successfully.",
+                                "serverReferenceCode"=>$now
+                            ];
+
+
+                            \App\Api::ResponseLogWrite('Question answer successfully',json_encode($response));
+                            return \Response::json($response);
+
+                        }else{
+
+                            $response["errors"]= [
+                                    "statusCode"=> 403,
+                                    "errorMessage"=> "Invalid Campaign Participate Info",
+                                    "serverReferenceCode"=> $now
+                                ];
+
+                            \App\Api::ResponseLogWrite('Invalid Campaign Participate Info',json_encode($response));
+
+                            return \Response::json($response);
+                        }
+
+                    }else{
+
+                        $response["errors"]= [
+                                "statusCode"=> 403,
+                                "errorMessage"=> "Invalid Participate Info",
+                                "serverReferenceCode"=> $now
+                            ];
+
+                        \App\Api::ResponseLogWrite('Invalid Participate Info',json_encode($response));
+
+                        return \Response::json($response);
+                    }
+
+                }else{
+
+                    $response["errors"]= [
+                            "statusCode"=> 403,
+                            "errorMessage"=> "Invalid Campaign Or Question Info",
+                            "serverReferenceCode"=> $now
+                        ];
+
+                    \App\Api::ResponseLogWrite('Invalid Campaign Or Question Info',json_encode($response));
+
+                    return \Response::json($response);
+                }
+
+            }else{
+
+                $response["errors"]= [
+                        "statusCode"=> 403,
+                        "errorMessage"=> "Invalid Input Info",
+                        "serverReferenceCode"=> $now
+                    ];
+
+                \App\Api::ResponseLogWrite('Invalid Input Info',json_encode($response));
+
+                return \Response::json($response);
+            }
+
+        }catch(\Exception $e){            
+
+            $response["errors"]= [
+                    "statusCode"=> 501,
+                    // "errorMessage"=> "Missing or incorrect data, Sorry the requested resource does not exist",
+                    "errorMessage"=> $e->getMessage(),
+                    "serverReferenceCode"=> $now,
+                ];
+
+
+            $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
+
+            \App\System::ApiErrorLogWrite($message);
+            \App\Api::ResponseLogWrite($message,json_encode($response));
+            return \Response::json($response);
+        }
+
+
+    }
+
+
+
+
+
     public function test(){
         echo "success";
     }
