@@ -85,9 +85,9 @@
                             </label>
                             <div class="col-sm-6">
                                 <select id="form-field-select-3" class="form-control search-select" name="question_answer_type">
-                                    <option {{($edit->question_answer_type == 'mcq') ? "selected" :''}}  value="mcq">MCQ</option>
-                                    <option {{($edit->question_answer_type == 'text') ? "selected" :''}}  value="text">Text</option>
-                                    <option {{($edit->question_answer_type == 'audio') ? "selected" :''}}  value="audio">Audio</option>
+                                    <option {{($edit->answer_type == 'mcq') ? "selected" :''}}  value="mcq">MCQ</option>
+                                    <option {{($edit->answer_type == 'text') ? "selected" :''}}  value="text">Text</option>
+                                    <option {{($edit->answer_type == 'audio') ? "selected" :''}}  value="audio">Audio</option>
                                 </select>
                             </div>
                         </div>

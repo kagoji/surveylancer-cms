@@ -923,7 +923,7 @@ class RequesterApiController extends Controller
 
         $now=date('Y-m-d H:i:s');
 
-        try{
+        // try{
 
             $accessinfo = \Request::input('accessinfo');
             $userinfo = \Request::input('userinfo');
@@ -988,17 +988,17 @@ class RequesterApiController extends Controller
                                    mkdir('audio/question/answer/', 0777, true);
 
                                 $filename="user_audio_".time().'.mp3';
-                                $fileURL=url('/audio/question/answer/'.$filename);
+                                // $fileURL=url('/audio/question/answer/'.$filename);
+                                $fileURL='/audio/question/answer/'.$filename;
                                 $path =$request->file('question_answer_audio_value')->move(public_path("audio/question/answer/"), $filename);
-                                if(File::exists($current_question_answer_info->question_answer_audio_value))
+
+                                if(isset($current_question_answer_info->question_answer_audio_value) && File::exists($current_question_answer_info->question_answer_audio_value))
                                 {
                                     unlink($current_question_answer_info->question_answer_audio_value);
                                 }
-                                // return $fileURL;
                             }
 
-
-                            $success = \DB::transaction(function () use($participate_mobile, $current_question_info, $question_position, $total_question, $campaign_id, $now, $select_campaign, $question_id, $userinfo, $select_participate_info, $campaign_participate_info) {
+                            $success = \DB::transaction(function () use($participate_mobile, $current_question_info, $question_position, $total_question, $campaign_id, $now, $select_campaign, $question_id, $userinfo, $select_participate_info, $campaign_participate_info, $fileURL) {
 
 
                                 $select_question = \DB::table('question_tbl')->where('question_campaign_id',$campaign_id)->where('question_position',$question_position)->where('id',$question_id)->where('question_status','1')->orderby('id','desc')->first();
@@ -1008,7 +1008,7 @@ class RequesterApiController extends Controller
                                 $question_answer_data['answer_participate_mobile']=$participate_mobile;
                                 $question_answer_data['question_answer_type']=$select_question->question_type;
                                 $question_answer_data['question_answer_title']=$select_question->question_title;
-                                $question_answer_data['question_answer_audio_value']=isset($filename)? $filename : '';
+                                $question_answer_data['question_answer_audio_value']=isset($fileURL)? $fileURL : '';
                                 $question_answer_data['question_answer_status']=0;
                                 $question_answer_data['updated_at']=$now;
 
@@ -1076,7 +1076,6 @@ class RequesterApiController extends Controller
                                 "serverReferenceCode"=>$now
                             ];
 
-
                             \App\Api::ResponseLogWrite('Question answer successfully',json_encode($response));
                             return \Response::json($response);
 
@@ -1132,22 +1131,22 @@ class RequesterApiController extends Controller
                 return \Response::json($response);
             }
 
-        }catch(\Exception $e){            
+        // }catch(\Exception $e){            
 
-            $response["errors"]= [
-                    "statusCode"=> 501,
-                    // "errorMessage"=> "Missing or incorrect data, Sorry the requested resource does not exist",
-                    "errorMessage"=> $e->getMessage(),
-                    "serverReferenceCode"=> $now,
-                ];
+        //     $response["errors"]= [
+        //             "statusCode"=> 501,
+        //             // "errorMessage"=> "Missing or incorrect data, Sorry the requested resource does not exist",
+        //             "errorMessage"=> $e->getMessage(),
+        //             "serverReferenceCode"=> $now,
+        //         ];
 
 
-            $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
+        //     $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
 
-            \App\System::ApiErrorLogWrite($message);
-            \App\Api::ResponseLogWrite($message,json_encode($response));
-            return \Response::json($response);
-        }
+        //     \App\System::ApiErrorLogWrite($message);
+        //     \App\Api::ResponseLogWrite($message,json_encode($response));
+        //     return \Response::json($response);
+        // }
 
 
     }

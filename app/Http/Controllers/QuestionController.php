@@ -142,7 +142,7 @@ class QuestionController extends Controller
 
                 $data['question_title']=$request->input('question_title');
                 $data['question_type']=$request->input('question_type');
-                $data['question_answer_type']=$request->input('question_answer_type');
+                $data['answer_type']=$request->input('question_answer_type');
                 $data['question_campaign_name']=$question_campaign_name;
                 $data['question_campaign_id']=$request->input('question_campaign_id');
                 $data['question_position']=$request->input('question_position');
@@ -303,7 +303,7 @@ class QuestionController extends Controller
 
                 $data['question_title']=$request->input('question_title');
                 $data['question_type']=$request->input('question_type');
-                $data['question_answer_type']=$request->input('question_answer_type');
+                $data['answer_type']=$request->input('question_answer_type');
                 $data['question_campaign_name']=$question_campaign_name;
                 $data['question_campaign_id']=$request->input('question_campaign_id');
                 $data['question_position']=$request->input('question_position');

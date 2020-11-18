@@ -190,7 +190,7 @@
                                             <div class="form-group">
                                                 <label class="col-sm-3 control-label">
                                                     <strong>Option 3</strong>
-                                                    <span class="symbol required" aria-required="true"></span>
+                                                    <!-- <span class="symbol required" aria-required="true"></span> -->
                                                 </label>
                                                 <div class="col-sm-6">
                                                     <input type="text" class="form-control" name="question_option_3">
