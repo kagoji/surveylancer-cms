@@ -41,20 +41,6 @@
                                             <div class="col-md-3">
                                                 <div class="form-group has-feedback ">
                                                     <label for="search_from">
-                                                        <strong>Search by status : </strong>
-                                                    </label>
-                                                    <select class="form-control search-select" name="question_answer_status">
-                                                        <option {{(isset($_GET['question_answer_status']) && ($_GET['question_answer_status']==22)) ? 'selected' : ''}} value="22">All</option>
-                                                        <option {{(isset($_GET['question_answer_status']) && ($_GET['question_answer_status']==1)) ? 'selected' : ''}} value="1">Publish</option>
-                                                        <option {{(isset($_GET['question_answer_status']) && ($_GET['question_answer_status']==0)) ? 'selected' : ''}} value="0">Unpublish</option>
-                                                    </select>
-                                                </div>
-                                            </div>
-
-
-                                            <div class="col-md-3">
-                                                <div class="form-group has-feedback ">
-                                                    <label for="search_from">
                                                         <strong>Search by Campaign : </strong>
                                                     </label>
                                                     <select class="form-control search-select" name="answer_campaign_id">
@@ -75,12 +61,12 @@
                                                     <label for="search_from">
                                                         <strong>Search by Surveyor : </strong>
                                                     </label>
-                                                    <select class="form-control search-select" name="answer_surveyer_id">
-                                                        <option {{(isset($_GET['answer_surveyer_id']) && ($_GET['answer_surveyer_id']==0)) ? 'selected' : ''}} value="0"> All</option>
+                                                    <select class="form-control search-select" name="answer_question_id">
+                                                        <option {{(isset($_GET['answer_question_id']) && ($_GET['answer_question_id']==0)) ? 'selected' : ''}} value="0"> All</option>
 
-                                                        @if(!empty($all_surveyer) && count($all_surveyer) > 0)
-                                                        @foreach($all_surveyer as $key => $value)
-                                                            <option {{(isset($_GET['answer_surveyer_id']) && ($_GET['answer_surveyer_id'] == $value->id)) ? 'selected' : ''}} value="{{$value->id}}">{{$value->surveyer_mobile}}</option>
+                                                        @if(!empty($all_question) && count($all_question) > 0)
+                                                        @foreach($all_question as $key => $value)
+                                                            <option {{(isset($_GET['answer_question_id']) && ($_GET['answer_question_id'] == $value->id)) ? 'selected' : ''}} value="{{$value->id}}">{{$value->question_title}}</option>
                                                         @endforeach
                                                         @endif
                                                     </select>
@@ -102,57 +88,19 @@
 
                     </div>
 
-                    @if(isset($_GET['answer_campaign_id']) && $_GET['answer_campaign_id'] != 0)
-
-                        <div class="tabbable">
-                            <div class="tab-content">
-                                <div class="row">
-                                    <div class="col-md-12">
-
-                                        <div class="col-md-3">
-                                            <div class="form-group has-feedback ">
-                                                <label for="search_from">
-                                                    <strong>Search by Surveyor : </strong>
-                                                </label>
-                                                <select class="form-control search-select" name="answer_surveyer_id">
-                                                    <option {{(isset($_GET['answer_surveyer_id']) && ($_GET['answer_surveyer_id']==0)) ? 'selected' : ''}} value="0"> All</option>
-
-                                                    @if(!empty($all_surveyer) && count($all_surveyer) > 0)
-                                                    @foreach($all_surveyer as $key => $value)
-                                                        <option {{(isset($_GET['answer_surveyer_id']) && ($_GET['answer_surveyer_id'] == $value->id)) ? 'selected' : ''}} value="{{$value->id}}">{{$value->surveyer_mobile}}</option>
-                                                    @endforeach
-                                                    @endif
-                                                </select>
-                                            </div>
-                                        </div>
-
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                    @endif
-
 
                     <div class="table-responsive">
                         <table class="table table-hover table-bordered table-striped nopadding">
                             <thead>
                             <tr>
                                 <th class="text-center">#</th>
-                                <!-- <th class="text-center">Campaign Name</th> -->
-                                <th class="text-center">Surveyor Number</th>
+                                <th class="text-center">Campaign Name</th>
                                 <th class="text-center">Participate Mobile</th>
+                                <th class="text-center">Surveyor Number</th>
                                 <th class="text-center">Question Title</th>
-                                <!-- <th class="text-center">Question Type</th> -->
-                                <th class="text-center" class="text-center">Question Position</th>
-                                <th class="text-center" class="text-center">Option 1</th>
-                                <th class="text-center" class="text-center">Option 2</th>
-                                <th class="text-center" class="text-center">Option 3</th>
-                                <th class="text-center" class="text-center">Option 4</th>
-                                <th class="text-center" class="text-center">New Option</th>
-                                <th class="text-center" class="text-center">Validate</th>
-                                <th class="text-center" class="text-center">Status</th>
-                                <th class="text-center" class="text-center">Action</th>
+                                <th class="text-center">Question Number</th>
+                                <th class="text-center">Audio</th>
+                                <!-- <th class="text-center">Action</th> -->
                             </tr>
                             </thead>
                             <tbody>
@@ -161,36 +109,26 @@
                                 @foreach($all_content as $key => $question)
                                     <tr>
                                         <td class="text-center">{{($key+1+($perPage*$page))}}</td>
-                                        <!-- <td class="text-center">{{$question->campaign_name}}</td> -->
-                                        <td class="text-center">{{$question->surveyer_mobile}}</td>
+                                        <td class="text-center">{{$question->campaign_name}}</td>
                                         <td class="text-center">{{$question->answer_participate_mobile}}</td>
-                                        <td class="text-center">{{ str_limit($question->question_answer_title, 15)  }}</td>
-                                        <!-- <td>{{$question->question_answer_type}}</td> -->
+                                        @php
+                                            $surveyer_info=\DB::table('surveyer_tbl')->where('id',$question->answer_surveyer_id)->first()
+                                        @endphp
+                                        <td class="text-center">{{isset($surveyer_info->surveyer_mobile)? $surveyer_info->surveyer_mobile : ''}}</td>
+                                        <td class="text-center">{{ str_limit($question->question_answer_title, 150)  }}</td>
                                         <td class="text-center">{{$question->question_position}}</td>
-                                        <td class="text-center">{{$question->question_answer_option_1}}</td>
-                                        <td class="text-center">{{$question->question_answer_option_2}}</td>
-                                        <td class="text-center">{{$question->question_answer_option_3}}</td>
-                                        <td class="text-center">{{$question->question_answer_option_4}}</td>
-                                        <td class="text-center">{{$question->question_answer_text_value}}</td>
                                         <td class="text-center">
-                                            @if($question->question_answer_validate == 'yes')
-                                                <span class="label label-success btn-squared">Yes</span>
+                                            @if(isset($question->question_answer_audio_value) && !empty($question->question_answer_audio_value))
+                                                <audio controls>
+                                                    <source src="{{url($question->question_answer_audio_value)}}" type="audio/mpeg">
+                                                </audio>
                                             @else
-                                                <span class="label label-danger btn-squared">No</span>
+                                                <span class="label label-danger btn-squared">Empty</span>
                                             @endif
                                         </td>
-                                        <td class="text-center">
-                                            @if($question->question_answer_status == 1)
-                                                <span class="label label-success btn-squared">Published</span>
-                                            @else
-                                                <span class="label label-danger btn-squared">Unpublished</span>
-                                            @endif
-                                        </td>
-
-                                        <td style="width:14%" class="text-center">
+                                        <!-- <td style="width:14%" class="text-center">
                                             <div class="btn-group">
                                                 <button type="button" class="btn btn-purple"><i class="fa fa-wrench"></i> Action</button><button data-toggle="dropdown" class="btn btn-purple dropdown-toggle"><span class="caret"></span></button><ul class="dropdown-menu" role="menu">
-                                                    <!-- <li><a href="{{url('/question/edit/id-'.$question->id)}}"><i class="fa fa-pencil"></i> Validate</a></li> -->
                                                     <li>
                                                         @if($question->question_answer_status == 1)
                                                             <a class="status-change"
@@ -204,26 +142,14 @@
                                                             </a>
                                                         @endif
                                                     </li>
-                                                    <li>
-                                                        @if($question->question_answer_validate == 'yes')
-                                                            <a class="validate-status-change"
-                                                               data-validate-status="no" data-question-answer-id="{{ $question->question_answer_id}}" title="Click for unpublish">
-                                                                <i class="fa fa-unlock"></i> Validate
-                                                            </a>
-                                                        @else
-                                                            <a class="validate-status-change" data-question-answer-id="{{ $question->question_answer_id}}" title="Click for validate" data-validate-status="yes">
-                                                                <i class="fa fa-lock"></i> Validate
-                                                            </a>
-                                                        @endif
-                                                    </li>
                                                 </ul>
                                             </div>
-                                        </td>
+                                        </td> -->
                                     </tr>
                                 @endforeach
                             @else
                                 <tr class="text-center">
-                                    <td colspan="13">No Data available</td>
+                                    <td colspan="8">No Data available</td>
                                 </tr>
                             @endif
                             </tbody>

@@ -102,7 +102,7 @@
 
                     </div>
 
-                    @if(isset($_GET['answer_campaign_id']) && $_GET['answer_campaign_id'] != 0)
+                    <!-- @if(isset($_GET['answer_campaign_id']) && $_GET['answer_campaign_id'] != 0)
 
                         <div class="tabbable">
                             <div class="tab-content">
@@ -131,7 +131,7 @@
                             </div>
                         </div>
 
-                    @endif
+                    @endif -->
 
 
                     <div class="table-responsive">
@@ -151,7 +151,7 @@
                                 <th class="text-center" class="text-center">Option 4</th>
                                 <th class="text-center" class="text-center">New Option</th>
                                 <th class="text-center" class="text-center">Validate</th>
-                                <th class="text-center" class="text-center">Status</th>
+                                <!-- <th class="text-center" class="text-center">Status</th> -->
                                 <th class="text-center" class="text-center">Action</th>
                             </tr>
                             </thead>
@@ -162,7 +162,10 @@
                                     <tr>
                                         <td class="text-center">{{($key+1+($perPage*$page))}}</td>
                                         <!-- <td class="text-center">{{$question->campaign_name}}</td> -->
-                                        <td class="text-center">{{$question->surveyer_mobile}}</td>
+                                        @php
+                                            $surveyer_info=\DB::table('surveyer_tbl')->where('id',$question->answer_surveyer_id)->first()
+                                        @endphp
+                                        <td class="text-center">{{isset($surveyer_info->surveyer_mobile)? $surveyer_info->surveyer_mobile : ''}}</td>
                                         <td class="text-center">{{$question->answer_participate_mobile}}</td>
                                         <td class="text-center">{{ str_limit($question->question_answer_title, 15)  }}</td>
                                         <!-- <td>{{$question->question_answer_type}}</td> -->
@@ -179,13 +182,13 @@
                                                 <span class="label label-danger btn-squared">No</span>
                                             @endif
                                         </td>
-                                        <td class="text-center">
+                                        <!-- <td class="text-center">
                                             @if($question->question_answer_status == 1)
                                                 <span class="label label-success btn-squared">Published</span>
                                             @else
                                                 <span class="label label-danger btn-squared">Unpublished</span>
                                             @endif
-                                        </td>
+                                        </td> -->
 
                                         <td style="width:14%" class="text-center">
                                             <div class="btn-group">

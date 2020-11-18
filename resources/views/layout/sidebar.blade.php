@@ -329,13 +329,6 @@
                             <span class="selected"></span>
                         </a>
                     </li>
-                    <li class="{{isset($page_title) && ($page_title=='Question Answer List') ? 'active' : ''}}">
-                        <a href="{{url('/question/answer/list')}}">
-                            <i class="fa fa-tasks" aria-hidden="true"></i>
-                            <span class="title">Question Answer List</span>
-                            <span class="selected"></span>
-                        </a>
-                    </li>
 
                     <li class="{{isset($page_title) && ($page_title=='Demo Question Create') ? 'active' : ''}}">
                         <a href="{{url('/demo/question/create')}}">
@@ -348,6 +341,21 @@
                         <a href="{{url('/demo/question/list')}}">
                             <i class="fa fa-tasks" aria-hidden="true"></i>
                             <span class="title">Demo Question List</span>
+                            <span class="selected"></span>
+                        </a>
+                    </li>
+
+                    <li class="{{isset($page_title) && ($page_title=='Question Answer List') ? 'active' : ''}}">
+                        <a href="{{url('/question/answer/list')}}">
+                            <i class="fa fa-tasks" aria-hidden="true"></i>
+                            <span class="title">Question Answer List</span>
+                            <span class="selected"></span>
+                        </a>
+                    </li>
+                    <li class="{{isset($page_title) && ($page_title=='Question Audio Answer List') ? 'active' : ''}}">
+                        <a href="{{url('/question/audio/answer/list')}}">
+                            <i class="fa fa-tasks" aria-hidden="true"></i>
+                            <span class="title">Question Audio Answer List</span>
                             <span class="selected"></span>
                         </a>
                     </li>
