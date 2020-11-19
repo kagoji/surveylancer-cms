@@ -59,7 +59,7 @@
                                             <div class="col-md-3">
                                                 <div class="form-group has-feedback ">
                                                     <label for="search_from">
-                                                        <strong>Search by Surveyor : </strong>
+                                                        <strong>Search by Question : </strong>
                                                     </label>
                                                     <select class="form-control search-select" name="answer_question_id">
                                                         <option {{(isset($_GET['answer_question_id']) && ($_GET['answer_question_id']==0)) ? 'selected' : ''}} value="0"> All</option>
