@@ -1520,8 +1520,6 @@ class RequesterApiController extends Controller
                             $campaign_participate_data['participate_campaign_id']=$answer_campaign_id;
                             $campaign_participate_data['participate_campaign_name']=$select_campaign->campaign_name;
                             $campaign_participate_data['campaign_participate_anonymous']=$campaign_participate_anonymous;
-
-                            // $campaign_participate_data['campaign_participate_mobile']=$campaign_participate_mobile;
                            
                             $campaign_participate_data['permission_for_analysis']=1;
                             $campaign_participate_data['campaign_participate_status']=1;
@@ -1644,7 +1642,6 @@ class RequesterApiController extends Controller
 
             $response["errors"]= [
                     "statusCode"=> 501,
-                    // "errorMessage"=> "Missing or incorrect data, Sorry the requested resource does not exist",
                     "errorMessage"=> $e->getMessage(),
                     "serverReferenceCode"=> $now,
                 ];
