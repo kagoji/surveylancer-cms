@@ -1177,7 +1177,7 @@ class RequesterApiController extends Controller
             $participate_mobile =$request->input('participate_mobile');
             $file_name =$request->file('question_answer_audio_value');
 
-            if(!empty($campaign_id) && !empty($question_id) && !empty($question_position) && !empty($participate_mobile)){
+            if(!empty($campaign_id) && !empty($question_id) && !empty($question_position) && !empty($participate_mobile) && !empty($request->file('question_answer_audio_value'))){
 
 
                 $current_question_info = \DB::table('question_tbl')->where('question_campaign_id',$campaign_id)->where('id',$question_id)->where('question_position',$question_position)->where('question_status','1')->orderby('id','desc')->first();
@@ -1458,7 +1458,7 @@ class RequesterApiController extends Controller
             $campaign_participate_anonymous =$request->input('campaign_participate_anonymous');
             $file_name =$request->file('question_answer_audio_value');
 
-            if(!empty($campaign_id) && !empty($question_id) && !empty($question_position) && !empty($campaign_participate_anonymous)){
+            if(!empty($campaign_id) && !empty($question_id) && !empty($question_position) && !empty($campaign_participate_anonymous) && !empty($request->file('question_answer_audio_value'))){
 
 
                 $current_question_info = \DB::table('question_tbl')->where('question_campaign_id',$campaign_id)->where('id',$question_id)->where('question_position',$question_position)->where('question_status','1')->orderby('id','desc')->first();
