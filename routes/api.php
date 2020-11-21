@@ -302,6 +302,7 @@ Route::group(['prefix' => '/v2','middleware' => ['api']], function() {
         // Route::post('/kioskParticipateAddInCampaign', array('as'=>'Participate Assign In Campaign', 'uses'=>'RequesterApiController@kioskParticipateAddInCampaign'));
 
         Route::post('/kioskAudioQuestionAnswerStore', array('as'=>'Audio Question Answer Store', 'uses'=>'RequesterApiController@kioskAudioQuestionAnswerStore'));
+        Route::post('/anonymousKioskAudioQuestionAnswerStore', array('as'=>'Anonymous Audio Question Answer Store', 'uses'=>'RequesterApiController@anonymousKioskAudioQuestionAnswerStore'));
 
 });
 
