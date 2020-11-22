@@ -704,9 +704,9 @@ class ApiControllerV2 extends Controller
                         
                     }else{
 
-                        $response["errors"]= [
-                                "statusCode"=> 403,
-                                "errorMessage"=> "Participate already registerd.",
+                        $response["success"]= [
+                                "statusCode"=> 200,
+                                "successMessage"=> "Participate already registerd.",
                                 "serverReferenceCode"=> $now
                             ];
 
