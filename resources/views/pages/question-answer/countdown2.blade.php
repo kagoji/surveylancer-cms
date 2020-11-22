@@ -42,8 +42,8 @@
 <div class="campBody">
 	<div class="campTabBody">
 		<div class="container">
-			<div class="row m-35">
-				<div class="col-sm-6 col-xs-12 p-35">
+			<div class="row m-35 pc-40">
+				<div class="col-sm-6 col-xs-12 p-35 pc-40">
 					<div class="tabbable">
 						<div class="panel-body">
 							<form method="get" action="{{url('/question/campaign/participate/countdown')}}">
@@ -76,7 +76,7 @@
 						</div>
 					</div>
 				</div>
-				<div class="col-sm-6 col-xs-12 p-35">
+				<div class="col-sm-6 col-xs-12 p-35 pc-40">
 					<div class="panel-body campainTab">
 						<div class="form-group">
 							<label for="search_from">
@@ -103,14 +103,14 @@
 
 				<div class="surveyResultBody">
 					<div class="container">
-						<div class="row">
-							<div class="col-xs-12">
+						<div class="row pc-40">
+							<div class="col-xs-12 pc-40">
 								<h2 class="Title">{{isset($target_info->campaign_title)? $target_info->campaign_title : ''}} </h1>
 									<h3 class="secTitle">Survey Results </h3>
 							</div>
 						</div>
-						<div class="row m-35">
-							<div class="col-col-md-6 col-sm-6 col-12 p-35">
+						<div class="row m-35 pc-40">
+							<div class="col-lg-6 col-md-12 col-sm-12 col-xs-12 p-35 pc-40">
 								<div class="row">
 									<div class="col-md-6 col-sm-12 col-xs-12">
 										<div class="singleBox bgGray br20 p20">
@@ -122,7 +122,7 @@
 											</div>
 										</div>
 									</div>
-									<div class="col-md-6 col-sm-12 col-12">
+									<div class="col-md-6 col-sm-12 col-xs-12">
 										<div class="singleBox bgGray br20 p20">
 											<h1 class="singleBoxTitle">{{isset($total_participate)? $total_participate : ''}}</h1>
 											<h5 class="singleBoxSubTitle">Number of Participant</h5>
@@ -133,7 +133,7 @@
 									</div>
 								</div>
 							</div>
-							<div class="col-col-md-6 col-sm-6 col-12 p-35">
+							<div class="col-lg-6 col-md-12 col-sm-12 col-xs-12 p-35 pc-40">
 								<div class="singleBox bgGray br20 SurveyorCountBoxContent">
 									<div class="SurveyorCountBox">
 										<h3 class="SurveyorTitle text-center">{{isset($total_assign_surveyer)? $total_assign_surveyer : ''}}</h3>
@@ -158,8 +158,8 @@
 								</div>
 							</div>
 						</div>
-						<div class="row m-35">
-							<div class="col-md-6 col-sm-12 col-12 p-35">
+						<div class="row m-35 pc-40">
+							<div class="col-lg-6 col-md-12 col-sm-12 col-xs-12 p-35 pc-40">
 								<div class="row">
 									<div class="col-md-3 col-sm-6 col-xs-12">
 										<div class="singleBox bgGray br20 SurveyorCountBoxContent">
@@ -195,7 +195,7 @@
 											</div> -->
 								</div>
 							</div>
-							<div class="col-col-md-6 col-sm-6 col-12 p-35">
+							<div class="col-lg-6 col-md-12 col-sm-12 col-xs-12 p-35 pc-40">
 								<div class="singleBox bgGray br20 SurveyorCountBoxContent">
 									<div class="SurveyorCountBox reportDate">
 										<h3 class="SurveyorTitle text-center">{{isset($report_date)? date("d M", strtotime($report_date)) : ''}}</h3>
@@ -212,11 +212,11 @@
 								</div>
 							</div>
 						</div>
-						<div class="row m-35">
-							<div class="col-col-md-6 col-sm-6 col-12 p-35">
+						<div class="row m-35 pc-40">
+							<div class="col-lg-6 col-md-12 col-sm-12 col-xs-12 p-35 pc-40">
 								<h3 class="secTitle">Survey Report: Question pro: Sample Customer <br> Satisfaction Survey</h3>
 							</div>
-							<div class="col-col-md-6 col-sm-6 col-12 p-35">
+							<div class="col-lg-6 col-md-12 col-sm-12 col-xs-12 p-35 pc-40">
 								<div class="graphTypeWrap">
 									<h3 class="secTitle">Select Graph Type</h3>
 									<div class="graphTabContent">
@@ -237,10 +237,10 @@
 				<div class="chartMainBody">
 					<div class="container">
 						<div class="row">
-							<div class="col-12">
+							<div class="col-xs-12 p-70">
 								<div class="tab-content">
 									<div role="tabpanel" class="tab-pane active" id="Pie">
-										<div class="row m-35">
+										<div class="row mc-40">
 											@if(!empty($question_summery))
 											@foreach($question_summery as $key => $list)
 
@@ -274,7 +274,7 @@
 											</script>
 											<!-- ####end piechart###### -->
 
-											<div class="col-md-6 col-sm-6 col-xs-12 p-35">
+											<div class="col-lg-6 col-md-12 col-sm-12 col-xs-12 pc-40 mb40">
 
 												<div class="row">
 
@@ -289,7 +289,7 @@
 																</div>
 															</div>
 															<div class="panel-body">
-																<div id="piechart<?php echo $key; ?>" style="width: 100%; height: 500px; align-content: center;"></div>
+																<div id="piechart<?php echo $key; ?>" style="width: 100%; height: 350px; align-content: center;"></div>
 
 
 
@@ -382,7 +382,7 @@
 									</div>
 									<div role="tabpanel" class="tab-pane" id="Bar">
 
-										<div class="row m-35">
+										<div class="row m-35 mc-40">
 
 											@if(!empty($question_summery))
 											@foreach($question_summery as $key => $list)
@@ -439,7 +439,7 @@
 											<!-- ####end columnbarchart###### -->
 
 
-											<div class="col-md-6 col-sm-6 col-xs-12 p-35">
+											<div class="col-lg-6 col-md-12 col-sm-12 col-xs-12 p-35 pc-40 mb40">
 
 												<div class="row">
 
@@ -455,7 +455,7 @@
 
 															</div>
 															<div class="panel-body">
-																<div class="top_x_div_bar" id="top_x_div<?php echo $key; ?>" style="width: 100% !important; height: 500px; align-content: center;">barchart_values<?php echo $key; ?></div><br />
+																<div class="top_x_div_bar" id="top_x_div<?php echo $key; ?>" style="width: 100% !important; height: 400px; align-content: center;">barchart_values<?php echo $key; ?></div><br />
 																<!-- <table class="table table-striped table-bordered table-hover table-full-width" id="sample_<?php echo $key + 3; ?>"> -->
 																<table class="table table-striped table-bordered table-hover table-full-width">
 																	<thead>
@@ -539,7 +539,7 @@
 									</div>
 									<div role="tabpanel" class="tab-pane" id="Line">
 
-										<div class="row m-35">
+										<div class="row m-35 mc-40">
 
 
 											@if(!empty($question_summery))
@@ -571,8 +571,8 @@
 															position: 'bottom'
 														},
 														pointSize: 10,
-														width: 900,
-														height: 500
+														width: '100%',
+														height: 350
 													};
 
 													var chart = new google.visualization.LineChart(document.getElementById('curve_chart<?php echo $key; ?>'));
@@ -583,7 +583,7 @@
 											<!-- ####end linechart###### -->
 
 
-											<div class="col-md-6 col-sm-6 col-xs-12 p-35">
+											<div class="col-lg-6 col-md-12 col-sm-12 col-xs-12 p-35 pc-40 mb40">
 
 												<div class="row">
 
@@ -599,7 +599,7 @@
 
 															</div>
 															<div class="panel-body">
-																<div id="curve_chart<?php echo $key; ?>" style="width: 100%; height: 500px"></div>
+																<div id="curve_chart<?php echo $key; ?>" style="width: 100%; height: 400px"></div>
 
 
 																<!-- <table class="table table-striped table-bordered table-hover table-full-width" id="sample_<?php echo $key + 3; ?>"> -->
@@ -777,8 +777,6 @@
 	@endif
 
 </div>
-
-
 
 @endsection
 @section('JScript')

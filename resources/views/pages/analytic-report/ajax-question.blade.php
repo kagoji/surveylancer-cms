@@ -1,4 +1,4 @@
-<div class="col-md-3">
+<div class="col-md-4">
     <div class="form-group has-feedback ">
         <label for="search_from">
             <strong>Search by Question : </strong>

@@ -126,6 +126,7 @@
     .FollowUpWrap .FollowUpTable tr td p {
         margin-bottom: 0;
     }
+
     .FollowUpWrap .FollowUpTable tr td h5 {
         font-weight: 600;
         font-size: 20px;
@@ -226,11 +227,11 @@
         var data = new google.visualization.arrayToDataTable([
             ['Opening Move', 'Percentage'],
             [" ", 0],
-            ["Satisfied", <?php echo isset($question_summery['option_1_percent'])? $question_summery['option_1_percent'] : 0 ;?>],
+            ["Satisfied", <?php echo isset($question_summery['option_1_percent']) ? $question_summery['option_1_percent'] : 0; ?>],
             [" ", 0],
-            ["Neutral", <?php echo isset($question_summery['option_2_percent'])? $question_summery['option_2_percent'] : 0 ;?>],
+            ["Neutral", <?php echo isset($question_summery['option_2_percent']) ? $question_summery['option_2_percent'] : 0; ?>],
             [" ", 0],
-            ["Dissatisfied", <?php echo isset($question_summery['option_3_percent'])? $question_summery['option_3_percent'] : 0 ;?>],
+            ["Dissatisfied", <?php echo isset($question_summery['option_3_percent']) ? $question_summery['option_3_percent'] : 0; ?>],
             [" ", 0],
         ]);
 
@@ -264,9 +265,20 @@
 <div class="npsWrap p-70">
     <div class="container">
         <div class="row m-35">
-            <div class="col-md-6 col-sm-6 col-xs-12 p-35"><h3>Campaign : {{isset($campaign_info->campaign_title)? $campaign_info->campaign_title : ''}}</h3></div>
-            <div class="col-md-6 col-sm-6 col-xs-12 p-35"><h3>Question : {{isset($question_info->question_title)? $question_info->question_title : ''}}</h3></div>
+            <div class="col-md-12 col-sm-12 col-xs-12 p-35">
+                <h5><b>Campaign :</b> {{isset($campaign_info->campaign_title)? $campaign_info->campaign_title : ''}}</h5>
+                <h5><b>Question :</b> {{isset($question_info->question_title)? $question_info->question_title : ''}}</h5>
+                <p>&nbsp;</p>
+            </div>
+        </div>
+        <div class="row m-35 mc-40">
+            <!-- <div class="col-md-6 col-sm-6 col-xs-12 p-35">
+                <h3>Campaign : {{isset($campaign_info->campaign_title)? $campaign_info->campaign_title : ''}}</h3>
+            </div>
             <div class="col-md-6 col-sm-6 col-xs-12 p-35">
+                <h3>Question : {{isset($question_info->question_title)? $question_info->question_title : ''}}</h3>
+            </div> -->
+            <div class="col-lg-6 col-md-12 col-sm-12 col-xs-12 p-35 pc-40">
                 <div class="npsSingleBox borderGray br20 p20">
                     <h3 class="qTitle text-center">
                         Average CSAT Score
@@ -276,7 +288,7 @@
                     </div>
                 </div>
             </div>
-            <div class="col-md-6 col-sm-6 col-xs-12 p-35">
+            <div class="col-lg-6 col-md-12 col-sm-12 col-xs-12 p-35 pc-40">
                 <div class="npsSingleBox borderGray br20 p20">
                     <h3 class="qTitle text-center">
                         CSAT Score
@@ -425,8 +437,7 @@
                     labels: ['0', '33', '66', '100'],
                     ring: {
                         size: 50,
-                        rules: [
-                            {
+                        rules: [{
                                 rule: '%v <= 100 && %v >= 67',
                                 backgroundColor: '#F16E64'
                             },
@@ -449,7 +460,7 @@
                 //     resetTimeout:1000
                 // },
                 series: [{
-                    values: [<?php echo isset($question_summery['csat_value'])? $question_summery['csat_value'] : 0; ?>], // starting value
+                    values: [<?php echo isset($question_summery['csat_value']) ? $question_summery['csat_value'] : 0; ?>], // starting value
                     backgroundColor: 'black',
                     indicator: [5, 0.5, 5, 5, 0.5],
                     animation: {
