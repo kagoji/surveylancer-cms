@@ -1,6 +1,24 @@
 @extends('layout.master')
 @section('content')
 <!--SHOW ERROR MESSAGE DIV-->
+<link rel="stylesheet" href="{{ asset('assets/css/chartCustom.css') }}" type="text/css" />
+
+
+
+<div class="container">
+    <div class="row">
+        <div class="col-xs-12">
+            <div class="AnalyticalReportMenueItemWrap">
+                <div class="graphTabContent">
+                    <a href="{{url('/requester/nps/report')}}" class="btn graphTabItem active">NPS Net Promoter Score</a>
+                    <a href="{{url('/requester/ces/report')}}" class="btn graphTabItem">CES Customer Satisfaction</a>
+                    <a href="{{url('/requester/csat/report')}}" class="btn graphTabItem">CSAT Customer Satisfaction</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
 
 <div class="row page_row">
     <div class="col-md-12">
@@ -32,7 +50,7 @@
 <!--END ERROR MESSAGE DIV-->
 
 
-<style type="text/css">
+<!-- <style type="text/css">
     @import url('https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;600;700;800&display=swap');
     /* font-family: 'Rubik', sans-serif; */
 
@@ -165,44 +183,56 @@
     .FollowUpWrap .FollowUpTable tr:last-child td:nth-child(3) {
         background: #F1F3EC;
     }
-</style>
+</style> -->
 <div class="topSec p-70">
+<div class="campTabBody">
     <div class="container">
         <div class="row m-35">
-            <div class="col-sm-12 p-35">
+            <div class="col-sm-6 col-xs-12 p-35">
                 <div class="tabbable">
-
                     <div class="panel-body">
                         <form method="get" action="{{url('/requester/nps/report')}}">
+                            <div class="row">
+                                <div class="col-md-5">
+                                    <div class="form-group has-feedback ">
+                                        <label for="search_from">
+                                            <strong>Search by Campaign : </strong>
+                                        </label>
+                                        <select class="form-control search-select select_campaign" name="search_campaign_id">
+                                            <option {{(isset($_GET['search_campaign_id']) && ($_GET['search_campaign_id']==0)) ? 'selected' : ''}} value="0">Select Campaign</option>
 
-                            <div class="col-md-3">
-                                <div class="form-group has-feedback ">
-                                    <label for="search_from">
-                                        <strong>Search by Campaign : </strong>
-                                    </label>
-                                    <select class="form-control search-select select_campaign" name="search_campaign_id">
-                                        <option {{(isset($_GET['search_campaign_id']) && ($_GET['search_campaign_id']==0)) ? 'selected' : ''}} value="0">Select Campaign</option>
-
-                                        @if(!empty($all_campaign) && count($all_campaign) > 0)
-                                        @foreach($all_campaign as $key => $list)
-                                        <option {{(isset($_GET['search_campaign_id']) && ($_GET['search_campaign_id'] == $list->id)) ? 'selected' : ''}} value="{{$list->id}}">{{$list->campaign_name}}</option>
-                                        @endforeach
-                                        @endif
-                                    </select>
+                                            @if(!empty($all_campaign) && count($all_campaign) > 0)
+                                            @foreach($all_campaign as $key => $list)
+                                            <option {{(isset($_GET['search_campaign_id']) && ($_GET['search_campaign_id'] == $list->id)) ? 'selected' : ''}} value="{{$list->id}}">{{$list->campaign_name}}</option>
+                                            @endforeach
+                                            @endif
+                                        </select>
+                                    </div>
                                 </div>
-                            </div>
-                            <div class="select_question">
+                                <div class="select_question">
 
-                            </div>
-
-                            <div class="col-md-1" style="margin-top:25px;">
-                                <div class="form-group">
-                                    <input type="submit" class="btn btn-primary btn-squared" value="Search">
+                                </div>
+                                <div class="col-md-2" style="margin-top:25px;">
+                                    <div class="form-group">
+                                        <input type="submit" class="btn btn-primary btn-squared btnSubmit" value="Search">
+                                    </div>
                                 </div>
                             </div>
                         </form>
                     </div>
-
+                </div>
+            </div>
+            <div class="col-sm-6 col-xs-12 p-35">
+                <div class="panel-body campainTab">
+                    <div class="form-group">
+                        <label for="search_from">
+                            <strong> &nbsp; </strong>
+                        </label>
+                        <ul class="nav nav-tabs">
+                            <li role="presentation"><a href="{{url('requester/campaign/participate/countdown')}}">General</a></li>
+                            <li role="presentation" class="active"><a href="{{url('/requester/nps/report')}}">Analytical</a></li>
+                        </ul>
+                    </div>
                 </div>
             </div>
         </div>
@@ -262,7 +292,7 @@
     };
 </script>
 
-<div class="npsWrap p-70">
+<div class="npsWrap">
     <div class="container">
         <div class="row m-35 pc-40">
             <div class="col-md-12 col-sm-12 col-xs-12 p-35 pc-40">
@@ -274,6 +304,13 @@
         <div class="row m-35 pc-40">
             <!-- <div class="col-md-6 col-sm-6 col-xs-12 p-35">
                 <h3>Campaign : {{isset($campaign_info->campaign_title)? $campaign_info->campaign_title : ''}}</h3>
+            </div>
+        <div class="row m-35">
+            <div class="col-md-6 col-sm-6 col-xs-12 p-35">
+                <h3>Campaign : {{isset($campaign_info->campaign_title)? $campaign_info->campaign_title : ''}}</h3>
+            </div>
+            <div class="col-md-6 col-sm-6 col-xs-12 p-35">
+                <h3>Question : {{isset($question_info->question_title)? $question_info->question_title : ''}}</h3>
             </div>
             <div class="col-md-6 col-sm-6 col-xs-12 p-35">
                 <h3>Question : {{isset($question_info->question_title)? $question_info->question_title : ''}}</h3>
@@ -348,7 +385,6 @@
         </div>
     </div>
 </div>
-
 
 @elseif(!empty($_GET['search_campaign_id']))
 

@@ -681,17 +681,19 @@ class QuestionAnswerController extends Controller
             })
                 ->join('campaign_tbl', 'campaign_tbl.id', '=', 'question_answer_tbl.answer_campaign_id')
                 ->join('campaign_participate_tbl', 'campaign_tbl.id', '=', 'campaign_participate_tbl.participate_campaign_id')
-                ->join('surveyer_tbl', 'surveyer_tbl.id', '=', 'question_answer_tbl.answer_surveyer_id')
+                // ->join('surveyer_tbl', 'surveyer_tbl.id', '=', 'question_answer_tbl.answer_surveyer_id')
                 ->join('question_tbl', 'question_tbl.id', '=', 'question_answer_tbl.answer_question_id')
+                ->where('question_tbl.answer_type','!=','audio')
                 ->orderBy('question_answer_tbl.id','DESC')
-                ->select('question_answer_tbl.id AS question_answer_id', 'campaign_tbl.*', 'surveyer_tbl.*', 'question_tbl.*', 'question_answer_tbl.*', 'campaign_participate_tbl.campaign_participate_longitude', 'campaign_participate_tbl.campaign_participate_latitude')
+                ->select('question_answer_tbl.id AS question_answer_id', 'campaign_tbl.*', 'question_tbl.*', 'question_answer_tbl.*', 'campaign_participate_tbl.campaign_participate_longitude', 'campaign_participate_tbl.campaign_participate_latitude')
+                // ->select('question_answer_tbl.id AS question_answer_id', 'campaign_tbl.*', 'surveyer_tbl.*', 'question_tbl.*', 'question_answer_tbl.*', 'campaign_participate_tbl.campaign_participate_longitude', 'campaign_participate_tbl.campaign_participate_latitude')
                 ->paginate(20);
 
-            $question_answer_status = isset($_GET['question_answer_status'])? $_GET['question_answer_status']:0;
-            $answer_campaign_id = isset($_GET['answer_campaign_id'])? $_GET['answer_campaign_id']:0;
-            $answer_surveyer_id = isset($_GET['answer_surveyer_id'])? $_GET['answer_surveyer_id']:0;
+            $question_answer_status = isset($_GET['question_answer_status'])? $_GET['question_answer_status']: 22;
+            $answer_campaign_id = isset($_GET['answer_campaign_id'])? $_GET['answer_campaign_id']: 0;
+            $answer_surveyer_id = isset($_GET['answer_surveyer_id'])? $_GET['answer_surveyer_id']: 0;
 
-            $all_content->setPath(url('/questions/answer/list'));
+            $all_content->setPath(url('/question/answer/list'));
             $pagination = $all_content->appends(['question_answer_status' => $question_answer_status, 'answer_campaign_id' => $answer_campaign_id, 'answer_surveyer_id' => $answer_surveyer_id])->render();
             $data['pagination'] = $pagination;
             $data['perPage'] = $all_content->perPage();
@@ -701,12 +703,14 @@ class QuestionAnswerController extends Controller
             $all_content=\DB::table('question_answer_tbl')
                             ->join('campaign_tbl', 'campaign_tbl.id', '=', 'question_answer_tbl.answer_campaign_id')
                             ->join('campaign_participate_tbl', 'campaign_tbl.id', '=', 'campaign_participate_tbl.participate_campaign_id')
-                            ->join('surveyer_tbl', 'surveyer_tbl.id', '=', 'question_answer_tbl.answer_surveyer_id')
+                            // ->join('surveyer_tbl', 'surveyer_tbl.id', '=', 'question_answer_tbl.answer_surveyer_id')
                             ->join('question_tbl', 'question_tbl.id', '=', 'question_answer_tbl.answer_question_id')
                             ->orderBy('question_answer_tbl.id','DESC')
-                            ->select('question_answer_tbl.id AS question_answer_id', 'campaign_tbl.*', 'surveyer_tbl.*', 'question_tbl.*', 'question_answer_tbl.*', 'campaign_participate_tbl.campaign_participate_longitude', 'campaign_participate_tbl.campaign_participate_latitude')
-                            ->paginate(20);
-            $all_content->setPath(url('/questions/answer/list'));
+                            ->where('question_tbl.answer_type','!=','audio')
+                            ->select('question_answer_tbl.id AS question_answer_id', 'campaign_tbl.*', 'question_tbl.*', 'question_answer_tbl.*', 'campaign_participate_tbl.campaign_participate_longitude', 'campaign_participate_tbl.campaign_participate_latitude')
+                            // ->select('question_answer_tbl.id AS question_answer_id', 'campaign_tbl.*', 'surveyer_tbl.*', 'question_tbl.*', 'question_answer_tbl.*', 'campaign_participate_tbl.campaign_participate_longitude', 'campaign_participate_tbl.campaign_participate_latitude')
+                            ->paginate(10);
+            $all_content->setPath(url('/question/answer/list'));
             $pagination = $all_content->render();
             $data['perPage'] = $all_content->perPage();
             $data['pagination'] = $pagination;
@@ -720,6 +724,71 @@ class QuestionAnswerController extends Controller
         $data['page_title'] = $this->page_title;
         $data['page_desc'] = $this->page_desc;
         return view('pages.question-answer.index',$data);
+    }
+
+
+    /********************************************
+    ## Show the list of all Audio Content
+     *********************************************/
+    public function getAllAudioContent()
+    {
+        if(isset($_GET['answer_campaign_id'])){
+            $all_content =  \DB::table('question_answer_tbl')->where(function($query){
+                if(isset($_GET['answer_campaign_id']) && $_GET['answer_campaign_id'] != 0){
+                    $query->where(function ($q){
+                        $q->where('answer_campaign_id', $_GET['answer_campaign_id']);
+                    });
+                }
+
+                if(isset($_GET['answer_question_id']) && $_GET['answer_question_id'] != 0){
+                    $query->where(function ($q){
+                        $q->where('answer_question_id', $_GET['answer_question_id']);
+                    });
+                }
+            })
+                ->join('campaign_tbl', 'campaign_tbl.id', '=', 'question_answer_tbl.answer_campaign_id')
+                ->join('campaign_participate_tbl', 'campaign_tbl.id', '=', 'campaign_participate_tbl.participate_campaign_id')
+                ->join('question_tbl', 'question_tbl.id', '=', 'question_answer_tbl.answer_question_id')
+                ->where('question_tbl.answer_type','audio')
+                ->orderBy('question_answer_tbl.id','DESC')
+                ->select('question_answer_tbl.id AS question_answer_id', 'campaign_tbl.*', 'question_tbl.*', 'question_answer_tbl.*', 'campaign_participate_tbl.campaign_participate_longitude', 'campaign_participate_tbl.campaign_participate_latitude')
+                ->paginate(20);
+
+            $question_answer_status = isset($_GET['question_answer_status'])? $_GET['question_answer_status']:0;
+            $answer_campaign_id = isset($_GET['answer_campaign_id'])? $_GET['answer_campaign_id']:0;
+            $answer_surveyer_id = isset($_GET['answer_surveyer_id'])? $_GET['answer_surveyer_id']:0;
+
+            $all_content->setPath(url('/question/audio/answer/list'));
+            $pagination = $all_content->appends(['question_answer_status' => $question_answer_status, 'answer_campaign_id' => $answer_campaign_id, 'answer_surveyer_id' => $answer_surveyer_id])->render();
+            $data['pagination'] = $pagination;
+            $data['perPage'] = $all_content->perPage();
+            $data['all_content'] = $all_content;
+
+            $data['all_question'] = \DB::table('question_tbl')->where('question_campaign_id',$_GET['answer_campaign_id'])->orderby('id','desc')->get();
+
+
+        } else{
+            $all_content=\DB::table('question_answer_tbl')
+                            ->join('campaign_tbl', 'campaign_tbl.id', '=', 'question_answer_tbl.answer_campaign_id')
+                            ->join('campaign_participate_tbl', 'campaign_tbl.id', '=', 'campaign_participate_tbl.participate_campaign_id')
+                            ->join('question_tbl', 'question_tbl.id', '=', 'question_answer_tbl.answer_question_id')
+                            ->where('question_tbl.answer_type','audio')
+                            ->orderBy('question_answer_tbl.id','DESC')
+                            ->select('question_answer_tbl.id AS question_answer_id', 'campaign_tbl.*', 'question_tbl.*', 'question_answer_tbl.*', 'campaign_participate_tbl.campaign_participate_longitude', 'campaign_participate_tbl.campaign_participate_latitude')
+                            ->paginate(20);
+            $all_content->setPath(url('/question/audio/answer/list'));
+            $pagination = $all_content->render();
+            $data['perPage'] = $all_content->perPage();
+            $data['pagination'] = $pagination;
+            $data['all_content'] = $all_content;
+
+        }
+
+        $data['all_campaign'] = \DB::table('campaign_tbl')->where('campaign_status','1')->orderby('id','desc')->get();
+
+        $data['page_title'] = $this->page_title;
+        $data['page_desc'] = $this->page_desc;
+        return view('pages.question-answer.audio-index',$data);
     }
 
     /********************************************

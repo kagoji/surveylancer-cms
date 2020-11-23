@@ -22,6 +22,8 @@ class QuestionAnswer extends Model
         'question_answer_option_3',
         'question_answer_option_4',
         'question_answer_text_value',
+        'question_answer_audio_value',
+        'question_answer_video_value',
         'question_answer_validate_type',
         'question_answer_validate',
         'question_answer_status',

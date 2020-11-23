@@ -13,6 +13,7 @@ class Question extends Model
         'question_campaign_name',
         'question_campaign_id',
         'question_type',
+        'answer_type',
         'question_position',
         'question_title',
         'question_option_1',

@@ -1,6 +1,21 @@
 @extends('layout.master')
 @section('content')
 <!--SHOW ERROR MESSAGE DIV-->
+<link rel="stylesheet" href="{{ asset('assets/css/chartCustom.css') }}" type="text/css" />
+
+<div class="container">
+    <div class="row">
+        <div class="col-xs-12">
+            <div class="AnalyticalReportMenueItemWrap">
+                <div class="graphTabContent">
+                    <a href="{{url('/requester/nps/report')}}" class="btn graphTabItem">NPS Net Promoter Score</a>
+                    <a href="{{url('/requester/ces/report')}}" class="btn graphTabItem active">CES Customer Satisfaction</a>
+                    <a href="{{url('/requester/csat/report')}}" class="btn graphTabItem">CSAT Customer Satisfaction</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
 
 <div class="row page_row">
     <div class="col-md-12">
@@ -31,7 +46,7 @@
 </div>
 <!--END ERROR MESSAGE DIV-->
 
-
+<!-- 
 <style type="text/css">
     @import url('https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;600;700;800&display=swap');
     /* font-family: 'Rubik', sans-serif; */
@@ -165,44 +180,56 @@
     .FollowUpWrap .FollowUpTable tr:last-child td:nth-child(3) {
         background: #F1F3EC;
     }
-</style>
+</style> -->
 <div class="topSec p-70">
+<div class="campTabBody">
     <div class="container">
         <div class="row m-35">
-            <div class="col-sm-12 p-35">
+            <div class="col-sm-6 col-xs-12 p-35">
                 <div class="tabbable">
-
                     <div class="panel-body">
                         <form method="get" action="{{url('/requester/ces/report')}}">
+                            <div class="row">
+                                <div class="col-md-5">
+                                    <div class="form-group has-feedback ">
+                                        <label for="search_from">
+                                            <strong>Search by Campaign : </strong>
+                                        </label>
+                                        <select class="form-control search-select select_campaign" name="search_campaign_id">
+                                            <option {{(isset($_GET['search_campaign_id']) && ($_GET['search_campaign_id']==0)) ? 'selected' : ''}} value="0">Select Campaign</option>
 
-                            <div class="col-md-3">
-                                <div class="form-group has-feedback ">
-                                    <label for="search_from">
-                                        <strong>Search by Campaign : </strong>
-                                    </label>
-                                    <select class="form-control search-select select_campaign" name="search_campaign_id">
-                                        <option {{(isset($_GET['search_campaign_id']) && ($_GET['search_campaign_id']==0)) ? 'selected' : ''}} value="0">Select Campaign</option>
-
-                                        @if(!empty($all_campaign) && count($all_campaign) > 0)
-                                        @foreach($all_campaign as $key => $list)
-                                        <option {{(isset($_GET['search_campaign_id']) && ($_GET['search_campaign_id'] == $list->id)) ? 'selected' : ''}} value="{{$list->id}}">{{$list->campaign_name}}</option>
-                                        @endforeach
-                                        @endif
-                                    </select>
+                                            @if(!empty($all_campaign) && count($all_campaign) > 0)
+                                            @foreach($all_campaign as $key => $list)
+                                            <option {{(isset($_GET['search_campaign_id']) && ($_GET['search_campaign_id'] == $list->id)) ? 'selected' : ''}} value="{{$list->id}}">{{$list->campaign_name}}</option>
+                                            @endforeach
+                                            @endif
+                                        </select>
+                                    </div>
                                 </div>
-                            </div>
-                            <div class="select_question">
+                                <div class="select_question">
 
-                            </div>
-
-                            <div class="col-md-1" style="margin-top:25px;">
-                                <div class="form-group">
-                                    <input type="submit" class="btn btn-primary btn-squared" value="Search">
+                                </div>
+                                <div class="col-md-2" style="margin-top:25px;">
+                                    <div class="form-group">
+                                        <input type="submit" class="btn btn-primary btn-squared btnSubmit" value="Search">
+                                    </div>
                                 </div>
                             </div>
                         </form>
                     </div>
-
+                </div>
+            </div>
+            <div class="col-sm-6 col-xs-12 p-35">
+                <div class="panel-body campainTab">
+                    <div class="form-group">
+                        <label for="search_from">
+                            <strong> &nbsp; </strong>
+                        </label>
+                        <ul class="nav nav-tabs">
+                            <li role="presentation"><a href="{{url('requester/campaign/participate/countdown')}}">General</a></li>
+                            <li role="presentation" class="active"><a href="{{url('requester/nps/report')}}">Analytical</a></li>
+                        </ul>
+                    </div>
                 </div>
             </div>
         </div>
@@ -273,11 +300,15 @@
         </div>
         <div class="row m-35 mc-40">
             <!-- <div class="col-md-6 col-sm-6 col-xs-12 p-35">
+=======
+            <div class="col-md-6 col-sm-6 col-xs-12 p-35">
+>>>>>>> cfa1a2e34f116798b496911d53b5cdef66757572
                 <h3>Campaign : {{isset($campaign_info->campaign_title)? $campaign_info->campaign_title : ''}}</h3>
             </div>
             <div class="col-md-6 col-sm-6 col-xs-12 p-35">
                 <h3>Question : {{isset($question_info->question_title)? $question_info->question_title : ''}}</h3>
             </div> -->
+            </div>
             <!-- <div class="col-md-6 col-sm-6 col-xs-12 p-35">
                 <div class="npsSingleBox borderGray br20 p20">
                     <h3 class="qTitle text-center">
@@ -313,8 +344,8 @@
                     <h3 class="qTitle text-center">
                         Customer Effort Score
                     </h3>
-                    <div class="FollowUpWrap">
-                        <table class="table FollowUpTable">
+                    <div class="FollowUpWrap align-items-center">
+                        <table class="table FollowUpTable cesFollowUpTable">
                             <tr>
                                 <td class="text-center" style="background: none; border-bottom: none;"></td>
                                 <td class="text-center" style="background: none; border-bottom: none;"></td>
@@ -332,14 +363,28 @@
                             </tr>
                             <tr>
                                 <td colspan="{{round(isset($question_summery['option_1_percent'])? $question_summery['option_1_percent']/10 : 0)+1}}" class="text-center">
+                                    <p>&nbsp;</p>
+                                    <h5>&nbsp;</h5>
+                                </td>
+                                <td colspan="{{round(isset($question_summery['option_2_percent'])? $question_summery['option_2_percent']/10 : 0)+1}}" class="text-center Passives">
+                                    <p>&nbsp;</p>
+                                    <h5>&nbsp;</h5>
+                                </td>
+                                <td colspan="{{round(isset($question_summery['option_3_percent'])? $question_summery['option_3_percent']/10 : 0)+1}}" class="text-center promoter">
+                                    <p>&nbsp;</p>
+                                    <h5>&nbsp;</h5>
+                                </td>
+                            </tr>
+                            <tr class="cesScore">
+                                <td colspan="4" class="text-center">
                                     <p>Very High Effort</p>
                                     <h5>({{isset($question_summery['option_1_percent'])? $question_summery['option_1_percent'] : 0}}%)</h5>
                                 </td>
-                                <td colspan="{{round(isset($question_summery['option_2_percent'])? $question_summery['option_2_percent']/10 : 0)+1}}" class="text-center Passives">
+                                <td colspan="4" class="text-center">
                                     <p>Moderate Effort</p>
                                     <h5>({{isset($question_summery['option_2_percent'])? $question_summery['option_2_percent'] : 0+1}}%)</h5>
                                 </td>
-                                <td colspan="{{round(isset($question_summery['option_3_percent'])? $question_summery['option_3_percent']/10 : 0)+1}}" class="text-center promoter">
+                                <td colspan="5" class="text-center">
                                     <p>Very Low Effort</p>
                                     <h5>({{isset($question_summery['option_3_percent'])? $question_summery['option_3_percent'] : 0+1}}%)</h5>
                                 </td>
@@ -348,6 +393,26 @@
                     </div>
                 </div>
             </div>
+            <div class="col-md-6 col-sm-6 col-xs-12 p-35">
+                <div class="npsSingleBox borderGray br20 p20">
+                    <h3 class="qTitle text-center">
+                        CES Score
+                    </h3>
+                    <div class="PromoteScore">
+                        <p>{{isset($question_summery['ces_value'])? $question_summery['ces_value'] : 0}}</p>
+                    </div>
+                </div>
+            </div>
+            <!-- <div class="col-md-6 col-sm-6 col-xs-12 p-35">
+                <div class="npsSingleBox borderGray br20 p20">
+                    <h3 class="qTitle text-center">
+                        Average NPS by Industry
+                    </h3>
+                    <div class="npsBarChartWrap">
+                        <div id="top_x_div" style="width: 70%; height: 28px;"></div>
+                    </div>
+                </div>
+            </div> -->
         </div>
     </div>
 </div>

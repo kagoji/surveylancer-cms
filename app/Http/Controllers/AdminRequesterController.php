@@ -1586,7 +1586,7 @@ class AdminRequesterController extends Controller
             $data['all_campaign'] =  \App\Campaign::orderby('id','desc')->where('campaign_requester_id',\Auth::user()->requester_id)->get();
             $data['page_title'] = $this->page_title;
             $data['page_desc'] = $this->page_desc;
-            return view('pages.requester-campaign.final-countdown',$data);
+            return view('pages.requester-campaign.countdown2',$data);
 
         }catch (\Exception $e){
             $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();

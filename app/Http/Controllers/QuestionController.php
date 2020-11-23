@@ -90,11 +90,12 @@ class QuestionController extends Controller
         $v = \Validator::make($request->all(), [
             'question_title' => 'required',
             'question_type' => 'required',
+            'question_answer_type' => 'required',
             'question_campaign_id' => 'required',
             'question_position' => 'required',
-            'question_option_1' => 'required',
+            /*'question_option_1' => 'required',
             'question_option_2' => 'required',
-            'question_option_3' => 'required',
+            'question_option_3' => 'required',*/
             'question_points' => 'required',
             'question_description' => 'max:190',
         ]);
@@ -114,6 +115,13 @@ class QuestionController extends Controller
                     return redirect()->back()->with('errormessage','Invalid Campaign');
                 }
 
+                if(!empty($request->input('question_answer_type')) && ($request->input('question_answer_type') == 'mcq')){
+
+                    if(empty($request->input('question_option_1')) && empty($request->input('question_option_2'))){
+                        return redirect()->back()->with('errormessage','Question option is required.');
+                    }
+
+                }
 
                 $question_title=$request->input('question_title');
                 $slug=explode(' ', strtolower($request->input('question_title')));
@@ -134,6 +142,7 @@ class QuestionController extends Controller
 
                 $data['question_title']=$request->input('question_title');
                 $data['question_type']=$request->input('question_type');
+                $data['answer_type']=$request->input('question_answer_type');
                 $data['question_campaign_name']=$question_campaign_name;
                 $data['question_campaign_id']=$request->input('question_campaign_id');
                 $data['question_position']=$request->input('question_position');
@@ -243,11 +252,12 @@ class QuestionController extends Controller
         $v = \Validator::make($request->all(), [
             'question_title' => 'required',
             'question_type' => 'required',
+            'question_answer_type' => 'required',
             'question_campaign_id' => 'required',
             'question_position' => 'required',
-            'question_option_1' => 'required',
+            /*'question_option_1' => 'required',
             'question_option_2' => 'required',
-            'question_option_3' => 'required',
+            'question_option_3' => 'required',*/
             'question_points' => 'required',
             'question_description' => 'max:190',
         ]);
@@ -267,6 +277,13 @@ class QuestionController extends Controller
 
                 $question_data= \DB::table('question_tbl')->where('id', $id)->first();
 
+                if(!empty($request->input('question_answer_type')) && ($request->input('question_answer_type') == 'mcq')){
+
+                    if(empty($request->input('question_option_1')) && empty($request->input('question_option_2'))){
+                        return redirect()->back()->with('errormessage','Question option is required.');
+                    }
+
+                }
 
                 $question_title=$request->input('question_title');
                 $slug=explode(' ', strtolower($request->input('question_title')));
@@ -286,6 +303,7 @@ class QuestionController extends Controller
 
                 $data['question_title']=$request->input('question_title');
                 $data['question_type']=$request->input('question_type');
+                $data['answer_type']=$request->input('question_answer_type');
                 $data['question_campaign_name']=$question_campaign_name;
                 $data['question_campaign_id']=$request->input('question_campaign_id');
                 $data['question_position']=$request->input('question_position');

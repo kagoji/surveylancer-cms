@@ -103,6 +103,7 @@
                                 <th>#</th>
                                 <th>Campaign Name</th>
                                 <th>Question Title</th>
+                                <th>Answer Type</th>
                                 <th>Question Type</th>
                                 <th>Question Position</th>
                                 <th>Option 1</th>
@@ -128,6 +129,7 @@
                                         <td>{{($key+1+($perPage*$page))}}</td>
                                         <td>{{$question->question_campaign_name}}</td>
                                         <td>{{$question->question_title}}</td>
+                                        <td>{{$question->answer_type}}</td>
                                         <td>{{$question->question_type}}</td>
                                         <td>{{$question->question_position}}</td>
                                         <td>{{$question->question_option_1}}</td>

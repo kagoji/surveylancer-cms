@@ -34,11 +34,6 @@
 <!--END ERROR MESSAGE DIV-->
 
 
-<style type="text/css">
-
-</style>
-
-
 <div class="campBody">
 	<div class="campTabBody">
 		<div class="container">
@@ -82,10 +77,12 @@
 							<label for="search_from">
 								<strong> &nbsp; </strong>
 							</label>
-							<ul class="nav nav-tabs">
-								<li role="presentation" class="active"><a href="{{url('question/campaign/participate/countdown')}}">General</a></li>
-								<li role="presentation"><a href="{{url('nps/report')}}">Analytical</a></li>
-							</ul>
+							@if(!empty($_GET['search_campaign_id']))
+								<ul class="nav nav-tabs">
+									<li role="presentation" class="active"><a href="{{url('question/campaign/participate/countdown')}}">General</a></li>
+									<li role="presentation"><a href="{{url('nps/report')}}">Analytical</a></li>
+								</ul>
+							@endif
 						</div>
 					</div>
 				</div>

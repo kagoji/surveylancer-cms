@@ -571,6 +571,8 @@ Route::group(['middleware' => ['admin_auth']], function () {
       #getAllContent
       Route::get('/question/answer/list',array('as'=>'Question Answer List' , 'desc'=>'entry & Edit', 'uses' =>'QuestionAnswerController@getAllContent'));
 
+      Route::get('/question/audio/answer/list',array('as'=>'Question Audio Answer List' , 'desc'=>'entry & Edit', 'uses' =>'QuestionAnswerController@getAllAudioContent'));
+
       #Create
       Route::get('/question/answer/{surveyer_id}/{campaign_id}/{question_position}',array('as'=>'Question Answer Create' , 'desc'=>'entry & Edit', 'uses' =>'QuestionAnswerController@FirstQuestionAnswer'));
 

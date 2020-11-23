@@ -172,7 +172,7 @@
                 <div class="tabbable">
 
                     <div class="panel-body">
-                        <form method="get" action="{{url('/nps/report')}}">
+                        <form method="get" action="{{url('/ces/report')}}">
 
                             <div class="col-md-3">
                                 <div class="form-group has-feedback ">
@@ -266,7 +266,7 @@
         <div class="row m-35">
             <div class="col-md-6 col-sm-6 col-xs-12 p-35"><h3>Campaign : {{isset($campaign_info->campaign_title)? $campaign_info->campaign_title : ''}}</h3></div>
             <div class="col-md-6 col-sm-6 col-xs-12 p-35"><h3>Question : {{isset($question_info->question_title)? $question_info->question_title : ''}}</h3></div>
-            <div class="col-md-6 col-sm-6 col-xs-12 p-35">
+            <!-- <div class="col-md-6 col-sm-6 col-xs-12 p-35">
                 <div class="npsSingleBox borderGray br20 p20">
                     <h3 class="qTitle text-center">
                         Average NPS score per customer toucvpoint
@@ -275,18 +275,18 @@
                         <div id='myChart'></div>
                     </div>
                 </div>
-            </div>
+            </div> -->
             <div class="col-md-6 col-sm-6 col-xs-12 p-35">
                 <div class="npsSingleBox borderGray br20 p20">
                     <h3 class="qTitle text-center">
-                        Net Promote Score
+                        CES Score
                     </h3>
                     <div class="PromoteScore">
-                        <p>{{isset($question_summery['nps_value'])? $question_summery['nps_value'] : 0}}</p>
+                        <p>{{isset($question_summery['ces_value'])? $question_summery['ces_value'] : 0}}</p>
                     </div>
                 </div>
             </div>
-            <div class="col-md-6 col-sm-6 col-xs-12 p-35">
+            <!-- <div class="col-md-6 col-sm-6 col-xs-12 p-35">
                 <div class="npsSingleBox borderGray br20 p20">
                     <h3 class="qTitle text-center">
                         Average NPS by Industry
@@ -295,38 +295,41 @@
                         <div id="top_x_div" style="width: 70%; height: 28px;"></div>
                     </div>
                 </div>
-            </div>
+            </div> -->
             <div class="col-md-6 col-sm-6 col-xs-12 p-35">
                 <div class="npsSingleBox borderGray br20 p20">
                     <h3 class="qTitle text-center">
-                        Detractors: Need Follow Up
+                        Customer Effort Score
                     </h3>
                     <div class="FollowUpWrap">
                         <table class="table FollowUpTable">
                             <tr>
-                                <td class="text-center">1</td>
-                                <td class="text-center">2</td>
-                                <td class="text-center">3</td>
-                                <td class="text-center">4</td>
-                                <td class="text-center">5</td>
-                                <td class="text-center">6</td>
-                                <td class="text-center Passives">7</td>
-                                <td class="text-center Passives">8</td>
-                                <td class="text-center promoter">9</td>
-                                <td class="text-center promoter">10</td>
+                                <td class="text-center" style="background: none; border-bottom: none;"></td>
+                                <td class="text-center" style="background: none; border-bottom: none;"></td>
+                                <td class="text-center" style="background: none; border-bottom: none;"></td>
+                                <td class="text-center" style="background: none; border-bottom: none;"></td>
+                                <td class="text-center" style="background: none; border-bottom: none;"></td>
+                                <td class="text-center" style="background: none; border-bottom: none;"></td>
+                                <td class="text-center" style="background: none; border-bottom: none;"></td>
+                                <td class="text-center" style="background: none; border-bottom: none;"></td>
+                                <td class="text-center" style="background: none; border-bottom: none;"></td>
+                                <td class="text-center" style="background: none; border-bottom: none;"></td>
+                                <td class="text-center" style="background: none; border-bottom: none;"></td>
+                                <td class="text-center" style="background: none; border-bottom: none;"></td>
+                                <td class="text-center" style="background: none; border-bottom: none;"></td>
                             </tr>
                             <tr>
-                                <td colspan="6" class="text-center">
-                                    <p>Detractors</p>
-                                    <h5>({{isset($question_summery['option_3_percent'])? $question_summery['option_3_percent'] : 0}}%)</h5>
-                                </td>
-                                <td colspan="2" class="text-center Passives">
-                                    <p>Passives</p>
-                                    <h5>({{isset($question_summery['option_2_percent'])? $question_summery['option_2_percent'] : 0}}%)</h5>
-                                </td>
-                                <td colspan="2" class="text-center promoter">
-                                    <p>Promoters</p>
+                                <td colspan="{{round(isset($question_summery['option_1_percent'])? $question_summery['option_1_percent']/10 : 0)+1}}" class="text-center">
+                                    <p>Very High Effort</p>
                                     <h5>({{isset($question_summery['option_1_percent'])? $question_summery['option_1_percent'] : 0}}%)</h5>
+                                </td>
+                                <td colspan="{{round(isset($question_summery['option_2_percent'])? $question_summery['option_2_percent']/10 : 0)+1}}" class="text-center Passives">
+                                    <p>Moderate Effort</p>
+                                    <h5>({{isset($question_summery['option_2_percent'])? $question_summery['option_2_percent'] : 0+1}}%)</h5>
+                                </td>
+                                <td colspan="{{round(isset($question_summery['option_3_percent'])? $question_summery['option_3_percent']/10 : 0)+1}}" class="text-center promoter">
+                                    <p>Very Low Effort</p>
+                                    <h5>({{isset($question_summery['option_3_percent'])? $question_summery['option_3_percent'] : 0+1}}%)</h5>
                                 </td>
                             </tr>
                         </table>
