@@ -194,21 +194,7 @@
                     </h3>
                     <div class="FollowUpWrap align-items-center">
                         <table class="table FollowUpTable cesFollowUpTable">
-                            <tr>
-                                <td class="text-center" style="background: none; border-bottom: none;"></td>
-                                <td class="text-center" style="background: none; border-bottom: none;"></td>
-                                <td class="text-center" style="background: none; border-bottom: none;"></td>
-                                <td class="text-center" style="background: none; border-bottom: none;"></td>
-                                <td class="text-center" style="background: none; border-bottom: none;"></td>
-                                <td class="text-center" style="background: none; border-bottom: none;"></td>
-                                <td class="text-center" style="background: none; border-bottom: none;"></td>
-                                <td class="text-center" style="background: none; border-bottom: none;"></td>
-                                <td class="text-center" style="background: none; border-bottom: none;"></td>
-                                <td class="text-center" style="background: none; border-bottom: none;"></td>
-                                <td class="text-center" style="background: none; border-bottom: none;"></td>
-                                <td class="text-center" style="background: none; border-bottom: none;"></td>
-                                <td class="text-center" style="background: none; border-bottom: none;"></td>
-                            </tr>
+                           
                             <tr>
                                 <td colspan="{{round(isset($question_summery['option_1_percent'])? $question_summery['option_1_percent']/10 : 0)+1}}" class="text-center">
                                     <p>&nbsp;</p>
@@ -223,21 +209,21 @@
                                     <h5>&nbsp;</h5>
                                 </td>
                             </tr>
-                            <tr class="cesScore" >
-                                <td colspan="4" class="text-center">
-                                    <p>Very High Effort</p>
-                                    <h5>({{isset($question_summery['option_1_percent'])? $question_summery['option_1_percent'] : 0}}%)</h5>
-                                </td>
-                                <td colspan="4" class="text-center">
-                                    <p>Moderate Effort</p>
-                                    <h5>({{isset($question_summery['option_2_percent'])? $question_summery['option_2_percent'] : 0+1}}%)</h5>
-                                </td>
-                                <td colspan="5" class="text-center">
-                                    <p>Very Low Effort</p>
-                                    <h5>({{isset($question_summery['option_3_percent'])? $question_summery['option_3_percent'] : 0+1}}%)</h5>
-                                </td>
-                            </tr>
                         </table>
+                        <div class="cesScoreTable">
+                            <div class="cesScoreItem">
+                                <p>Very High Effort</p>
+                                <h5>({{isset($question_summery['option_1_percent'])? $question_summery['option_1_percent'] : 0}}%)</h5>
+                            </div>
+                            <div class="cesScoreItem">
+                                <p>Very High Effort</p>
+                                <h5>({{isset($question_summery['option_1_percent'])? $question_summery['option_1_percent'] : 0}}%)</h5>
+                            </div>
+                            <div class="cesScoreItem">
+                                <p>Very High Effort</p>
+                                <h5>({{isset($question_summery['option_1_percent'])? $question_summery['option_1_percent'] : 0}}%)</h5>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
