@@ -1242,7 +1242,7 @@ class RequesterApiController extends Controller
 
                                 if(!empty($campaign_participate_info)){
 
-                                    $campaign_participate_data['participate_campaign_id']=$answer_campaign_id;
+                                    $campaign_participate_data['participate_campaign_id']=$campaign_id;
                                     $campaign_participate_data['participate_campaign_name']=$select_campaign->campaign_name;
                                     $campaign_participate_data['campaign_participate_mobile']=$campaign_participate_mobile;
                                     $campaign_participate_data['campaign_participate_occupation']=isset($select_participate->participate_occupation)? $select_participate->participate_occupation : '';
@@ -1262,7 +1262,7 @@ class RequesterApiController extends Controller
                                     $campaign_participate_data['updated_at']=$now;
 
 
-                                    $campaign_participate_info = \DB::table('campaign_participate_tbl')->where('participate_campaign_id',$answer_campaign_id)->where('campaign_participate_mobile',$campaign_participate_mobile)->first();
+                                    $campaign_participate_info = \DB::table('campaign_participate_tbl')->where('participate_campaign_id',$campaign_id)->where('campaign_participate_mobile',$campaign_participate_mobile)->first();
 
                                     if(!empty($campaign_participate_info)){
 
@@ -1517,7 +1517,7 @@ class RequesterApiController extends Controller
 
                         if(!empty($campaign_participate_info)){
 
-                            $campaign_participate_data['participate_campaign_id']=$answer_campaign_id;
+                            $campaign_participate_data['participate_campaign_id']=$campaign_id;
                             $campaign_participate_data['participate_campaign_name']=$select_campaign->campaign_name;
                             $campaign_participate_data['campaign_participate_anonymous']=$campaign_participate_anonymous;
                            
@@ -1526,7 +1526,7 @@ class RequesterApiController extends Controller
                             $campaign_participate_data['updated_at']=$now;
 
 
-                            $campaign_participate_info = \DB::table('campaign_participate_tbl')->where('participate_campaign_id',$answer_campaign_id)->where('campaign_participate_anonymous',$campaign_participate_anonymous)->first();
+                            $campaign_participate_info = \DB::table('campaign_participate_tbl')->where('participate_campaign_id',$campaign_id)->where('campaign_participate_anonymous',$campaign_participate_anonymous)->first();
 
                             if(!empty($campaign_participate_info)){
 
