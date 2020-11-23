@@ -758,7 +758,7 @@ class QuestionAnswerController extends Controller
             $answer_campaign_id = isset($_GET['answer_campaign_id'])? $_GET['answer_campaign_id']:0;
             $answer_surveyer_id = isset($_GET['answer_surveyer_id'])? $_GET['answer_surveyer_id']:0;
 
-            $all_content->setPath(url('/questions/audio/answer/list'));
+            $all_content->setPath(url('/question/audio/answer/list'));
             $pagination = $all_content->appends(['question_answer_status' => $question_answer_status, 'answer_campaign_id' => $answer_campaign_id, 'answer_surveyer_id' => $answer_surveyer_id])->render();
             $data['pagination'] = $pagination;
             $data['perPage'] = $all_content->perPage();
@@ -776,7 +776,7 @@ class QuestionAnswerController extends Controller
                             ->orderBy('question_answer_tbl.id','DESC')
                             ->select('question_answer_tbl.id AS question_answer_id', 'campaign_tbl.*', 'question_tbl.*', 'question_answer_tbl.*', 'campaign_participate_tbl.campaign_participate_longitude', 'campaign_participate_tbl.campaign_participate_latitude')
                             ->paginate(20);
-            $all_content->setPath(url('/questions/audio/answer/list'));
+            $all_content->setPath(url('/question/audio/answer/list'));
             $pagination = $all_content->render();
             $data['perPage'] = $all_content->perPage();
             $data['pagination'] = $pagination;
