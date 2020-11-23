@@ -50,6 +50,142 @@
 </div>
 <!--END ERROR MESSAGE DIV-->
 
+<!-- 
+<style type="text/css">
+    @import url('https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;600;700;800&display=swap');
+    /* font-family: 'Rubik', sans-serif; */
+
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+    /* font-family: 'Poppins', sans-serif; */
+
+    .bgGray {
+        background: #F8F8FA;
+    }
+
+    .br20 {
+        border-radius: 20px;
+    }
+
+    .p20 {
+        padding: 20px;
+    }
+
+    .p-70 {
+        padding: 0 70px;
+    }
+
+    .m-35 {
+        margin: 0 -35px;
+    }
+
+    .p-35 {
+        padding: 0 35px;
+    }
+
+    .qTitle {
+        margin: 0;
+        color: #231E4A;
+        font-size: 24px;
+        font-weight: 400;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    .borderGray {
+        border: 1px solid #ecc9c9;
+    }
+
+    .npsSingleBox {
+        height: 360px;
+        overflow: hidden;
+        margin-bottom: 70px;
+    }
+
+    .npsBarChartWrap {
+        padding-top: 20px;
+        display: flex;
+        justify-content: center;
+    }
+
+    .PromoteScore {
+        height: 300px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .PromoteScore p {
+        color: #6DD27A;
+        font-family: 'Rubik', sans-serif;
+        font-size: 118px;
+        font-weight: 400;
+        margin-bottom: 0;
+    }
+
+    .FollowUpWrap {
+        height: 300px;
+        display: flex;
+        align-items: flex-end;
+    }
+
+
+    .FollowUpWrap .FollowUpTable tr td {
+        font-size: 16px;
+        color: #BF5858;
+        font-weight: 600;
+        border: none;
+        background: #F8F8FA;
+        background: #F9E5E7;
+        width: 10%;
+    }
+
+    .FollowUpWrap .FollowUpTable tr:first-child td {
+        border-bottom: 1px solid #ecc9c9;
+    }
+
+    .FollowUpWrap .FollowUpTable tr td p {
+        margin-bottom: 0;
+    }
+
+    .FollowUpWrap .FollowUpTable tr td h5 {
+        font-weight: 600;
+        font-size: 20px;
+        margin: 0;
+    }
+
+    .FollowUpWrap .FollowUpTable tr td.Passives {
+        color: #DFB562;
+    }
+
+    .FollowUpWrap .FollowUpTable tr td.promoter {
+        color: #9BBF8D;
+    }
+
+    .FollowUpWrap .FollowUpTable tr td:nth-child(7),
+    .FollowUpWrap .FollowUpTable tr td:nth-child(8) {
+        background: #F1F3EC;
+        background: #FAF4E6;
+    }
+
+    .FollowUpWrap .FollowUpTable tr td:nth-child(9),
+    .FollowUpWrap .FollowUpTable tr td:nth-child(10) {
+        background: #f8f9f5;
+        background: #F1F3EC;
+    }
+
+    .FollowUpWrap .FollowUpTable tr:last-child td:nth-child(1) {
+        background: #F9E5E7;
+        padding-right: 20px;
+    }
+
+    .FollowUpWrap .FollowUpTable tr:last-child td:nth-child(2) {
+        background: #FAF4E6;
+    }
+
+    .FollowUpWrap .FollowUpTable tr:last-child td:nth-child(3) {
+        background: #F1F3EC;
+    }
+</style> -->
+<div class="topSec p-70">
 <div class="campTabBody">
     <div class="container">
         <div class="row m-35">
@@ -122,11 +258,11 @@
         var data = new google.visualization.arrayToDataTable([
             ['Opening Move', 'Percentage'],
             [" ", 0],
-            ["Satisfied", <?php echo isset($question_summery['option_1_percent'])? $question_summery['option_1_percent'] : 0 ;?>],
+            ["Satisfied", <?php echo isset($question_summery['option_1_percent']) ? $question_summery['option_1_percent'] : 0; ?>],
             [" ", 0],
-            ["Neutral", <?php echo isset($question_summery['option_2_percent'])? $question_summery['option_2_percent'] : 0 ;?>],
+            ["Neutral", <?php echo isset($question_summery['option_2_percent']) ? $question_summery['option_2_percent'] : 0; ?>],
             [" ", 0],
-            ["Dissatisfied", <?php echo isset($question_summery['option_3_percent'])? $question_summery['option_3_percent'] : 0 ;?>],
+            ["Dissatisfied", <?php echo isset($question_summery['option_3_percent']) ? $question_summery['option_3_percent'] : 0; ?>],
             [" ", 0],
         ]);
 
@@ -160,9 +296,20 @@
 <div class="npsWrap p-70">
     <div class="container">
         <div class="row m-35">
-            <div class="col-md-6 col-sm-6 col-xs-12 p-35"><h3>Campaign : {{isset($campaign_info->campaign_title)? $campaign_info->campaign_title : ''}}</h3></div>
-            <div class="col-md-6 col-sm-6 col-xs-12 p-35"><h3>Question : {{isset($question_info->question_title)? $question_info->question_title : ''}}</h3></div>
+            <div class="col-md-12 col-sm-12 col-xs-12 p-35">
+                <h5><b>Campaign :</b> {{isset($campaign_info->campaign_title)? $campaign_info->campaign_title : ''}}</h5>
+                <h5><b>Question :</b> {{isset($question_info->question_title)? $question_info->question_title : ''}}</h5>
+                <p>&nbsp;</p>
+            </div>
+        </div>
+        <div class="row m-35 mc-40">
+            <!-- <div class="col-md-6 col-sm-6 col-xs-12 p-35">
+                <h3>Campaign : {{isset($campaign_info->campaign_title)? $campaign_info->campaign_title : ''}}</h3>
+            </div>
             <div class="col-md-6 col-sm-6 col-xs-12 p-35">
+                <h3>Question : {{isset($question_info->question_title)? $question_info->question_title : ''}}</h3>
+            </div> -->
+            <div class="col-lg-6 col-md-12 col-sm-12 col-xs-12 p-35 pc-40">
                 <div class="npsSingleBox borderGray br20 p20">
                     <h3 class="qTitle text-center">
                         Average CSAT Score
@@ -172,7 +319,7 @@
                     </div>
                 </div>
             </div>
-            <div class="col-md-6 col-sm-6 col-xs-12 p-35">
+            <div class="col-lg-6 col-md-12 col-sm-12 col-xs-12 p-35 pc-40">
                 <div class="npsSingleBox borderGray br20 p20">
                     <h3 class="qTitle text-center">
                         CSAT Score
@@ -321,8 +468,7 @@
                     labels: ['0', '33', '66', '100'],
                     ring: {
                         size: 50,
-                        rules: [
-                            {
+                        rules: [{
                                 rule: '%v <= 100 && %v >= 67',
                                 backgroundColor: '#F16E64'
                             },
@@ -345,7 +491,7 @@
                 //     resetTimeout:1000
                 // },
                 series: [{
-                    values: [<?php echo isset($question_summery['csat_value'])? $question_summery['csat_value'] : 0; ?>], // starting value
+                    values: [<?php echo isset($question_summery['csat_value']) ? $question_summery['csat_value'] : 0; ?>], // starting value
                     backgroundColor: 'black',
                     indicator: [5, 0.5, 5, 5, 0.5],
                     animation: {

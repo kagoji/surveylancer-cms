@@ -50,8 +50,8 @@
 
 <div class="campTabBody">
     <div class="container">
-        <div class="row m-35">
-            <div class="col-sm-6 col-xs-12 p-35">
+        <div class="row m-35 pc-40">
+            <div class="col-sm-6 col-xs-12 p-35 pc-40">
                 <div class="tabbable">
                     <div class="panel-body">
                         <form method="get" action="{{url('/ces/report')}}">
@@ -85,7 +85,7 @@
                     </div>
                 </div>
             </div>
-            <div class="col-sm-6 col-xs-12 p-35">
+            <div class="col-sm-6 col-xs-12 p-35 pc-40">
                 <div class="panel-body campainTab">
                     <div class="form-group">
                         <label for="search_from">
@@ -158,12 +158,19 @@
 <div class="npsWrap p-70">
     <div class="container">
         <div class="row m-35">
-            <div class="col-md-6 col-sm-6 col-xs-12 p-35">
+            <div class="col-md-12 col-sm-12 col-xs-12 p-35">
+                <h5><b>Campaign :</b> {{isset($campaign_info->campaign_title)? $campaign_info->campaign_title : ''}}</h5>
+                <h5><b>Question :</b> {{isset($question_info->question_title)? $question_info->question_title : ''}}</h5>
+                <p>&nbsp;</p>
+            </div>
+        </div>
+        <div class="row m-35 mc-40">
+            <!-- <div class="col-md-6 col-sm-6 col-xs-12 p-35">
                 <h3>Campaign : {{isset($campaign_info->campaign_title)? $campaign_info->campaign_title : ''}}</h3>
             </div>
             <div class="col-md-6 col-sm-6 col-xs-12 p-35">
                 <h3>Question : {{isset($question_info->question_title)? $question_info->question_title : ''}}</h3>
-            </div>
+            </div> -->
             <!-- <div class="col-md-6 col-sm-6 col-xs-12 p-35">
                 <div class="npsSingleBox borderGray br20 p20">
                     <h3 class="qTitle text-center">
@@ -174,28 +181,14 @@
                     </div>
                 </div>
             </div> -->
-            <div class="col-md-6 col-sm-6 col-xs-12 p-35">
+            <div class="col-lg-6 col-md-12 col-sm-12 col-xs-12 p-35 pc-40">
                 <div class="npsSingleBox borderGray br20 p20">
                     <h3 class="qTitle text-center">
                         Customer Effort Score
                     </h3>
                     <div class="FollowUpWrap align-items-center">
                         <table class="table FollowUpTable cesFollowUpTable">
-                            <tr>
-                                <td class="text-center" style="background: none; border-bottom: none;"></td>
-                                <td class="text-center" style="background: none; border-bottom: none;"></td>
-                                <td class="text-center" style="background: none; border-bottom: none;"></td>
-                                <td class="text-center" style="background: none; border-bottom: none;"></td>
-                                <td class="text-center" style="background: none; border-bottom: none;"></td>
-                                <td class="text-center" style="background: none; border-bottom: none;"></td>
-                                <td class="text-center" style="background: none; border-bottom: none;"></td>
-                                <td class="text-center" style="background: none; border-bottom: none;"></td>
-                                <td class="text-center" style="background: none; border-bottom: none;"></td>
-                                <td class="text-center" style="background: none; border-bottom: none;"></td>
-                                <td class="text-center" style="background: none; border-bottom: none;"></td>
-                                <td class="text-center" style="background: none; border-bottom: none;"></td>
-                                <td class="text-center" style="background: none; border-bottom: none;"></td>
-                            </tr>
+                           
                             <tr>
                                 <td colspan="{{round(isset($question_summery['option_1_percent'])? $question_summery['option_1_percent']/10 : 0)+1}}" class="text-center">
                                     <p>&nbsp;</p>
@@ -210,25 +203,25 @@
                                     <h5>&nbsp;</h5>
                                 </td>
                             </tr>
-                            <tr class="cesScore">
-                                <td colspan="4" class="text-center">
-                                    <p>Very High Effort</p>
-                                    <h5>({{isset($question_summery['option_1_percent'])? $question_summery['option_1_percent'] : 0}}%)</h5>
-                                </td>
-                                <td colspan="4" class="text-center">
-                                    <p>Moderate Effort</p>
-                                    <h5>({{isset($question_summery['option_2_percent'])? $question_summery['option_2_percent'] : 0+1}}%)</h5>
-                                </td>
-                                <td colspan="5" class="text-center">
-                                    <p>Very Low Effort</p>
-                                    <h5>({{isset($question_summery['option_3_percent'])? $question_summery['option_3_percent'] : 0+1}}%)</h5>
-                                </td>
-                            </tr>
                         </table>
+                        <div class="cesScoreTable">
+                            <div class="cesScoreItem">
+                                <p>Very High Effort</p>
+                                <h5>({{isset($question_summery['option_1_percent'])? $question_summery['option_1_percent'] : 0}}%)</h5>
+                            </div>
+                            <div class="cesScoreItem">
+                                <p>Very High Effort</p>
+                                <h5>({{isset($question_summery['option_1_percent'])? $question_summery['option_1_percent'] : 0}}%)</h5>
+                            </div>
+                            <div class="cesScoreItem">
+                                <p>Very High Effort</p>
+                                <h5>({{isset($question_summery['option_1_percent'])? $question_summery['option_1_percent'] : 0}}%)</h5>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
-            <div class="col-md-6 col-sm-6 col-xs-12 p-35">
+            <div class="col-lg-6 col-md-12 col-sm-12 col-xs-12 p-35 pc-40">
                 <div class="npsSingleBox borderGray br20 p20">
                     <h3 class="qTitle text-center">
                         CES Score
