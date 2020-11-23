@@ -299,7 +299,7 @@ class AnalyticReportController extends Controller
                     $data['answer_question_id'] = $answer_question_id;
 
                     $number_of_responses = $total_check_content;
-                    $csat_value = round(($question_answer_option_1 / $number_of_responses)*100 );
+                    $csat_value = round((($question_answer_option_1 / $number_of_responses)*100), 2);
 
 
                     $question_summery =[
@@ -608,7 +608,7 @@ class AnalyticReportController extends Controller
                     $data['answer_question_id'] = $answer_question_id;
 
                     $number_of_responses = $total_check_content;
-                    $csat_value = ($question_answer_option_1 / $number_of_responses)*100;
+                    $csat_value = round((($question_answer_option_1 / $number_of_responses)*100),2);
 
 
                     $question_summery =[
