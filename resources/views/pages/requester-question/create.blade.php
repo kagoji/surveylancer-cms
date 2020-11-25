@@ -175,8 +175,8 @@
                                                     <span class="symbol required" aria-required="true"></span>
                                                 </label>
                                                 <div class="col-sm-6">
-                                                    <input type="radio" name="question_special" value="1" checked=""> Yes<br>
-                                                    <input type="radio" name="question_special" value="0"> No
+                                                    <input type="radio" name="question_special" value="1"> Yes<br>
+                                                    <input type="radio" name="question_special" value="0" checked=""> No
                                                 </div>
                                             </div>
 
