@@ -5930,7 +5930,8 @@ class ApiControllerV2 extends Controller
 
 
 	                $all_content= \App\Campaign::where('campaign_status',1)
-	                // ->where('campaign_tbl.campaign_category', $category_id)
+                    // ->where('campaign_tbl.campaign_category', $category_id)
+	                ->where('campaign_tbl.campaign_category', 8)
 	                ->where('campaign_tbl.campaign_for','!=', 'surveyer')
                     ->where('campaign_tbl.is_kiosk','!=', '1')
                     ->join('category_tbl', 'campaign_tbl.campaign_category', '=', 'category_tbl.id')
