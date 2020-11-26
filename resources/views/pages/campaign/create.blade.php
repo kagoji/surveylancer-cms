@@ -107,6 +107,7 @@
                                             <div class="form-group">
                                                 <label class="col-sm-2 control-label">
                                                     <strong>Campaign Title</strong>
+                                                    <span class="symbol required" aria-required="true"></span>
                                                 </label>
                                                 <div class="col-sm-6">
                                                     <input type="text" class="form-control" name="campaign_title">
