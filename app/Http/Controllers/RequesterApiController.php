@@ -253,6 +253,78 @@ class RequesterApiController extends Controller
     
 
     /********************************************
+    ## getRequesterCampaignQuestionInfo
+    *********************************************/
+
+    public function getRequesterCampaignQuestionInfo(){
+
+        $now=date('Y-m-d H:i:s');
+
+        try{
+
+            $accessinfo = \Request::input('accessinfo');
+            $campaigninfo = \Request::input('campaigninfo');
+
+            $imei_no= isset($accessinfo['imei_no']) ? trim($accessinfo['imei_no']):'';
+            $access_token= isset($accessinfo['token']) ? trim($accessinfo['token']):'';
+
+            if(!empty($campaigninfo)){
+
+                $campaign_id=$campaigninfo['campaign_id'];
+
+                $response['select_campaign'] = \DB::table('campaign_tbl')
+                                        ->where('campaign_tbl.id',$campaign_id)
+                                        ->join('category_tbl', 'campaign_tbl.campaign_category', '=', 'category_tbl.id')
+                                        ->select('campaign_tbl.*','category_tbl.category_name','category_tbl.id AS category_id')
+                                        ->first();
+
+                $response['all_question'] = \DB::table('question_tbl')->where('question_campaign_id',$campaign_id)->where('question_status','1')->orderby('question_position','asc')->get();
+                $response['total_question'] = \DB::table('question_tbl')->where('question_campaign_id',$campaign_id)->where('question_status','1')->select(DB::raw('count(*) as user_count'))->count();
+
+                $response["success"]= [
+                    "statusCode"=> 200,
+                    "successMessage"=> "Get Campaign Question Successfully.",
+                    "serverReferenceCode"=>$now
+                ];
+
+
+                \App\System::APILogWrite(\Request::all(),$response);
+                return \Response::json($response);
+
+            }else{
+
+                $response["errors"]= [
+                        "statusCode"=> 403,
+                        "errorMessage"=> "Invalid User or invalid campaign",
+                        "serverReferenceCode"=> $now
+                    ];
+
+                \App\Api::ResponseLogWrite('Invalid User Info',json_encode($response));
+
+                return \Response::json($response);
+            }
+
+        }catch(\Exception $e){
+
+            $response["errors"]= [
+                    "statusCode"=> 501,
+                    "errorMessage"=> "Missing or incorrect data, Sorry the requested resource does not exist",
+                    "serverReferenceCode"=> $now,
+                ];
+
+
+            $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
+
+            \App\System::ApiErrorLogWrite($message);
+            \App\Api::ResponseLogWrite($message,json_encode($response));
+            return \Response::json($response);
+        }
+
+
+    }
+
+
+    /********************************************
     ## kioskPerticipateAdd
     *********************************************/
 

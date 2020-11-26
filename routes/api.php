@@ -272,6 +272,7 @@ Route::group(['prefix' => '/v2','middleware' => ['api']], function() {
         #requester
         Route::post('/requesterLogin', array('as'=>'Requester Login', 'uses'=>'RequesterApiController@requesterLogin'));
         Route::post('/getRequesterCampaignInfo', array('as'=>'Get Requester Campaign Info', 'uses'=>'RequesterApiController@getRequesterCampaignInfo'));
+        Route::post('/getRequesterCampaignQuestionInfo', array('as'=>'Get Requester Campaign Question Info', 'uses'=>'RequesterApiController@getRequesterCampaignQuestionInfo'));
         Route::post('/kioskPerticipateAdd', array('as'=>'kiosk Perticipate Add', 'uses'=>'RequesterApiController@kioskPerticipateAdd'));
         Route::post('/kioskQuestionAnswerStore', array('as'=>'Kiosk Question Answer Store', 'uses'=>'RequesterApiController@kioskQuestionAnswerStore'));
 
