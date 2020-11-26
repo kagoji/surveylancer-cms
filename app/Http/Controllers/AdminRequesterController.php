@@ -901,7 +901,7 @@ class AdminRequesterController extends Controller
                 $data['campaign_cost_for_surveyer']=$request->input('campaign_cost_for_surveyer');
                 $data['campaign_description']=$request->input('campaign_description');
                 $data['is_paid_campaign']=1;
-                $data['is_kiosk']= !empty($request->input('is_kiosk'))? $request->input('is_kiosk') : 0;
+                $data['is_kiosk']= !empty($request->input('is_kiosk')) && ($request->input('is_kiosk') != '')? $request->input('is_kiosk') : 0;
                 $data['target_user_type']=$request->input('target_user_type');
                 $data['campaign_published_status']= 0;
                 $data['campaign_status']= 2;
@@ -1017,7 +1017,7 @@ class AdminRequesterController extends Controller
                 $data['campaign_cost_for_surveyer']=$request->input('campaign_cost_for_surveyer');
                 $data['campaign_description']=$request->input('campaign_description');
                 $data['is_paid_campaign']=1;
-                $data['is_kiosk']= !empty($request->input('is_kiosk'))? $request->input('is_kiosk') : 0;
+                $data['is_kiosk']= !empty($request->input('is_kiosk')) && ($request->input('is_kiosk') != '')? $request->input('is_kiosk') : 0;
                 $data['target_user_type']=$request->input('target_user_type');
                 $data['campaign_image'] = $campaign_image;
                 $data['campaign_updated_by'] = \Auth::user()->id;
