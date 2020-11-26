@@ -159,7 +159,7 @@
                                                     <span class="symbol required" aria-required="true"></span>
                                                 </label>
                                                 <div class="col-sm-6">
-                                                    <input type="text" class="form-control" name="campaign_create_date" value="{{date("m-d-y")}}" readonly="">
+                                                    <input type="text" class="form-control" name="campaign_create_date" value="{{date("m-d-Y")}}" readonly="">
                                                 </div>
                                             </div>
 
