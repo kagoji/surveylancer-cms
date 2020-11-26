@@ -376,7 +376,7 @@ class CampaignController extends Controller
                 $data['campaign_is_in_general']=$request->input('campaign_is_in_general');
                 $data['is_paid_campaign']=$request->input('is_paid_campaign');
                 $data['is_disclose']=$request->input('is_disclose');
-                $data['is_kiosk']= !empty($request->input('is_kiosk'))? $request->input('is_kiosk') : 0;
+                $data['is_kiosk']= !empty($request->input('is_kiosk')) && ($request->input('is_kiosk') != '')? $request->input('is_kiosk') : 0;
                 $data['target_user_type']=$request->input('target_user_type');
                 $data['campaign_image'] = $campaign_image;
                 $data['campaign_updated_by'] = \Auth::user()->id;
