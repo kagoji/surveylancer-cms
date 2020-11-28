@@ -154,7 +154,7 @@
                                             </div>
 
                                             
-                                            <div class="form-group">
+                                            <!-- <div class="form-group">
                                                 <label class="col-sm-2 control-label">
                                                     <strong> Create Date</strong>
                                                     <span class="symbol required" aria-required="true"></span>
@@ -162,7 +162,9 @@
                                                 <div class="col-sm-6">
                                                     <input type="text" class="form-control" name="campaign_create_date" value="{{date("m-d-Y")}}" readonly="">
                                                 </div>
-                                            </div>
+                                            </div> -->
+
+                                            <input type="hidden" class="form-control" name="campaign_create_date" value="{{date("m-d-Y")}}" readonly="">
 
                                             <div class="form-group">
                                                 <label class="col-sm-2 control-label">

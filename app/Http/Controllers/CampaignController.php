@@ -516,10 +516,10 @@ class CampaignController extends Controller
                     $data['campaign_total_num_of_zone']=$request->input('campaign_total_num_of_zone');
                     $data['campaign_cost_for_surveyer']=$request->input('campaign_cost_for_surveyer');
                     $data['campaign_description']=$request->input('campaign_description');
-                    $data['campaign_is_in_general']=$request->input('campaign_is_in_general');
-                    $data['is_paid_campaign']=$request->input('is_paid_campaign');
-                    $data['is_disclose']=$request->input('is_disclose');
-                    $data['is_kiosk']=$request->input('is_kiosk');
+                    $data['campaign_is_in_general']=!empty($request->input('campaign_is_in_general')) && ($request->input('campaign_is_in_general') != '')? $request->input('campaign_is_in_general') : 0;
+                    $data['is_paid_campaign']=!empty($request->input('is_paid_campaign')) && ($request->input('is_paid_campaign') != '')? $request->input('is_paid_campaign') : 0;
+                    $data['is_disclose']=!empty($request->input('is_disclose')) && ($request->input('is_disclose') != '')? $request->input('is_disclose') : 0;
+                    $data['is_kiosk']=!empty($request->input('is_kiosk')) && ($request->input('is_kiosk') != '')? $request->input('is_kiosk') : 0;
                     $data['target_user_type']=$request->input('target_user_type');
                     $data['campaign_published_status']= 0;
                     $data['campaign_status']= 0;
