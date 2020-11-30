@@ -1702,6 +1702,7 @@ class ApiControllerV2 extends Controller
                         if(isset($select_question) && empty($campaign_participate_info)){
 
                             $question_id = $select_question->id;
+                            $question_point = $select_question->question_points;
 
                             $campaign_participate_data['participate_campaign_id']=$answer_campaign_id;
                             $campaign_participate_data['participate_campaign_name']=$select_campaign->campaign_name;
@@ -1774,7 +1775,7 @@ class ApiControllerV2 extends Controller
                             
                             $participate_info = \DB::table('participate_tbl')->where('participate_mobile',$campaign_participate_mobile)->first();
 
-                            if(!empty($participate_info)){
+                            if(!empty($participate_info) && !empty($question_point)){
 
                                 $participate_points=($participate_info->participate_total_earn_points)+($select_question->question_points);
 
