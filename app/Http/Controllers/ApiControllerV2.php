@@ -4023,6 +4023,7 @@ class ApiControllerV2 extends Controller
                                 $all_question = \DB::table('question_tbl')->where('question_campaign_id',$campaign_id)->where('question_status','1')->orderby('question_position','asc')->get();
 
                                 $question_id = $select_question->id;
+                                $question_points = $select_question->question_points;
 
                                 $question_answer_data['answer_campaign_id']=$campaign_id;
                                 $question_answer_data['answer_surveyer_id']=$surveyer_id;
@@ -4052,7 +4053,7 @@ class ApiControllerV2 extends Controller
 
                                     $participate_info = \DB::table('participate_tbl')->where('participate_mobile',$participate_mobile)->first();
 
-                                    if(!empty($participate_info)){
+                                    if(!empty($participate_info) && !empty($question_points)){
 
                                         $participate_points=($participate_info->participate_total_earn_points)+($select_question->question_points);
 
