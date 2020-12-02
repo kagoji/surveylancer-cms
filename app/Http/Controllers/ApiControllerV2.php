@@ -2513,7 +2513,7 @@ class ApiControllerV2 extends Controller
                 $surveyer_info=\DB::table('surveyer_tbl')
                 ->where('surveyer_tbl.surveyer_mobile', $surveyer_mobile)
                 ->join('participate_tbl', 'participate_tbl.participate_mobile', '=', 'surveyer_tbl.surveyer_mobile')
-                ->select('surveyer_tbl.*','participate_tbl.participate_age','participate_tbl.participate_gender','participate_tbl.participate_religion','participate_tbl.participate_occupation')
+                ->select('surveyer_tbl.*','participate_tbl.participate_age','participate_tbl.participate_gender','participate_tbl.participate_religion','participate_tbl.participate_occupation','participate_tbl.participate_school','participate_tbl.participate_collage','participate_tbl.participate_university','participate_tbl.participate_family_member','participate_tbl.participate_family_details','participate_tbl.participate_company','participate_tbl.participate_designation')
                 ->first();
 
                 $user_data_info=\App\User::where('user_mobile',$surveyer_mobile)->first();
