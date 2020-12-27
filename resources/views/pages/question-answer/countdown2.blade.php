@@ -80,7 +80,7 @@
 							@if(!empty($_GET['search_campaign_id']))
 								<ul class="nav nav-tabs">
 									<li role="presentation" class="active"><a href="{{url('question/campaign/participate/countdown')}}">General</a></li>
-									<li role="presentation"><a href="{{url('nps/report')}}">Analytical</a></li>
+									<li role="presentation"><a href="{{url('corelation/report?search_campaign_id='.(isset($_GET['search_campaign_id']) ? $_GET['search_campaign_id'] : ''))}}">Analytical</a></li>
 								</ul>
 							@endif
 						</div>
