@@ -695,6 +695,11 @@ Route::group(['middleware' => ['admin_auth']], function () {
 
       Route::get('/ajax/get/question/by/campaign-{campaign_id}',array('as'=>'Question List' , 'desc'=>'entry & edit', 'uses' =>'AnalyticReportController@AjaxGetQuestion'));
 
+      Route::get('/corelation/report',array('as'=>'Corelation Report' , 'desc'=>'entry & edit', 'uses' =>'AnalyticReportController@CorelationReport'));
+
+      Route::get('/ajax/get/answer/by/question-{question_id}',array('as'=>'Answer List' , 'desc'=>'entry & edit', 'uses' =>'AnalyticReportController@AjaxGetAnswer'));
+
+      Route::get('/corelation/user/details/{campaign_id}/{question_id}/{option}/{independent_question}/{independent_option}',array('as'=>'Corelation Wise Participate' , 'desc'=>'entry & edit', 'uses' =>'AnalyticReportController@CorelationUserDetails'));
 
 
       /*################
@@ -858,6 +863,13 @@ Route::group(['middleware' => ['requester_auth']], function () {
       Route::get('/requester/csat/report',array('as'=>'Requester CSAT Report' , 'desc'=>'entry & edit', 'uses' =>'AnalyticReportController@RequesterCsatReport'));
 
       Route::get('/ajax/get/question/by/requester/campaign-{campaign_id}',array('as'=>'Question List' , 'desc'=>'entry & edit', 'uses' =>'AnalyticReportController@AjaxGetQuestion'));
+
+
+      Route::get('/requester/corelation/report',array('as'=>'Requester Corelation Report' , 'desc'=>'entry & edit', 'uses' =>'AnalyticReportController@RequesterCorelationReport'));
+
+      Route::get('/requester/ajax/get/answer/by/question-{question_id}',array('as'=>'Requester Answer List' , 'desc'=>'entry & edit', 'uses' =>'AnalyticReportController@RequesterAjaxGetAnswer'));
+
+      Route::get('/requester/corelation/user/details/{campaign_id}/{question_id}/{option}/{independent_question}/{independent_option}',array('as'=>'Requester Corelation Wise Participate' , 'desc'=>'entry & edit', 'uses' =>'AnalyticReportController@RequesterCorelationUserDetails'));
 
 });
  

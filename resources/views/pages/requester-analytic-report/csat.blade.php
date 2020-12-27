@@ -13,6 +13,8 @@
                     <a href="{{url('/requester/nps/report')}}" class="btn graphTabItem">NPS Net Promoter Score</a>
                     <a href="{{url('/requester/ces/report')}}" class="btn graphTabItem">CES Customer Satisfaction</a>
                     <a href="{{url('/requester/csat/report')}}" class="btn graphTabItem active">CSAT Customer Satisfaction</a>
+                    <a href="{{url('/requester/corelation/report?search_campaign_id='.(isset($_GET['search_campaign_id']) ? $_GET['search_campaign_id'] : ''))}}" class="btn graphTabItem">Corelation</a>
+
                 </div>
             </div>
         </div>
