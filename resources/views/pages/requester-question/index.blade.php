@@ -43,6 +43,11 @@
                                         <i class="green clip-feed"></i> Question List
                                     </a>
                                 </li>
+                                <li class="">
+                                    <a href="{{url('/requester/text/question')}}">
+                                        <i class="green clip-feed"></i> Text Question
+                                    </a>
+                                </li>
                             </ul>
 
 
@@ -115,7 +120,7 @@
                                 <th>Option 3</th>
                                 <th>Option 4</th>
                                 <th>Special</th>
-                                <th>Is Editable?</th>
+                                <!-- <th>Is Editable?</th> -->
                                 <!-- <th>Is NPS?</th>
                                 <th>Is CES?</th>
                                 <th>Is CSAT?</th> -->
@@ -139,7 +144,7 @@
                                         <td>{{$question->question_option_3}}</td>
                                         <td>{{$question->question_option_4}}</td>
                                         <td>{{$question->question_special}}</td>
-                                        <td>
+                                        <!-- <td>
                                             @if($question->question_answer_editable == 1)
                                                 <span class="label label-success">
                                                     Yes
@@ -149,7 +154,7 @@
                                                     No
                                                 </span>
                                             @endif
-                                        </td>
+                                        </td> -->
                                         <!-- <td>
                                             @if($question->is_nps == 1)
                                                 <span class="label label-success">
@@ -216,7 +221,7 @@
                                 @endforeach
                             @else
                                 <tr class="text-center">
-                                    <td colspan="13">No Data available</td>
+                                    <td colspan="12">No Data available</td>
                                 </tr>
                             @endif
                             </tbody>

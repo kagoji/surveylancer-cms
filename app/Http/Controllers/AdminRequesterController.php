@@ -1391,6 +1391,107 @@ class AdminRequesterController extends Controller
     }*/
 
 
+    /********************************************
+    ##  TextQuestionCreate View
+     *********************************************/
+    public function TextQuestionCreate()
+    {
+        $data['all_campaign'] = \DB::table('campaign_tbl')->orderby('id','desc')->where('campaign_requester_mobile',\Auth::user()->user_mobile)->get();
+        $data['page_title'] = $this->page_title;
+        $data['page_desc'] = $this->page_desc;
+        return view('pages.requester-question.text',$data);
+    }
+
+    /********************************************
+    ##  TextQuestionStore
+     *********************************************/
+    public function TextQuestionStore(Request $request)
+    {
+        $v = \Validator::make($request->all(), [
+            'question_campaign_id' => 'required',
+            'text_description' => 'max:190',
+        ]);
+
+        try{
+
+            if($v->passes()){
+
+                $now = date('Y-m-d H:i:s');
+                $question_campaign_id=$request->input('question_campaign_id');
+
+                $campaign_info = \DB::table('campaign_tbl')->where('id',$question_campaign_id)->where('campaign_requester_mobile',\Auth::user()->user_mobile)->first();
+
+                $latest_question_info = \DB::table('question_tbl')->where('question_campaign_id',$question_campaign_id)->orderby('question_position','DESC')->first();
+
+                $question_position = isset($latest_question_info->question_position)? $latest_question_info->question_position+1 : 0;
+
+                if(!empty($campaign_info)){
+                    $question_campaign_name=$campaign_info->campaign_name;
+                }else{
+                    return redirect()->back()->with('errormessage','Invalid Campaign');
+                }
+
+                $text_description=$request->input('text_description');
+
+                $final_text_description=nl2br($text_description);
+                $all_option_info =explode('<br />', $final_text_description);
+
+                $question_title = isset($all_option_info[0])? $all_option_info[0] : '';
+                $question_option_1 = isset($all_option_info[1])? $all_option_info[1] : '';
+                $question_option_2 = isset($all_option_info[2])? $all_option_info[2] : '';
+                $question_option_3 = isset($all_option_info[3])? $all_option_info[3] : '';
+                $question_option_4 = isset($all_option_info[4])? $all_option_info[4] : '';
+
+                if(empty($question_title) || empty($question_option_1) || empty($question_option_2)){
+                    return redirect()->back()->with('errormessage','Invalid title or option');
+                }
+
+                $data['question_title']=$question_title;
+                $data['question_type']='single';
+                $data['answer_type']='mcq';
+                $data['question_campaign_name']=$question_campaign_name;
+                $data['question_campaign_id']=$question_campaign_id;
+                $data['question_position']=$question_position;
+                $data['question_option_1']=$question_option_1;
+                $data['question_option_2']=$question_option_2;
+                $data['question_option_3']=$question_option_3;
+                $data['question_option_4']=$question_option_4;
+                // $data['question_special']=$request->input('question_special');
+                // $data['question_option_new']=$request->input('question_option_new');
+                // $data['question_points']=$request->input('question_points');
+                // $data['question_description']=$request->input('question_description');
+                // $data['question_answer_editable']=$request->input('question_answer_editable');
+                // $data['is_nps']=$request->input('is_nps');
+                // $data['is_ces']=$request->input('is_ces');
+                // $data['is_csat']=$request->input('is_csat');
+                // $data['question_image']=$question_image;
+                $data['question_published_status']=0;
+                $data['question_status']=1;
+                $data['question_created_by'] = \Auth::user()->id;
+                $data['question_updated_by'] = \Auth::user()->id;
+                $data['created_at'] = $now;
+                $data['updated_at'] = $now;
+
+                $question_insert=\DB::table('question_tbl')->insert($data);
+
+                if($question_insert){
+
+                    \App\System::EventLogWrite('insert,question_tbl',json_encode($data));
+                    return redirect()->back()->with('message','Question Created Successfully');
+
+                }else return redirect()->back()->with('errormessage','Question already created.');
+
+            } else{
+                return redirect()->back()->withErrors($v)->withInput();
+            }
+
+        }catch (\Exception $e){
+            $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
+            \App\System::ErrorLogWrite($message);
+            return redirect()->back()->with('errormessage','Something wrong happend in questions Upload');
+        }
+    }
+
 
     /********************************************
     ## Show the list of all Content

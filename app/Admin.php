@@ -303,19 +303,4 @@ class Admin extends Model
         return $path2;
     }
 
-    
-/*<?php
-$a ="To force
-line breaks
-in a text,
-use the br
-element.";
-$a=nl2br($a);
-//echo nl2br($a);
-$b =explode('<br />', $a);
-var_dump($b);
-?>*/
-
-
-	
 }

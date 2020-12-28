@@ -558,7 +558,10 @@ Route::group(['middleware' => ['admin_auth']], function () {
       #ChangeDescriptionStatus
       Route::get('/question/change/description/status/{id}/{status}',array('as'=>'Question Description Status Change' , 'desc'=>'entry & edit', 'uses' =>'QuestionController@ChangeDescriptionStatus'));
 
-
+      #Create
+      Route::get('/text/question',array('as'=>'Text Question Create' , 'desc'=>'entry & edit', 'uses' =>'QuestionController@TextQuestionCreate'));
+      #Store
+      Route::post('/text/question/save',array('as'=>'Text Question Save' , 'desc'=>'entry & edit', 'uses' =>'QuestionController@TextQuestionStore'));
  
 
       /*#######################
@@ -848,6 +851,12 @@ Route::group(['middleware' => ['requester_auth']], function () {
       Route::post('/requester/question/update/id-{id}',array('as'=>'Question Update' , 'desc'=>'entry & edit', 'uses' =>'AdminRequesterController@QuestionUpdate'));
       #Delete
       Route::get('/requester/question/delete/id-{id}',array('as'=>'Question Delete' , 'desc'=>'entry & edit', 'uses' =>'AdminRequesterController@QuestionDelete'));
+
+      #Create
+      Route::get('/requester/text/question',array('as'=>'Requester Text Question Create' , 'desc'=>'entry & edit', 'uses' =>'AdminRequesterController@TextQuestionCreate'));
+      #Store
+      Route::post('/requester/text/question/save',array('as'=>'Requester Text Question Save' , 'desc'=>'entry & edit', 'uses' =>'AdminRequesterController@TextQuestionStore'));
+ 
 
 
       #SurveyCountSummery

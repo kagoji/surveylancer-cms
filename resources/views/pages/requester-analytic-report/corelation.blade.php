@@ -93,7 +93,7 @@
 	                            <strong> &nbsp; </strong>
 	                        </label>
 	                        <ul class="nav nav-tabs">
-	                            <li role="presentation"><a href="{{url('question/campaign/participate/countdown')}}">General</a></li>
+	                            <li role="presentation"><a href="{{url('requester/campaign/participate/countdown')}}">General</a></li>
 	                            <li role="presentation" class="active"><a href="{{url('nps/report')}}">Analytical</a></li>
 	                        </ul>
 	                    </div>
@@ -381,7 +381,7 @@
 													<td class="hidden-xs">1</td>
 													<td>
 														@if(isset($question_summery['question_answer_option_1']) && ($question_summery['question_answer_option_1'] != 0))
-															<a href="{{url('/corelation/user/details/'.$_GET['search_campaign_id'].'/'.$_GET['search_question_id'].'/'.$_GET['search_answer'].'/'.$_GET['independent_question'].'/'.$question_summery['question_option_1'])}}" target="_blank">
+															<a href="{{url('/requester/corelation/user/details/'.$_GET['search_campaign_id'].'/'.$_GET['search_question_id'].'/'.$_GET['search_answer'].'/'.$_GET['independent_question'].'/'.$question_summery['question_option_1'])}}" target="_blank">
 																{{isset($question_summery['question_option_1'])? $question_summery['question_option_1'] : ''}}
 															</a>
 														@else
@@ -404,7 +404,7 @@
 													<td class="hidden-xs">2</td>
 													<td>
 														@if(isset($question_summery['question_answer_option_2']) && ($question_summery['question_answer_option_2'] != 0))
-															<a href="{{url('/corelation/user/details/'.$_GET['search_campaign_id'].'/'.$_GET['search_question_id'].'/'.$_GET['search_answer'].'/'.$_GET['independent_question'].'/'.$question_summery['question_option_2'])}}" target="_blank">
+															<a href="{{url('/requester/corelation/user/details/'.$_GET['search_campaign_id'].'/'.$_GET['search_question_id'].'/'.$_GET['search_answer'].'/'.$_GET['independent_question'].'/'.$question_summery['question_option_2'])}}" target="_blank">
 																{{isset($question_summery['question_option_2'])? $question_summery['question_option_2'] : ''}}
 															</a>
 														@else
@@ -427,7 +427,7 @@
 													<td class="hidden-xs">3</td>
 													<td>
 														@if(isset($question_summery['question_answer_option_3']) && ($question_summery['question_answer_option_3'] != 0))
-															<a href="{{url('/corelation/user/details/'.$_GET['search_campaign_id'].'/'.$_GET['search_question_id'].'/'.$_GET['search_answer'].'/'.$_GET['independent_question'].'/'.$question_summery['question_option_3'])}}" target="_blank">
+															<a href="{{url('/requester/corelation/user/details/'.$_GET['search_campaign_id'].'/'.$_GET['search_question_id'].'/'.$_GET['search_answer'].'/'.$_GET['independent_question'].'/'.$question_summery['question_option_3'])}}" target="_blank">
 																{{isset($question_summery['question_option_3'])? $question_summery['question_option_3'] : ''}}
 															</a>
 														@else
@@ -450,7 +450,7 @@
 													<td class="hidden-xs">4</td>
 													<td>
 														@if(isset($question_summery['question_answer_option_4']) && ($question_summery['question_answer_option_4'] != 0))
-															<a href="{{url('/corelation/user/details/'.$_GET['search_campaign_id'].'/'.$_GET['search_question_id'].'/'.$_GET['search_answer'].'/'.$_GET['independent_question'].'/'.$question_summery['question_option_4'])}}" target="_blank">
+															<a href="{{url('/requester/corelation/user/details/'.$_GET['search_campaign_id'].'/'.$_GET['search_question_id'].'/'.$_GET['search_answer'].'/'.$_GET['independent_question'].'/'.$question_summery['question_option_4'])}}" target="_blank">
 																{{isset($question_summery['question_option_4'])? $question_summery['question_option_4'] : ''}}
 															</a>
 														@else
