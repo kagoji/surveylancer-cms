@@ -10,10 +10,10 @@
         <div class="col-xs-12">
             <div class="AnalyticalReportMenueItemWrap">
                 <div class="graphTabContent">
-                    <a href="{{url('nps/report')}}" class="btn graphTabItem">NPS Net Promoter Score</a>
-                    <a href="{{url('csat/report')}}" class="btn graphTabItem">CSAT Customer Satisfaction</a>
-                    <a href="{{url('ces/report')}}" class="btn graphTabItem">CES Customer Satisfaction</a>
-                    <a href="{{url('corelation/report?search_campaign_id='.(isset($_GET['search_campaign_id']) ? $_GET['search_campaign_id'] : ''))}}" class="btn graphTabItem active">Corelation</a>
+                    <a href="{{url('/nps/report')}}" class="btn graphTabItem"><span data-toggle="tooltip" title="Net Promoter Score.">NPS Net Promoter Score</span></a>
+                    <a href="{{url('/ces/report')}}" class="btn graphTabItem"><span data-toggle="tooltip" title="Customer Effort Score.">CES Customer Satisfaction</span></a>
+                    <a href="{{url('/csat/report')}}" class="btn graphTabItem"><span data-toggle="tooltip" title="Customer Satisfaction Score">CSAT Customer Satisfaction</span></a>
+                    <a href="{{url('/corelation/report?search_campaign_id='.(isset($_GET['search_campaign_id']) ? $_GET['search_campaign_id'] : ''))}}" class="btn graphTabItem active"><span data-toggle="tooltip" title="Relation between 2 questions.">Correlation</span></a>
                 </div>
             </div>
         </div>
@@ -93,8 +93,8 @@
 	                            <strong> &nbsp; </strong>
 	                        </label>
 	                        <ul class="nav nav-tabs">
-	                            <li role="presentation"><a href="{{url('question/campaign/participate/countdown')}}">General</a></li>
-	                            <li role="presentation" class="active"><a href="{{url('nps/report')}}">Analytical</a></li>
+	                            <li role="presentation"><a href="{{url('question/campaign/participate/countdown')}}"><span data-toggle="tooltip" title="Overall report of the survey.">General</span></a></li>
+	                            <li role="presentation" class="active"><a href="{{url('nps/report')}}"><span data-toggle="tooltip" title="Several analytical reports.">Analytical</span></a></li>
 	                        </ul>
 	                    </div>
 	                </div>
@@ -623,6 +623,10 @@
 <script>
     $(function() {
         var site_url = $('.site_url').val();
+    
+        $(document).ready(function(){
+            $('[data-toggle="tooltip"]').tooltip();   
+        });
 
         jQuery('.select_campaign').change(function() {
 

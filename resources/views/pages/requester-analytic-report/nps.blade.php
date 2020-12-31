@@ -10,10 +10,10 @@
         <div class="col-xs-12">
             <div class="AnalyticalReportMenueItemWrap">
                 <div class="graphTabContent">
-                    <a href="{{url('/requester/nps/report')}}" class="btn graphTabItem active">NPS Net Promoter Score</a>
-                    <a href="{{url('/requester/ces/report')}}" class="btn graphTabItem">CES Customer Satisfaction</a>
-                    <a href="{{url('/requester/csat/report')}}" class="btn graphTabItem">CSAT Customer Satisfaction</a>
-                    <a href="{{url('/requester/corelation/report?search_campaign_id='.(isset($_GET['search_campaign_id']) ? $_GET['search_campaign_id'] : ''))}}" class="btn graphTabItem">Corelation</a>
+                    <a href="{{url('/requester/nps/report')}}" class="btn graphTabItem active"><span data-toggle="tooltip" title="Net Promoter Score.">NPS Net Promoter Score</span></a>
+                    <a href="{{url('/requester/ces/report')}}" class="btn graphTabItem"><span data-toggle="tooltip" title="Customer Effort Score.">CES Customer Satisfaction</span></a>
+                    <a href="{{url('/requester/csat/report')}}" class="btn graphTabItem"><span data-toggle="tooltip" title="Customer Satisfaction Score">CSAT Customer Satisfaction</span></a>
+                    <a href="{{url('/requester/corelation/report?search_campaign_id='.(isset($_GET['search_campaign_id']) ? $_GET['search_campaign_id'] : ''))}}" class="btn graphTabItem"><span data-toggle="tooltip" title="Relation between 2 questions.">Correlation</span></a>
                 </div>
             </div>
         </div>
@@ -230,8 +230,8 @@
                             <strong> &nbsp; </strong>
                         </label>
                         <ul class="nav nav-tabs">
-                            <li role="presentation"><a href="{{url('requester/campaign/participate/countdown')}}">General</a></li>
-                            <li role="presentation" class="active"><a href="{{url('/requester/nps/report')}}">Analytical</a></li>
+                            <li role="presentation"><a href="{{url('requester/campaign/participate/countdown')}}"><span data-toggle="tooltip" title="Overall report of the survey.">General</span></a></li>
+                            <li role="presentation" class="active"><a href="{{url('/requester/nps/report')}}"><span data-toggle="tooltip" title="Several analytical reports.">Analytical</span></a></li>
                         </ul>
                     </div>
                 </div>
@@ -410,6 +410,11 @@
 
 <script src="https://cdn.zingchart.com/zingchart.min.js"></script>
 <script>
+
+    $(document).ready(function(){
+        $('[data-toggle="tooltip"]').tooltip();   
+    });
+
     $(document).ready(function() {
         function speedMeter() {
             window.feed = function(callback) {

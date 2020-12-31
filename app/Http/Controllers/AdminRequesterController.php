@@ -39,6 +39,13 @@ class AdminRequesterController extends Controller
         $data['page_title'] = $this->page_title;
         return view('admin.index', $data);
     }
+
+    public function requesterSelfLearning()
+    {
+        $data['page_title'] = $this->page_title;
+        return view('pages.faq.requester-faq', $data);
+    }
+
     /**
      * Display profile information
      * pass page title

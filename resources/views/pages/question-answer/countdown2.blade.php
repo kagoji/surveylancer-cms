@@ -79,8 +79,14 @@
 							</label>
 							@if(!empty($_GET['search_campaign_id']))
 								<ul class="nav nav-tabs">
-									<li role="presentation" class="active"><a href="{{url('question/campaign/participate/countdown')}}">General</a></li>
-									<li role="presentation"><a href="{{url('corelation/report?search_campaign_id='.(isset($_GET['search_campaign_id']) ? $_GET['search_campaign_id'] : ''))}}">Analytical</a></li>
+									<li role="presentation" class="active">
+										<a href="{{url('question/campaign/participate/countdown')}}">
+											<span data-toggle="tooltip" title="Overall report of the survey.">General</span>
+										</a>
+									</li>
+									<li role="presentation"><a href="{{url('corelation/report?search_campaign_id='.(isset($_GET['search_campaign_id']) ? $_GET['search_campaign_id'] : ''))}}">
+										<span data-toggle="tooltip" title="Several analytical reports.">Analytical</span>
+									</a></li>
 								</ul>
 							@endif
 						</div>
@@ -778,9 +784,15 @@
 @endsection
 @section('JScript')
 <script>
+
 	$(function() {
 		var site_url = $('.site_url').val();
 	})
+
+    $(document).ready(function(){
+		$('[data-toggle="tooltip"]').tooltip();   
+	});
+
 </script>
 
 

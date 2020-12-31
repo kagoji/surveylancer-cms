@@ -26,7 +26,6 @@
       Route::get('/test/sms',array('as'=>'Excel' , 'uses' =>'AdminController@TestSMS'));
       Route::get('/hello/excel',array('as'=>'Excel' , 'uses' =>'AdminController@TestExcel'));
       Route::get('/test/pdf',array('as'=>'PDF' , 'uses' =>'AdminController@TestPdf'));
-      Route::get('/test/map',array('as'=>'PDF' , 'Map' =>'AdminController@TestMap'));
       Route::get('/test/postcode',array('as'=>'Postcode' , 'uses' =>'AdminController@TestPostcodes'));
 	// Route::get('/login',array('as'=>'LogIn' , 'uses' =>'SystemController@LoginPage'));
 	Route::post('/login',array('as'=>'LogIn' , 'uses' =>'SystemController@AuthenticationCheck'));
@@ -774,6 +773,7 @@ Route::group(['middleware' => ['requester_auth']], function () {
 
       Route::get('/requester/dashboard',array('as'=>'Requester Dashboard' , 'uses' =>'AdminRequesterController@Dashboard'));
 
+      Route::get('/requester/self/learning',array('as'=>'Requester Self Learning' , 'uses' =>'AdminRequesterController@requesterSelfLearning'));
 
       Route::get('/requester/profile',array('as'=>'Requester Profile' , 'uses' =>'AdminRequesterController@Profile'));
 
