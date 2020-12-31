@@ -269,7 +269,8 @@
 @endsection
 @section('JScript')
 
-<script src="https://cdn.zingchart.com/zingchart.min.js"></script>
+<!-- <script src="https://cdn.zingchart.com/zingchart.min.js"></script> -->
+<script src="{{asset('zingchart/zingchart.min.js')}}"></script>
 <script>
 
     $(document).ready(function(){
