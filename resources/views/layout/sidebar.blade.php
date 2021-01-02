@@ -811,6 +811,12 @@
                 </ul>
             </li>
 
+            <li class="{{isset($page_title) && ($page_title=='Requester Self Learning') ? 'active' : ''}} ">
+                <a href="{{url('requester/self/learning')}}"><i class="clip-home-3"></i>
+                    <span class="title"> Self Learning </span>
+                    <span class="selected"></span>
+                </a>
+            </li>
 
         @elseif(\Auth::user()->user_role == "surveyer")
 
