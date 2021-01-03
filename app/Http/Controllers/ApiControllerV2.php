@@ -321,7 +321,7 @@ class ApiControllerV2 extends Controller
 
                         $client_otp=mt_rand(1000, 9999);
                         // $message= 'Your verification code is '.$client_otp.', Please submit this code for verify your mobile number.';
-                        $message= 'Verification code is '.$client_otp;
+                        $message= 'Surveylancer verification code is '.$client_otp;
 
                         // $otp_send=\App\OTP::SendSMSForRegistration($user_mobile,$client_otp);
                         $otp_send=\App\OTP::SendSMS($user_mobile,$message);
