@@ -39,7 +39,7 @@
     <link rel="stylesheet" href="{{ URL::asset('assets/plugins/iCheck/skins/all.css') }}">
     <link rel="stylesheet" href="{{ URL::asset('assets/plugins/bootstrap-colorpalette/css/bootstrap-colorpalette.css') }}">
     <link rel="stylesheet" href="{{ URL::asset('assets/plugins/perfect-scrollbar/src/perfect-scrollbar.css') }}">
-    <link rel="stylesheet" href="{{ URL::asset('assets/css/theme_navy.css') }}" type="text/css" id="skin_color">
+    <link rel="stylesheet" href="{{ URL::asset('assets/css/theme_dark.css') }}" type="text/css" id="skin_color">
     <link rel="stylesheet" href="{{ URL::asset('assets/css/print.css') }}" type="text/css" media="print"/>
 
 
