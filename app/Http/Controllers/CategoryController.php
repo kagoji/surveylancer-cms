@@ -79,7 +79,8 @@ class CategoryController extends Controller
     {
         $v = \Validator::make($request->all(), [
             'category_name' => 'required',
-            'category_image' => 'required|image|mimes:jpeg,png,jpg,gif,svg|dimensions:width=480,height=270|max:1024',
+            // 'category_image' => 'required|image|mimes:jpeg,png,jpg,gif,svg|dimensions:width=480,height=270|max:1024',
+            'category_image' => 'required|image|mimes:jpeg,png,jpg,gif,svg|max:1024',
 
         ]);
 
