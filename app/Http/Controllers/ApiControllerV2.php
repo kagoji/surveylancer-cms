@@ -6940,7 +6940,7 @@ class ApiControllerV2 extends Controller
                         \App\Api::ResponseLogWrite('Image Upload successfully.',json_encode($response));
                         // return \Response::json($response);
                         // return redirect()->back()->with('message','Image Upload successfully.');
-                        return redirect()->to('profile')->with('message','Image Upload successfully.');
+                        return Redirect::to('https://surveylancer.com/profile')->with('message','Image Upload successfully.');
 
 
                     }else{
