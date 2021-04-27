@@ -819,7 +819,7 @@ class ApiControllerV2 extends Controller
                                 
                         $response["success"]= [
                             "statusCode"=> 200,
-                            "successMessage"=> "Successfully Login.",
+                            "successMessage"=> "Successfully Logged In.",
                             "serverReferenceCode"=>$now
                         ];
 
@@ -831,7 +831,7 @@ class ApiControllerV2 extends Controller
                         ];
 
 
-                        \App\Api::ResponseLogWrite('Successfully Login.',json_encode($response));
+                        \App\Api::ResponseLogWrite('Successfully Logged In.',json_encode($response));
 
                         return \Response::json($response);
 
@@ -840,11 +840,11 @@ class ApiControllerV2 extends Controller
 
                         $response["errors"]= [
                             "statusCode"=> 403,
-                            "errorMessage"=> "Incorrect combinations. Please try again.",
+                            "errorMessage"=> "Incorrect password. Please try again.",
                             "serverReferenceCode"=> $now
                         ];
 
-                        \App\Api::ResponseLogWrite('Incorrect combinations.Please try again.',json_encode($response));
+                        \App\Api::ResponseLogWrite('Incorrect password. Please try again.',json_encode($response));
 
                         return \Response::json($response);
                     }
@@ -852,11 +852,11 @@ class ApiControllerV2 extends Controller
                 }else{
                     $response["errors"]= [
                         "statusCode"=> 403,
-                        "errorMessage"=> "Invalid user or block user.",
+                        "errorMessage"=> "Invalid user or blocked user.",
                         "serverReferenceCode"=> $now
                     ];
 
-                    \App\Api::ResponseLogWrite('Invalid user or block user.',json_encode($response));
+                    \App\Api::ResponseLogWrite('Invalid user or blocked user.',json_encode($response));
 
                     return \Response::json($response);
                 }
@@ -6611,13 +6611,13 @@ class ApiControllerV2 extends Controller
 
                             $response["success"]= [
                                 "statusCode"=> 200,
-                                "successMessage"=> "Password change successfully.",
+                                "successMessage"=> "Password change successful.",
                                 "serverReferenceCode"=>$now
                             ];
                             
                             // $response["user_info"]=\App\User::where('user_mobile',$user_mobile)->first();
 
-                            \App\Api::ResponseLogWrite('Password change successfully.',json_encode($response));
+                            \App\Api::ResponseLogWrite('Password change successful.',json_encode($response));
                             return \Response::json($response);
                             
                         }else{
