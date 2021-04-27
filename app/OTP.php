@@ -31,7 +31,7 @@ class OTP extends Model
 	public static function SendSMS($mobileno,$text) {
 
 		$plaintext=$text;
-		$final_text = urlencode($text); 
+		$text = urlencode($text); 
 
 		if (strlen($mobileno) == 10)
 			$mobileno = "880" . $mobileno;
@@ -41,13 +41,13 @@ class OTP extends Model
 		// $mobileno = "8801880195677";
 		// $text ="hello";
 
-		$curl_data = "&To=$mobileno&Message=$final_text";
+		$curl_data = "&To=$mobileno&Message=$text";
 	 
 
-		// $url = "http://103.4.145.99/service/SDP/SMS_API/soap/send_sms.php?Username=follo&Password=follo28777&to=".$mobileno."&text=".$final_text."&category=28777&from=28777";
+		// $url = "http://103.4.145.99/service/SDP/SMS_API/soap/send_sms.php?Username=follo&Password=follo28777&to=".$mobileno."&text=".$text."&category=28777&from=28777";
 
 		#new api in 23/07/2020
-		$url = "http://103.4.145.82/service/WebSMS/Client/A2P_API.php?Username=surveylancer&Password=Sur888v&From=8801847275229&To=".$mobileno."&Message=".$final_text;
+		$url = "http://103.4.145.82/service/WebSMS/Client/A2P_API.php?Username=surveylancer&Password=Sur888v&From=8801847275229&To=".$mobileno."&Message=".$text;
 		$ch = curl_init($url);
  
 		curl_setopt($ch, CURLOPT_FOLLOWLOCATION, 1);
