@@ -312,7 +312,8 @@ class ApiControllerV2 extends Controller
             if(!empty($accessinfo) && !empty($userinfo)){
 
                 $user_mobile = $userinfo['user_mobile'];
-
+                $user_mobile = (int)$user_mobile;
+                
                 if(is_numeric($user_mobile) && strlen($user_mobile)==11){
 
                     $client_otp_info =\DB::table('otp_tbl')->where('msisdn', $user_mobile)->where('send_date', $today)->count();
