@@ -151,6 +151,12 @@ class QuestionController extends Controller
                 $data['question_option_2']=$request->input('question_option_2');
                 $data['question_option_3']=$request->input('question_option_3');
                 $data['question_option_4']=$request->input('question_option_4');
+                $data['question_option_5']=$request->input('question_option_5');
+                $data['question_option_6']=$request->input('question_option_6');
+                $data['question_option_7']=$request->input('question_option_7');
+                $data['question_option_8']=$request->input('question_option_8');
+                $data['question_option_9']=$request->input('question_option_9');
+                $data['question_option_10']=$request->input('question_option_10');
                 $data['question_option_new']=$request->input('question_option_new');
                 $data['question_points']=$request->input('question_points');
                 $data['question_description']=$request->input('question_description');
@@ -312,6 +318,12 @@ class QuestionController extends Controller
                 $data['question_option_2']=$request->input('question_option_2');
                 $data['question_option_3']=$request->input('question_option_3');
                 $data['question_option_4']=$request->input('question_option_4');
+                $data['question_option_5']=$request->input('question_option_5');
+                $data['question_option_6']=$request->input('question_option_6');
+                $data['question_option_7']=$request->input('question_option_7');
+                $data['question_option_8']=$request->input('question_option_8');
+                $data['question_option_9']=$request->input('question_option_9');
+                $data['question_option_10']=$request->input('question_option_10');
                 $data['question_option_new']=$request->input('question_option_new');
                 $data['question_points']=$request->input('question_points');
                 $data['question_description']=$request->input('question_description');

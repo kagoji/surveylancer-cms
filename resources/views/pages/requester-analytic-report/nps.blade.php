@@ -50,141 +50,6 @@
 </div>
 <!--END ERROR MESSAGE DIV-->
 
-
-<!-- <style type="text/css">
-    @import url('https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;600;700;800&display=swap');
-    /* font-family: 'Rubik', sans-serif; */
-
-    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
-    /* font-family: 'Poppins', sans-serif; */
-
-    .bgGray {
-        background: #F8F8FA;
-    }
-
-    .br20 {
-        border-radius: 20px;
-    }
-
-    .p20 {
-        padding: 20px;
-    }
-
-    .p-70 {
-        padding: 0 70px;
-    }
-
-    .m-35 {
-        margin: 0 -35px;
-    }
-
-    .p-35 {
-        padding: 0 35px;
-    }
-
-    .qTitle {
-        margin: 0;
-        color: #231E4A;
-        font-size: 24px;
-        font-weight: 400;
-        font-family: 'Poppins', sans-serif;
-    }
-
-    .borderGray {
-        border: 1px solid #ecc9c9;
-    }
-
-    .npsSingleBox {
-        height: 360px;
-        overflow: hidden;
-        margin-bottom: 70px;
-    }
-
-    .npsBarChartWrap {
-        padding-top: 20px;
-        display: flex;
-        justify-content: center;
-    }
-
-    .PromoteScore {
-        height: 300px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-    }
-
-    .PromoteScore p {
-        color: #6DD27A;
-        font-family: 'Rubik', sans-serif;
-        font-size: 118px;
-        font-weight: 400;
-        margin-bottom: 0;
-    }
-
-    .FollowUpWrap {
-        height: 300px;
-        display: flex;
-        align-items: flex-end;
-    }
-
-
-    .FollowUpWrap .FollowUpTable tr td {
-        font-size: 16px;
-        color: #BF5858;
-        font-weight: 600;
-        border: none;
-        background: #F8F8FA;
-        background: #F9E5E7;
-        width: 10%;
-    }
-
-    .FollowUpWrap .FollowUpTable tr:first-child td {
-        border-bottom: 1px solid #ecc9c9;
-    }
-
-    .FollowUpWrap .FollowUpTable tr td p {
-        margin-bottom: 0;
-    }
-
-    .FollowUpWrap .FollowUpTable tr td h5 {
-        font-weight: 600;
-        font-size: 20px;
-        margin: 0;
-    }
-
-    .FollowUpWrap .FollowUpTable tr td.Passives {
-        color: #DFB562;
-    }
-
-    .FollowUpWrap .FollowUpTable tr td.promoter {
-        color: #9BBF8D;
-    }
-
-    .FollowUpWrap .FollowUpTable tr td:nth-child(7),
-    .FollowUpWrap .FollowUpTable tr td:nth-child(8) {
-        background: #F1F3EC;
-        background: #FAF4E6;
-    }
-
-    .FollowUpWrap .FollowUpTable tr td:nth-child(9),
-    .FollowUpWrap .FollowUpTable tr td:nth-child(10) {
-        background: #f8f9f5;
-        background: #F1F3EC;
-    }
-
-    .FollowUpWrap .FollowUpTable tr:last-child td:nth-child(1) {
-        background: #F9E5E7;
-        padding-right: 20px;
-    }
-
-    .FollowUpWrap .FollowUpTable tr:last-child td:nth-child(2) {
-        background: #FAF4E6;
-    }
-
-    .FollowUpWrap .FollowUpTable tr:last-child td:nth-child(3) {
-        background: #F1F3EC;
-    }
-</style> -->
 <div class="topSec p-70">
 <div class="campTabBody">
     <div class="container">
@@ -306,13 +171,6 @@
             <!-- <div class="col-md-6 col-sm-6 col-xs-12 p-35">
                 <h3>Campaign : {{isset($campaign_info->campaign_title)? $campaign_info->campaign_title : ''}}</h3>
             </div>
-        <div class="row m-35">
-            <div class="col-md-6 col-sm-6 col-xs-12 p-35">
-                <h3>Campaign : {{isset($campaign_info->campaign_title)? $campaign_info->campaign_title : ''}}</h3>
-            </div>
-            <div class="col-md-6 col-sm-6 col-xs-12 p-35">
-                <h3>Question : {{isset($question_info->question_title)? $question_info->question_title : ''}}</h3>
-            </div>
             <div class="col-md-6 col-sm-6 col-xs-12 p-35">
                 <h3>Question : {{isset($question_info->question_title)? $question_info->question_title : ''}}</h3>
             </div> -->
@@ -351,36 +209,44 @@
                     <h3 class="qTitle text-center">
                         Detractors: Need Follow Up
                     </h3>
+
+
                     <div class="FollowUpWrap">
                         <table class="table FollowUpTable">
                             <tr>
-                                <td class="text-center">1</td>
-                                <td class="text-center">2</td>
-                                <td class="text-center">3</td>
-                                <td class="text-center">4</td>
-                                <td class="text-center">5</td>
-                                <td class="text-center">6</td>
-                                <td class="text-center Passives">7</td>
-                                <td class="text-center Passives">8</td>
-                                <td class="text-center promoter">9</td>
-                                <td class="text-center promoter">10</td>
+                                <td class="text-center Detractors">1-6</td>
+                                <td class="text-center Passives">7-8</td>
+                                <td class="text-center promoter">9-10</td>
                             </tr>
                             <tr>
-                                <td colspan="6" class="text-center">
+                                <td class="text-center">
+                                    <div class="innerBox"></div>
+                                </td>
+                                <td class="text-center">
+                                    <div class="innerBox"></div>
+                                </td>
+                                <td class="text-center">
+                                    <div class="innerBox"></div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="text-center">
                                     <p>Detractors</p>
                                     <h5>({{isset($question_summery['option_3_percent'])? $question_summery['option_3_percent'] : 0}}%)</h5>
                                 </td>
-                                <td colspan="2" class="text-center Passives">
+                                <td class="text-center">
                                     <p>Passives</p>
                                     <h5>({{isset($question_summery['option_2_percent'])? $question_summery['option_2_percent'] : 0}}%)</h5>
                                 </td>
-                                <td colspan="2" class="text-center promoter">
+                                <td class="text-center">
                                     <p>Promoters</p>
                                     <h5>({{isset($question_summery['option_1_percent'])? $question_summery['option_1_percent'] : 0}}%)</h5>
                                 </td>
                             </tr>
                         </table>
                     </div>
+
+
                 </div>
             </div>
         </div>

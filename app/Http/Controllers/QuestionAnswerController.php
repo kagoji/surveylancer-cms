@@ -1757,10 +1757,36 @@ class QuestionAnswerController extends Controller
                             $data['question_answer_option_3'] = $question_answer_option_3;
                             $data['question_option_3'] = isset($question_info->question_option_3)? $question_info->question_option_3 : "Option 3";
 
-
                             $question_answer_option_4 = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_4','!=', '')->count();
                             $data['question_answer_option_4'] = $question_answer_option_4;
                             $data['question_option_4'] = isset($question_info->question_option_4)? $question_info->question_option_4 : "Option 4";
+
+
+
+                            $question_answer_option_5 = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_5','!=', '')->count();
+                            $data['question_answer_option_5'] = $question_answer_option_5;
+                            $data['question_option_5'] = isset($question_info->question_option_5)? $question_info->question_option_5 : "Option 5";
+
+                            $question_answer_option_6 = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_6','!=', '')->count();
+                            $data['question_answer_option_6'] = $question_answer_option_6;
+                            $data['question_option_6'] = isset($question_info->question_option_6)? $question_info->question_option_6 : "Option 6";
+
+                            $question_answer_option_7 = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_7','!=', '')->count();
+                            $data['question_answer_option_7'] = $question_answer_option_7;
+                            $data['question_option_7'] = isset($question_info->question_option_7)? $question_info->question_option_7 : "Option 7";
+
+                            $question_answer_option_8 = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_8','!=', '')->count();
+                            $data['question_answer_option_8'] = $question_answer_option_8;
+                            $data['question_option_8'] = isset($question_info->question_option_8)? $question_info->question_option_8 : "Option 8";
+
+                            $question_answer_option_9 = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_9','!=', '')->count();
+                            $data['question_answer_option_9'] = $question_answer_option_9;
+                            $data['question_option_9'] = isset($question_info->question_option_9)? $question_info->question_option_9 : "Option 9";
+
+                            $question_answer_option_10 = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_10','!=', '')->count();
+                            $data['question_answer_option_10'] = $question_answer_option_10;
+                            $data['question_option_10'] = isset($question_info->question_option_10)? $question_info->question_option_10 : "Option 10";
+
 
 
                             $question_answer_text_value = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_text_value','!=', '')->count();
@@ -1770,22 +1796,41 @@ class QuestionAnswerController extends Controller
                             $data['answer_question_id'] = $answer_question_id;
 
                             $question_summery[$key+1] =[
+                                'answer_question_id' =>$answer_question_id,
                                 'question_title' =>$value->question_title,
                                 'question_option_1' =>$value->question_option_1,
                                 'question_option_2' =>$value->question_option_2,
                                 'question_option_3' =>$value->question_option_3,
                                 'question_option_4' =>$value->question_option_4,
+                                'question_option_5' =>$value->question_option_5,
+                                'question_option_6' =>$value->question_option_6,
+                                'question_option_7' =>$value->question_option_7,
+                                'question_option_8' =>$value->question_option_8,
+                                'question_option_9' =>$value->question_option_9,
+                                'question_option_10' =>$value->question_option_10,
                                 'question_option_new' =>$value->question_option_new,
                                 'total_content_check'=>$total_content_check,
                                 'question_answer_option_1'=>$question_answer_option_1,
                                 'question_answer_option_2'=>$question_answer_option_2,
                                 'question_answer_option_3'=>$question_answer_option_3,
                                 'question_answer_option_4'=>$question_answer_option_4,
+                                'question_answer_option_5'=>$question_answer_option_5,
+                                'question_answer_option_6'=>$question_answer_option_6,
+                                'question_answer_option_7'=>$question_answer_option_7,
+                                'question_answer_option_8'=>$question_answer_option_8,
+                                'question_answer_option_9'=>$question_answer_option_9,
+                                'question_answer_option_10'=>$question_answer_option_10,
                                 'question_answer_text_value'=>$question_answer_text_value,
                                 'option_1_percent'=>round((($question_answer_option_1 / $total_content_check)*100), 2),
                                 'option_2_percent'=>round((($question_answer_option_2 / $total_content_check)*100), 2),
                                 'option_3_percent'=>round((($question_answer_option_3 / $total_content_check)*100), 2),
                                 'option_4_percent'=>round((($question_answer_option_4 / $total_content_check)*100), 2),
+                                'option_5_percent'=>round((($question_answer_option_5 / $total_content_check)*100), 2),
+                                'option_6_percent'=>round((($question_answer_option_6 / $total_content_check)*100), 2),
+                                'option_7_percent'=>round((($question_answer_option_7 / $total_content_check)*100), 2),
+                                'option_8_percent'=>round((($question_answer_option_8 / $total_content_check)*100), 2),
+                                'option_9_percent'=>round((($question_answer_option_9 / $total_content_check)*100), 2),
+                                'option_10_percent'=>round((($question_answer_option_10 / $total_content_check)*100), 2),
                                 'optional_percent'=>round((($question_answer_text_value / $total_content_check)*100), 2),
                             ];
 
