@@ -374,19 +374,54 @@ class AdminSurveyerController extends Controller
 
             $question_answer_option_2 = \DB::table('question_answer_tbl')->where('answer_surveyer_id',\Auth::user()->surveyer_id)->where('answer_question_id', $answer_question_id)->where('question_answer_option_2','!=', '')->count();
             $data['question_answer_option_2'] = $question_answer_option_2;
-            $data['question_option_2'] = isset($question_info->question_option_2)? $question_info->question_option_2 : "Option 1";
+            $data['question_option_2'] = isset($question_info->question_option_2)? $question_info->question_option_2 : "Option 2";
 
             $question_answer_option_3 = \DB::table('question_answer_tbl')->where('answer_surveyer_id',\Auth::user()->surveyer_id)->where('answer_question_id', $answer_question_id)->where('question_answer_option_3','!=', '')->count();
             $data['question_answer_option_3'] = $question_answer_option_3;
-            $data['question_option_3'] = isset($question_info->question_option_3)? $question_info->question_option_3 : "Option 1";
+            $data['question_option_3'] = isset($question_info->question_option_3)? $question_info->question_option_3 : "Option 3";
 
             $question_answer_option_4 = \DB::table('question_answer_tbl')->where('answer_surveyer_id',\Auth::user()->surveyer_id)->where('answer_question_id', $answer_question_id)->where('question_answer_option_4','!=', '')->count();
             $data['question_answer_option_4'] = $question_answer_option_4;
-            $data['question_option_4'] = isset($question_info->question_option_4)? $question_info->question_option_4 : "Option 1";
+            $data['question_option_4'] = isset($question_info->question_option_4)? $question_info->question_option_4 : "Option 4";
+
+
+            $question_answer_option_5 = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_5','!=', '')->count();
+            $data['question_answer_option_5'] = $question_answer_option_5;
+            $data['question_option_5'] = isset($question_info->question_option_5)? $question_info->question_option_5 : "Option 5";
+
+
+            $question_answer_option_6 = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_6','!=', '')->count();
+            $data['question_answer_option_6'] = $question_answer_option_6;
+            $data['question_option_6'] = isset($question_info->question_option_6)? $question_info->question_option_6 : "Option 6";
+
+
+            $question_answer_option_7 = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_7','!=', '')->count();
+            $data['question_answer_option_7'] = $question_answer_option_7;
+            $data['question_option_7'] = isset($question_info->question_option_7)? $question_info->question_option_7 : "Option 7";
+
+
+            $question_answer_option_8 = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_8','!=', '')->count();
+            $data['question_answer_option_8'] = $question_answer_option_8;
+            $data['question_option_8'] = isset($question_info->question_option_8)? $question_info->question_option_8 : "Option 8";
+
+
+            $question_answer_option_9 = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_9','!=', '')->count();
+            $data['question_answer_option_9'] = $question_answer_option_9;
+            $data['question_option_9'] = isset($question_info->question_option_9)? $question_info->question_option_9 : "Option 9";
+
+
+            $question_answer_option_10 = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_10','!=', '')->count();
+            $data['question_answer_option_10'] = $question_answer_option_10;
+            $data['question_option_10'] = isset($question_info->question_option_10)? $question_info->question_option_10 : "Option 10";
+
+            $question_answer_option_11 = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_11','!=', '')->count();
+            $data['question_answer_option_11'] = $question_answer_option_11;
+            $data['question_option_11'] = isset($question_info->question_option_11)? $question_info->question_option_11 : "Option 11";
+
 
             $question_answer_text_value = \DB::table('question_answer_tbl')->where('answer_surveyer_id',\Auth::user()->surveyer_id)->where('answer_question_id', $answer_question_id)->where('question_answer_text_value','!=', '')->count();
             $data['question_answer_text_value'] = $question_answer_text_value;
-            $data['question_option_new'] = isset($question_info->question_option_new)? $question_info->question_option_new : "Option 1";
+            $data['question_option_new'] = isset($question_info->question_option_new)? $question_info->question_option_new : "Optional";
 
             $all_content= \DB::table('question_answer_tbl')
                 ->where('answer_question_id',$answer_question_id)
@@ -743,6 +778,13 @@ class AdminSurveyerController extends Controller
                         $question_answer_data['question_answer_option_2']=$request->input('question_option_2');
                         $question_answer_data['question_answer_option_3']=$request->input('question_option_3');
                         $question_answer_data['question_answer_option_4']=$request->input('question_option_4');
+                        $question_answer_data['question_answer_option_5']=$request->input('question_option_5');
+                        $question_answer_data['question_answer_option_6']=$request->input('question_option_6');
+                        $question_answer_data['question_answer_option_7']=$request->input('question_option_7');
+                        $question_answer_data['question_answer_option_8']=$request->input('question_option_8');
+                        $question_answer_data['question_answer_option_9']=$request->input('question_option_9');
+                        $question_answer_data['question_answer_option_10']=$request->input('question_option_10');
+                        $question_answer_data['question_answer_option_11']=$request->input('question_option_11');
                         $question_answer_data['question_answer_text_value']=$request->input('question_option_new');
                         $question_answer_data['question_answer_status']=0;
                         $question_answer_data['question_answer_created_by'] = \Auth::user()->id;
@@ -891,6 +933,13 @@ class AdminSurveyerController extends Controller
                             $question_answer_data['question_answer_option_2']=$request->input('question_option_2');
                             $question_answer_data['question_answer_option_3']=$request->input('question_option_3');
                             $question_answer_data['question_answer_option_4']=$request->input('question_option_4');
+                            $question_answer_data['question_answer_option_5']=$request->input('question_option_5');
+                            $question_answer_data['question_answer_option_6']=$request->input('question_option_6');
+                            $question_answer_data['question_answer_option_7']=$request->input('question_option_7');
+                            $question_answer_data['question_answer_option_8']=$request->input('question_option_8');
+                            $question_answer_data['question_answer_option_9']=$request->input('question_option_9');
+                            $question_answer_data['question_answer_option_10']=$request->input('question_option_10');
+                            $question_answer_data['question_answer_option_11']=$request->input('question_option_11');
                             $question_answer_data['question_answer_text_value']=$request->input('question_option_new');
                             $question_answer_data['question_answer_status']=0;
                             $question_answer_data['question_answer_created_by'] = \Auth::user()->id;

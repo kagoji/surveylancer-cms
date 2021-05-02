@@ -26,6 +26,7 @@ class Question extends Model
         'question_option_8',
         'question_option_9',
         'question_option_10',
+        'question_option_11',
         'question_option_new',
         'question_image',
         'question_video',

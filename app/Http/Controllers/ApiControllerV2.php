@@ -1764,8 +1764,10 @@ class ApiControllerV2 extends Controller
                         $question_answer_data['question_answer_option_8']=isset($questionanswerinfo['question_option_8'])? $questionanswerinfo['question_option_8'] : '';
                         $question_answer_data['question_answer_option_9']=isset($questionanswerinfo['question_option_9'])? $questionanswerinfo['question_option_9'] : '';
                         $question_answer_data['question_answer_option_10']=isset($questionanswerinfo['question_option_10'])? $questionanswerinfo['question_option_10'] : '';
+                        $question_answer_data['question_answer_option_11']=isset($questionanswerinfo['question_option_11'])? $questionanswerinfo['question_option_11'] : '';
+                        $question_answer_data['question_answer_text_value']=isset($questionanswerinfo['question_answer_text_value'])? $questionanswerinfo['question_answer_text_value'] : '';
 
-                        $question_answer_data['question_answer_text_value']=$questionanswerinfo['question_option_new'];
+                        // $question_answer_data['question_answer_text_value']=$questionanswerinfo['question_option_new'];
                         $question_answer_data['question_answer_status']=0;
                         $question_answer_data['updated_at']=$now;
 
@@ -2787,6 +2789,7 @@ class ApiControllerV2 extends Controller
                          'question_tbl.question_option_8',
                          'question_tbl.question_option_9',
                          'question_tbl.question_option_10',
+                         'question_tbl.question_option_11',
                          'question_tbl.question_option_new', 
                          'question_tbl.question_image', 
                          'question_tbl.question_special', 
@@ -2935,6 +2938,8 @@ class ApiControllerV2 extends Controller
                 $response['question_answer_option_9'] = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_9','!=', '')->count();
 
                 $response['question_answer_option_10'] = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_10','!=', '')->count();
+
+                $response['question_answer_option_11'] = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_11','!=', '')->count();
 
 
 
@@ -3475,8 +3480,10 @@ class ApiControllerV2 extends Controller
                         $question_answer_data['question_answer_option_8']= isset($answerinfo['question_option_8'])? $answerinfo['question_option_8'] : '';
                         $question_answer_data['question_answer_option_9']= isset($answerinfo['question_option_9'])? $answerinfo['question_option_9'] : '';
                         $question_answer_data['question_answer_option_10']= isset($answerinfo['question_option_10'])? $answerinfo['question_option_10'] : '';
+                        $question_answer_data['question_answer_option_11']= isset($answerinfo['question_option_11'])? $answerinfo['question_option_11'] : '';
+                        $question_answer_data['question_answer_text_value']= isset($answerinfo['question_answer_text_value'])? $answerinfo['question_answer_text_value'] : '';
 
-                        $question_answer_data['question_answer_text_value']=$answerinfo['question_option_new'];
+                        // $question_answer_data['question_answer_text_value']=$answerinfo['question_option_new'];
                         $question_answer_data['question_answer_status']=0;
                         $question_answer_data['question_answer_created_by']=$surveyer_id;
                         $question_answer_data['updated_at']=$now;
@@ -4079,8 +4086,10 @@ class ApiControllerV2 extends Controller
                                 $question_answer_data['question_answer_option_8'] = isset($answerinfo['question_option_8'])? $answerinfo['question_option_8'] : '';
                                 $question_answer_data['question_answer_option_9'] = isset($answerinfo['question_option_9'])? $answerinfo['question_option_9'] : '';
                                 $question_answer_data['question_answer_option_10'] = isset($answerinfo['question_option_10'])? $answerinfo['question_option_10'] : '';
+                                $question_answer_data['question_answer_option_11'] = isset($answerinfo['question_option_11'])? $answerinfo['question_option_11'] : '';
+                                $question_answer_data['question_answer_text_value'] = isset($answerinfo['question_answer_text_value'])? $answerinfo['question_answer_text_value'] : '';
 
-                                $question_answer_data['question_answer_text_value'] = $answerinfo['question_option_new'];
+                                // $question_answer_data['question_answer_text_value'] = $answerinfo['question_option_new'];
                                 $question_answer_data['question_answer_status'] = 0;
                                 $question_answer_data['question_answer_updated_by']=$user_id;
                                 $question_answer_data['updated_at']=$now;
@@ -4199,8 +4208,10 @@ class ApiControllerV2 extends Controller
                                 $question_answer_data['question_answer_option_8']= isset($answerinfo['question_option_8'])? $answerinfo['question_option_8'] : '';
                                 $question_answer_data['question_answer_option_9']= isset($answerinfo['question_option_9'])? $answerinfo['question_option_9'] : '';
                                 $question_answer_data['question_answer_option_10']= isset($answerinfo['question_option_10'])? $answerinfo['question_option_10'] : '';
+                                $question_answer_data['question_answer_option_11']= isset($answerinfo['question_option_11'])? $answerinfo['question_option_11'] : '';
+                                $question_answer_data['question_answer_text_value']= isset($answerinfo['question_answer_text_value'])? $answerinfo['question_answer_text_value'] : '';
 
-                                $question_answer_data['question_answer_text_value'] = $answerinfo['question_option_new'];
+                                // $question_answer_data['question_answer_text_value'] = $answerinfo['question_option_new'];
                                 $question_answer_data['question_answer_status'] = 0;
                                 $question_answer_data['question_answer_updated_by']=$user_id;
                                 $question_answer_data['updated_at']=$now;
@@ -4896,6 +4907,7 @@ class ApiControllerV2 extends Controller
                          'question_tbl.question_option_8',
                          'question_tbl.question_option_9',
                          'question_tbl.question_option_10',
+                         'question_tbl.question_option_11',
                          'question_tbl.question_option_new', 
                          'question_tbl.question_image', 
                          'question_tbl.question_special', 
@@ -5016,6 +5028,8 @@ class ApiControllerV2 extends Controller
                 $response['question_answer_option_9'] = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_9','!=', '')->count();
 
                 $response['question_answer_option_10'] = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_10','!=', '')->count();
+
+                $response['question_answer_option_11'] = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_11','!=', '')->count();
 
 
                 $question_answer_text_value = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_text_value','!=', '')->count();
@@ -5262,8 +5276,10 @@ class ApiControllerV2 extends Controller
                         $question_answer_data['question_answer_option_8'] = isset($questionanswerinfo['question_option_8'])? $questionanswerinfo['question_option_8'] : '';
                         $question_answer_data['question_answer_option_9'] = isset($questionanswerinfo['question_option_9'])? $questionanswerinfo['question_option_9'] : '';
                         $question_answer_data['question_answer_option_10'] = isset($questionanswerinfo['question_option_10'])? $questionanswerinfo['question_option_10'] : '';
+                        $question_answer_data['question_answer_option_11'] = isset($questionanswerinfo['question_option_11'])? $questionanswerinfo['question_option_11'] : '';
+                        $question_answer_data['question_answer_text_value'] = isset($questionanswerinfo['question_answer_text_value'])? $questionanswerinfo['question_answer_text_value'] : '';
 
-                        $question_answer_data['question_answer_text_value']=$questionanswerinfo['question_option_new'];
+                        // $question_answer_data['question_answer_text_value']=$questionanswerinfo['question_option_new'];
                         $question_answer_data['question_answer_status']=0;
                         $question_answer_data['updated_at']=$now;
 
@@ -5683,6 +5699,7 @@ class ApiControllerV2 extends Controller
                                     'question_answer_tbl.question_answer_option_8',
                                     'question_answer_tbl.question_answer_option_9',
                                     'question_answer_tbl.question_answer_option_10',
+                                    'question_answer_tbl.question_answer_option_11',
                                     'question_answer_tbl.question_answer_text_value'
                                 )
                                 ->sum('question_tbl.question_points');
@@ -5853,6 +5870,7 @@ class ApiControllerV2 extends Controller
                                 'question_answer_tbl.question_answer_option_8',
                                 'question_answer_tbl.question_answer_option_9',
                                 'question_answer_tbl.question_answer_option_10',
+                                'question_answer_tbl.question_answer_option_11',
                                 'question_answer_tbl.question_answer_text_value'
                             )
                             ->count();

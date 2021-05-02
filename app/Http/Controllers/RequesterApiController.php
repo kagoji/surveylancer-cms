@@ -681,6 +681,13 @@ class RequesterApiController extends Controller
                             $question_answer_data['question_answer_option_2']=$questionanswerinfo['question_option_2'];
                             $question_answer_data['question_answer_option_3']=$questionanswerinfo['question_option_3'];
                             $question_answer_data['question_answer_option_4']=$questionanswerinfo['question_option_4'];
+                            $question_answer_data['question_answer_option_5']=$questionanswerinfo['question_option_5'];
+                            $question_answer_data['question_answer_option_6']=$questionanswerinfo['question_option_6'];
+                            $question_answer_data['question_answer_option_7']=$questionanswerinfo['question_option_7'];
+                            $question_answer_data['question_answer_option_8']=$questionanswerinfo['question_option_8'];
+                            $question_answer_data['question_answer_option_9']=$questionanswerinfo['question_option_9'];
+                            $question_answer_data['question_answer_option_10']=$questionanswerinfo['question_option_10'];
+                            $question_answer_data['question_answer_option_11']=$questionanswerinfo['question_option_11'];
                             $question_answer_data['question_answer_text_value']=$questionanswerinfo['question_option_new'];
                             $question_answer_data['question_answer_status']=0;
                             $question_answer_data['updated_at']=$now;

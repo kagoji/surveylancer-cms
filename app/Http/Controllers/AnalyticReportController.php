@@ -1047,6 +1047,7 @@ class AnalyticReportController extends Controller
                     $number_of_promoters = $question_answer_option_1;
                     $number_of_detractors = $question_answer_option_3;
                     $number_of_responses = $total_check_content;
+                    // (10+11) - (1+2+3+4+5+6+7)
                     $nps_value = ($question_answer_option_1 - $question_answer_option_3);
                     $nps_percent_value = round((($nps_value/$number_of_responses)*100), 2);
 
@@ -1186,6 +1187,8 @@ class AnalyticReportController extends Controller
                     $question_option_new = isset($question_info->question_option_new)? $question_info->question_option_new : "Optional";
 
                     $data['answer_question_id'] = $answer_question_id;
+
+                    // (mulipy by accending order value 1-7), divide by num of responce
 
                     $number_of_responses = $total_check_content;
                     $first_customer_score= $question_answer_option_1*3;
@@ -1330,7 +1333,7 @@ class AnalyticReportController extends Controller
                     $question_option_new = isset($question_info->question_option_new)? $question_info->question_option_new : "Optional";
 
                     $data['answer_question_id'] = $answer_question_id;
-
+                    // add option 4 and option 5
                     $number_of_responses = $total_check_content;
                     $csat_value = round((($question_answer_option_1 / $number_of_responses)*100),2);
 

@@ -157,6 +157,7 @@ class QuestionController extends Controller
                 $data['question_option_8']=$request->input('question_option_8');
                 $data['question_option_9']=$request->input('question_option_9');
                 $data['question_option_10']=$request->input('question_option_10');
+                $data['question_option_11']=$request->input('question_option_11');
                 $data['question_option_new']=$request->input('question_option_new');
                 $data['question_points']=$request->input('question_points');
                 $data['question_description']=$request->input('question_description');
@@ -324,6 +325,7 @@ class QuestionController extends Controller
                 $data['question_option_8']=$request->input('question_option_8');
                 $data['question_option_9']=$request->input('question_option_9');
                 $data['question_option_10']=$request->input('question_option_10');
+                $data['question_option_11']=$request->input('question_option_11');
                 $data['question_option_new']=$request->input('question_option_new');
                 $data['question_points']=$request->input('question_points');
                 $data['question_description']=$request->input('question_description');
@@ -468,6 +470,13 @@ class QuestionController extends Controller
                 $question_option_2 = isset($all_option_info[2])? $all_option_info[2] : '';
                 $question_option_3 = isset($all_option_info[3])? $all_option_info[3] : '';
                 $question_option_4 = isset($all_option_info[4])? $all_option_info[4] : '';
+                $question_option_5 = isset($all_option_info[5])? $all_option_info[5] : '';
+                $question_option_6 = isset($all_option_info[6])? $all_option_info[6] : '';
+                $question_option_7 = isset($all_option_info[7])? $all_option_info[7] : '';
+                $question_option_8 = isset($all_option_info[8])? $all_option_info[8] : '';
+                $question_option_9 = isset($all_option_info[9])? $all_option_info[9] : '';
+                $question_option_10 = isset($all_option_info[10])? $all_option_info[10] : '';
+                $question_option_11 = isset($all_option_info[11])? $all_option_info[11] : '';
 
                 if(empty($question_title) || empty($question_option_1) || empty($question_option_2)){
                     return redirect()->back()->with('errormessage','Invalid title or option');
@@ -483,6 +492,13 @@ class QuestionController extends Controller
                 $data['question_option_2']=$question_option_2;
                 $data['question_option_3']=$question_option_3;
                 $data['question_option_4']=$question_option_4;
+                $data['question_option_5']=$question_option_5;
+                $data['question_option_6']=$question_option_6;
+                $data['question_option_7']=$question_option_7;
+                $data['question_option_8']=$question_option_8;
+                $data['question_option_9']=$question_option_9;
+                $data['question_option_10']=$question_option_10;
+                $data['question_option_11']=$question_option_11;
                 // $data['question_special']=$request->input('question_special');
                 // $data['question_option_new']=$request->input('question_option_new');
                 // $data['question_points']=$request->input('question_points');

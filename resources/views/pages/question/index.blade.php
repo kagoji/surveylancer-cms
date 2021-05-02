@@ -120,7 +120,8 @@
                                 <th>Option 7</th>
                                 <th>Option 8</th>
                                 <th>Option 9</th>
-                                <th>Option 10</th> -->
+                                <th>Option 10</th>
+                                <th>Option 11</th> -->
                                 <th>Special</th>
                                 <th>Points</th>
                                 <th>Is Editable?</th>
@@ -152,7 +153,8 @@
                                         <td>{{$question->question_option_7}}</td>
                                         <td>{{$question->question_option_8}}</td>
                                         <td>{{$question->question_option_9}}</td>
-                                        <td>{{$question->question_option_10}}</td> -->
+                                        <td>{{$question->question_option_10}}</td>
+                                        <td>{{$question->question_option_11}}</td> -->
                                         <td>{{$question->question_special}}</td>
                                         <td>{{$question->question_points}}</td>
                                         <td>

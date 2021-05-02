@@ -27,6 +27,7 @@ class QuestionAnswer extends Model
         'question_answer_option_8',
         'question_answer_option_9',
         'question_answer_option_10',
+        'question_answer_option_11',
         'question_answer_text_value',
         'question_answer_audio_value',
         'question_answer_video_value',

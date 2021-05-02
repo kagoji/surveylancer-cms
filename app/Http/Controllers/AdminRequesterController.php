@@ -1679,7 +1679,11 @@ class AdminRequesterController extends Controller
 
                             $question_answer_option_10 = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_10','!=', '')->count();
                             $data['question_answer_option_10'] = $question_answer_option_10;
-                            $data['question_option_10'] = isset($question_info->question_option_10)? $question_info->question_option_10 : "Option ";
+                            $data['question_option_10'] = isset($question_info->question_option_10)? $question_info->question_option_10 : "Option 10";
+
+                            $question_answer_option_11 = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_11','!=', '')->count();
+                            $data['question_answer_option_11'] = $question_answer_option_11;
+                            $data['question_option_11'] = isset($question_info->question_option_11)? $question_info->question_option_11 : "Option 11";
 
 
                             $question_answer_text_value = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_text_value','!=', '')->count();
@@ -1701,6 +1705,7 @@ class AdminRequesterController extends Controller
                                 'question_option_8' =>$value->question_option_8,
                                 'question_option_9' =>$value->question_option_9,
                                 'question_option_10' =>$value->question_option_10,
+                                'question_option_11' =>$value->question_option_11,
                                 'question_option_new' =>$value->question_option_new,
                                 'total_content_check'=>$total_content_check,
                                 'question_answer_option_1'=>$question_answer_option_1,
@@ -1713,11 +1718,19 @@ class AdminRequesterController extends Controller
                                 'question_answer_option_8'=>$question_answer_option_8,
                                 'question_answer_option_9'=>$question_answer_option_9,
                                 'question_answer_option_10'=>$question_answer_option_10,
+                                'question_answer_option_11'=>$question_answer_option_11,
                                 'question_answer_text_value'=>$question_answer_text_value,
                                 'option_1_percent'=>round((($question_answer_option_1 / $total_content_check)*100), 2),
                                 'option_2_percent'=>round((($question_answer_option_2 / $total_content_check)*100), 2),
                                 'option_3_percent'=>round((($question_answer_option_3 / $total_content_check)*100), 2),
                                 'option_4_percent'=>round((($question_answer_option_4 / $total_content_check)*100), 2),
+                                'option_5_percent'=>round((($question_answer_option_5 / $total_content_check)*100), 2),
+                                'option_6_percent'=>round((($question_answer_option_6 / $total_content_check)*100), 2),
+                                'option_7_percent'=>round((($question_answer_option_7 / $total_content_check)*100), 2),
+                                'option_8_percent'=>round((($question_answer_option_8 / $total_content_check)*100), 2),
+                                'option_9_percent'=>round((($question_answer_option_9 / $total_content_check)*100), 2),
+                                'option_10_percent'=>round((($question_answer_option_10 / $total_content_check)*100), 2),
+                                'option_11_percent'=>round((($question_answer_option_11 / $total_content_check)*100), 2),
                                 'optional_percent'=>round((($question_answer_text_value / $total_content_check)*100), 2),
                             ];
 
