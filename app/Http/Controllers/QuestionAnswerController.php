@@ -1996,7 +1996,7 @@ class QuestionAnswerController extends Controller
      *********************************************/
     public function getAllQuestionContentCountdown()
     {
-        try{
+        // try{
 
             if(isset($_GET['search_campaign_id'])){
 
@@ -2240,11 +2240,11 @@ class QuestionAnswerController extends Controller
             $data['page_desc'] = $this->page_desc;
             return view('pages.question-answer.countdown2',$data);
 
-        }catch (\Exception $e){
-            $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
-            \App\System::ErrorLogWrite($message);
-            return redirect()->back()->with('errormessage','Something wrong happend');
-        }
+        // }catch (\Exception $e){
+        //     $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
+        //     \App\System::ErrorLogWrite($message);
+        //     return redirect()->back()->with('errormessage','Something wrong happend');
+        // }
     }
 
 
