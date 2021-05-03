@@ -107,6 +107,9 @@ class AnalyticReportController extends Controller
                     $question_answer_option_10 = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_10','!=', '')->count();
                     $question_option_10 = isset($question_info->question_option_10)? $question_info->question_option_10 : "Option 10";
 
+                    $question_answer_option_11 = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_11','!=', '')->count();
+                    $question_option_11 = isset($question_info->question_option_11)? $question_info->question_option_11 : "Option 11";
+
                     $question_answer_text_value = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_text_value','!=', '')->count();
                     $question_option_new = isset($question_info->question_option_new)? $question_info->question_option_new : "Optional";
 
@@ -115,7 +118,10 @@ class AnalyticReportController extends Controller
                     $number_of_promoters = $question_answer_option_1;
                     $number_of_detractors = $question_answer_option_3;
                     $number_of_responses = $total_check_content;
-                    $nps_value = ($question_answer_option_1 - $question_answer_option_3);
+                    $first_part = $question_answer_option_10 + $question_answer_option_11;
+                    $second_part = $question_answer_option_1 + $question_answer_option_2 +$question_answer_option_3 + $question_answer_option_4 +$question_answer_option_5 + $question_answer_option_6 + $question_answer_option_7;
+                    $nps_value = ($question_answer_option_1 - $second_part);
+                    // $nps_value = ($question_answer_option_1 - $question_answer_option_3);
                     $nps_percent_value = round((($nps_value/$number_of_responses)*100), 2);
 
                     $question_summery =[
@@ -131,6 +137,7 @@ class AnalyticReportController extends Controller
                         'question_option_8' =>$question_option_8,
                         'question_option_9' =>$question_option_9,
                         'question_option_10' =>$question_option_10,
+                        'question_option_11' =>$question_option_11,
                         'question_option_new' =>$question_option_new,
                         'total_check_content'=>$total_check_content,
                         'question_answer_option_1'=>$question_answer_option_1, //a. 9-10
@@ -143,6 +150,7 @@ class AnalyticReportController extends Controller
                         'question_answer_option_8'=>$question_answer_option_8,
                         'question_answer_option_9'=>$question_answer_option_9,
                         'question_answer_option_10'=>$question_answer_option_10,
+                        'question_answer_option_11'=>$question_answer_option_11,
                         'question_answer_text_value'=>$question_answer_text_value,
                         'option_1_percent'=>round((($question_answer_option_1 / $total_check_content)*100), 2),
                         'option_2_percent'=>round((($question_answer_option_2 / $total_check_content)*100), 2),
@@ -154,6 +162,7 @@ class AnalyticReportController extends Controller
                         'option_8_percent'=>round((($question_answer_option_8 / $total_check_content)*100), 2),
                         'option_9_percent'=>round((($question_answer_option_9 / $total_check_content)*100), 2),
                         'option_10_percent'=>round((($question_answer_option_10 / $total_check_content)*100), 2),
+                        'option_11_percent'=>round((($question_answer_option_11 / $total_check_content)*100), 2),
                         'optional_percent'=>round((($question_answer_text_value / $total_check_content)*100), 2),
                         'nps_value'=>$nps_value,
                         'nps_percent_value'=>$nps_percent_value,
@@ -253,6 +262,10 @@ class AnalyticReportController extends Controller
                     $question_option_10 = isset($question_info->question_option_10)? $question_info->question_option_10 : "Option 10";
 
                     
+                    $question_answer_option_11 = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_11','!=', '')->count();
+                    $question_option_11 = isset($question_info->question_option_11)? $question_info->question_option_11 : "Option 11";
+
+                    
                     $question_answer_text_value = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_text_value','!=', '')->count();
                     $question_option_new = isset($question_info->question_option_new)? $question_info->question_option_new : "Optional";
 
@@ -262,7 +275,11 @@ class AnalyticReportController extends Controller
                     $first_customer_score= $question_answer_option_1*3;
                     $second_customer_score= $question_answer_option_2*2;
                     $third_customer_score= $question_answer_option_3*1;
-                    $total_customer_score= $first_customer_score+$second_customer_score+$third_customer_score;
+                    $fourth_customer_score= $question_answer_option_4*4;
+                    $fifth_customer_score= $question_answer_option_5*5;
+                    $sixth_customer_score= $question_answer_option_6*6;
+                    $seven_customer_score= $question_answer_option_7*7;
+                    $total_customer_score= $first_customer_score+$second_customer_score+$third_customer_score+$fourth_customer_score+$fifth_customer_score+$sixth_customer_score+$seven_customer_score;
                     $ces_value = round(($total_customer_score / $number_of_responses) ,2);
 
                     $question_summery =[
@@ -278,6 +295,7 @@ class AnalyticReportController extends Controller
                         'question_option_8' =>$question_option_8,
                         'question_option_9' =>$question_option_9,
                         'question_option_10' =>$question_option_10,
+                        'question_option_11' =>$question_option_11,
                         'question_option_new' =>$question_option_new,
                         'total_check_content'=>$total_check_content,
                         'question_answer_option_1'=>$question_answer_option_1, //a. 3
@@ -290,6 +308,7 @@ class AnalyticReportController extends Controller
                         'question_answer_option_8'=>$question_answer_option_8,
                         'question_answer_option_9'=>$question_answer_option_9,
                         'question_answer_option_10'=>$question_answer_option_10,
+                        'question_answer_option_11'=>$question_answer_option_11,
                         'question_answer_text_value'=>$question_answer_text_value,
                         'option_1_percent'=>round((($question_answer_option_1 / $total_check_content)*100), 2),
                         'option_2_percent'=>round((($question_answer_option_2 / $total_check_content)*100), 2),
@@ -301,6 +320,7 @@ class AnalyticReportController extends Controller
                         'option_8_percent'=>round((($question_answer_option_8 / $total_check_content)*100), 2),
                         'option_9_percent'=>round((($question_answer_option_9 / $total_check_content)*100), 2),
                         'option_10_percent'=>round((($question_answer_option_10 / $total_check_content)*100), 2),
+                        'option_11_percent'=>round((($question_answer_option_11 / $total_check_content)*100), 2),
                         'optional_percent'=>round((($question_answer_text_value / $total_check_content)*100), 2),
                         'ces_value'=>$ces_value,
                     ];
@@ -397,6 +417,8 @@ class AnalyticReportController extends Controller
                     $question_answer_option_10 = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_10','!=', '')->count();
                     $question_option_10 = isset($question_info->question_option_10)? $question_info->question_option_10 : "Option 10";
 
+                    $question_answer_option_11 = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_11','!=', '')->count();
+                    $question_option_11 = isset($question_info->question_option_11)? $question_info->question_option_11 : "Option 11";
                     
                     $question_answer_text_value = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_text_value','!=', '')->count();
                     $question_option_new = isset($question_info->question_option_new)? $question_info->question_option_new : "Optional";
@@ -404,8 +426,10 @@ class AnalyticReportController extends Controller
                     $data['answer_question_id'] = $answer_question_id;
 
                     $number_of_responses = $total_check_content;
-                    $csat_value = round((($question_answer_option_1 / $number_of_responses)*100), 2);
 
+                    $final_answer = $question_answer_option_4 +$question_answer_option_5;
+                    // $csat_value = round((($question_answer_option_1 / $number_of_responses)*100),2);
+                    $csat_value = round((($final_answer / $number_of_responses)*100),2);
 
                     $question_summery =[
                         'answer_question_id' =>$answer_question_id,
@@ -420,18 +444,20 @@ class AnalyticReportController extends Controller
                         'question_option_8' =>$question_option_8,
                         'question_option_9' =>$question_option_9,
                         'question_option_10' =>$question_option_10,
+                        'question_option_11' =>$question_option_11,
                         'question_option_new' =>$question_option_new,
                         'total_check_content'=>$total_check_content,
-                        'question_answer_option_1'=>$question_answer_option_1, //a. Satisfied 67-100
-                        'question_answer_option_2'=>$question_answer_option_2, //b. Neutral 34-66
-                        'question_answer_option_3'=>$question_answer_option_3, //c. Dissatisfied 0-33
-                        'question_answer_option_4'=>$question_answer_option_4,
+                        'question_answer_option_1'=>$question_answer_option_1,
+                        'question_answer_option_2'=>$question_answer_option_2, 
+                        'question_answer_option_3'=>$question_answer_option_3, 
+                        'question_answer_option_4'=>$question_answer_option_4, 
                         'question_answer_option_5'=>$question_answer_option_5,
                         'question_answer_option_6'=>$question_answer_option_6,
                         'question_answer_option_7'=>$question_answer_option_7,
                         'question_answer_option_8'=>$question_answer_option_8,
                         'question_answer_option_9'=>$question_answer_option_9,
                         'question_answer_option_10'=>$question_answer_option_10,
+                        'question_answer_option_11'=>$question_answer_option_11,
                         'question_answer_text_value'=>$question_answer_text_value,
                         'option_1_percent'=>round((($question_answer_option_1 / $total_check_content)*100), 2),
                         'option_2_percent'=>round((($question_answer_option_2 / $total_check_content)*100), 2),
@@ -443,6 +469,7 @@ class AnalyticReportController extends Controller
                         'option_8_percent'=>round((($question_answer_option_8 / $total_check_content)*100), 2),
                         'option_9_percent'=>round((($question_answer_option_9 / $total_check_content)*100), 2),
                         'option_10_percent'=>round((($question_answer_option_10 / $total_check_content)*100), 2),
+                        'option_11_percent'=>round((($question_answer_option_11 / $total_check_content)*100), 2),
                         'optional_percent'=>round((($question_answer_text_value / $total_check_content)*100), 2),
                         'csat_value'=>$csat_value,
 
@@ -573,6 +600,12 @@ class AnalyticReportController extends Controller
                                         $q->where('question_answer_option_10', $question_answer_option);
                                     });
                                 }
+
+                                if(isset($question_info->question_option_11) && (($question_info->question_option_11) == $question_answer_option)){
+                                    $query->where(function ($q) use($question_answer_option){
+                                        $q->where('question_answer_option_11', $question_answer_option);
+                                    });
+                                }
                             })
                             ->select('question_answer_tbl.answer_participate_mobile')
                             ->orderby('question_answer_tbl.id','desc')
@@ -646,6 +679,12 @@ class AnalyticReportController extends Controller
                                         $q->where('question_answer_option_10', $question_answer_option);
                                     });
                                 }
+
+                                if(isset($question_info->question_option_11) && (($question_info->question_option_11) == $question_answer_option)){
+                                    $query->where(function ($q) use($question_answer_option){
+                                        $q->where('question_answer_option_11', $question_answer_option);
+                                    });
+                                }
                             })
                             ->count();
                         $data['total_content'] = $total_content;
@@ -688,6 +727,9 @@ class AnalyticReportController extends Controller
                         $question_answer_option_10 = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_10','!=', '')->count();
                         $question_option_10 = isset($question_info->question_option_10)? $question_info->question_option_10 : "Option 10";
                     
+                        $question_answer_option_11 = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_11','!=', '')->count();
+                        $question_option_11 = isset($question_info->question_option_11)? $question_info->question_option_11 : "Option 11";
+                    
                         $question_answer_text_value = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_text_value','!=', '')->whereIn('question_answer_tbl.answer_participate_mobile', $answer_user_info)->count();
                         $question_option_new = isset($compare_question_info->question_option_new)? $compare_question_info->question_option_new : "Optional";
 
@@ -706,6 +748,7 @@ class AnalyticReportController extends Controller
                             'question_option_8' =>$question_option_8,
                             'question_option_9' =>$question_option_9,
                             'question_option_10' =>$question_option_10,
+                            'question_option_11' =>$question_option_11,
                             'question_option_new' =>$question_option_new,
                             'total_check_content'=>$total_check_content,
                             'question_answer_option_1'=>$question_answer_option_1,
@@ -718,6 +761,7 @@ class AnalyticReportController extends Controller
                             'question_answer_option_8'=>$question_answer_option_8,
                             'question_answer_option_9'=>$question_answer_option_9,
                             'question_answer_option_10'=>$question_answer_option_10,
+                            'question_answer_option_11'=>$question_answer_option_11,
                             'question_answer_text_value'=>$question_answer_text_value,
                             'option_1_percent'=>round((($question_answer_option_1 / $total_check_content)*100), 2),
                             'option_2_percent'=>round((($question_answer_option_2 / $total_check_content)*100), 2),
@@ -729,6 +773,7 @@ class AnalyticReportController extends Controller
                             'option_8_percent'=>round((($question_answer_option_8 / $total_check_content)*100), 2),
                             'option_9_percent'=>round((($question_answer_option_9 / $total_check_content)*100), 2),
                             'option_10_percent'=>round((($question_answer_option_10 / $total_check_content)*100), 2),
+                            'option_11_percent'=>round((($question_answer_option_11 / $total_check_content)*100), 2),
                             'optional_percent'=>round((($question_answer_text_value / $total_check_content)*100), 2),
                         ];
 
@@ -867,6 +912,12 @@ class AnalyticReportController extends Controller
                                         $q->where('question_answer_option_10', $question_answer_option);
                                     });
                                 }
+
+                                if(isset($question_info->question_option_11) && (($question_info->question_option_11) == $question_answer_option)){
+                                    $query->where(function ($q) use($question_answer_option){
+                                        $q->where('question_answer_option_11', $question_answer_option);
+                                    });
+                                }
                             })
                             ->select('question_answer_tbl.answer_participate_mobile')
                             ->orderby('question_answer_tbl.id','desc')
@@ -935,12 +986,18 @@ class AnalyticReportController extends Controller
                                     });
                                 }
 
-
                                 if(isset($question_info->question_option_10) && (($question_info->question_option_10) == $question_answer_option)){
                                     $query->where(function ($q) use($question_answer_option){
                                         $q->where('question_answer_option_10', $question_answer_option);
                                     });
                                 }
+
+                                if(isset($question_info->question_option_11) && (($question_info->question_option_11) == $question_answer_option)){
+                                    $query->where(function ($q) use($question_answer_option){
+                                        $q->where('question_answer_option_11', $question_answer_option);
+                                    });
+                                }
+
                             })
                             ->orderby('question_answer_tbl.id','desc')
                             ->get();
@@ -1039,6 +1096,10 @@ class AnalyticReportController extends Controller
                     $question_option_10 = isset($question_info->question_option_10)? $question_info->question_option_10 : "Option 10";
 
 
+                    $question_answer_option_11 = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_11','!=', '')->count();
+                    $question_option_11 = isset($question_info->question_option_11)? $question_info->question_option_11 : "Option 11";
+
+
                     $question_answer_text_value = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_text_value','!=', '')->count();
                     $question_option_new = isset($question_info->question_option_new)? $question_info->question_option_new : "Optional";
 
@@ -1047,8 +1108,11 @@ class AnalyticReportController extends Controller
                     $number_of_promoters = $question_answer_option_1;
                     $number_of_detractors = $question_answer_option_3;
                     $number_of_responses = $total_check_content;
-                    // (10+11) - (1+2+3+4+5+6+7)
-                    $nps_value = ($question_answer_option_1 - $question_answer_option_3);
+                    # (10+11) - (1+2+3+4+5+6+7)
+                    $first_part = $question_answer_option_10 + $question_answer_option_11;
+                    $second_part = $question_answer_option_1 + $question_answer_option_2 +$question_answer_option_3 + $question_answer_option_4 +$question_answer_option_5 + $question_answer_option_6 + $question_answer_option_7;
+                    $nps_value = ($question_answer_option_1 - $second_part);
+                    // $nps_value = ($first_part - $question_answer_option_3);
                     $nps_percent_value = round((($nps_value/$number_of_responses)*100), 2);
 
                     $question_summery =[
@@ -1064,6 +1128,7 @@ class AnalyticReportController extends Controller
                         'question_option_8' =>$question_option_8,
                         'question_option_9' =>$question_option_9,
                         'question_option_10' =>$question_option_10,
+                        'question_option_11' =>$question_option_11,
                         'question_option_new' =>$question_option_new,
                         'total_check_content'=>$total_check_content,
                         'question_answer_option_1'=>$question_answer_option_1, //a. 9-10
@@ -1076,6 +1141,7 @@ class AnalyticReportController extends Controller
                         'question_answer_option_8'=>$question_answer_option_8,
                         'question_answer_option_9'=>$question_answer_option_9,
                         'question_answer_option_10'=>$question_answer_option_10,
+                        'question_answer_option_11'=>$question_answer_option_11,
                         'question_answer_text_value'=>$question_answer_text_value,
                         'option_1_percent'=>round((($question_answer_option_1 / $total_check_content)*100), 2),
                         'option_2_percent'=>round((($question_answer_option_2 / $total_check_content)*100), 2),
@@ -1087,6 +1153,7 @@ class AnalyticReportController extends Controller
                         'option_8_percent'=>round((($question_answer_option_8 / $total_check_content)*100), 2),
                         'option_9_percent'=>round((($question_answer_option_9 / $total_check_content)*100), 2),
                         'option_10_percent'=>round((($question_answer_option_10 / $total_check_content)*100), 2),
+                        'option_11_percent'=>round((($question_answer_option_11 / $total_check_content)*100), 2),
                         'optional_percent'=>round((($question_answer_text_value / $total_check_content)*100), 2),
                         'nps_value'=>$nps_value,
                         'nps_percent_value'=>$nps_percent_value,
@@ -1183,18 +1250,25 @@ class AnalyticReportController extends Controller
                     $question_answer_option_10 = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_10','!=', '')->count();
                     $question_option_10 = isset($question_info->question_option_10)? $question_info->question_option_10 : "Option 10";
 
+                    $question_answer_option_11 = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_11','!=', '')->count();
+                    $question_option_11 = isset($question_info->question_option_11)? $question_info->question_option_11 : "Option 11";
+
                     $question_answer_text_value = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_text_value','!=', '')->count();
                     $question_option_new = isset($question_info->question_option_new)? $question_info->question_option_new : "Optional";
 
                     $data['answer_question_id'] = $answer_question_id;
 
-                    // (mulipy by accending order value 1-7), divide by num of responce
+                    #(mulipy by accending order value 1-7), divide by num of responce
 
                     $number_of_responses = $total_check_content;
-                    $first_customer_score= $question_answer_option_1*3;
+                    $first_customer_score= $question_answer_option_1*1;
                     $second_customer_score= $question_answer_option_2*2;
-                    $third_customer_score= $question_answer_option_3*1;
-                    $total_customer_score= $first_customer_score+$second_customer_score+$third_customer_score;
+                    $third_customer_score= $question_answer_option_3*3;
+                    $fourth_customer_score= $question_answer_option_4*4;
+                    $fifth_customer_score= $question_answer_option_5*5;
+                    $sixth_customer_score= $question_answer_option_6*6;
+                    $seven_customer_score= $question_answer_option_7*7;
+                    $total_customer_score= $first_customer_score+$second_customer_score+$third_customer_score+$fourth_customer_score+$fifth_customer_score+$sixth_customer_score+$seven_customer_score;
                     $ces_value = round(($total_customer_score / $number_of_responses), 2);
 
                     $question_summery =[
@@ -1210,6 +1284,7 @@ class AnalyticReportController extends Controller
                         'question_option_8' =>$question_option_8,
                         'question_option_9' =>$question_option_9,
                         'question_option_10' =>$question_option_10,
+                        'question_option_11' =>$question_option_11,
                         'question_option_new' =>$question_option_new,
                         'total_check_content'=>$total_check_content,
                         'question_answer_option_1'=>$question_answer_option_1, //a. 3
@@ -1222,6 +1297,7 @@ class AnalyticReportController extends Controller
                         'question_answer_option_8'=>$question_answer_option_8,
                         'question_answer_option_9'=>$question_answer_option_9,
                         'question_answer_option_10'=>$question_answer_option_10,
+                        'question_answer_option_11'=>$question_answer_option_11,
                         'question_answer_text_value'=>$question_answer_text_value,
                         'option_1_percent'=>round((($question_answer_option_1 / $total_check_content)*100), 2),
                         'option_2_percent'=>round((($question_answer_option_2 / $total_check_content)*100), 2),
@@ -1233,6 +1309,7 @@ class AnalyticReportController extends Controller
                         'option_8_percent'=>round((($question_answer_option_8 / $total_check_content)*100), 2),
                         'option_9_percent'=>round((($question_answer_option_9 / $total_check_content)*100), 2),
                         'option_10_percent'=>round((($question_answer_option_10 / $total_check_content)*100), 2),
+                        'option_11_percent'=>round((($question_answer_option_11 / $total_check_content)*100), 2),
                         'optional_percent'=>round((($question_answer_text_value / $total_check_content)*100), 2),
                         'ces_value'=>$ces_value,
                     ];
@@ -1329,13 +1406,19 @@ class AnalyticReportController extends Controller
                     $question_answer_option_10 = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_10','!=', '')->count();
                     $question_option_10 = isset($question_info->question_option_10)? $question_info->question_option_10 : "Option 10";
 
+                    $question_answer_option_11 = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_11','!=', '')->count();
+                    $question_option_11 = isset($question_info->question_option_11)? $question_info->question_option_11 : "Option 11";
+
                     $question_answer_text_value = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_text_value','!=', '')->count();
                     $question_option_new = isset($question_info->question_option_new)? $question_info->question_option_new : "Optional";
 
                     $data['answer_question_id'] = $answer_question_id;
-                    // add option 4 and option 5
                     $number_of_responses = $total_check_content;
-                    $csat_value = round((($question_answer_option_1 / $number_of_responses)*100),2);
+
+                    # add option 4 and option 5
+                    $final_answer = $question_answer_option_4 +$question_answer_option_5;
+                    // $csat_value = round((($question_answer_option_1 / $number_of_responses)*100),2);
+                    $csat_value = round((($final_answer / $number_of_responses)*100),2);
 
 
                     $question_summery =[
@@ -1351,6 +1434,7 @@ class AnalyticReportController extends Controller
                         'question_option_8' =>$question_option_8,
                         'question_option_9' =>$question_option_9,
                         'question_option_10' =>$question_option_10,
+                        'question_option_11' =>$question_option_11,
                         'question_option_new' =>$question_option_new,
                         'total_check_content'=>$total_check_content,
                         'question_answer_option_1'=>$question_answer_option_1, //a. 9-10
@@ -1363,6 +1447,7 @@ class AnalyticReportController extends Controller
                         'question_answer_option_8'=>$question_answer_option_8,
                         'question_answer_option_9'=>$question_answer_option_9,
                         'question_answer_option_10'=>$question_answer_option_10,
+                        'question_answer_option_11'=>$question_answer_option_11,
                         'question_answer_text_value'=>$question_answer_text_value,
                         'option_1_percent'=>round((($question_answer_option_1 / $total_check_content)*100), 2),
                         'option_2_percent'=>round((($question_answer_option_2 / $total_check_content)*100), 2),
@@ -1374,6 +1459,7 @@ class AnalyticReportController extends Controller
                         'option_8_percent'=>round((($question_answer_option_8 / $total_check_content)*100), 2),
                         'option_9_percent'=>round((($question_answer_option_9 / $total_check_content)*100), 2),
                         'option_10_percent'=>round((($question_answer_option_10 / $total_check_content)*100), 2),
+                        'option_11_percent'=>round((($question_answer_option_11 / $total_check_content)*100), 2),
                         'optional_percent'=>round((($question_answer_text_value / $total_check_content)*100), 2),
                         'csat_value'=>$csat_value,
 
@@ -1504,6 +1590,11 @@ class AnalyticReportController extends Controller
                                     });
                                 }
 
+                                if(isset($question_info->question_option_11) && (($question_info->question_option_11) == $question_answer_option)){
+                                    $query->where(function ($q) use($question_answer_option){
+                                        $q->where('question_answer_option_11', $question_answer_option);
+                                    });
+                                }
 
                             })
                             ->select('question_answer_tbl.answer_participate_mobile')
@@ -1578,6 +1669,12 @@ class AnalyticReportController extends Controller
                                         $q->where('question_answer_option_10', $question_answer_option);
                                     });
                                 }
+
+                                if(isset($question_info->question_option_11) && (($question_info->question_option_11) == $question_answer_option)){
+                                    $query->where(function ($q) use($question_answer_option){
+                                        $q->where('question_answer_option_11', $question_answer_option);
+                                    });
+                                }
                             })
                             ->count();
                         $data['total_content'] = $total_content;
@@ -1621,6 +1718,9 @@ class AnalyticReportController extends Controller
                         $question_answer_option_10 = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_10','!=', '')->count();
                         $question_option_10 = isset($question_info->question_option_10)? $question_info->question_option_10 : "Option 10";
 
+                        $question_answer_option_11 = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_11','!=', '')->count();
+                        $question_option_11 = isset($question_info->question_option_11)? $question_info->question_option_11 : "Option 11";
+
                         $question_answer_text_value = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_text_value','!=', '')->whereIn('question_answer_tbl.answer_participate_mobile', $answer_user_info)->count();
                         $question_option_new = isset($compare_question_info->question_option_new)? $compare_question_info->question_option_new : "Optional";
 
@@ -1639,6 +1739,7 @@ class AnalyticReportController extends Controller
                             'question_option_8' =>$question_option_8,
                             'question_option_9' =>$question_option_9,
                             'question_option_10' =>$question_option_10,
+                            'question_option_11' =>$question_option_11,
                             'question_option_new' =>$question_option_new,
                             'total_check_content'=>$total_check_content,
                             'question_answer_option_1'=>$question_answer_option_1,
@@ -1651,6 +1752,7 @@ class AnalyticReportController extends Controller
                             'question_answer_option_8'=>$question_answer_option_8,
                             'question_answer_option_9'=>$question_answer_option_9,
                             'question_answer_option_10'=>$question_answer_option_10,
+                            'question_answer_option_11'=>$question_answer_option_11,
                             'question_answer_text_value'=>$question_answer_text_value,
                             'option_1_percent'=>round((($question_answer_option_1 / $total_check_content)*100), 2),
                             'option_2_percent'=>round((($question_answer_option_2 / $total_check_content)*100), 2),
@@ -1662,6 +1764,7 @@ class AnalyticReportController extends Controller
                             'option_8_percent'=>round((($question_answer_option_8 / $total_check_content)*100), 2),
                             'option_9_percent'=>round((($question_answer_option_9 / $total_check_content)*100), 2),
                             'option_10_percent'=>round((($question_answer_option_10 / $total_check_content)*100), 2),
+                            'option_10_percent'=>round((($question_answer_option_11 / $total_check_content)*100), 2),
                             'optional_percent'=>round((($question_answer_text_value / $total_check_content)*100), 2),
                         ];
 
@@ -1803,6 +1906,12 @@ class AnalyticReportController extends Controller
                                     });
                                 }
 
+                                if(isset($question_info->question_option_11) && (($question_info->question_option_11) == $question_answer_option)){
+                                    $query->where(function ($q) use($question_answer_option){
+                                        $q->where('question_answer_option_11', $question_answer_option);
+                                    });
+                                }
+
                             })
                             ->select('question_answer_tbl.answer_participate_mobile')
                             ->orderby('question_answer_tbl.id','desc')
@@ -1875,6 +1984,12 @@ class AnalyticReportController extends Controller
                                 if(isset($question_info->question_option_10) && (($question_info->question_option_10) == $question_answer_option)){
                                     $query->where(function ($q) use($question_answer_option){
                                         $q->where('question_answer_option_10', $question_answer_option);
+                                    });
+                                }
+
+                                if(isset($question_info->question_option_11) && (($question_info->question_option_11) == $question_answer_option)){
+                                    $query->where(function ($q) use($question_answer_option){
+                                        $q->where('question_answer_option_11', $question_answer_option);
                                     });
                                 }
                             })

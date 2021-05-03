@@ -148,6 +148,78 @@
 
                                             <div class="form-group">
                                                 <label class="col-sm-3 control-label">
+                                                    <strong>Option 4</strong>
+                                                </label>
+                                                <div class="col-sm-6">
+                                                    <input type="text" class="form-control" name="question_option_4">
+                                                </div>
+                                            </div>
+
+                                            <div class="form-group">
+                                                <label class="col-sm-3 control-label">
+                                                    <strong>Option 5</strong>
+                                                </label>
+                                                <div class="col-sm-6">
+                                                    <input type="text" class="form-control" name="question_option_5">
+                                                </div>
+                                            </div>
+
+                                            <div class="form-group">
+                                                <label class="col-sm-3 control-label">
+                                                    <strong>Option 6</strong>
+                                                </label>
+                                                <div class="col-sm-6">
+                                                    <input type="text" class="form-control" name="question_option_6">
+                                                </div>
+                                            </div>
+
+                                            <div class="form-group">
+                                                <label class="col-sm-3 control-label">
+                                                    <strong>Option 7</strong>
+                                                </label>
+                                                <div class="col-sm-6">
+                                                    <input type="text" class="form-control" name="question_option_7">
+                                                </div>
+                                            </div>
+
+                                            <div class="form-group">
+                                                <label class="col-sm-3 control-label">
+                                                    <strong>Option 8</strong>
+                                                </label>
+                                                <div class="col-sm-6">
+                                                    <input type="text" class="form-control" name="question_option_8">
+                                                </div>
+                                            </div>
+
+                                            <div class="form-group">
+                                                <label class="col-sm-3 control-label">
+                                                    <strong>Option 9</strong>
+                                                </label>
+                                                <div class="col-sm-6">
+                                                    <input type="text" class="form-control" name="question_option_9">
+                                                </div>
+                                            </div>
+
+                                            <div class="form-group">
+                                                <label class="col-sm-3 control-label">
+                                                    <strong>Option 10</strong>
+                                                </label>
+                                                <div class="col-sm-6">
+                                                    <input type="text" class="form-control" name="question_option_10">
+                                                </div>
+                                            </div>
+
+                                            <div class="form-group">
+                                                <label class="col-sm-3 control-label">
+                                                    <strong>Option 11</strong>
+                                                </label>
+                                                <div class="col-sm-6">
+                                                    <input type="text" class="form-control" name="question_option_11">
+                                                </div>
+                                            </div>
+
+                                            <div class="form-group">
+                                                <label class="col-sm-3 control-label">
                                                     <strong>Question Description</strong>
                                                 </label>
                                                 <div class="col-sm-6">

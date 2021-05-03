@@ -5,9 +5,12 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\User;
 use App\System;
+use App\Admin;
 use Exception;
 use File;
 use DB;
+use Image;
+
 
 class ApiControllerV2 extends Controller
 {
@@ -5418,15 +5421,33 @@ class ApiControllerV2 extends Controller
                     if((($width >=600) && ($height >= 600)) && (! in_array($post_ext, $file_ext)) && ($photo_size >= 3145728)){
                       return null;
                     }else{
+
                         if (!file_exists('images/user/userprofile/'))
                            mkdir('images/user/userprofile/', 0777, true);
                         $filename="user_image_".$date.'.jpg';
-                        $photoURL=url('/images/user/userprofile/'.$filename);
-                        $path =$request->file('user_image')->move(public_path("images/user/userprofile/"), $filename);
+                        // $old_photoURL=url('/images/user/userprofile/'.$filename);
+
+
+
+
+                        #ImageUpload
+                        $image_wide = $request->file('user_image');
+                        $img_location_wide=$image_wide->getRealPath();
+                        $img_ext_wide=$image_wide->getClientOriginalExtension();
+                        $final_image=\App\Admin::ApiUserImageUpload($img_location_wide,$mobile,$img_ext_wide);
+                        $photoURL=url($final_image);
+
                         if(File::exists($user_info->user_profile_image))
                         {
                             unlink($user_info->user_profile_image);
                         }
+
+
+                        /*$path =$request->file('user_image')->move(public_path("images/user/userprofile/"), $filename);
+                        if(File::exists($user_info->user_profile_image))
+                        {
+                            unlink($user_info->user_profile_image);
+                        }*/
                         // return $photoURL;
                     }
 
@@ -6988,6 +7009,7 @@ class ApiControllerV2 extends Controller
                     if((($width >=600) && ($height >= 600)) && (! in_array($post_ext, $file_ext)) && ($photo_size >= 3145728)){
                       return null;
                     }else{
+
                         if (!file_exists('images/user/userprofile/'))
                            mkdir('images/user/userprofile/', 0777, true);
                         $filename="user_image_".$date.'.jpg';
@@ -6998,6 +7020,22 @@ class ApiControllerV2 extends Controller
                             unlink($user_info->user_profile_image);
                         }
                         // return $photoURL;
+
+
+
+                        #ImageUpload
+                        // $image_wide = $request->file('user_image');
+                        // $img_location_wide=$image_wide->getRealPath();
+                        // $img_ext_wide=$image_wide->getClientOriginalExtension();
+                        // $final_image=\App\Admin::ApiUserImageUpload($img_location_wide,$mobile,$img_ext_wide);
+                        // $photoURL=url($final_image);
+
+                        // if(File::exists($user_info->user_profile_image))
+                        // {
+                        //     unlink($user_info->user_profile_image);
+                        // }
+
+
                     }
 
 
@@ -7157,7 +7195,7 @@ class ApiControllerV2 extends Controller
                     if((($width >=600) && ($height >= 600)) && (! in_array($post_ext, $file_ext)) && ($photo_size >= 3145728)){
                       return null;
                     }else{
-                        if (!file_exists('images/user/userprofile/'))
+                        /*if (!file_exists('images/user/userprofile/'))
                            mkdir('images/user/userprofile/', 0777, true);
                         $filename="user_image_".$date.'.jpg';
                         $photoURL=url('/images/user/userprofile/'.$filename);
@@ -7165,8 +7203,22 @@ class ApiControllerV2 extends Controller
                         if(File::exists($user_info->user_profile_image))
                         {
                             unlink($user_info->user_profile_image);
-                        }
+                        }*/
                         // return $photoURL;
+
+
+                        #ImageUpload
+                        $image_wide = $request->file('user_image');
+                        $img_location_wide=$image_wide->getRealPath();
+                        $img_ext_wide=$image_wide->getClientOriginalExtension();
+                        $final_image=\App\Admin::ApiUserImageUpload($img_location_wide,$mobile,$img_ext_wide);
+                        $photoURL=url($final_image);
+
+                        if(File::exists($user_info->user_profile_image))
+                        {
+                            unlink($user_info->user_profile_image);
+                        }
+
                     }
 
 

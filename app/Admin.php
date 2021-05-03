@@ -303,4 +303,23 @@ class Admin extends Model
         return $path2;
     }
 
+
+    /**
+     * Upload user image.
+     *
+     * @param string $img_location, $slug, $img_ext
+     * @return user profile image.
+     */
+    public static function ApiUserImageUpload($img_location, $mobile, $img_ext)
+    {
+        $filename  = $mobile.'-'.time().'-'.rand(1111111,9999999).'.'.$img_ext;
+        if (!file_exists('images/user/userprofile/')) {
+            mkdir('images/user/userprofile/', 0777, true);
+        }
+        $path2 = 'images/user/userprofile/' . $filename;
+        Image::make($img_location)->resize(150, 150)->save($path2);
+        return $path2;
+    }
+
+
 }

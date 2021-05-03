@@ -108,6 +108,10 @@
                                 <th>Option 2</th>
                                 <th>Option 3</th>
                                 <th>Option 4</th>
+                                <th>Option 5</th>
+                                <th>Option 6</th>
+                                <th>Option 7</th>
+                                <th>Option 8</th>
                                 <th>Answer Type</th>
                                 <th>Image</th>
                                 <th>Status</th>
@@ -126,6 +130,10 @@
                                         <td>{{$question->question_option_2}}</td>
                                         <td>{{$question->question_option_3}}</td>
                                         <td>{{$question->question_option_4}}</td>
+                                        <td>{{$question->question_option_5}}</td>
+                                        <td>{{$question->question_option_6}}</td>
+                                        <td>{{$question->question_option_7}}</td>
+                                        <td>{{$question->question_option_8}}</td>
                                         <td>{{$question->question_type}}</td>
                                             @php
                                                 if (isset($question->question_image) && ($question->question_image != '')) {
