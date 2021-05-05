@@ -154,6 +154,71 @@
                             </div>
                         </div>
 
+
+                        <div class="form-group">
+                            <label class="col-sm-3 control-label">
+                                <strong>Option 5</strong>
+                            </label>
+                            <div class="col-sm-6">
+                                <input type="text" class="form-control" name="question_option_5"  value="{{(isset($edit->question_option_5) && !empty($edit->question_option_5))? $edit->question_option_5:''}}">
+                            </div>
+                        </div>
+
+
+                        <div class="form-group">
+                            <label class="col-sm-3 control-label">
+                                <strong>Option 6</strong>
+                            </label>
+                            <div class="col-sm-6">
+                                <input type="text" class="form-control" name="question_option_6"  value="{{(isset($edit->question_option_6) && !empty($edit->question_option_6))? $edit->question_option_6:''}}">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="col-sm-3 control-label">
+                                <strong>Option 7</strong>
+                            </label>
+                            <div class="col-sm-6">
+                                <input type="text" class="form-control" name="question_option_7"  value="{{(isset($edit->question_option_7) && !empty($edit->question_option_7))? $edit->question_option_7:''}}">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="col-sm-3 control-label">
+                                <strong>Option 8</strong>
+                            </label>
+                            <div class="col-sm-6">
+                                <input type="text" class="form-control" name="question_option_8"  value="{{(isset($edit->question_option_8) && !empty($edit->question_option_8))? $edit->question_option_8:''}}">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="col-sm-3 control-label">
+                                <strong>Option 9</strong>
+                            </label>
+                            <div class="col-sm-6">
+                                <input type="text" class="form-control" name="question_option_9"  value="{{(isset($edit->question_option_9) && !empty($edit->question_option_9))? $edit->question_option_9:''}}">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="col-sm-3 control-label">
+                                <strong>Option 10</strong>
+                            </label>
+                            <div class="col-sm-6">
+                                <input type="text" class="form-control" name="question_option_10"  value="{{(isset($edit->question_option_10) && !empty($edit->question_option_10))? $edit->question_option_10:''}}">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="col-sm-3 control-label">
+                                <strong>Option 11</strong>
+                            </label>
+                            <div class="col-sm-6">
+                                <input type="text" class="form-control" name="question_option_11"  value="{{(isset($edit->question_option_11) && !empty($edit->question_option_11))? $edit->question_option_11:''}}">
+                            </div>
+                        </div>
+
                         <div class="form-group">
                             <label class="col-sm-3 control-label">
                                 <strong>Option New</strong>

@@ -115,6 +115,131 @@
 
 
 
+                @if(!empty($question_answer_option_5))
+
+                    <div class="col-md-3">
+                        <div class="report_view reprt_color_1 cursor dashborad_menus centered">
+
+                            <p class="report_name"> 
+                                <a href="#">{{$question_option_5}}</a>
+                            </p><br>
+
+                            <p class="report_name"> 
+                                <a href="#">{{$question_answer_option_5}}</a>
+                            </p>
+                        </div>
+                    </div>
+
+                @endif
+
+                @if(!empty($question_answer_option_6))
+
+                    <div class="col-md-3">
+                        <div class="report_view reprt_color_1 cursor dashborad_menus centered">
+
+                            <p class="report_name"> 
+                                <a href="#">{{$question_option_6}}</a>
+                            </p><br>
+
+                            <p class="report_name"> 
+                                <a href="#">{{$question_answer_option_6}}</a>
+                            </p>
+                        </div>
+                    </div>
+
+                @endif
+
+
+                @if(!empty($question_answer_option_7))
+
+                    <div class="col-md-3">
+                        <div class="report_view reprt_color_1 cursor dashborad_menus centered">
+
+                            <p class="report_name"> 
+                                <a href="#">{{$question_option_7}}</a>
+                            </p><br>
+
+                            <p class="report_name"> 
+                                <a href="#">{{$question_answer_option_7}}</a>
+                            </p>
+                        </div>
+                    </div>
+
+                @endif
+
+
+                @if(!empty($question_answer_option_8))
+
+                    <div class="col-md-3">
+                        <div class="report_view reprt_color_1 cursor dashborad_menus centered">
+
+                            <p class="report_name"> 
+                                <a href="#">{{$question_option_8}}</a>
+                            </p><br>
+
+                            <p class="report_name"> 
+                                <a href="#">{{$question_answer_option_8}}</a>
+                            </p>
+                        </div>
+                    </div>
+
+                @endif
+
+
+                @if(!empty($question_answer_option_9))
+
+                    <div class="col-md-3">
+                        <div class="report_view reprt_color_1 cursor dashborad_menus centered">
+
+                            <p class="report_name"> 
+                                <a href="#">{{$question_option_9}}</a>
+                            </p><br>
+
+                            <p class="report_name"> 
+                                <a href="#">{{$question_answer_option_9}}</a>
+                            </p>
+                        </div>
+                    </div>
+
+                @endif
+
+
+                @if(!empty($question_answer_option_10))
+
+                    <div class="col-md-3">
+                        <div class="report_view reprt_color_1 cursor dashborad_menus centered">
+
+                            <p class="report_name"> 
+                                <a href="#">{{$question_option_10}}</a>
+                            </p><br>
+
+                            <p class="report_name"> 
+                                <a href="#">{{$question_answer_option_10}}</a>
+                            </p>
+                        </div>
+                    </div>
+
+                @endif
+
+
+                @if(!empty($question_answer_option_11))
+
+                    <div class="col-md-3">
+                        <div class="report_view reprt_color_1 cursor dashborad_menus centered">
+
+                            <p class="report_name"> 
+                                <a href="#">{{$question_option_11}}</a>
+                            </p><br>
+
+                            <p class="report_name"> 
+                                <a href="#">{{$question_answer_option_11}}</a>
+                            </p>
+                        </div>
+                    </div>
+
+                @endif
+
+
                 @if(!empty($question_answer_text_value))
 
                     <div class="col-md-3" style="margin-top: 20px;">

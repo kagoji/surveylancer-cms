@@ -385,6 +385,40 @@ class AdminRequesterController extends Controller
             $data['question_option_4'] = isset($question_info->question_option_4)? $question_info->question_option_4 : "Option 4";
 
 
+            $question_answer_option_5 = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_5','!=', '')->count();
+            $data['question_answer_option_5'] = $question_answer_option_5;
+            $data['question_option_5'] = isset($question_info->question_option_5)? $question_info->question_option_5 : "Option 5";
+
+
+            $question_answer_option_6 = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_6','!=', '')->count();
+            $data['question_answer_option_6'] = $question_answer_option_6;
+            $data['question_option_6'] = isset($question_info->question_option_6)? $question_info->question_option_6 : "Option 6";
+
+
+            $question_answer_option_7 = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_7','!=', '')->count();
+            $data['question_answer_option_7'] = $question_answer_option_4;
+            $data['question_option_7'] = isset($question_info->question_option_7)? $question_info->question_option_7 : "Option 7";
+
+
+            $question_answer_option_8 = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_8','!=', '')->count();
+            $data['question_answer_option_8'] = $question_answer_option_8;
+            $data['question_option_8'] = isset($question_info->question_option_8)? $question_info->question_option_8 : "Option 8";
+
+
+            $question_answer_option_9 = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_9','!=', '')->count();
+            $data['question_answer_option_9'] = $question_answer_option_9;
+            $data['question_option_9'] = isset($question_info->question_option_9)? $question_info->question_option_9 : "Option 9";
+
+
+            $question_answer_option_10 = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_10','!=', '')->count();
+            $data['question_answer_option_10'] = $question_answer_option_10;
+            $data['question_option_10'] = isset($question_info->question_option_10)? $question_info->question_option_10 : "Option 10";
+
+
+            $question_answer_option_11 = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_11','!=', '')->count();
+            $data['question_answer_option_11'] = $question_answer_option_11;
+            $data['question_option_11'] = isset($question_info->question_option_11)? $question_info->question_option_11 : "Option 11";
+
             $question_answer_text_value = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_text_value','!=', '')->count();
             $data['question_answer_text_value'] = $question_answer_text_value;
             $data['question_option_new'] = isset($question_info->question_option_new)? $question_info->question_option_new : "Optional";
@@ -394,6 +428,13 @@ class AdminRequesterController extends Controller
                 array("y" => $question_answer_option_2,"label" => isset($question_info->question_option_2)? $question_info->question_option_2 : "Option 2" ),
                 array("y" => $question_answer_option_3,"label" => isset($question_info->question_option_3)? $question_info->question_option_3 : "Option 3" ),
                 array("y" => $question_answer_option_4,"label" => isset($question_info->question_option_4)? $question_info->question_option_4 : "Option 4" ),
+                array("y" => $question_answer_option_5,"label" => isset($question_info->question_option_5)? $question_info->question_option_5 : "Option 5" ),
+                array("y" => $question_answer_option_6,"label" => isset($question_info->question_option_6)? $question_info->question_option_6 : "Option 6" ),
+                array("y" => $question_answer_option_7,"label" => isset($question_info->question_option_7)? $question_info->question_option_7 : "Option 7" ),
+                array("y" => $question_answer_option_8,"label" => isset($question_info->question_option_8)? $question_info->question_option_8 : "Option 8" ),
+                array("y" => $question_answer_option_9,"label" => isset($question_info->question_option_9)? $question_info->question_option_9 : "Option 9" ),
+                array("y" => $question_answer_option_10,"label" => isset($question_info->question_option_10)? $question_info->question_option_10 : "Option 10" ),
+                array("y" => $question_answer_option_11,"label" => isset($question_info->question_option_11)? $question_info->question_option_11 : "Option 11" ),
                 array("y" => $question_answer_text_value,"label" => "Optional" )
             );
 
@@ -474,6 +515,23 @@ class AdminRequesterController extends Controller
 
                     $data['question_answer_option_by_profession'] = $question_answer_option_by_profession;
 
+                    $data['question_answer_option_by_gender'] = \DB::table('question_answer_tbl')
+                                    ->where('question_answer_tbl.answer_question_id', $answer_question_id)
+                                    ->where('question_answer_tbl.question_answer_option_1','!=', '')
+                                    ->join('participate_tbl', 'participate_tbl.participate_mobile', '=', 'question_answer_tbl.answer_participate_mobile')
+                                    ->select('participate_tbl.participate_gender', DB::raw('count(*) as total'))
+                                    ->groupBy('participate_tbl.participate_gender')
+                                    ->get();
+
+
+                    $data['question_answer_option_by_district'] = \DB::table('question_answer_tbl')
+                                    ->where('question_answer_tbl.answer_question_id', $answer_question_id)
+                                    ->where('question_answer_tbl.question_answer_option_1','!=', '')
+                                    ->join('participate_tbl', 'participate_tbl.participate_mobile', '=', 'question_answer_tbl.answer_participate_mobile')
+                                    ->select('participate_tbl.participate_district', DB::raw('count(*) as total'))
+                                    ->groupBy('participate_tbl.participate_district')
+                                    ->get();
+
                 }elseif (!empty($option) && ($option ==2)) {
 
                     $data['question_answer_count'] = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_2','!=', '')->count();
@@ -500,6 +558,23 @@ class AdminRequesterController extends Controller
                                                 ->get();
 
                     $data['question_answer_option_by_profession'] = $question_answer_option_by_profession;
+
+                    $data['question_answer_option_by_gender'] = \DB::table('question_answer_tbl')
+                                    ->where('question_answer_tbl.answer_question_id', $answer_question_id)
+                                    ->where('question_answer_tbl.question_answer_option_2','!=', '')
+                                    ->join('participate_tbl', 'participate_tbl.participate_mobile', '=', 'question_answer_tbl.answer_participate_mobile')
+                                    ->select('participate_tbl.participate_gender', DB::raw('count(*) as total'))
+                                    ->groupBy('participate_tbl.participate_gender')
+                                    ->get();
+
+
+                    $data['question_answer_option_by_district'] = \DB::table('question_answer_tbl')
+                                    ->where('question_answer_tbl.answer_question_id', $answer_question_id)
+                                    ->where('question_answer_tbl.question_answer_option_2','!=', '')
+                                    ->join('participate_tbl', 'participate_tbl.participate_mobile', '=', 'question_answer_tbl.answer_participate_mobile')
+                                    ->select('participate_tbl.participate_district', DB::raw('count(*) as total'))
+                                    ->groupBy('participate_tbl.participate_district')
+                                    ->get();
 
                 }elseif (!empty($option) && ($option ==3)) {
 
@@ -528,6 +603,23 @@ class AdminRequesterController extends Controller
 
                     $data['question_answer_option_by_profession'] = $question_answer_option_by_profession;
 
+                    $data['question_answer_option_by_gender'] = \DB::table('question_answer_tbl')
+                                    ->where('question_answer_tbl.answer_question_id', $answer_question_id)
+                                    ->where('question_answer_tbl.question_answer_option_3','!=', '')
+                                    ->join('participate_tbl', 'participate_tbl.participate_mobile', '=', 'question_answer_tbl.answer_participate_mobile')
+                                    ->select('participate_tbl.participate_gender', DB::raw('count(*) as total'))
+                                    ->groupBy('participate_tbl.participate_gender')
+                                    ->get();
+
+
+                    $data['question_answer_option_by_district'] = \DB::table('question_answer_tbl')
+                                    ->where('question_answer_tbl.answer_question_id', $answer_question_id)
+                                    ->where('question_answer_tbl.question_answer_option_3','!=', '')
+                                    ->join('participate_tbl', 'participate_tbl.participate_mobile', '=', 'question_answer_tbl.answer_participate_mobile')
+                                    ->select('participate_tbl.participate_district', DB::raw('count(*) as total'))
+                                    ->groupBy('participate_tbl.participate_district')
+                                    ->get();
+
                 }elseif (!empty($option) && ($option ==4)) {
 
                     $data['question_answer_count'] = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_4','!=', '')->count();
@@ -555,7 +647,304 @@ class AdminRequesterController extends Controller
 
                     $data['question_answer_option_by_profession'] = $question_answer_option_by_profession;
 
-                }elseif (!empty($option) && ($option == 5)) {
+                    $data['question_answer_option_by_gender'] = \DB::table('question_answer_tbl')
+                                    ->where('question_answer_tbl.answer_question_id', $answer_question_id)
+                                    ->where('question_answer_tbl.question_answer_option_4','!=', '')
+                                    ->join('participate_tbl', 'participate_tbl.participate_mobile', '=', 'question_answer_tbl.answer_participate_mobile')
+                                    ->select('participate_tbl.participate_gender', DB::raw('count(*) as total'))
+                                    ->groupBy('participate_tbl.participate_gender')
+                                    ->get();
+
+
+                    $data['question_answer_option_by_district'] = \DB::table('question_answer_tbl')
+                                    ->where('question_answer_tbl.answer_question_id', $answer_question_id)
+                                    ->where('question_answer_tbl.question_answer_option_4','!=', '')
+                                    ->join('participate_tbl', 'participate_tbl.participate_mobile', '=', 'question_answer_tbl.answer_participate_mobile')
+                                    ->select('participate_tbl.participate_district', DB::raw('count(*) as total'))
+                                    ->groupBy('participate_tbl.participate_district')
+                                    ->get();
+
+
+                }elseif (!empty($option) && ($option ==5)) {
+
+                    $data['question_answer_count'] = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_5','!=', '')->count();
+                    $data['question_answer_anonymous_count'] = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_5','!=', '')->where('answer_participate_mobile', NULL)->count();
+                    $data['question_option'] = isset($question_info->question_option_5)? $question_info->question_option_5 : "Option 5";
+
+                    $data['question_answer_option_by_age'] = \DB::table('question_answer_tbl')
+                                    ->where('question_answer_tbl.answer_question_id', $answer_question_id)
+                                    ->where('question_answer_tbl.question_answer_option_5','!=', '')
+                                    ->join('participate_tbl', 'participate_tbl.participate_mobile', '=', 'question_answer_tbl.answer_participate_mobile')
+                                    ->select('participate_tbl.participate_age', DB::raw('count(*) as total'))
+                                    ->groupBy('participate_tbl.participate_age')
+                                    ->get();
+
+                    $data['question_answer_option_by_profession'] = \DB::table('question_answer_tbl')
+                                    ->where('question_answer_tbl.answer_question_id', $answer_question_id)
+                                    ->where('question_answer_tbl.question_answer_option_5','!=', '')
+                                    ->join('participate_tbl', 'participate_tbl.participate_mobile', '=', 'question_answer_tbl.answer_participate_mobile')
+                                    ->select('participate_tbl.participate_occupation', DB::raw('count(*) as total'))
+                                    ->groupBy('participate_tbl.participate_occupation')
+                                    ->get();
+
+                    $data['question_answer_option_by_gender'] = \DB::table('question_answer_tbl')
+                                    ->where('question_answer_tbl.answer_question_id', $answer_question_id)
+                                    ->where('question_answer_tbl.question_answer_option_5','!=', '')
+                                    ->join('participate_tbl', 'participate_tbl.participate_mobile', '=', 'question_answer_tbl.answer_participate_mobile')
+                                    ->select('participate_tbl.participate_gender', DB::raw('count(*) as total'))
+                                    ->groupBy('participate_tbl.participate_gender')
+                                    ->get();
+
+
+                    $data['question_answer_option_by_district'] = \DB::table('question_answer_tbl')
+                                    ->where('question_answer_tbl.answer_question_id', $answer_question_id)
+                                    ->where('question_answer_tbl.question_answer_option_5','!=', '')
+                                    ->join('participate_tbl', 'participate_tbl.participate_mobile', '=', 'question_answer_tbl.answer_participate_mobile')
+                                    ->select('participate_tbl.participate_district', DB::raw('count(*) as total'))
+                                    ->groupBy('participate_tbl.participate_district')
+                                    ->get();
+
+                }elseif (!empty($option) && ($option ==6)) {
+
+                    $data['question_answer_count'] = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_6','!=', '')->count();
+                    $data['question_answer_anonymous_count'] = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_6','!=', '')->where('answer_participate_mobile', NULL)->count();
+                    $data['question_option'] = isset($question_info->question_option_6)? $question_info->question_option_6 : "Option 6";
+
+                    $data['question_answer_option_by_age'] = \DB::table('question_answer_tbl')
+                                    ->where('question_answer_tbl.answer_question_id', $answer_question_id)
+                                    ->where('question_answer_tbl.question_answer_option_6','!=', '')
+                                    ->join('participate_tbl', 'participate_tbl.participate_mobile', '=', 'question_answer_tbl.answer_participate_mobile')
+                                    ->select('participate_tbl.participate_age', DB::raw('count(*) as total'))
+                                    ->groupBy('participate_tbl.participate_age')
+                                    ->get();
+
+                    $data['question_answer_option_by_profession'] = \DB::table('question_answer_tbl')
+                                    ->where('question_answer_tbl.answer_question_id', $answer_question_id)
+                                    ->where('question_answer_tbl.question_answer_option_6','!=', '')
+                                    ->join('participate_tbl', 'participate_tbl.participate_mobile', '=', 'question_answer_tbl.answer_participate_mobile')
+                                    ->select('participate_tbl.participate_occupation', DB::raw('count(*) as total'))
+                                    ->groupBy('participate_tbl.participate_occupation')
+                                    ->get();
+
+                    $data['question_answer_option_by_gender'] = \DB::table('question_answer_tbl')
+                                    ->where('question_answer_tbl.answer_question_id', $answer_question_id)
+                                    ->where('question_answer_tbl.question_answer_option_6','!=', '')
+                                    ->join('participate_tbl', 'participate_tbl.participate_mobile', '=', 'question_answer_tbl.answer_participate_mobile')
+                                    ->select('participate_tbl.participate_gender', DB::raw('count(*) as total'))
+                                    ->groupBy('participate_tbl.participate_gender')
+                                    ->get();
+
+
+                    $data['question_answer_option_by_district'] = \DB::table('question_answer_tbl')
+                                    ->where('question_answer_tbl.answer_question_id', $answer_question_id)
+                                    ->where('question_answer_tbl.question_answer_option_6','!=', '')
+                                    ->join('participate_tbl', 'participate_tbl.participate_mobile', '=', 'question_answer_tbl.answer_participate_mobile')
+                                    ->select('participate_tbl.participate_district', DB::raw('count(*) as total'))
+                                    ->groupBy('participate_tbl.participate_district')
+                                    ->get();
+
+
+                }elseif (!empty($option) && ($option ==7)) {
+
+                    $data['question_answer_count'] = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_7','!=', '')->count();
+                    $data['question_answer_anonymous_count'] = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_7','!=', '')->where('answer_participate_mobile', NULL)->count();
+                    $data['question_option'] = isset($question_info->question_option_7)? $question_info->question_option_7 : "Option 7";
+
+                    $data['question_answer_option_by_age'] = \DB::table('question_answer_tbl')
+                                    ->where('question_answer_tbl.answer_question_id', $answer_question_id)
+                                    ->where('question_answer_tbl.question_answer_option_7','!=', '')
+                                    ->join('participate_tbl', 'participate_tbl.participate_mobile', '=', 'question_answer_tbl.answer_participate_mobile')
+                                    ->select('participate_tbl.participate_age', DB::raw('count(*) as total'))
+                                    ->groupBy('participate_tbl.participate_age')
+                                    ->get();
+
+                    $data['question_answer_option_by_profession'] = \DB::table('question_answer_tbl')
+                                    ->where('question_answer_tbl.answer_question_id', $answer_question_id)
+                                    ->where('question_answer_tbl.question_answer_option_7','!=', '')
+                                    ->join('participate_tbl', 'participate_tbl.participate_mobile', '=', 'question_answer_tbl.answer_participate_mobile')
+                                    ->select('participate_tbl.participate_occupation', DB::raw('count(*) as total'))
+                                    ->groupBy('participate_tbl.participate_occupation')
+                                    ->get();
+
+                    $data['question_answer_option_by_gender'] = \DB::table('question_answer_tbl')
+                                    ->where('question_answer_tbl.answer_question_id', $answer_question_id)
+                                    ->where('question_answer_tbl.question_answer_option_7','!=', '')
+                                    ->join('participate_tbl', 'participate_tbl.participate_mobile', '=', 'question_answer_tbl.answer_participate_mobile')
+                                    ->select('participate_tbl.participate_gender', DB::raw('count(*) as total'))
+                                    ->groupBy('participate_tbl.participate_gender')
+                                    ->get();
+
+
+                    $data['question_answer_option_by_district'] = \DB::table('question_answer_tbl')
+                                    ->where('question_answer_tbl.answer_question_id', $answer_question_id)
+                                    ->where('question_answer_tbl.question_answer_option_7','!=', '')
+                                    ->join('participate_tbl', 'participate_tbl.participate_mobile', '=', 'question_answer_tbl.answer_participate_mobile')
+                                    ->select('participate_tbl.participate_district', DB::raw('count(*) as total'))
+                                    ->groupBy('participate_tbl.participate_district')
+                                    ->get();
+
+
+                }elseif (!empty($option) && ($option ==8)) {
+
+                    $data['question_answer_count'] = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_8','!=', '')->count();
+                    $data['question_answer_anonymous_count'] = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_8','!=', '')->where('answer_participate_mobile', NULL)->count();
+                    $data['question_option'] = isset($question_info->question_option_8)? $question_info->question_option_8 : "Option 8";
+
+                    $data['question_answer_option_by_age'] = \DB::table('question_answer_tbl')
+                                    ->where('question_answer_tbl.answer_question_id', $answer_question_id)
+                                    ->where('question_answer_tbl.question_answer_option_8','!=', '')
+                                    ->join('participate_tbl', 'participate_tbl.participate_mobile', '=', 'question_answer_tbl.answer_participate_mobile')
+                                    ->select('participate_tbl.participate_age', DB::raw('count(*) as total'))
+                                    ->groupBy('participate_tbl.participate_age')
+                                    ->get();
+
+                    $data['question_answer_option_by_profession'] = \DB::table('question_answer_tbl')
+                                    ->where('question_answer_tbl.answer_question_id', $answer_question_id)
+                                    ->where('question_answer_tbl.question_answer_option_8','!=', '')
+                                    ->join('participate_tbl', 'participate_tbl.participate_mobile', '=', 'question_answer_tbl.answer_participate_mobile')
+                                    ->select('participate_tbl.participate_occupation', DB::raw('count(*) as total'))
+                                    ->groupBy('participate_tbl.participate_occupation')
+                                    ->get();
+
+                    $data['question_answer_option_by_gender'] = \DB::table('question_answer_tbl')
+                                    ->where('question_answer_tbl.answer_question_id', $answer_question_id)
+                                    ->where('question_answer_tbl.question_answer_option_8','!=', '')
+                                    ->join('participate_tbl', 'participate_tbl.participate_mobile', '=', 'question_answer_tbl.answer_participate_mobile')
+                                    ->select('participate_tbl.participate_gender', DB::raw('count(*) as total'))
+                                    ->groupBy('participate_tbl.participate_gender')
+                                    ->get();
+
+
+                    $data['question_answer_option_by_district'] = \DB::table('question_answer_tbl')
+                                    ->where('question_answer_tbl.answer_question_id', $answer_question_id)
+                                    ->where('question_answer_tbl.question_answer_option_8','!=', '')
+                                    ->join('participate_tbl', 'participate_tbl.participate_mobile', '=', 'question_answer_tbl.answer_participate_mobile')
+                                    ->select('participate_tbl.participate_district', DB::raw('count(*) as total'))
+                                    ->groupBy('participate_tbl.participate_district')
+                                    ->get();
+
+                }elseif (!empty($option) && ($option ==9)) {
+
+                    $data['question_answer_count'] = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_9','!=', '')->count();
+                    $data['question_answer_anonymous_count'] = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_9','!=', '')->where('answer_participate_mobile', NULL)->count();
+                    $data['question_option'] = isset($question_info->question_option_9)? $question_info->question_option_9 : "Option 9";
+
+                    $data['question_answer_option_by_age'] = \DB::table('question_answer_tbl')
+                                    ->where('question_answer_tbl.answer_question_id', $answer_question_id)
+                                    ->where('question_answer_tbl.question_answer_option_9','!=', '')
+                                    ->join('participate_tbl', 'participate_tbl.participate_mobile', '=', 'question_answer_tbl.answer_participate_mobile')
+                                    ->select('participate_tbl.participate_age', DB::raw('count(*) as total'))
+                                    ->groupBy('participate_tbl.participate_age')
+                                    ->get();
+
+                    $data['question_answer_option_by_profession'] = \DB::table('question_answer_tbl')
+                                    ->where('question_answer_tbl.answer_question_id', $answer_question_id)
+                                    ->where('question_answer_tbl.question_answer_option_9','!=', '')
+                                    ->join('participate_tbl', 'participate_tbl.participate_mobile', '=', 'question_answer_tbl.answer_participate_mobile')
+                                    ->select('participate_tbl.participate_occupation', DB::raw('count(*) as total'))
+                                    ->groupBy('participate_tbl.participate_occupation')
+                                    ->get();
+
+                    $data['question_answer_option_by_gender'] = \DB::table('question_answer_tbl')
+                                    ->where('question_answer_tbl.answer_question_id', $answer_question_id)
+                                    ->where('question_answer_tbl.question_answer_option_9','!=', '')
+                                    ->join('participate_tbl', 'participate_tbl.participate_mobile', '=', 'question_answer_tbl.answer_participate_mobile')
+                                    ->select('participate_tbl.participate_gender', DB::raw('count(*) as total'))
+                                    ->groupBy('participate_tbl.participate_gender')
+                                    ->get();
+
+
+                    $data['question_answer_option_by_district'] = \DB::table('question_answer_tbl')
+                                    ->where('question_answer_tbl.answer_question_id', $answer_question_id)
+                                    ->where('question_answer_tbl.question_answer_option_9','!=', '')
+                                    ->join('participate_tbl', 'participate_tbl.participate_mobile', '=', 'question_answer_tbl.answer_participate_mobile')
+                                    ->select('participate_tbl.participate_district', DB::raw('count(*) as total'))
+                                    ->groupBy('participate_tbl.participate_district')
+                                    ->get();
+
+
+                }elseif (!empty($option) && ($option ==10)) {
+
+                    $data['question_answer_count'] = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_10','!=', '')->count();
+                    $data['question_answer_anonymous_count'] = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_10','!=', '')->where('answer_participate_mobile', NULL)->count();
+                    $data['question_option'] = isset($question_info->question_option_10)? $question_info->question_option_10 : "Option 10";
+
+                    $data['question_answer_option_by_age'] = \DB::table('question_answer_tbl')
+                                    ->where('question_answer_tbl.answer_question_id', $answer_question_id)
+                                    ->where('question_answer_tbl.question_answer_option_10','!=', '')
+                                    ->join('participate_tbl', 'participate_tbl.participate_mobile', '=', 'question_answer_tbl.answer_participate_mobile')
+                                    ->select('participate_tbl.participate_age', DB::raw('count(*) as total'))
+                                    ->groupBy('participate_tbl.participate_age')
+                                    ->get();
+
+                    $data['question_answer_option_by_profession'] = \DB::table('question_answer_tbl')
+                                    ->where('question_answer_tbl.answer_question_id', $answer_question_id)
+                                    ->where('question_answer_tbl.question_answer_option_10','!=', '')
+                                    ->join('participate_tbl', 'participate_tbl.participate_mobile', '=', 'question_answer_tbl.answer_participate_mobile')
+                                    ->select('participate_tbl.participate_occupation', DB::raw('count(*) as total'))
+                                    ->groupBy('participate_tbl.participate_occupation')
+                                    ->get();
+
+                    $data['question_answer_option_by_gender'] = \DB::table('question_answer_tbl')
+                                    ->where('question_answer_tbl.answer_question_id', $answer_question_id)
+                                    ->where('question_answer_tbl.question_answer_option_10','!=', '')
+                                    ->join('participate_tbl', 'participate_tbl.participate_mobile', '=', 'question_answer_tbl.answer_participate_mobile')
+                                    ->select('participate_tbl.participate_gender', DB::raw('count(*) as total'))
+                                    ->groupBy('participate_tbl.participate_gender')
+                                    ->get();
+
+
+                    $data['question_answer_option_by_district'] = \DB::table('question_answer_tbl')
+                                    ->where('question_answer_tbl.answer_question_id', $answer_question_id)
+                                    ->where('question_answer_tbl.question_answer_option_10','!=', '')
+                                    ->join('participate_tbl', 'participate_tbl.participate_mobile', '=', 'question_answer_tbl.answer_participate_mobile')
+                                    ->select('participate_tbl.participate_district', DB::raw('count(*) as total'))
+                                    ->groupBy('participate_tbl.participate_district')
+                                    ->get();
+
+                }elseif (!empty($option) && ($option ==11)) {
+
+                    $data['question_answer_count'] = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_11','!=', '')->count();
+                    $data['question_answer_anonymous_count'] = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_11','!=', '')->where('answer_participate_mobile', NULL)->count();
+                    $data['question_option'] = isset($question_info->question_option_11)? $question_info->question_option_11 : "Option 11";
+
+                    $data['question_answer_option_by_age'] = \DB::table('question_answer_tbl')
+                                    ->where('question_answer_tbl.answer_question_id', $answer_question_id)
+                                    ->where('question_answer_tbl.question_answer_option_11','!=', '')
+                                    ->join('participate_tbl', 'participate_tbl.participate_mobile', '=', 'question_answer_tbl.answer_participate_mobile')
+                                    ->select('participate_tbl.participate_age', DB::raw('count(*) as total'))
+                                    ->groupBy('participate_tbl.participate_age')
+                                    ->get();
+
+                    $data['question_answer_option_by_profession'] = \DB::table('question_answer_tbl')
+                                    ->where('question_answer_tbl.answer_question_id', $answer_question_id)
+                                    ->where('question_answer_tbl.question_answer_option_11','!=', '')
+                                    ->join('participate_tbl', 'participate_tbl.participate_mobile', '=', 'question_answer_tbl.answer_participate_mobile')
+                                    ->select('participate_tbl.participate_occupation', DB::raw('count(*) as total'))
+                                    ->groupBy('participate_tbl.participate_occupation')
+                                    ->get();
+
+                    $data['question_answer_option_by_gender'] = \DB::table('question_answer_tbl')
+                                    ->where('question_answer_tbl.answer_question_id', $answer_question_id)
+                                    ->where('question_answer_tbl.question_answer_option_11','!=', '')
+                                    ->join('participate_tbl', 'participate_tbl.participate_mobile', '=', 'question_answer_tbl.answer_participate_mobile')
+                                    ->select('participate_tbl.participate_gender', DB::raw('count(*) as total'))
+                                    ->groupBy('participate_tbl.participate_gender')
+                                    ->get();
+
+
+                    $data['question_answer_option_by_district'] = \DB::table('question_answer_tbl')
+                                    ->where('question_answer_tbl.answer_question_id', $answer_question_id)
+                                    ->where('question_answer_tbl.question_answer_option_11','!=', '')
+                                    ->join('participate_tbl', 'participate_tbl.participate_mobile', '=', 'question_answer_tbl.answer_participate_mobile')
+                                    ->select('participate_tbl.participate_district', DB::raw('count(*) as total'))
+                                    ->groupBy('participate_tbl.participate_district')
+                                    ->get();
+
+
+                
+
+                }elseif (!empty($option) && ($option == 12)) {
 
                     $data['question_answer_count'] = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_text_value','!=', '')->count();
                     $data['question_answer_anonymous_count'] = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_1','!=', '')->where('answer_participate_mobile', NULL)->count();
@@ -581,6 +970,23 @@ class AdminRequesterController extends Controller
                                                 ->get();
 
                     $data['question_answer_option_by_profession'] = $question_answer_option_by_profession;
+
+                    $data['question_answer_option_by_gender'] = \DB::table('question_answer_tbl')
+                                    ->where('question_answer_tbl.answer_question_id', $answer_question_id)
+                                    ->where('question_answer_tbl.question_answer_text_value','!=', '')
+                                    ->join('participate_tbl', 'participate_tbl.participate_mobile', '=', 'question_answer_tbl.answer_participate_mobile')
+                                    ->select('participate_tbl.participate_gender', DB::raw('count(*) as total'))
+                                    ->groupBy('participate_tbl.participate_gender')
+                                    ->get();
+
+
+                    $data['question_answer_option_by_district'] = \DB::table('question_answer_tbl')
+                                    ->where('question_answer_tbl.answer_question_id', $answer_question_id)
+                                    ->where('question_answer_tbl.question_answer_text_value','!=', '')
+                                    ->join('participate_tbl', 'participate_tbl.participate_mobile', '=', 'question_answer_tbl.answer_participate_mobile')
+                                    ->select('participate_tbl.participate_district', DB::raw('count(*) as total'))
+                                    ->groupBy('participate_tbl.participate_district')
+                                    ->get();
 
                 }
             }
@@ -678,12 +1084,33 @@ class AdminRequesterController extends Controller
 
                     $question_answer_option_4 = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_4','!=', '')->count();
 
+                    $question_answer_option_5 = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_5','!=', '')->count();
+
+                    $question_answer_option_6 = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_6','!=', '')->count();
+
+                    $question_answer_option_7 = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_7','!=', '')->count();
+
+                    $question_answer_option_8 = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_8','!=', '')->count();
+
+                    $question_answer_option_9 = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_9','!=', '')->count();
+
+                    $question_answer_option_10 = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_10','!=', '')->count();
+
+                    $question_answer_option_11 = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_11','!=', '')->count();
+
                     $question_answer_text_value = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_text_value','!=', '')->count();
 
                     $option_1_percent = round((($question_answer_option_1 / $total_content_check)*100), 2);
                     $option_2_percent = round((($question_answer_option_2 / $total_content_check)*100), 2);
                     $option_3_percent = round((($question_answer_option_3 / $total_content_check)*100), 2);
                     $option_4_percent = round((($question_answer_option_4 / $total_content_check)*100), 2);
+                    $option_5_percent = round((($question_answer_option_5 / $total_content_check)*100), 2);
+                    $option_6_percent = round((($question_answer_option_6 / $total_content_check)*100), 2);
+                    $option_7_percent = round((($question_answer_option_7 / $total_content_check)*100), 2);
+                    $option_8_percent = round((($question_answer_option_8 / $total_content_check)*100), 2);
+                    $option_9_percent = round((($question_answer_option_9 / $total_content_check)*100), 2);
+                    $option_10_percent = round((($question_answer_option_10 / $total_content_check)*100), 2);
+                    $option_11_percent = round((($question_answer_option_11 / $total_content_check)*100), 2);
                     $optional_percent = round((($question_answer_text_value / $total_content_check)*100), 2);
 
                     $question_details_info[]=array(
@@ -695,16 +1122,37 @@ class AdminRequesterController extends Controller
                         'question_option_2' => $value->question_option_2,
                         'question_option_3' => $value->question_option_3,
                         'question_option_4' => $value->question_option_4,
+                        'question_option_5' => $value->question_option_5,
+                        'question_option_6' => $value->question_option_6,
+                        'question_option_7' => $value->question_option_7,
+                        'question_option_8' => $value->question_option_8,
+                        'question_option_9' => $value->question_option_9,
+                        'question_option_10' => $value->question_option_10,
+                        'question_option_11' => $value->question_option_11,
                         'question_text_value' => $value->question_option_new,
                         'question_answer_option_1' => $question_answer_option_1,
                         'question_answer_option_2' => $question_answer_option_2,
                         'question_answer_option_3' => $question_answer_option_3,
                         'question_answer_option_4' => $question_answer_option_4,
+                        'question_answer_option_5' => $question_answer_option_5,
+                        'question_answer_option_6' => $question_answer_option_6,
+                        'question_answer_option_7' => $question_answer_option_7,
+                        'question_answer_option_8' => $question_answer_option_8,
+                        'question_answer_option_9' => $question_answer_option_9,
+                        'question_answer_option_10' => $question_answer_option_10,
+                        'question_answer_option_11' => $question_answer_option_11,
                         'question_answer_text_value' => $question_answer_text_value,
                         'option_1_percent' => $option_1_percent,
                         'option_2_percent' => $option_2_percent,
                         'option_3_percent' => $option_3_percent,
                         'option_4_percent' => $option_4_percent,
+                        'option_5_percent' => $option_5_percent,
+                        'option_6_percent' => $option_6_percent,
+                        'option_7_percent' => $option_7_percent,
+                        'option_8_percent' => $option_8_percent,
+                        'option_9_percent' => $option_9_percent,
+                        'option_10_percent' => $option_10_percent,
+                        'option_11_percent' => $option_11_percent,
                         'optional_percent' => $optional_percent,
                     );
 
@@ -1237,6 +1685,13 @@ class AdminRequesterController extends Controller
                 $data['question_option_2']=$request->input('question_option_2');
                 $data['question_option_3']=$request->input('question_option_3');
                 $data['question_option_4']=$request->input('question_option_4');
+                $data['question_option_5']=$request->input('question_option_5');
+                $data['question_option_6']=$request->input('question_option_6');
+                $data['question_option_7']=$request->input('question_option_7');
+                $data['question_option_8']=$request->input('question_option_8');
+                $data['question_option_9']=$request->input('question_option_9');
+                $data['question_option_10']=$request->input('question_option_10');
+                $data['question_option_11']=$request->input('question_option_11');
                 $data['question_option_new']=$request->input('question_option_new');
                 $data['question_points']=$request->input('question_points');
                 $data['question_description']=$request->input('question_description');
@@ -1359,6 +1814,13 @@ class AdminRequesterController extends Controller
                 $data['question_option_2']=$request->input('question_option_2');
                 $data['question_option_3']=$request->input('question_option_3');
                 $data['question_option_4']=$request->input('question_option_4');
+                $data['question_option_5']=$request->input('question_option_5');
+                $data['question_option_6']=$request->input('question_option_6');
+                $data['question_option_7']=$request->input('question_option_7');
+                $data['question_option_8']=$request->input('question_option_8');
+                $data['question_option_9']=$request->input('question_option_9');
+                $data['question_option_10']=$request->input('question_option_10');
+                $data['question_option_11']=$request->input('question_option_11');
                 $data['question_option_new']=$request->input('question_option_new');
                 $data['question_points']=$request->input('question_points');
                 $data['question_description']=$request->input('question_description');
@@ -1463,6 +1925,13 @@ class AdminRequesterController extends Controller
                 $data['question_option_2']=$question_option_2;
                 $data['question_option_3']=$question_option_3;
                 $data['question_option_4']=$question_option_4;
+                $data['question_option_5']=$question_option_5;
+                $data['question_option_6']=$question_option_6;
+                $data['question_option_7']=$question_option_7;
+                $data['question_option_8']=$question_option_8;
+                $data['question_option_9']=$question_option_9;
+                $data['question_option_10']=$question_option_10;
+                $data['question_option_11']=$question_option_11;
                 // $data['question_special']=$request->input('question_special');
                 // $data['question_option_new']=$request->input('question_option_new');
                 // $data['question_points']=$request->input('question_points');
@@ -1918,6 +2387,13 @@ class AdminRequesterController extends Controller
                                 $question_data['question_option_2']=$demo_question_info->question_option_2;
                                 $question_data['question_option_3']=$demo_question_info->question_option_3;
                                 $question_data['question_option_4']=$demo_question_info->question_option_4;
+                                $question_data['question_option_5']=$demo_question_info->question_option_5;
+                                $question_data['question_option_6']=$demo_question_info->question_option_6;
+                                $question_data['question_option_7']=$demo_question_info->question_option_7;
+                                $question_data['question_option_8']=$demo_question_info->question_option_8;
+                                $question_data['question_option_9']=$demo_question_info->question_option_9;
+                                $question_data['question_option_10']=$demo_question_info->question_option_10;
+                                $question_data['question_option_11']=$demo_question_info->question_option_11;
                                 $question_data['question_points']=0;
                                 $question_data['question_description']=$demo_question_info->question_description;
                                 // $question_data['question_special']=1;

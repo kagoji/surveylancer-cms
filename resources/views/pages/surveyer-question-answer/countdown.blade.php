@@ -149,7 +149,14 @@
     	                        <th>Option 1</th>
     	                        <th>Option 2</th>
     	                        <th>Option 3</th>
-    	                        <th>Option 4</th>
+                                <th>Option 4</th>
+                                <th>Option 5</th>
+                                <th>Option 6</th>
+                                <th>Option 7</th>
+                                <th>Option 8</th>
+                                <th>Option 9</th>
+                                <th>Option 10</th>
+    	                        <th>Option 11</th>
     	                        <th>Optional Option</th>
     	                    </tr>
                         </thead>
@@ -166,6 +173,13 @@
                                     <td>{{ $list->question_answer_option_2 }}</td>
                                     <td>{{ $list->question_answer_option_3 }}</td>
                                     <td>{{ $list->question_answer_option_4 }}</td>
+                                    <td>{{ $list->question_answer_option_5 }}</td>
+                                    <td>{{ $list->question_answer_option_6 }}</td>
+                                    <td>{{ $list->question_answer_option_7 }}</td>
+                                    <td>{{ $list->question_answer_option_8 }}</td>
+                                    <td>{{ $list->question_answer_option_9 }}</td>
+                                    <td>{{ $list->question_answer_option_10 }}</td>
+                                    <td>{{ $list->question_answer_option_11 }}</td>
                                     <td>{{ $list->question_answer_text_value }}</td>
                                 </tr>
                             @endforeach

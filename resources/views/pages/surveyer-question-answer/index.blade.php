@@ -101,6 +101,10 @@
                                 <th class="text-center" class="text-center">Option 2</th>
                                 <th class="text-center" class="text-center">Option 3</th>
                                 <th class="text-center" class="text-center">Option 4</th>
+                                <th class="text-center" class="text-center">Option 5</th>
+                                <th class="text-center" class="text-center">Option 6</th>
+                                <th class="text-center" class="text-center">Option 7</th>
+                                <th class="text-center" class="text-center">Option 8</th>
                                 <th class="text-center" class="text-center">New Option</th>
                                 <th class="text-center" class="text-center">Status</th>
                             </tr>
@@ -121,6 +125,10 @@
                                         <td class="text-center">{{$question->question_answer_option_2}}</td>
                                         <td class="text-center">{{$question->question_answer_option_3}}</td>
                                         <td class="text-center">{{$question->question_answer_option_4}}</td>
+                                        <td class="text-center">{{$question->question_answer_option_5}}</td>
+                                        <td class="text-center">{{$question->question_answer_option_6}}</td>
+                                        <td class="text-center">{{$question->question_answer_option_7}}</td>
+                                        <td class="text-center">{{$question->question_answer_option_8}}</td>
                                         <td class="text-center">{{$question->question_answer_text_value}}</td>
                                         <td class="text-center">
                                             @if($question->question_answer_status == 1)

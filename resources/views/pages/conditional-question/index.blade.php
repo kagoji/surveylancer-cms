@@ -39,13 +39,8 @@
                                     </a>
                                 </li>
                                 <li class="active">
-                                    <a href="{{url('/question/list')}}">
+                                    <a href="{{url('/conditional/question/list')}}">
                                         <i class="green clip-feed"></i> Question List
-                                    </a>
-                                </li>                 
-                                <li class="">
-                                    <a href="{{url('/text/question')}}">
-                                        <i class="green clip-feed"></i> Text Question
                                     </a>
                                 </li>
                             </ul>

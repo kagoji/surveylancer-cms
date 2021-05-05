@@ -6,7 +6,7 @@
             <div class="panel panel-default btn-squared">
                 <div class="panel-heading">
                     <i class="fa fa-external-link-square"></i>
-                    Create Question
+                    Create Conditional Question
                     <div class="panel-tools">
                         <a class="btn btn-xs btn-link panel-collapse collapses" href="#">
                         </a>
@@ -45,18 +45,13 @@
 
                         <ul id="myTab" class="nav nav-tabs tab-bricky">
                             <li class="active">
-                                <a href="{{url('/question/create')}}">
-                                    <i class="green fa fa-bell"></i> Add Question
+                                <a href="{{url('/conditional/question/list')}}">
+                                    <i class="green fa fa-bell"></i> Add Conditional Question
                                 </a>
                             </li>
                             <li class="">
-                                <a href="{{url('/question/list')}}">
-                                    <i class="green clip-feed"></i> Question List
-                                </a>
-                            </li>
-                            <li class="">
-                                <a href="{{url('/text/question')}}">
-                                    <i class="green clip-feed"></i> Text Question
+                                <a href="{{url('/conditional/question/list')}}">
+                                    <i class="green clip-feed"></i>Conditional Question List
                                 </a>
                             </li>
                         </ul>
@@ -66,279 +61,274 @@
                             <div id="create_album" class="tab-pane active">
                                 <div class="row">
                                     <div class="col-md-12">
-
-                                        <h5 class="text-center">( Please maintain sequential question position. )</h5>
                                         
-                                        <form role="form" class="form-horizontal" action="{{ url('/question/save') }}"
+                                        <form role="form" class="form-horizontal" action="{{ url('/conditional/question/save') }}"
                                               id="question" method="post" role="form" enctype="multipart/form-data">
                                             <input type="hidden" name="_token" value="{{csrf_token()}}">
+
+                                            <input type="hidden" name="conditional_question_id" value="{{isset($question_id)? $question_id : ''}}">
+                                            <input type="hidden" name="conditional_question_campaign_id" value="{{isset($campaign_id)? $campaign_id : ''}}">
+
                                             <div class="form-group">
                                                 <label class="col-sm-3 control-label">
-                                                    <strong>Campaign</strong>
+                                                    <strong>Campaign Name</strong>
                                                     <span class="symbol required" aria-required="true"></span>
                                                 </label>
                                                 <div class="col-sm-6">
-                                                    <select id="form-field-select-3" class="form-control search-select" name="question_campaign_id">
-                                                        <option value="">&nbsp;Please Select a Campaign</option>
 
-                                                        @if(!empty($all_campaign))
-                                                        @foreach($all_campaign as $key =>$list)
-                                                            <option value="{{$list->id}}">{{$list->campaign_name}}</option>
-                                                            <!-- <input type="hidden" class="form-control" name="question_campaign_name" value="{{$list->campaign_name}}"> -->
-                                                        @endforeach
-                                                        @endif
+                                                    @if(!empty($campaign_info))
+                                                        <input type="text" class="form-control" name="campaign_title" value="{{isset($campaign_info->campaign_title)? $campaign_info->campaign_name : ''}}" readonly="">
+                                                    @endif
 
-                                                    </select>
                                                 </div>
                                             </div>
 
-                                            <div class="form-group">
-                                                <label class="col-sm-3 control-label">
-                                                    <strong>Question Answer Type</strong>
-                                                    <span class="symbol required" aria-required="true"></span>
-                                                </label>
-                                                <div class="col-sm-6">
-                                                    <select id="form-field-select-3" class="form-control search-select" name="question_answer_type">
-                                                        <option value="">&nbsp;Please Select a Type</option>
-                                                        <option value="mcq">MCQ</option>
-                                                        <option value="text">Text</option>
-                                                        <option value="audio">Audio</option>
-                                                    </select>
-                                                </div>
-                                            </div>
+                                            @if(!empty($selected_question_info))
 
-                                            <div class="form-group">
-                                                <label class="col-sm-3 control-label">
-                                                    <strong>Question Type</strong>
-                                                    <span class="symbol required" aria-required="true"></span>
-                                                </label>
-                                                <div class="col-sm-6">
-                                                    <select id="form-field-select-3" class="form-control search-select" name="question_type">
-                                                        <option value="">&nbsp;Please Select a Type</option>
-                                                        <option value="single">Single</option>
-                                                        <option value="multi">Multi</option>
-                                                    </select>
-                                                </div>
-                                            </div>
-
-                                            <div class="form-group">
-                                                <label class="col-sm-3 control-label">
-                                                    <strong>Question Title</strong>
-                                                    <span class="symbol required" aria-required="true"></span>
-                                                </label>
-                                                <div class="col-sm-6">
-                                                    <input type="text" class="form-control" name="question_title">
-                                                </div>
-                                            </div>
-
-
-                                            <div class="form-group">
-                                                <label class="col-sm-3 control-label">
-                                                    <strong>Question Image </strong>(Ratio: 480x270)
-                                                </label>
-                                                <div class="col-sm-9">
-                                                    <div class="fileupload fileupload-new" data-provides="fileupload">
-                                                        <div class="fileupload-new thumbnail" style="width: 170px; height: 100px;">
-                                                            <img src="{{asset('images/default.jpg')}}" alt="">
-                                                        </div>
-                                                        <div class="fileupload-preview fileupload-exists"
-                                                             style="max-width: 150px; max-height: 150px; line-height: 20px;">
-                                                        </div>
-                                                        <div class="user-edit-image-buttons">
-                                                            <span class="btn btn-light-grey btn-file">
-                                                                <span class="fileupload-new"><i class="fa fa-picture"></i>
-                                                                    Select image
-                                                                </span>
-                                                                <span class="fileupload-exists"><i class="fa fa-picture"></i>
-                                                                    Change
-                                                                </span>
-                                                                <input type="file" name="question_image">
-                                                            </span>
-                                                            <a href="#" class="btn fileupload-exists btn-light-grey" data-dismiss="fileupload">
-                                                                <i class="fa fa-times"></i> Remove
-                                                            </a>
-                                                        </div>
+                                                <div class="form-group">
+                                                    <label class="col-sm-3 control-label">
+                                                        <strong>Question Title</strong>
+                                                        <span class="symbol required" aria-required="true"></span>
+                                                    </label>
+                                                    <div class="col-sm-6">
+                                                        <input type="text" class="form-control" name="question_title" value="{{isset($selected_question_info->question_title)? $selected_question_info->question_title : ''}}" readonly="">
                                                     </div>
                                                 </div>
-                                            </div>
 
-                                            <div class="form-group">
-                                                <label class="col-sm-3 control-label">
-                                                    <strong>Question Position</strong>
-                                                    <span class="symbol required" aria-required="true"></span>
-                                                </label>
-                                                <div class="col-sm-6">
-                                                    <input type="number" class="form-control" name="question_position">
-                                                </div>
-                                            </div>
 
-                                            <div class="form-group">
-                                                <label class="col-sm-3 control-label">
-                                                    <strong>Option 1</strong>
-                                                    <!-- <span class="symbol required" aria-required="true"></span> -->
-                                                </label>
-                                                <div class="col-sm-6">
-                                                    <input type="text" class="form-control" name="question_option_1">
-                                                </div>
-                                            </div>
+                                                @if(isset($selected_question_info->question_option_1) && !empty($selected_question_info->question_option_1))
 
-                                            <div class="form-group">
-                                                <label class="col-sm-3 control-label">
-                                                    <strong>Option 2</strong>
-                                                    <!-- <span class="symbol required" aria-required="true"></span> -->
-                                                </label>
-                                                <div class="col-sm-6">
-                                                    <input type="text" class="form-control" name="question_option_2">
-                                                </div>
-                                            </div>
+                                                    <div class="form-group">
+                                                        <label class="col-sm-3 control-label">
+                                                            <strong>{{isset($selected_question_info->question_option_1)? $selected_question_info->question_option_1 : ''}}</strong>
+                                                        </label>
+                                                        <div class="col-sm-6">
+                                                            <select id="form-field-select-3" class="form-control search-select" name="question_for_option_1">
+                                                                <option value="">&nbsp;Please Select a Question</option>
+                                                                @if(!empty($questiin_info))
+                                                                @foreach($questiin_info as $key =>$question)
+                                                                    <option value="{{$question->id}}">{{$question->question_title}}</option>
+                                                                @endforeach
+                                                                @endif
+                                                            </select>
+                                                        </div>
 
-                                            <div class="form-group">
-                                                <label class="col-sm-3 control-label">
-                                                    <strong>Option 3</strong>
-                                                    <!-- <span class="symbol required" aria-required="true"></span> -->
-                                                </label>
-                                                <div class="col-sm-6">
-                                                    <input type="text" class="form-control" name="question_option_3">
-                                                </div>
-                                            </div>
+                                                    </div>
 
-                                            <div class="form-group">
-                                                <label class="col-sm-3 control-label">
-                                                    <strong>Option 4</strong>
-                                                </label>
-                                                <div class="col-sm-6">
-                                                    <input type="text" class="form-control" name="question_option_4">
-                                                </div>
-                                            </div>
+                                                @endif
 
-                                            <div class="form-group">
-                                                <label class="col-sm-3 control-label">
-                                                    <strong>Option 5</strong>
-                                                </label>
-                                                <div class="col-sm-6">
-                                                    <input type="text" class="form-control" name="question_option_5">
-                                                </div>
-                                            </div>
+                                                @if(isset($selected_question_info->question_option_2) && !empty($selected_question_info->question_option_2))
 
-                                            <div class="form-group">
-                                                <label class="col-sm-3 control-label">
-                                                    <strong>Option 6</strong>
-                                                </label>
-                                                <div class="col-sm-6">
-                                                    <input type="text" class="form-control" name="question_option_6">
-                                                </div>
-                                            </div>
+                                                    <div class="form-group">
+                                                        <label class="col-sm-3 control-label">
+                                                            <strong>{{isset($selected_question_info->question_option_2)? $selected_question_info->question_option_2 : ''}}</strong>
+                                                        </label>
+                                                        <div class="col-sm-6">
+                                                            <select id="form-field-select-3" class="form-control search-select" name="question_for_option_2">
+                                                                <option value="">&nbsp;Please Select a Question</option>
+                                                                @if(!empty($questiin_info))
+                                                                @foreach($questiin_info as $key =>$question)
+                                                                    <option value="{{$question->id}}">{{$question->question_title}}</option>
+                                                                @endforeach
+                                                                @endif
+                                                            </select>
+                                                        </div>
 
-                                            <div class="form-group">
-                                                <label class="col-sm-3 control-label">
-                                                    <strong>Option 7</strong>
-                                                </label>
-                                                <div class="col-sm-6">
-                                                    <input type="text" class="form-control" name="question_option_7">
-                                                </div>
-                                            </div>
+                                                    </div>
 
-                                            <div class="form-group">
-                                                <label class="col-sm-3 control-label">
-                                                    <strong>Option 8</strong>
-                                                </label>
-                                                <div class="col-sm-6">
-                                                    <input type="text" class="form-control" name="question_option_8">
-                                                </div>
-                                            </div>
+                                                @endif
 
-                                            <div class="form-group">
-                                                <label class="col-sm-3 control-label">
-                                                    <strong>Option 9</strong>
-                                                </label>
-                                                <div class="col-sm-6">
-                                                    <input type="text" class="form-control" name="question_option_9">
-                                                </div>
-                                            </div>
+                                                @if(isset($selected_question_info->question_option_3) && !empty($selected_question_info->question_option_3))
 
-                                            <div class="form-group">
-                                                <label class="col-sm-3 control-label">
-                                                    <strong>Option 10</strong>
-                                                </label>
-                                                <div class="col-sm-6">
-                                                    <input type="text" class="form-control" name="question_option_10">
-                                                </div>
-                                            </div>
-                                            
-                                            <!-- <div class="form-group">
-                                                <label class="col-sm-3 control-label">
-                                                    <strong>Option New</strong>
-                                                </label>
-                                                <div class="col-sm-6">
-                                                    <input type="text" class="form-control" name="question_option_new">
-                                                </div>
-                                            </div> -->
+                                                    <div class="form-group">
+                                                        <label class="col-sm-3 control-label">
+                                                            <strong>{{isset($selected_question_info->question_option_3)? $selected_question_info->question_option_3 : ''}}</strong>
+                                                        </label>
+                                                        <div class="col-sm-6">
+                                                            <select id="form-field-select-3" class="form-control search-select" name="question_for_option_3">
+                                                                <option value="">&nbsp;Please Select a Question</option>
+                                                                @if(!empty($questiin_info))
+                                                                @foreach($questiin_info as $key =>$question)
+                                                                    <option value="{{$question->id}}">{{$question->question_title}}</option>
+                                                                @endforeach
+                                                                @endif
+                                                            </select>
+                                                        </div>
 
-                                            <div class="form-group">
-                                                <label class="col-sm-3 control-label">
-                                                    <strong>Question Special</strong>
-                                                    <span class="symbol required" aria-required="true"></span>
-                                                </label>
-                                                <div class="col-sm-6">
-                                                    <input type="radio" name="question_special" value="1"> Yes<br>
-                                                    <input type="radio" name="question_special" value="0" checked=""> No
-                                                </div>
-                                            </div>
+                                                    </div>
 
-                                            <div class="form-group">
-                                                <label class="col-sm-3 control-label">
-                                                    <strong>Question Point</strong>
-                                                    <span class="symbol required" aria-required="true"></span>
-                                                </label>
-                                                <div class="col-sm-6">
-                                                    <input type="number" class="form-control" name="question_points">
-                                                </div>
-                                            </div>
+                                                @endif
 
-                                            <div class="form-group">
-                                                <label class="col-sm-3 control-label">
-                                                    <strong>Question Description</strong>
-                                                </label>
-                                                <div class="col-sm-6">
-                                                    <textarea name="question_description" class="form-control" cols="10" rows="7"></textarea>
-                                                </div>
-                                            </div>
+                                                @if(isset($selected_question_info->question_option_4) && !empty($selected_question_info->question_option_4))
 
-                                            <div class="form-group">
-                                                <div class="col-sm-3 control-label">
-                                                </div>
-                                                <label class="checkbox-inline col-sm-8">
-                                                    <input type="checkbox" value="1" class="grey" name="question_answer_editable">
-                                                    <strong>Question Answer Editable? </strong>
-                                                </label>
-                                            </div>
+                                                    <div class="form-group">
+                                                        <label class="col-sm-3 control-label">
+                                                            <strong>{{isset($selected_question_info->question_option_4)? $selected_question_info->question_option_4 : ''}}</strong>
+                                                        </label>
+                                                        <div class="col-sm-6">
+                                                            <select id="form-field-select-3" class="form-control search-select" name="question_for_option_4">
+                                                                <option value="">&nbsp;Please Select a Question</option>
+                                                                @if(!empty($questiin_info))
+                                                                @foreach($questiin_info as $key =>$question)
+                                                                    <option value="{{$question->id}}">{{$question->question_title}}</option>
+                                                                @endforeach
+                                                                @endif
+                                                            </select>
+                                                        </div>
 
-                                            <div class="form-group">
-                                                <div class="col-sm-3 control-label">
-                                                </div>
-                                                <label class="checkbox-inline col-sm-8">
-                                                    <input type="checkbox" value="1" class="grey" name="is_nps">
-                                                    <strong>Is NPS? </strong>
-                                                </label>
-                                            </div>
+                                                    </div>
 
-                                            <div class="form-group">
-                                                <div class="col-sm-3 control-label">
-                                                </div>
-                                                <label class="checkbox-inline col-sm-8">
-                                                    <input type="checkbox" value="1" class="grey" name="is_ces">
-                                                    <strong>Is CES? </strong>
-                                                </label>
-                                            </div>
+                                                @endif
 
-                                            <div class="form-group">
-                                                <div class="col-sm-3 control-label">
-                                                </div>
-                                                <label class="checkbox-inline col-sm-8">
-                                                    <input type="checkbox" value="1" class="grey" name="is_csat">
-                                                    <strong>Is CSAT? </strong>
-                                                </label>
-                                            </div>
+                                                @if(isset($selected_question_info->question_option_5) && !empty($selected_question_info->question_option_5))
+
+                                                    <div class="form-group">
+                                                        <label class="col-sm-3 control-label">
+                                                            <strong>{{isset($selected_question_info->question_option_5)? $selected_question_info->question_option_5 : ''}}</strong>
+                                                        </label>
+                                                        <div class="col-sm-6">
+                                                            <select id="form-field-select-3" class="form-control search-select" name="question_for_option_5">
+                                                                <option value="">&nbsp;Please Select a Question</option>
+                                                                @if(!empty($questiin_info))
+                                                                @foreach($questiin_info as $key =>$question)
+                                                                    <option value="{{$question->id}}">{{$question->question_title}}</option>
+                                                                @endforeach
+                                                                @endif
+                                                            </select>
+                                                        </div>
+
+                                                    </div>
+
+                                                @endif
+
+                                                @if(isset($selected_question_info->question_option_6) && !empty($selected_question_info->question_option_6))
+
+                                                    <div class="form-group">
+                                                        <label class="col-sm-3 control-label">
+                                                            <strong>{{isset($selected_question_info->question_option_6)? $selected_question_info->question_option_6 : ''}}</strong>
+                                                        </label>
+                                                        <div class="col-sm-6">
+                                                            <select id="form-field-select-3" class="form-control search-select" name="question_for_option_6">
+                                                                <option value="">&nbsp;Please Select a Question</option>
+                                                                @if(!empty($questiin_info))
+                                                                @foreach($questiin_info as $key =>$question)
+                                                                    <option value="{{$question->id}}">{{$question->question_title}}</option>
+                                                                @endforeach
+                                                                @endif
+                                                            </select>
+                                                        </div>
+
+                                                    </div>
+
+                                                @endif
+
+                                                @if(isset($selected_question_info->question_option_7) && !empty($selected_question_info->question_option_7))
+
+                                                    <div class="form-group">
+                                                        <label class="col-sm-3 control-label">
+                                                            <strong>{{isset($selected_question_info->question_option_7)? $selected_question_info->question_option_7 : ''}}</strong>
+                                                        </label>
+                                                        <div class="col-sm-6">
+                                                            <select id="form-field-select-3" class="form-control search-select" name="question_for_option_7">
+                                                                <option value="">&nbsp;Please Select a Question</option>
+                                                                @if(!empty($questiin_info))
+                                                                @foreach($questiin_info as $key =>$question)
+                                                                    <option value="{{$question->id}}">{{$question->question_title}}</option>
+                                                                @endforeach
+                                                                @endif
+                                                            </select>
+                                                        </div>
+
+                                                    </div>
+
+                                                @endif
+
+                                                @if(isset($selected_question_info->question_option_8) && !empty($selected_question_info->question_option_8))
+
+                                                    <div class="form-group">
+                                                        <label class="col-sm-3 control-label">
+                                                            <strong>{{isset($selected_question_info->question_option_8)? $selected_question_info->question_option_8 : ''}}</strong>
+                                                        </label>
+                                                        <div class="col-sm-6">
+                                                            <select id="form-field-select-3" class="form-control search-select" name="question_for_option_8">
+                                                                <option value="">&nbsp;Please Select a Question</option>
+                                                                @if(!empty($questiin_info))
+                                                                @foreach($questiin_info as $key =>$question)
+                                                                    <option value="{{$question->id}}">{{$question->question_title}}</option>
+                                                                @endforeach
+                                                                @endif
+                                                            </select>
+                                                        </div>
+
+                                                    </div>
+
+                                                @endif
+
+                                                @if(isset($selected_question_info->question_option_9) && !empty($selected_question_info->question_option_9))
+
+                                                    <div class="form-group">
+                                                        <label class="col-sm-3 control-label">
+                                                            <strong>{{isset($selected_question_info->question_option_9)? $selected_question_info->question_option_9 : ''}}</strong>
+                                                        </label>
+                                                        <div class="col-sm-6">
+                                                            <select id="form-field-select-3" class="form-control search-select" name="question_for_option_9">
+                                                                <option value="">&nbsp;Please Select a Question</option>
+                                                                @if(!empty($questiin_info))
+                                                                @foreach($questiin_info as $key =>$question)
+                                                                    <option value="{{$question->id}}">{{$question->question_title}}</option>
+                                                                @endforeach
+                                                                @endif
+                                                            </select>
+                                                        </div>
+
+                                                    </div>
+
+                                                @endif
+
+                                                @if(isset($selected_question_info->question_option_10) && !empty($selected_question_info->question_option_10))
+
+                                                    <div class="form-group">
+                                                        <label class="col-sm-3 control-label">
+                                                            <strong>{{isset($selected_question_info->question_option_10)? $selected_question_info->question_option_10 : ''}}</strong>
+                                                        </label>
+                                                        <div class="col-sm-6">
+                                                            <select id="form-field-select-3" class="form-control search-select" name="question_for_option_10">
+                                                                <option value="">&nbsp;Please Select a Question</option>
+                                                                @if(!empty($questiin_info))
+                                                                @foreach($questiin_info as $key =>$question)
+                                                                    <option value="{{$question->id}}">{{$question->question_title}}</option>
+                                                                @endforeach
+                                                                @endif
+                                                            </select>
+                                                        </div>
+
+                                                    </div>
+
+                                                @endif
+
+                                                @if(isset($selected_question_info->question_option_11) && !empty($selected_question_info->question_option_11))
+
+                                                    <div class="form-group">
+                                                        <label class="col-sm-3 control-label">
+                                                            <strong>{{isset($selected_question_info->question_option_11)? $selected_question_info->question_option_11 : ''}}</strong>
+                                                        </label>
+                                                        <div class="col-sm-6">
+                                                            <select id="form-field-select-3" class="form-control search-select" name="question_for_option_11">
+                                                                <option value="">&nbsp;Please Select a Question</option>
+                                                                @if(!empty($questiin_info))
+                                                                @foreach($questiin_info as $key =>$question)
+                                                                    <option value="{{$question->id}}">{{$question->question_title}}</option>
+                                                                @endforeach
+                                                                @endif
+                                                            </select>
+                                                        </div>
+
+                                                    </div>
+
+                                                @endif
+
+
+                                            @endif
 
                                             <div class="form-group">
                                                 <div class="col-sm-4">
@@ -368,34 +358,10 @@
         $(function () {
             $('#question').validate({
                 rules: {
-                    question_campaign_id: {
+                    conditional_question_campaign_id: {
                         required: true
                     },
-                    question_answer_type: {
-                        required: true
-                    },
-                    question_type: {
-                        required: true
-                    },
-                    question_title: {
-                        required: true
-                    },
-                    question_position: {
-                        required: true
-                    },
-                    /*question_option_1: {
-                        required: true
-                    },
-                    question_option_2: {
-                        required: true
-                    },
-                    question_option_3: {
-                        required: true
-                    },*/
-                    question_special: {
-                        required: true
-                    },
-                    question_points: {
+                    conditional_question_id: {
                         required: true
                     }
                 },
@@ -417,18 +383,6 @@
                 }
             });
 
-            $(function(){
-                $("#video_url").hide();
-                $('#quiz_type').change(function() {
-                    var type = this.value;
-                    if(type=="video")
-                    {
-                        $("#video_url").show();
-                    } else{
-                        $("#video_url").hide();
-                    }
-                });
-            });
         })
     </script>
 @endsection

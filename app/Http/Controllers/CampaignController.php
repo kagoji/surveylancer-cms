@@ -555,13 +555,13 @@ class CampaignController extends Controller
                                 $question_data['question_option_2']=$demo_question_info->question_option_2;
                                 $question_data['question_option_3']=$demo_question_info->question_option_3;
                                 $question_data['question_option_4']=$demo_question_info->question_option_4;
-                                /*$question_data['question_option_5']=$demo_question_info->question_option_5;
+                                $question_data['question_option_5']=$demo_question_info->question_option_5;
                                 $question_data['question_option_6']=$demo_question_info->question_option_6;
                                 $question_data['question_option_7']=$demo_question_info->question_option_7;
                                 $question_data['question_option_8']=$demo_question_info->question_option_8;
                                 $question_data['question_option_9']=$demo_question_info->question_option_9;
                                 $question_data['question_option_10']=$demo_question_info->question_option_10;
-                                $question_data['question_option_11']=$demo_question_info->question_option_11;*/
+                                $question_data['question_option_11']=$demo_question_info->question_option_11;
                                 $question_data['question_points']=0;
                                 $question_data['question_description']=$demo_question_info->question_description;
                                 // $question_data['question_special']=1;

@@ -119,6 +119,10 @@
                                 <th>Option 2</th>
                                 <th>Option 3</th>
                                 <th>Option 4</th>
+                                <th>Option 5</th>
+                                <th>Option 6</th>
+                                <th>Option 7</th>
+                                <th>Option 8</th>
                                 <th>Special</th>
                                 <!-- <th>Is Editable?</th> -->
                                 <!-- <th>Is NPS?</th>
@@ -143,6 +147,10 @@
                                         <td>{{$question->question_option_2}}</td>
                                         <td>{{$question->question_option_3}}</td>
                                         <td>{{$question->question_option_4}}</td>
+                                        <td>{{$question->question_option_5}}</td>
+                                        <td>{{$question->question_option_6}}</td>
+                                        <td>{{$question->question_option_7}}</td>
+                                        <td>{{$question->question_option_8}}</td>
                                         <td>{{$question->question_special}}</td>
                                         <!-- <td>
                                             @if($question->question_answer_editable == 1)

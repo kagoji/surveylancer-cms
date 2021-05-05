@@ -374,6 +374,101 @@
                                                     </div>
                                                 @endif
 
+
+                                                @if(isset($select_question) && !empty($select_question->question_option_5))
+
+                                                    <label class="col-sm-1 control-label">
+                                                    </label>
+                                                    <div class="col-sm-11">
+                                                        <div class="form-check form-check-inline">
+                                                          <input type="checkbox" class="form-check-input" name="question_option_5"  value="{{$select_question->question_option_5}}">
+                                                          <label class="form-check-label" for="question_option_5">{{$select_question->question_option_5}}</label>
+                                                        </div>
+                                                    </div>
+
+                                                @endif
+
+
+                                                @if(isset($select_question) && !empty($select_question->question_option_6))
+
+                                                    <label class="col-sm-1 control-label">
+                                                    </label>
+                                                    <div class="col-sm-11">
+                                                        <div class="form-check form-check-inline">
+                                                          <input type="checkbox" class="form-check-input" name="question_option_6"  value="{{$select_question->question_option_6}}">
+                                                          <label class="form-check-label" for="question_option_6">{{$select_question->question_option_6}}</label>
+                                                        </div>
+                                                    </div>
+                                                    
+                                                @endif
+
+
+                                                @if(isset($select_question) && !empty($select_question->question_option_7))
+
+                                                    <label class="col-sm-1 control-label">
+                                                    </label>
+                                                    <div class="col-sm-11">
+                                                        <div class="form-check form-check-inline">
+                                                          <input type="checkbox" class="form-check-input" name="question_option_7"  value="{{$select_question->question_option_7}}">
+                                                          <label class="form-check-label" for="question_option_7">{{$select_question->question_option_7}}</label>
+                                                        </div>
+                                                    </div>
+                                                    
+                                                @endif
+
+
+                                                @if(isset($select_question) && !empty($select_question->question_option_8))
+
+                                                    <label class="col-sm-1 control-label">
+                                                    </label>
+                                                    <div class="col-sm-11">
+                                                        <div class="form-check form-check-inline">
+                                                          <input type="checkbox" class="form-check-input" name="question_option_8"  value="{{$select_question->question_option_8}}">
+                                                          <label class="form-check-label" for="question_option_8">{{$select_question->question_option_8}}</label>
+                                                        </div>
+                                                    </div>
+                                                    
+                                                @endif
+
+                                                @if(isset($select_question) && !empty($select_question->question_option_9))
+
+                                                    <label class="col-sm-1 control-label">
+                                                    </label>
+                                                    <div class="col-sm-11">
+                                                        <div class="form-check form-check-inline">
+                                                          <input type="checkbox" class="form-check-input" name="question_option_9"  value="{{$select_question->question_option_9}}">
+                                                          <label class="form-check-label" for="question_option_9">{{$select_question->question_option_9}}</label>
+                                                        </div>
+                                                    </div>
+                                                    
+                                                @endif
+
+                                                @if(isset($select_question) && !empty($select_question->question_option_10))
+
+                                                    <label class="col-sm-1 control-label">
+                                                    </label>
+                                                    <div class="col-sm-11">
+                                                        <div class="form-check form-check-inline">
+                                                          <input type="checkbox" class="form-check-input" name="question_option_10"  value="{{$select_question->question_option_10}}">
+                                                          <label class="form-check-label" for="question_option_10">{{$select_question->question_option_10}}</label>
+                                                        </div>
+                                                    </div>
+                                                    
+                                                @endif
+
+                                                @if(isset($select_question) && !empty($select_question->question_option_11))
+
+                                                    <label class="col-sm-1 control-label">
+                                                    </label>
+                                                    <div class="col-sm-11">
+                                                        <div class="form-check form-check-inline">
+                                                          <input type="checkbox" class="form-check-input" name="question_option_11"  value="{{$select_question->question_option_11}}">
+                                                          <label class="form-check-label" for="question_option_11">{{$select_question->question_option_11}}</label>
+                                                        </div>
+                                                    </div>
+                                                    
+                                                @endif
+
                                                 <!-- <div class="form-group">
                                                     <div class="col-sm-6">
                                                         <strong>Optional Answer: </strong>(If given option not applicable.) <input type="text" class="form-control" name="question_option_new">

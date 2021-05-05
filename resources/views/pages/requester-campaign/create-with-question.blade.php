@@ -286,8 +286,33 @@
                                                                     <strong>{{$key+1}}) {{isset($value->question_title)? $value->question_title : ''}}</strong><br/>
                                                                     <span style="padding: 20px;">{{isset($value->question_option_1)? 'a) '. $value->question_option_1 : ''}}</span><br/> 
                                                                     <span style="padding: 20px;">{{isset($value->question_option_2)? 'b) '. $value->question_option_2 : ''}}</span><br/> 
+                                                                    @if(isset($value->question_option_3) && !empty($value->question_option_3))
                                                                     <span style="padding: 20px;">{{isset($value->question_option_3)? 'c) '. $value->question_option_3 : ''}}</span><br/>
-                                                                    <span style="padding: 20px;">{{isset($value->question_option_4)? 'd) '. $value->question_option_4 : ''}}</span><br/><br/>
+                                                                    @endif
+                                                                    @if(isset($value->question_option_4) && !empty($value->question_option_4))
+                                                                    <span style="padding: 20px;">{{isset($value->question_option_4)? 'd) '. $value->question_option_4 : ''}}</span><br/>
+                                                                    @endif
+                                                                    @if(isset($value->question_option_5) && !empty($value->question_option_5))
+                                                                    <span style="padding: 20px;">{{isset($value->question_option_5)? 'e) '. $value->question_option_5 : ''}}</span><br/>
+                                                                    @endif
+                                                                    @if(isset($value->question_option_6) && !empty($value->question_option_6))
+                                                                    <span style="padding: 20px;">{{isset($value->question_option_6)? 'f) '. $value->question_option_6 : ''}}</span><br/><br/>
+                                                                    @endif
+                                                                    @if(isset($value->question_option_7) && !empty($value->question_option_7))
+                                                                    <span style="padding: 20px;">{{isset($value->question_option_7)? 'g) '. $value->question_option_6 : ''}}</span><br/><br/>
+                                                                    @endif
+                                                                    @if(isset($value->question_option_8) && !empty($value->question_option_8))
+                                                                    <span style="padding: 20px;">{{isset($value->question_option_8)? 'h) '. $value->question_option_6 : ''}}</span><br/><br/>
+                                                                    @endif
+                                                                    @if(isset($value->question_option_9) && !empty($value->question_option_9))
+                                                                    <span style="padding: 20px;">{{isset($value->question_option_9)? 'i) '. $value->question_option_6 : ''}}</span><br/><br/>
+                                                                    @endif
+                                                                    @if(isset($value->question_option_10) && !empty($value->question_option_10))
+                                                                    <span style="padding: 20px;">{{isset($value->question_option_10)? 'j) '. $value->question_option_6 : ''}}</span><br/><br/>
+                                                                    @endif
+                                                                    @if(isset($value->question_option_11) && !empty($value->question_option_11))
+                                                                    <span style="padding: 20px;">{{isset($value->question_option_11)? 'k) '. $value->question_option_6 : ''}}</span><br/><br/>
+                                                                    @endif
                                                                 </td>
                                                             </tr>
                                                             @endforeach

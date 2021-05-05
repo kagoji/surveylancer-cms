@@ -259,6 +259,16 @@
                             </div>
                         </div>
 
+
+                        <div class="form-group">
+                            <label class="col-sm-3 control-label">
+                                <strong>Option 11</strong>
+                            </label>
+                            <div class="col-sm-6">
+                                <input type="text" class="form-control" name="question_option_11" value="{{(isset($edit->question_option_11) && !empty($edit->question_option_11))? $edit->question_option_11:''}}">
+                            </div>
+                        </div>
+
                         <!-- <div class="form-group">
                             <label class="col-sm-3 control-label">
                                 <strong>Option New</strong>

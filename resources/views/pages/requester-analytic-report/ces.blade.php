@@ -188,7 +188,7 @@
                     </h3>
                     <div class="FollowUpWrap align-items-center">
                         <table class="table FollowUpTable cesFollowUpTable">
-      <!--                       <tr>
+                            <!-- <tr>
                                 <td class="text-center" style="background: none; border-bottom: none;"></td>
                                 <td class="text-center" style="background: none; border-bottom: none;"></td>
                                 <td class="text-center" style="background: none; border-bottom: none;"></td>
