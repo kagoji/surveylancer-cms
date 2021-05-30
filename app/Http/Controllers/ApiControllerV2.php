@@ -1515,6 +1515,8 @@ class ApiControllerV2 extends Controller
 
         try{
 
+            $now=date('Y-m-d H:i:s');
+
             $accessinfo = \Request::input('accessinfo');
             $userinfo = \Request::input('userinfo');
 
@@ -1523,9 +1525,7 @@ class ApiControllerV2 extends Controller
 
             $cache_key = 'get_campaign_detail';
 
-            $get_campaign_details = Cache::remember('get_campaign_detail', 30, function(){
-
-                $now=date('Y-m-d H:i:s');
+            $get_campaign_details = Cache::remember('get_campaign_detail', 30, function() use($now){
 
                 $all_content= \App\Campaign::where('campaign_status',1)
                 ->where('campaign_tbl.is_kiosk', 0)
@@ -5991,8 +5991,12 @@ class ApiControllerV2 extends Controller
             $accessinfo = \Request::input('accessinfo');
             $imei_no= isset($accessinfo['imei_no']) ? trim($accessinfo['imei_no']):'';
             $access_token= isset($accessinfo['token']) ? trim($accessinfo['token']):'';
-            $category_details_info = array();
 
+            $cache_key = 'get_category_info';
+
+            $get_category_info = Cache::remember('get_category_info', 30, function() use($now){
+
+                $category_details_info = array();
 
                 $category_info=\App\Category::where('category_status', '1')->get();
 
@@ -6027,8 +6031,11 @@ class ApiControllerV2 extends Controller
 
                 \App\Api::ResponseLogWrite('Category found successfully.',json_encode($response));
 
-                return \Response::json($response);
+                return $response;
 
+            });
+
+            return \Response::json($get_category_info);
 
 
         }catch(\Exception $e){
@@ -6839,27 +6846,36 @@ class ApiControllerV2 extends Controller
     *********************************************/
 
     public function getNewsInfo(){
-        $now=date('Y-m-d H:i:s');
 
         try{
+
+            $now=date('Y-m-d H:i:s');
 
             $accessinfo = \Request::input('accessinfo');
 
             $imei_no= isset($accessinfo['imei_no']) ? trim($accessinfo['imei_no']):'';
             $access_token= isset($accessinfo['token']) ? trim($accessinfo['token']):'';
 
-            $all_content= \App\News::getAllContent();
+            $cache_key = 'get_news_info';
 
-            $response["success"]= [
-                "statusCode"=> 200,
-                "successMessage"=> "Get all news successfully",
-                "serverReferenceCode"=>$now
-            ];
+            $get_news_info = Cache::remember('get_news_info', 30, function() use($now){
 
-            $response["news_info"]=$all_content;
 
-            \App\Api::ResponseLogWrite('Get all news successfully',json_encode($response));
-            return \Response::json($response);
+                $all_content= \App\News::getAllContent();
+
+                $response["success"]= [
+                    "statusCode"=> 200,
+                    "successMessage"=> "Get all news successfully",
+                    "serverReferenceCode"=>$now
+                ];
+
+                $response["news_info"]=$all_content;
+
+                \App\Api::ResponseLogWrite('Get all news successfully',json_encode($response));
+                return $response;
+            });
+
+            return \Response::json($get_news_info);
 
         }catch(\Exception $e){
 
@@ -6895,17 +6911,23 @@ class ApiControllerV2 extends Controller
             $imei_no= isset($accessinfo['imei_no']) ? trim($accessinfo['imei_no']):'';
             $access_token= isset($accessinfo['token']) ? trim($accessinfo['token']):'';
 
-            $all_content= \App\Slider::getAllApiContent();
+            $cache_key = 'get_slider_detail';
 
-            $response["success"]= [
-                "statusCode"=> 200,
-                "successMessage"=> "Get all slider successfully",
-                "serverReferenceCode"=>$now
-            ];
+            $get_slider_detail = Cache::remember('get_slider_detail', 30, function() use($now){
 
-            $response["news_info"]=$all_content;
+                $all_content= \App\Slider::getAllApiContent();
 
-            \App\Api::ResponseLogWrite('Get all slider successfully',json_encode($response));
+                $response["success"]= [
+                    "statusCode"=> 200,
+                    "successMessage"=> "Get all slider successfully",
+                    "serverReferenceCode"=>$now
+                ];
+
+                $response["news_info"]=$all_content;
+
+                \App\Api::ResponseLogWrite('Get all slider successfully',json_encode($response));
+                return $response;
+            });
             return \Response::json($response);
 
         }catch(\Exception $e){
@@ -6942,24 +6964,31 @@ class ApiControllerV2 extends Controller
             $imei_no= isset($accessinfo['imei_no']) ? trim($accessinfo['imei_no']):'';
             $access_token= isset($accessinfo['token']) ? trim($accessinfo['token']):'';
 
-            $all_campaign= \App\Campaign::count();
-            $all_participate= \App\Participate::count();
-            $all_surveyer= \App\Surveyer::count();
-            $all_requester= \App\Requester::count();
+            $cache_key = 'get_home_detail';
 
-            $response["success"]= [
-                "statusCode"=> 200,
-                "successMessage"=> "Get all content successfully",
-                "serverReferenceCode"=>$now
-            ];
+            $get_home_detail = Cache::remember('get_home_detail', 30, function() use($now){
 
-            $response["all_campaign"]=$all_campaign;
-            $response["all_surveyer"]=$all_surveyer;
-            $response["all_requester"]=$all_requester;
-            $response["all_participate"]=$all_participate;
+                $all_campaign= \App\Campaign::count();
+                $all_participate= \App\Participate::count();
+                $all_surveyer= \App\Surveyer::count();
+                $all_requester= \App\Requester::count();
 
-            \App\Api::ResponseLogWrite('Get all content successfully',json_encode($response));
-            return \Response::json($response);
+                $response["success"]= [
+                    "statusCode"=> 200,
+                    "successMessage"=> "Get all content successfully",
+                    "serverReferenceCode"=>$now
+                ];
+
+                $response["all_campaign"]=$all_campaign;
+                $response["all_surveyer"]=$all_surveyer;
+                $response["all_requester"]=$all_requester;
+                $response["all_participate"]=$all_participate;
+
+                \App\Api::ResponseLogWrite('Get all content successfully',json_encode($response));
+                return $response;
+            });
+
+            return \Response::json($get_home_detail);
 
         }catch(\Exception $e){
 
