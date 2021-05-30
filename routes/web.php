@@ -755,16 +755,16 @@ Route::group(['middleware' => ['admin_auth']], function () {
       #getAllContent
       Route::get('/conditional/question/list',array('as'=>'Get All Conditional Question Content' , 'desc'=>'entry & Edit', 'uses' =>'ConditionalQuestionDetailsController@getAllContent'));
       #Create
-      Route::get('/conditional/question/{campaign_id}/{question_id}',array('as'=>'Conditional Question Create' , 'desc'=>'entry & edit', 'uses' =>'ConditionalQuestionDetailsController@Create'));
+      Route::get('/conditional/question/create/{campaign_id}/{question_id}',array('as'=>'Conditional Question Create' , 'desc'=>'entry & edit', 'uses' =>'ConditionalQuestionDetailsController@Create'));
       #Store
       Route::post('/conditional/question/save',array('as'=>'Conditional Question Save' , 'desc'=>'entry & edit', 'uses' =>'ConditionalQuestionDetailsController@Store'));
       
       #ChangeStatus
       Route::get('/conditional/question/change/status/{id}/{status}',array('as'=>'Conditional Question Status Change' , 'desc'=>'entry & edit', 'uses' =>'ConditionalQuestionDetailsController@ChangePublishStatus'));
       #Edit
-      Route::get('/conditional/question/edit/id-{id}',array('as'=>'Conditional Question Edit' , 'desc'=>'entry & edit', 'uses' =>'ConditionalQuestionDetailsController@Edit'));
+      Route::get('/conditional/question/edit/id-{id}/{campaign_id}/{question_id}',array('as'=>'Conditional Question Edit' , 'desc'=>'entry & edit', 'uses' =>'ConditionalQuestionDetailsController@Edit'));
       #Update
-      Route::post('/conditional/question/update/id-{id}',array('as'=>'Conditional Question Update' , 'desc'=>'entry & edit', 'uses' =>'ConditionalQuestionDetailsController@Update'));
+      Route::post('/conditional/question/update/id-{id}/{campaign_id}/{question_id}',array('as'=>'Conditional Question Update' , 'desc'=>'entry & edit', 'uses' =>'ConditionalQuestionDetailsController@Update'));
       #Delete
       Route::get('/conditional/question/delete/id-{id}',array('as'=>'Conditional Question Delete' , 'desc'=>'entry & edit', 'uses' =>'ConditionalQuestionDetailsController@Delete'));
 

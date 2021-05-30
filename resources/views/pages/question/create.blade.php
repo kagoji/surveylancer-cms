@@ -59,6 +59,11 @@
                                     <i class="green clip-feed"></i> Text Question
                                 </a>
                             </li>
+                            <li>
+                                <a href="{{url('/conditional/question/list')}}">
+                                    <i class="green clip-feed"></i>Conditional Question List
+                                </a>
+                            </li>
                         </ul>
 
 

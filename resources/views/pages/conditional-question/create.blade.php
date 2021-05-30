@@ -44,11 +44,16 @@
 
 
                         <ul id="myTab" class="nav nav-tabs tab-bricky">
-                            <li class="active">
-                                <a href="{{url('/conditional/question/list')}}">
-                                    <i class="green fa fa-bell"></i> Add Conditional Question
+                            <li>
+                                <a href="{{url('/question/create')}}">
+                                    <i class="green fa fa-bell"></i> Add Question
                                 </a>
                             </li>
+                            <li class="">
+                                <a href="{{url('/question/list')}}">
+                                    <i class="green clip-feed"></i> Question List
+                                </a>
+                            </li> 
                             <li class="">
                                 <a href="{{url('/conditional/question/list')}}">
                                     <i class="green clip-feed"></i>Conditional Question List
@@ -105,8 +110,8 @@
                                                         <div class="col-sm-6">
                                                             <select id="form-field-select-3" class="form-control search-select" name="question_for_option_1">
                                                                 <option value="">&nbsp;Please Select a Question</option>
-                                                                @if(!empty($questiin_info))
-                                                                @foreach($questiin_info as $key =>$question)
+                                                                @if(!empty($question_info))
+                                                                @foreach($question_info as $key =>$question)
                                                                     <option value="{{$question->id}}">{{$question->question_title}}</option>
                                                                 @endforeach
                                                                 @endif
@@ -126,8 +131,8 @@
                                                         <div class="col-sm-6">
                                                             <select id="form-field-select-3" class="form-control search-select" name="question_for_option_2">
                                                                 <option value="">&nbsp;Please Select a Question</option>
-                                                                @if(!empty($questiin_info))
-                                                                @foreach($questiin_info as $key =>$question)
+                                                                @if(!empty($question_info))
+                                                                @foreach($question_info as $key =>$question)
                                                                     <option value="{{$question->id}}">{{$question->question_title}}</option>
                                                                 @endforeach
                                                                 @endif
@@ -147,8 +152,8 @@
                                                         <div class="col-sm-6">
                                                             <select id="form-field-select-3" class="form-control search-select" name="question_for_option_3">
                                                                 <option value="">&nbsp;Please Select a Question</option>
-                                                                @if(!empty($questiin_info))
-                                                                @foreach($questiin_info as $key =>$question)
+                                                                @if(!empty($question_info))
+                                                                @foreach($question_info as $key =>$question)
                                                                     <option value="{{$question->id}}">{{$question->question_title}}</option>
                                                                 @endforeach
                                                                 @endif
@@ -168,8 +173,8 @@
                                                         <div class="col-sm-6">
                                                             <select id="form-field-select-3" class="form-control search-select" name="question_for_option_4">
                                                                 <option value="">&nbsp;Please Select a Question</option>
-                                                                @if(!empty($questiin_info))
-                                                                @foreach($questiin_info as $key =>$question)
+                                                                @if(!empty($question_info))
+                                                                @foreach($question_info as $key =>$question)
                                                                     <option value="{{$question->id}}">{{$question->question_title}}</option>
                                                                 @endforeach
                                                                 @endif
@@ -189,8 +194,8 @@
                                                         <div class="col-sm-6">
                                                             <select id="form-field-select-3" class="form-control search-select" name="question_for_option_5">
                                                                 <option value="">&nbsp;Please Select a Question</option>
-                                                                @if(!empty($questiin_info))
-                                                                @foreach($questiin_info as $key =>$question)
+                                                                @if(!empty($question_info))
+                                                                @foreach($question_info as $key =>$question)
                                                                     <option value="{{$question->id}}">{{$question->question_title}}</option>
                                                                 @endforeach
                                                                 @endif
@@ -210,8 +215,8 @@
                                                         <div class="col-sm-6">
                                                             <select id="form-field-select-3" class="form-control search-select" name="question_for_option_6">
                                                                 <option value="">&nbsp;Please Select a Question</option>
-                                                                @if(!empty($questiin_info))
-                                                                @foreach($questiin_info as $key =>$question)
+                                                                @if(!empty($question_info))
+                                                                @foreach($question_info as $key =>$question)
                                                                     <option value="{{$question->id}}">{{$question->question_title}}</option>
                                                                 @endforeach
                                                                 @endif
@@ -231,8 +236,8 @@
                                                         <div class="col-sm-6">
                                                             <select id="form-field-select-3" class="form-control search-select" name="question_for_option_7">
                                                                 <option value="">&nbsp;Please Select a Question</option>
-                                                                @if(!empty($questiin_info))
-                                                                @foreach($questiin_info as $key =>$question)
+                                                                @if(!empty($question_info))
+                                                                @foreach($question_info as $key =>$question)
                                                                     <option value="{{$question->id}}">{{$question->question_title}}</option>
                                                                 @endforeach
                                                                 @endif
@@ -252,8 +257,8 @@
                                                         <div class="col-sm-6">
                                                             <select id="form-field-select-3" class="form-control search-select" name="question_for_option_8">
                                                                 <option value="">&nbsp;Please Select a Question</option>
-                                                                @if(!empty($questiin_info))
-                                                                @foreach($questiin_info as $key =>$question)
+                                                                @if(!empty($question_info))
+                                                                @foreach($question_info as $key =>$question)
                                                                     <option value="{{$question->id}}">{{$question->question_title}}</option>
                                                                 @endforeach
                                                                 @endif
@@ -273,8 +278,8 @@
                                                         <div class="col-sm-6">
                                                             <select id="form-field-select-3" class="form-control search-select" name="question_for_option_9">
                                                                 <option value="">&nbsp;Please Select a Question</option>
-                                                                @if(!empty($questiin_info))
-                                                                @foreach($questiin_info as $key =>$question)
+                                                                @if(!empty($question_info))
+                                                                @foreach($question_info as $key =>$question)
                                                                     <option value="{{$question->id}}">{{$question->question_title}}</option>
                                                                 @endforeach
                                                                 @endif
@@ -294,8 +299,8 @@
                                                         <div class="col-sm-6">
                                                             <select id="form-field-select-3" class="form-control search-select" name="question_for_option_10">
                                                                 <option value="">&nbsp;Please Select a Question</option>
-                                                                @if(!empty($questiin_info))
-                                                                @foreach($questiin_info as $key =>$question)
+                                                                @if(!empty($question_info))
+                                                                @foreach($question_info as $key =>$question)
                                                                     <option value="{{$question->id}}">{{$question->question_title}}</option>
                                                                 @endforeach
                                                                 @endif
@@ -315,8 +320,8 @@
                                                         <div class="col-sm-6">
                                                             <select id="form-field-select-3" class="form-control search-select" name="question_for_option_11">
                                                                 <option value="">&nbsp;Please Select a Question</option>
-                                                                @if(!empty($questiin_info))
-                                                                @foreach($questiin_info as $key =>$question)
+                                                                @if(!empty($question_info))
+                                                                @foreach($question_info as $key =>$question)
                                                                     <option value="{{$question->id}}">{{$question->question_title}}</option>
                                                                 @endforeach
                                                                 @endif

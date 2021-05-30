@@ -38,9 +38,14 @@
                                         <i class="green fa fa-bell"></i> Add Question
                                     </a>
                                 </li>
+                                <li>
+                                    <a href="{{url('/question/list')}}">
+                                        <i class="green clip-feed"></i> Question List
+                                    </a>
+                                </li> 
                                 <li class="active">
                                     <a href="{{url('/conditional/question/list')}}">
-                                        <i class="green clip-feed"></i> Question List
+                                        <i class="green clip-feed"></i>Conditional Question List
                                     </a>
                                 </li>
                             </ul>
@@ -51,15 +56,15 @@
                                     <div class="row">
                                         <div class="col-md-12">
 
-                                            <form method="get"  action="{{url('/question/list')}}">
+                                            <form method="get"  action="{{url('/conditional/question/list')}}">
                                                 <div class="col-md-3">
                                                     <div class="form-group has-feedback ">
                                                         <label for="search_from">
                                                             <strong>Search by status : </strong>
                                                         </label>
-                                                        <select class="form-control search-select" name="question_status">
-                                                            <option {{(isset($_GET['question_status']) && ($_GET['question_status']==1)) ? 'selected' : ''}} value="1">Publish</option>
-                                                            <option {{(isset($_GET['question_status']) && ($_GET['question_status']==0)) ? 'selected' : ''}} value="0">Unpublish</option>
+                                                        <select class="form-control search-select" name="conditional_question_status">
+                                                            <option {{(isset($_GET['conditional_question_status']) && ($_GET['conditional_question_status']==1)) ? 'selected' : ''}} value="1">Publish</option>
+                                                            <option {{(isset($_GET['conditional_question_status']) && ($_GET['conditional_question_status']==0)) ? 'selected' : ''}} value="0">Unpublish</option>
                                                         </select>
                                                     </div>
                                                 </div>
@@ -69,12 +74,12 @@
                                                         <label for="search_from">
                                                             <strong>Search by Campaign : </strong>
                                                         </label>
-                                                        <select id="form-field-select-3" class="form-control search-select" name="question_campaign_id">
+                                                        <select id="form-field-select-3" class="form-control search-select" name="conditional_question_campaign_id">
                                                             <option value="0">&nbsp;All</option>
 
                                                             @if(!empty($all_campaign))
                                                             @foreach($all_campaign as $key =>$list)
-                                                                <option{{(isset($_GET['question_campaign_id']) && ($_GET['question_campaign_id']== $list->id)) ? 'selected' : ''}} value="{{$list->id}}">{{$list->campaign_name}}</option>
+                                                                <option {{(isset($_GET['conditional_question_campaign_id']) && ($_GET['conditional_question_campaign_id']== $list->id)) ? 'selected' : ''}} value="{{$list->id}}">{{$list->campaign_title}}</option>
                                                             @endforeach
                                                             @endif
 
@@ -103,26 +108,28 @@
                                 <th>#</th>
                                 <th>Campaign Name</th>
                                 <th>Question Title</th>
-                                <th>Answer Type</th>
-                                <th>Question Type</th>
-                                <th>Question Position</th>
                                 <th>Option 1</th>
+                                <th>Question 1</th>
                                 <th>Option 2</th>
+                                <th>Question 2</th>
                                 <th>Option 3</th>
+                                <th>Question 3</th>
                                 <th>Option 4</th>
-                                <!-- <th>Option 5</th>
+                                <th>Question 4</th>
+                                <th>Option 5</th>
+                                <th>Question 5</th>
                                 <th>Option 6</th>
-                                <th>Option 7</th>
+                                <th>Question 6</th>
+                                <!-- <th>Option 7</th>
+                                <th>Question 7</th>
                                 <th>Option 8</th>
+                                <th>Question 8</th>
                                 <th>Option 9</th>
-                                <th>Option 10</th> -->
-                                <th>Special</th>
-                                <th>Points</th>
-                                <th>Is Editable?</th>
-                                <th>Is NPS?</th>
-                                <th>Is CES?</th>
-                                <th>Is CSAT?</th>
-                                <!-- <th>Publish Status</th> -->
+                                <th>Question 9</th>
+                                <th>Option 10</th>
+                                <th>Question 10</th>
+                                <th>Option 11</th>
+                                <th>Question 11</th> -->
                                 <th>Status</th>
                                 <th>Action</th>
                             </tr>
@@ -135,68 +142,85 @@
                                         <td>{{($key+1+($perPage*$page))}}</td>
                                         <td>{{$question->question_campaign_name}}</td>
                                         <td>{{$question->question_title}}</td>
-                                        <td>{{$question->answer_type}}</td>
-                                        <td>{{$question->question_type}}</td>
-                                        <td>{{$question->question_position}}</td>
                                         <td>{{$question->question_option_1}}</td>
+                                        @if(!empty($question->question_for_option_1))
+                                            @php 
+                                                $question_1_info =\App\Question::getSingleQuestion($question->question_for_option_1); 
+                                            @endphp
+                                        @endif
+                                        <td>{{isset($question_1_info->question_title)? $question_1_info->question_title : ''}}</td>
                                         <td>{{$question->question_option_2}}</td>
+                                        @if(!empty($question->question_for_option_2))
+                                            @php 
+                                                $question_2_info =\App\Question::getSingleQuestion($question->question_for_option_2); 
+                                            @endphp
+                                        @endif
+                                        <td>{{isset($question_2_info->question_title)? $question_2_info->question_title : ''}}</td>
                                         <td>{{$question->question_option_3}}</td>
+                                        @if(!empty($question->question_for_option_3))
+                                            @php 
+                                                $question_3_info =\App\Question::getSingleQuestion($question->question_for_option_3); 
+                                            @endphp
+                                        @endif
+                                        <td>{{isset($question_3_info->question_title)? $question_3_info->question_title : ''}}</td>
                                         <td>{{$question->question_option_4}}</td>
-                                        <!-- <td>{{$question->question_option_5}}</td>
+                                        @if(!empty($question->question_for_option_4))
+                                            @php 
+                                                $question_4_info =\App\Question::getSingleQuestion($question->question_for_option_4); 
+                                            @endphp
+                                        @endif
+                                        <td>{{isset($question_4_info->question_title)? $question_4_info->question_title : ''}}</td>
+                                        <td>{{$question->question_option_5}}</td>
+                                        @if(!empty($question->question_for_option_5))
+                                            @php 
+                                                $question_5_info =\App\Question::getSingleQuestion($question->question_for_option_5); 
+                                            @endphp
+                                        @endif
+                                        <td>{{isset($question_5_info->question_title)? $question_5_info->question_title : ''}}</td>
                                         <td>{{$question->question_option_6}}</td>
-                                        <td>{{$question->question_option_7}}</td>
+                                        @if(!empty($question->question_for_option_6))
+                                            @php 
+                                                $question_6_info =\App\Question::getSingleQuestion($question->question_for_option_6); 
+                                            @endphp
+                                        @endif
+                                        <td>{{isset($question_6_info->question_title)? $question_6_info->question_title : ''}}</td>
+                                        <!-- <td>{{$question->question_option_7}}</td>
+                                        @if(!empty($question->question_for_option_7))
+                                            @php 
+                                                $question_7_info =\App\Question::getSingleQuestion($question->question_for_option_7); 
+                                            @endphp
+                                        @endif
+                                        <td>{{isset($question_7_info->question_title)? $question_7_info->question_title : ''}}</td>
                                         <td>{{$question->question_option_8}}</td>
+                                        @if(!empty($question->question_for_option_8))
+                                            @php 
+                                                $question_8_info =\App\Question::getSingleQuestion($question->question_for_option_8); 
+                                            @endphp
+                                        @endif
+                                        <td>{{isset($question_8_info->question_title)? $question_8_info->question_title : ''}}</td>
                                         <td>{{$question->question_option_9}}</td>
-                                        <td>{{$question->question_option_10}}</td> -->
-                                        <td>{{$question->question_special}}</td>
-                                        <td>{{$question->question_points}}</td>
+                                        @if(!empty($question->question_for_option_9))
+                                            @php 
+                                                $question_9_info =\App\Question::getSingleQuestion($question->question_for_option_9); 
+                                            @endphp
+                                        @endif
+                                        <td>{{isset($question_9_info->question_title)? $question_9_info->question_title : ''}}</td>
+                                        <td>{{$question->question_option_10}}</td>
+                                        @if(!empty($question->question_for_option_10))
+                                            @php 
+                                                $question_10_info =\App\Question::getSingleQuestion($question->question_for_option_10); 
+                                            @endphp
+                                        @endif
+                                        <td>{{isset($question_10_info->question_title)? $question_10_info->question_title : ''}}</td>
+                                        <td>{{$question->question_option_11}}</td>
+                                        @if(!empty($question->question_for_option_11))
+                                            @php 
+                                                $question_11_info =\App\Question::getSingleQuestion($question->question_for_option_11); 
+                                            @endphp
+                                        @endif
+                                        <td>{{isset($question_11_info->question_title)? $question_11_info->question_title : ''}}</td> -->
                                         <td>
-                                            @if($question->question_answer_editable == 1)
-                                                <span class="label label-success">
-                                                    Yes
-                                                </span>
-                                            @else
-                                                <span class="label label-danger">
-                                                    No
-                                                </span>
-                                            @endif
-                                        </td>
-                                        <td>
-                                            @if($question->is_nps == 1)
-                                                <span class="label label-success">
-                                                    Yes
-                                                </span>
-                                            @else
-                                                <span class="label label-danger">
-                                                    No
-                                                </span>
-                                            @endif
-                                        </td>
-                                        <td>
-                                            @if($question->is_ces == 1)
-                                                <span class="label label-success">
-                                                    Yes
-                                                </span>
-                                            @else
-                                                <span class="label label-danger">
-                                                    No
-                                                </span>
-                                            @endif
-                                        </td>
-                                        <td>
-                                            @if($question->is_csat == 1)
-                                                <span class="label label-success">
-                                                    Yes
-                                                </span>
-                                            @else
-                                                <span class="label label-danger">
-                                                    No
-                                                </span>
-                                            @endif
-                                        </td>
-                                        <!-- <td>{{$question->question_published_status}}</td> -->
-                                        <td>
-                                            @if($question->question_status == 1)
+                                            @if($question->conditional_question_status == 1)
                                                 <span class="label label-success">
                                                     Published
                                                 </span>
@@ -209,9 +233,9 @@
                                         <td style="width:14%">
                                             <div class="btn-group">
                                                 <button type="button" class="btn btn-purple"><i class="fa fa-wrench"></i> Action</button><button data-toggle="dropdown" class="btn btn-purple dropdown-toggle"><span class="caret"></span></button><ul class="dropdown-menu" role="menu">
-                                                    <li><a href="{{url('/question/edit/id-'.$question->id)}}"><i class="fa fa-pencil"></i> Edit</a></li>
+                                                    <li><a href="{{url('/conditional/question/edit/id-'.$question->id.'/'.$question->conditional_question_campaign_id.'/'.$question->conditional_question_id)}}"><i class="fa fa-pencil"></i> Edit</a></li>
                                                     <li>
-                                                        @if($question->question_status == 1)
+                                                        @if($question->conditional_question_status == 1)
                                                             <a class="status-change"
                                                                data-publish-status="0" data-question-id="{{ $question->id}}" title="Click for unpublish">
                                                                 <i class="fa fa-unlock"></i> Un Publish
@@ -223,22 +247,6 @@
                                                             </a>
                                                         @endif
                                                     </li>
-
-
-                                                    <li>
-                                                        @if($question->description_status == 1)
-                                                            <a class="description-status-change"
-                                                               data-publish-description-status="0" data-question-id="{{ $question->id}}" title="Click for unpublish">
-                                                                <i class="fa fa-unlock"></i> Description UnPublish
-                                                            </a>
-                                                        @else
-                                                            <a class="description-status-change " title="Click for publish"
-                                                               data-publish-description-status="1" data-question-id="{{ $question->id}}">
-                                                                <i class="fa fa-lock"></i> Description Publish
-                                                            </a>
-                                                        @endif
-                                                    </li>
-
 
                                                     <li>
                                                         <a class="question-delete" data-question-id="{{ $question->id}}">
@@ -301,7 +309,7 @@
                                 callback: function() {
                                     $.ajax({
                                         type: 'GET',
-                                        url: site_url+'/question/change/status/'+id+'/'+status
+                                        url: site_url+'/conditional/question/change/status/'+id+'/'+status
                                     }).done(function(response){
                                         bootbox.alert(response,
                                             function(){
@@ -334,81 +342,7 @@
                                 callback: function() {
                                     $.ajax({
                                         type: 'GET',
-                                        url: site_url+'/question/change/status/'+id+'/'+status
-                                    }).done(function(response){
-                                        bootbox.alert(response,
-                                            function(){
-                                                location.reload(true);
-                                            }
-                                        );
-                                    }).fail(function(response){
-                                        bootbox.alert(response);
-                                    })
-                                }
-                            }
-                        }
-                    });
-                }
-            });
-
-
-            //publish and unpublish description status
-            $('.description-status-change').on('click', function (e) {
-                e.preventDefault();
-                var status = $(this).data('publish-description-status');
-                var id = $(this).data('question-id');
-                if(status == 0) {
-                    bootbox.dialog({
-                        message: "Are you sure you want to unpublish this question description?",
-                        title: "<i class='glyphicon glyphicon-eye-close'></i> Unpublish !",
-                        buttons: {
-                            danger: {
-                                label: "No!",
-                                className: "btn-danger btn-squared",
-                                callback: function() {
-                                    $('.bootbox').modal('hide');
-                                }
-                            },
-                            success: {
-                                label: "Yes!",
-                                className: "btn-success btn-squared",
-                                callback: function() {
-                                    $.ajax({
-                                        type: 'GET',
-                                        url: site_url+'/question/change/description/status/'+id+'/'+status
-                                    }).done(function(response){
-                                        bootbox.alert(response,
-                                            function(){
-                                                location.reload(true);
-                                            }
-                                        );
-
-                                    }).fail(function(response){
-                                        bootbox.alert(response);
-                                    })
-                                }
-                            }
-                        }
-                    });
-                } else {
-                    bootbox.dialog({
-                        message: "Are you sure you want to publish this question description ?",
-                        title: "<i class='glyphicon glyphicon-eye-open'></i> Publish !",
-                        buttons: {
-                            danger: {
-                                label: "No!",
-                                className: "btn-danger btn-squared",
-                                callback: function() {
-                                    $('.bootbox').modal('hide');
-                                }
-                            },
-                            success: {
-                                label: "Yes!",
-                                className: "btn-success btn-squared",
-                                callback: function() {
-                                    $.ajax({
-                                        type: 'GET',
-                                        url: site_url+'/question/change/description/status/'+id+'/'+status
+                                        url: site_url+'/conditional/question/change/status/'+id+'/'+status
                                     }).done(function(response){
                                         bootbox.alert(response,
                                             function(){
@@ -447,7 +381,7 @@
                             callback: function() {
                                 $.ajax({
                                     type: 'GET',
-                                    url: site_url+'/question/delete/id-'+id,
+                                    url: site_url+'/conditional/question/delete/id-'+id,
                                 }).done(function(response){
                                     bootbox.alert(response,
                                         function(){

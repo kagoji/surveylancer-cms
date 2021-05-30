@@ -10,6 +10,7 @@ use Exception;
 use File;
 use DB;
 use Image;
+use Cache;
 
 
 class ApiControllerV2 extends Controller
@@ -1511,15 +1512,20 @@ class ApiControllerV2 extends Controller
     *********************************************/
 
     public function getCampaignDetails(){
-        $now=date('Y-m-d H:i:s');
 
         try{
 
             $accessinfo = \Request::input('accessinfo');
             $userinfo = \Request::input('userinfo');
 
-                $imei_no= isset($accessinfo['imei_no']) ? trim($accessinfo['imei_no']):'';
-                $access_token= isset($accessinfo['token']) ? trim($accessinfo['token']):'';
+            $imei_no= isset($accessinfo['imei_no']) ? trim($accessinfo['imei_no']):'';
+            $access_token= isset($accessinfo['token']) ? trim($accessinfo['token']):'';
+
+            $cache_key = 'get_campaign_detail';
+
+            $get_campaign_details = Cache::remember('get_campaign_detail', 30, function(){
+
+                $now=date('Y-m-d H:i:s');
 
                 $all_content= \App\Campaign::where('campaign_status',1)
                 ->where('campaign_tbl.is_kiosk', 0)
@@ -1542,7 +1548,12 @@ class ApiControllerV2 extends Controller
 
 
                 \App\Api::ResponseLogWrite('Get all campaign successfully',json_encode($response));
-                return \Response::json($response);
+
+                return $response;
+            });
+
+            return \Response::json($get_campaign_details);
+
 
 
         }catch(\Exception $e){
