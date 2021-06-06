@@ -166,6 +166,7 @@ class CampaignController extends Controller
                 $data['is_paid_campaign']=!empty($request->input('is_paid_campaign')) && ($request->input('is_paid_campaign') != '')? $request->input('is_paid_campaign') : 0;
                 $data['is_disclose']=!empty($request->input('is_disclose')) && ($request->input('is_disclose') != '')? $request->input('is_disclose') : 0;
                 $data['is_kiosk']= !empty($request->input('is_kiosk')) && ($request->input('is_kiosk') != '')? $request->input('is_kiosk') : 0;
+                $data['is_conditional_question']= !empty($request->input('is_conditional_question')) && ($request->input('is_conditional_question') != '')? $request->input('is_conditional_question') : 0;
                 $data['target_user_type']=$request->input('target_user_type');
                 $data['campaign_published_status']= 0;
                 $data['campaign_status']= 0;
@@ -220,7 +221,7 @@ class CampaignController extends Controller
 
                     if($content_exists->campaign_status == '2'){
 
-                        $update_data['requester_total_invest']=$requester_info->requester_info + $content_exists->campaign_total_cost;
+                        $update_data['requester_total_invest']=$requester_info->requester_total_invest + $content_exists->campaign_total_cost;
                         $update_data['requester_number_of_campaign']=$requester_info->requester_number_of_campaign + 1;
                         $requester_update= \App\Requester::where('id', $requester_info->id)->update($update_data);
 
@@ -377,6 +378,7 @@ class CampaignController extends Controller
                 $data['is_paid_campaign']=!empty($request->input('is_paid_campaign')) && ($request->input('is_paid_campaign') != '')? $request->input('is_paid_campaign') : 0;
                 $data['is_disclose']=!empty($request->input('is_disclose')) && ($request->input('is_disclose') != '')? $request->input('is_disclose') : 0;
                 $data['is_kiosk']= !empty($request->input('is_kiosk')) && ($request->input('is_kiosk') != '')? $request->input('is_kiosk') : 0;
+                $data['is_conditional_question']= !empty($request->input('is_conditional_question')) && ($request->input('is_conditional_question') != '')? $request->input('is_conditional_question') : 0;
                 $data['target_user_type']=$request->input('target_user_type');
                 $data['campaign_image'] = $campaign_image;
                 $data['campaign_updated_by'] = \Auth::user()->id;
@@ -469,6 +471,21 @@ class CampaignController extends Controller
                     $campaign_name=$request->input('campaign_name');
                     $all_question_id=$request->input('all_question_id');
 
+
+                    $question_title=$request->input('question_title');
+                    $question_option_1=$request->input('question_option_1');
+                    $question_option_2=$request->input('question_option_2');
+                    $question_option_3=$request->input('question_option_3');
+                    $question_option_4=$request->input('question_option_4');
+                    $question_option_5=$request->input('question_option_5');
+                    $question_option_6=$request->input('question_option_6');
+                    $question_option_7=$request->input('question_option_7');
+                    $question_option_8=$request->input('question_option_8');
+                    $question_option_9=$request->input('question_option_9');
+                    $question_option_10=$request->input('question_option_10');
+                    $question_option_11=$request->input('question_option_11');
+                    
+
                     $campaign_requester_id=$request->input('campaign_requester_id');
 
                     $requester_info = \App\Requester::where('id',$campaign_requester_id)->first();
@@ -547,21 +564,20 @@ class CampaignController extends Controller
 
                                 $question_data['question_campaign_name']=$campaign_name;
                                 $question_data['question_campaign_id']=$campaign_insert;
-
-                                $question_data['question_title']=$demo_question_info->question_title;
+                                $question_data['question_title']=$question_title[$demo_question];
                                 $question_data['question_type']=$demo_question_info->question_type;
                                 $question_data['question_position']=$key+1;
-                                $question_data['question_option_1']=$demo_question_info->question_option_1;
-                                $question_data['question_option_2']=$demo_question_info->question_option_2;
-                                $question_data['question_option_3']=$demo_question_info->question_option_3;
-                                $question_data['question_option_4']=$demo_question_info->question_option_4;
-                                $question_data['question_option_5']=$demo_question_info->question_option_5;
-                                $question_data['question_option_6']=$demo_question_info->question_option_6;
-                                $question_data['question_option_7']=$demo_question_info->question_option_7;
-                                $question_data['question_option_8']=$demo_question_info->question_option_8;
-                                $question_data['question_option_9']=$demo_question_info->question_option_9;
-                                $question_data['question_option_10']=$demo_question_info->question_option_10;
-                                $question_data['question_option_11']=$demo_question_info->question_option_11;
+                                $question_data['question_option_1']=$question_option_1[$demo_question];
+                                $question_data['question_option_2']=$question_option_2[$demo_question];
+                                $question_data['question_option_3']=$question_option_3[$demo_question];
+                                $question_data['question_option_4']=$question_option_4[$demo_question];
+                                $question_data['question_option_5']=$question_option_5[$demo_question];
+                                $question_data['question_option_6']=$question_option_6[$demo_question];
+                                $question_data['question_option_7']=$question_option_7[$demo_question];
+                                $question_data['question_option_8']=$question_option_8[$demo_question];
+                                $question_data['question_option_9']=$question_option_9[$demo_question];
+                                $question_data['question_option_10']=$question_option_10[$demo_question];
+                                $question_data['question_option_11']=$question_option_11[$demo_question];
                                 $question_data['question_points']=0;
                                 $question_data['question_description']=$demo_question_info->question_description;
                                 // $question_data['question_special']=1;

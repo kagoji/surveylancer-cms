@@ -42,6 +42,7 @@ class Campaign extends Model
         'is_kiosk',
         'answer_editable',
         'target_user_type',
+        'is_conditional_question',
         'campaign_created_by',
         'campaign_updated_by'
     ];

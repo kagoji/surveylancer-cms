@@ -1708,6 +1708,7 @@ class ApiControllerV2 extends Controller
                         $select_question = \DB::table('question_tbl')->where('question_campaign_id',$answer_campaign_id)->where('question_position',$question_position)->where('question_status','1')->orderby('id','desc')->first();
 
                         $question_id = $select_question->id;
+                        $question_point = isset($select_question->question_points)? $select_question->question_points : 0;
 
                         $all_question = \DB::table('question_tbl')->where('question_campaign_id',$answer_campaign_id)->where('question_status','1')->orderby('question_position','asc')->get();
 
@@ -1759,7 +1760,6 @@ class ApiControllerV2 extends Controller
                             }
 
                         }
-
 
                         $question_answer_data['answer_campaign_id']=$answer_campaign_id;
                         $question_answer_data['answer_question_id']=$question_id;

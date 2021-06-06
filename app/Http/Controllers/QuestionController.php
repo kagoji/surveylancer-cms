@@ -31,17 +31,19 @@ class QuestionController extends Controller
                 
                 if(isset($_GET['question_status'])){
                     $query->where(function ($q){
-                        $q->where('question_status', $_GET['question_status']);
+                        $q->where('question_tbl.question_status', $_GET['question_status']);
                     });
                 }
 
                 if(isset($_GET['question_campaign_id']) && ($_GET['question_campaign_id'] != 0)){
                     $query->where(function ($q){
-                        $q->where('question_campaign_id', $_GET['question_campaign_id']);
+                        $q->where('question_tbl.question_campaign_id', $_GET['question_campaign_id']);
                     });
                 }
             })
-                ->orderBy('id','DESC')
+                ->join('campaign_tbl', 'campaign_tbl.id', '=', 'question_tbl.question_campaign_id')
+                ->select('question_tbl.*','campaign_tbl.campaign_name','campaign_tbl.campaign_title','campaign_tbl.campaign_start_date','campaign_tbl.campaign_end_date','campaign_tbl.is_conditional_question')
+                ->orderBy('question_tbl.id','DESC')
                 ->paginate(20);
 
             $question_status = isset($_GET['question_status'])? $_GET['question_status']:0;
@@ -55,7 +57,11 @@ class QuestionController extends Controller
             $data['all_content'] = $all_content;
 
         } else{
-            $all_content=\DB::table('question_tbl')->orderBy('id','DESC')->paginate(20);
+            $all_content=\DB::table('question_tbl')
+                        ->join('campaign_tbl', 'campaign_tbl.id', '=', 'question_tbl.question_campaign_id')
+                        ->select('question_tbl.*','campaign_tbl.campaign_name','campaign_tbl.campaign_title','campaign_tbl.campaign_start_date','campaign_tbl.campaign_end_date','campaign_tbl.is_conditional_question')
+                        ->orderBy('question_tbl.id','DESC')
+                        ->paginate(20);
             $all_content->setPath(url('/question/list'));
             $pagination = $all_content->render();
             $data['perPage'] = $all_content->perPage();
@@ -365,23 +371,30 @@ class QuestionController extends Controller
             ->orderby('campaign_tbl.id','desc')
             ->first();
 
-        if(empty($select_campaign_info)){
+        $question_answer_info =  \DB::table('question_answer_tbl')->where('answer_question_id',$id)->first();
 
-            $delete = \DB::table('question_tbl')
-                ->where('id',$id)
-                ->delete();
-            if($delete) {
-                \App\System::EventLogWrite('delete,question_tbl|Content deleted successfully.',$id);
-                echo 'Content deleted successfully.';
-            } else {
-                \App\System::EventLogWrite('delete,question_tbl|Content did not delete.',$id);
-                echo 'Content did not delete successfully.';
-            }
-
+        if(!empty($question_answer_info)){
+            echo 'You have already play this question.';
         }else{
 
-            echo 'You do not have permission';
+            if(empty($select_campaign_info)){
 
+                $delete = \DB::table('question_tbl')
+                    ->where('id',$id)
+                    ->delete();
+                if($delete) {
+                    \App\System::EventLogWrite('delete,question_tbl|Content deleted successfully.',$id);
+                    echo 'Content deleted successfully.';
+                } else {
+                    \App\System::EventLogWrite('delete,question_tbl|Content did not delete.',$id);
+                    echo 'Content did not delete successfully.';
+                }
+
+            }else{
+
+                echo 'You do not have permission';
+
+            }
         }
 
     }

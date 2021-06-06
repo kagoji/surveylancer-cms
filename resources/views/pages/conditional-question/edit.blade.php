@@ -74,6 +74,8 @@
 
                                 @if(!empty($campaign_info))
                                     <input type="text" class="form-control" name="campaign_title" value="{{isset($campaign_info->campaign_title)? $campaign_info->campaign_name : ''}}" readonly="">
+                                @else
+                                    <input type="text" class="form-control" name="campaign_title" readonly="">
                                 @endif
 
                             </div>

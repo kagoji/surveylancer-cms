@@ -98,7 +98,7 @@ class ConditionalQuestionDetailsController extends Controller
 
         }
 
-        $data['all_campaign'] =  \App\Campaign::orderby('id','desc')->get();
+        $data['all_campaign'] =  \App\Campaign::orderby('id','desc')->where('is_conditional_question', 1)->get();
         $data['page_title'] = $this->page_title;
         $data['page_desc'] = $this->page_desc;
         return view('pages.conditional-question.index',$data);
@@ -111,7 +111,7 @@ class ConditionalQuestionDetailsController extends Controller
     {
         try{
 
-            $campaign_info = \DB::table('campaign_tbl')->whereNotIn('campaign_status', array('1','5'))->where('id',$campaign_id)->first();
+            $campaign_info = \DB::table('campaign_tbl')->whereNotIn('campaign_status', array('1','5'))->where('id',$campaign_id)->where('is_conditional_question',1)->first();
             $question_info=\DB::table('question_tbl')->where('question_campaign_id',$campaign_id)->get();
             $selected_question_info=\DB::table('question_tbl')->where('question_campaign_id',$campaign_id)->where('id',$question_id)->first();
 
@@ -276,6 +276,10 @@ class ConditionalQuestionDetailsController extends Controller
                                 ->where('id',$campaign_id)
                                 ->first();
 
+        if(empty($data['campaign_info'])){
+            return redirect()->back()->with('errormessage','You do not permission to allow this as a conditional question.');
+        }
+
         $data['question_info']=\DB::table('question_tbl')->where('question_campaign_id',$campaign_id)->get();
         $data['selected_question_info']=\DB::table('question_tbl')->where('question_campaign_id',$campaign_id)->where('id',$question_id)->first();
         $data['conditional_question_info'] = $conditional_question_info;
@@ -374,15 +378,22 @@ class ConditionalQuestionDetailsController extends Controller
 
         if(!empty($select_question_info)){
 
-            $delete = \DB::table('conditional_question_details_tbl')
-                ->where('id',$id)
-                ->delete();
-            if($delete) {
-                \App\System::EventLogWrite('delete,conditional_question_details_tbl|Content deleted successfully.',$id);
-                echo 'Content deleted successfully.';
-            } else {
-                \App\System::EventLogWrite('delete,conditional_question_details_tbl|Content did not delete.',$id);
-                echo 'Content did not delete successfully.';
+            $question_answer_info =  \DB::table('question_answer_tbl')->where('answer_question_id', $select_question_info->conditional_question_id)->first();
+
+            if(!empty($question_answer_info)){
+                echo 'You have already play this question.';
+            }else{
+
+                $delete = \DB::table('conditional_question_details_tbl')
+                    ->where('id',$id)
+                    ->delete();
+                if($delete) {
+                    \App\System::EventLogWrite('delete,conditional_question_details_tbl|Content deleted successfully.',$id);
+                    echo 'Content deleted successfully.';
+                } else {
+                    \App\System::EventLogWrite('delete,conditional_question_details_tbl|Content did not delete.',$id);
+                    echo 'Content did not delete successfully.';
+                }
             }
 
         }else{
@@ -421,6 +432,199 @@ class ConditionalQuestionDetailsController extends Controller
         } else{
             echo 'There is no published content for this questions. Please upload and publish any content to publish this content.';
         }
+
+    }
+
+
+    /********************************************
+    ## getConditionalCampaignQuestionInfo
+    *********************************************/
+
+    public function getConditionalCampaignQuestionInfo(){
+        $now=date('Y-m-d H:i:s');
+
+        try{
+
+            $userinfo = \Request::input('userinfo');
+
+            if(!empty($userinfo)){
+
+                $campaign_id= $userinfo['campaign_id'];
+                // $campaign_id= '17';
+
+                if(!empty($campaign_id)){
+
+                    $question_info = \DB::table('question_tbl')->where('question_campaign_id',$campaign_id)->where('question_status','1')->orderby('question_position','asc')->get();
+
+                    $all_content =  \DB::table('conditional_question_details_tbl')
+                                ->where('conditional_question_details_tbl.conditional_question_status', 1)
+                                ->where('conditional_question_details_tbl.conditional_question_campaign_id', $campaign_id)
+                                ->join('campaign_tbl', 'campaign_tbl.id', '=', 'conditional_question_details_tbl.conditional_question_campaign_id')
+                                ->join('question_tbl', 'question_tbl.id', '=', 'conditional_question_details_tbl.conditional_question_id')
+                                ->orderBy('conditional_question_details_tbl.id','ASC')
+                                ->select( 'conditional_question_details_tbl.*', 
+                                    'campaign_tbl.campaign_name',
+                                    'campaign_tbl.campaign_title',
+                                    'question_tbl.id AS original_question_id',
+                                    'question_tbl.question_campaign_name',
+                                    'question_tbl.question_title'
+                                )
+                                ->get();
+
+
+                    $response["success"]= [
+                        "statusCode"=> 200,
+                        "successMessage"=> "Get all conditional question successfully",
+                        "serverReferenceCode"=>$now
+                    ];
+
+                    $response["question_info"]=$question_info;
+                    $response["conditional_question_info"]=$all_content;
+
+                    \App\Api::ResponseLogWrite('Get all conditional question successfully',json_encode($response));
+                    return \Response::json($response);
+
+
+                }else{
+
+                    $response["errors"]= [
+                            "statusCode"=> 403,
+                            "errorMessage"=> "Campaign Id Required",
+                            "serverReferenceCode"=> $now
+                        ];
+
+                    \App\Api::ResponseLogWrite('Campaign Id Required',json_encode($response));
+
+                    return \Response::json($response);
+                }
+
+            }else{
+
+                $response["errors"]= [
+                        "statusCode"=> 403,
+                        "errorMessage"=> "Invalid User Info",
+                        "serverReferenceCode"=> $now
+                    ];
+
+                \App\Api::ResponseLogWrite('Invalid User Info',json_encode($response));
+
+                return \Response::json($response);
+            }
+
+        }catch(\Exception $e){
+
+            $response["errors"]= [
+                    "statusCode"=> 501,
+                    "errorMessage"=> "Missing or incorrect data, Sorry the requested resource does not exist",
+                    "serverReferenceCode"=> $now,
+                ];
+
+
+            $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
+
+            \App\System::ApiErrorLogWrite($message);
+            \App\Api::ResponseLogWrite($message,json_encode($response));
+            return \Response::json($response);
+        }
+
+
+    }
+
+
+    /********************************************
+    ## getConditionalSingleQuestionInfo
+    *********************************************/
+
+    public function getConditionalSingleQuestionInfo(){
+        $now=date('Y-m-d H:i:s');
+
+        try{
+
+            $userinfo = \Request::input('userinfo');
+
+            if(!empty($userinfo)){
+
+                $campaign_id= $userinfo['campaign_id'];
+                $question_id= $userinfo['question_id'];
+                /*$campaign_id= '17';
+                $question_id= '51';*/
+
+                if(!empty($campaign_id) && !empty($question_id)){
+
+                    $question_info = \DB::table('question_tbl')->where('id',$question_id)->where('question_campaign_id',$campaign_id)->where('question_status','1')->orderby('question_position','asc')->first();
+
+                    $all_content =  \DB::table('conditional_question_details_tbl')
+                                ->where('conditional_question_details_tbl.conditional_question_status', 1)
+                                ->where('conditional_question_details_tbl.conditional_question_campaign_id', $campaign_id)
+                                ->where('conditional_question_details_tbl.conditional_question_id', $question_id)
+                                ->join('campaign_tbl', 'campaign_tbl.id', '=', 'conditional_question_details_tbl.conditional_question_campaign_id')
+                                ->join('question_tbl', 'question_tbl.id', '=', 'conditional_question_details_tbl.conditional_question_id')
+                                ->orderBy('conditional_question_details_tbl.id','ASC')
+                                ->select( 'conditional_question_details_tbl.*', 
+                                    'campaign_tbl.campaign_name',
+                                    'campaign_tbl.campaign_title',
+                                    'question_tbl.id AS original_question_id',
+                                    'question_tbl.question_campaign_name',
+                                    'question_tbl.question_title'
+                                )
+                                ->first();
+
+
+                    $response["success"]= [
+                        "statusCode"=> 200,
+                        "successMessage"=> "Get conditional question successfully",
+                        "serverReferenceCode"=>$now
+                    ];
+
+                    $response["question_info"]=$question_info;
+                    $response["conditional_question_info"]=$all_content;
+
+                    \App\Api::ResponseLogWrite('Get conditional question successfully',json_encode($response));
+                    return \Response::json($response);
+
+
+                }else{
+
+                    $response["errors"]= [
+                            "statusCode"=> 403,
+                            "errorMessage"=> "Campaign Id And Question Id Required",
+                            "serverReferenceCode"=> $now
+                        ];
+
+                    \App\Api::ResponseLogWrite('Campaign Id And Question Id Required',json_encode($response));
+
+                    return \Response::json($response);
+                }
+
+            }else{
+
+                $response["errors"]= [
+                        "statusCode"=> 403,
+                        "errorMessage"=> "Invalid User Info",
+                        "serverReferenceCode"=> $now
+                    ];
+
+                \App\Api::ResponseLogWrite('Invalid User Info',json_encode($response));
+
+                return \Response::json($response);
+            }
+
+        }catch(\Exception $e){
+
+            $response["errors"]= [
+                    "statusCode"=> 501,
+                    "errorMessage"=> "Missing or incorrect data, Sorry the requested resource does not exist",
+                    "serverReferenceCode"=> $now,
+                ];
+
+
+            $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
+
+            \App\System::ApiErrorLogWrite($message);
+            \App\Api::ResponseLogWrite($message,json_encode($response));
+            return \Response::json($response);
+        }
+
 
     }
 

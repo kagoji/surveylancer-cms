@@ -305,6 +305,9 @@ Route::group(['prefix' => '/v2','middleware' => ['api']], function() {
         Route::post('/kioskAudioQuestionAnswerStore', array('as'=>'Audio Question Answer Store', 'uses'=>'RequesterApiController@kioskAudioQuestionAnswerStore'));
         Route::post('/anonymousKioskAudioQuestionAnswerStore', array('as'=>'Anonymous Audio Question Answer Store', 'uses'=>'RequesterApiController@anonymousKioskAudioQuestionAnswerStore'));
 
+        Route::post('/getConditionalCampaignQuestionInfo', array('as'=>'Get Conditional Campaign Question Info', 'uses'=>'ConditionalQuestionDetailsController@getConditionalCampaignQuestionInfo'));
+        Route::post('/getConditionalSingleQuestionInfo', array('as'=>'Get Conditional Single Question Info', 'uses'=>'ConditionalQuestionDetailsController@getConditionalSingleQuestionInfo'));
+
 });
 
 
