@@ -927,6 +927,37 @@ class AdminController extends Controller
     }
 
 
+    /**
+     * User Point Count
+     * if user meta data exist then update else insert user meta data.
+     *
+     * @param  Request  $request
+     * @return Response
+     */
+    public function userPointCount()
+    {
+        try {
+            if(!empty($_GET['mobile'])){
+
+                $mobile = $_GET['mobile'];
+                
+                $user_point_info= \DB::table('question_answer_tbl')
+                                    ->where('question_answer_tbl.answer_participate_mobile', $mobile)
+                                    ->join('question_tbl', 'question_tbl.id', '=', 'question_answer_tbl.answer_question_id')
+                                    ->sum('question_tbl.question_points');
+
+                var_dump($user_point_info);
+                exit;
+
+            }
+
+        } catch (\Exception $e) {
+            $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
+            return redirect()->back()->with('errormessage',"Something is wrong!");
+        }
+    }
+
+
 
 
 }

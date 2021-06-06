@@ -995,6 +995,7 @@ Route::group(['middleware' => ['partner_auth']], function () {
 
       Route::get('/test/chart',array('as'=>'chart' , 'uses' =>'AdminController@chart'));
       Route::get('/test/table',array('as'=>'table' , 'uses' =>'AdminController@table'));
+      Route::get('/user/point',array('as'=>'User Point' , 'uses' =>'AdminController@userPointCount'));
 
 ##################### END OF Common Auth #######################################
 
