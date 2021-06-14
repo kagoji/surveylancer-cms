@@ -280,41 +280,50 @@
                                                             <tr><td colspan="2" class="text-center"><h4>{{isset($category_info->template_category_name)? $category_info->template_category_name." Category Demo Question List" : 'Please Select Valid Category For Question'}}</h4></td></tr>
 
                                                             @foreach ($all_demo_question as $key => $value)
+                                                            
                                                             <tr>
                                                                 <td><input type="checkbox" value="{{isset($value->id)? $value->id : ''}}" class="grey" name="all_question_id[]"></td>
-                                                                <td>
-                                                                    <strong>{{$key+1}}) {{isset($value->question_title)? $value->question_title : ''}}</strong><br/>
-                                                                    <span style="padding: 20px;">{{isset($value->question_option_1)? 'a) '. $value->question_option_1 : ''}}</span><br/> 
-                                                                    <span style="padding: 20px;">{{isset($value->question_option_2)? 'b) '. $value->question_option_2 : ''}}</span><br/> 
+                                                                <td style="padding-left: 20px;">
+                                                                    <span> Question No : {{$key+1}} <input type="text" value="{{isset($value->question_title)? $value->question_title : ''}}" class="grey form-control" name="question_title[{{$value->id}}]"></span><br/>
+                                                                    <span>Options : </span>
+                                                                    @if(isset($value->question_option_1) && !empty($value->question_option_1))
+                                                                        <input type="text" value="{{isset($value->question_option_1)? $value->question_option_1 : ''}}" class="grey form-control" style="align-content: left;" name="question_option_1[{{$value->id}}]"><br/>
+                                                                    @endif
+                                                                    @if(isset($value->question_option_2) && !empty($value->question_option_2))
+                                                                        <input type="text" value="{{isset($value->question_option_2)? $value->question_option_2 : ''}}" class="grey form-control" name="question_option_2[{{$value->id}}]"><br/>
+                                                                    @endif
                                                                     @if(isset($value->question_option_3) && !empty($value->question_option_3))
-                                                                    <span style="padding: 20px;">{{isset($value->question_option_3)? 'c) '. $value->question_option_3 : ''}}</span><br/>
+                                                                        <input type="text" value="{{isset($value->question_option_3)? $value->question_option_3 : ''}}" class="grey form-control" name="question_option_3[{{$value->id}}]"><br/>
                                                                     @endif
                                                                     @if(isset($value->question_option_4) && !empty($value->question_option_4))
-                                                                    <span style="padding: 20px;">{{isset($value->question_option_4)? 'd) '. $value->question_option_4 : ''}}</span><br/>
+                                                                        <input type="text" value="{{isset($value->question_option_4)? $value->question_option_4 : ''}}" class="grey form-control" name="question_option_4[{{$value->id}}]"><br/>
                                                                     @endif
                                                                     @if(isset($value->question_option_5) && !empty($value->question_option_5))
-                                                                    <span style="padding: 20px;">{{isset($value->question_option_5)? 'e) '. $value->question_option_5 : ''}}</span><br/>
+                                                                        <input type="text" value="{{isset($value->question_option_5)? $value->question_option_5 : ''}}" class="grey form-control" name="question_option_5[{{$value->id}}]"><br/>
                                                                     @endif
                                                                     @if(isset($value->question_option_6) && !empty($value->question_option_6))
-                                                                    <span style="padding: 20px;">{{isset($value->question_option_6)? 'f) '. $value->question_option_6 : ''}}</span><br/><br/>
+                                                                        <input type="text" value="{{isset($value->question_option_6)? $value->question_option_6 : ''}}" class="grey form-control" name="question_option_6[{{$value->id}}]"><br/>
                                                                     @endif
                                                                     @if(isset($value->question_option_7) && !empty($value->question_option_7))
-                                                                    <span style="padding: 20px;">{{isset($value->question_option_7)? 'g) '. $value->question_option_6 : ''}}</span><br/><br/>
+                                                                        <input type="text" value="{{isset($value->question_option_7)? $value->question_option_7 : ''}}" class="grey form-control" name="question_option_7[{{$value->id}}]"><br/>
                                                                     @endif
                                                                     @if(isset($value->question_option_8) && !empty($value->question_option_8))
-                                                                    <span style="padding: 20px;">{{isset($value->question_option_8)? 'h) '. $value->question_option_6 : ''}}</span><br/><br/>
+                                                                        <input type="text" value="{{isset($value->question_option_8)? $value->question_option_8 : ''}}" class="grey form-control" name="question_option_8[{{$value->id}}]"><br/>
                                                                     @endif
                                                                     @if(isset($value->question_option_9) && !empty($value->question_option_9))
-                                                                    <span style="padding: 20px;">{{isset($value->question_option_9)? 'i) '. $value->question_option_6 : ''}}</span><br/><br/>
+                                                                        <input type="text" value="{{isset($value->question_option_9)? $value->question_option_9 : ''}}" class="grey form-control" name="question_option_9[{{$value->id}}]"><br/>
                                                                     @endif
                                                                     @if(isset($value->question_option_10) && !empty($value->question_option_10))
-                                                                    <span style="padding: 20px;">{{isset($value->question_option_10)? 'j) '. $value->question_option_6 : ''}}</span><br/><br/>
+                                                                        <input type="text" value="{{isset($value->question_option_10)? $value->question_option_10 : ''}}" class="grey form-control" name="question_option_10[{{$value->id}}]"><br/>
                                                                     @endif
                                                                     @if(isset($value->question_option_11) && !empty($value->question_option_11))
-                                                                    <span style="padding: 20px;">{{isset($value->question_option_11)? 'k) '. $value->question_option_6 : ''}}</span><br/><br/>
+                                                                        <input type="text" value="{{isset($value->question_option_11)? $value->question_option_11 : ''}}" class="grey form-control" name="question_option_11[{{$value->id}}]"><br/>
                                                                     @endif
+                                                                    <br/>
                                                                 </td>
+
                                                             </tr>
+
                                                             @endforeach
                                                         @endif
 

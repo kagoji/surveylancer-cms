@@ -6,7 +6,7 @@
             <div class="panel panel-default btn-squared">
                 <div class="panel-heading">
                     <i class="fa fa-external-link-square"></i>
-                    Edit question
+                    Edit Question
                     <div class="panel-tools">
                         <a class="btn btn-xs btn-link panel-collapse collapses" href="#">
                         </a>
@@ -70,7 +70,6 @@
                                     @if(!empty($all_campaign))
                                     @foreach($all_campaign as $key =>$list)
                                         <option {{($edit->question_campaign_id == $list->id) ? "selected" :''}} value="{{$list->id}}">{{$list->campaign_name}}</option>
-                                        <input type="hidden" class="form-control" name="question_campaign_name" value="{{$list->campaign_name}}">
                                     @endforeach
                                     @endif
 

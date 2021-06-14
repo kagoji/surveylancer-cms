@@ -769,6 +769,17 @@ Route::group(['middleware' => ['admin_auth']], function () {
       Route::get('/conditional/question/delete/id-{id}',array('as'=>'Conditional Question Delete' , 'desc'=>'entry & edit', 'uses' =>'ConditionalQuestionDetailsController@Delete'));
 
 
+      /*################
+      ## Target User Info
+      #################*/
+
+      #getAllContent
+      Route::get('/target/user/list',array('as'=>'Get Target User List' , 'desc'=>'entry & Edit', 'uses' =>'TagetUserListController@targetUserList'));
+      #Create
+      Route::get('/target/user/create',array('as'=>'Target User Create' , 'desc'=>'entry & edit', 'uses' =>'TagetUserListController@addTargetUser'));
+      #Store
+      Route::post('/target/user/save',array('as'=>'Target User Save' , 'desc'=>'entry & edit', 'uses' =>'TagetUserListController@CSVTargetUserAdd'));
+      
 
       
 });

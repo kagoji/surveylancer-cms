@@ -4696,7 +4696,7 @@ class ApiControllerV2 extends Controller
 
                         $response["errors"]= [
                             "statusCode"=> 403,
-                            "errorMessage"=> "Already you are registerd.",
+                            "errorMessage"=> "Invalid Mobile Number.",
                             "serverReferenceCode"=> $now
                         ];
 

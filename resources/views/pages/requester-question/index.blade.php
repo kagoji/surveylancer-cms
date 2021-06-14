@@ -17,7 +17,7 @@
             <div class="panel panel-default btn-squared">
                 <div class="panel-heading">
                     <i class="fa fa-external-link-square"></i>
-                    question
+                    Question
                     <div class="panel-tools">
                         <a class="btn btn-xs btn-link panel-collapse collapses" href="#">
                         </a>
@@ -211,15 +211,10 @@
                                         <td style="width:14%">
                                             <div class="btn-group">
                                                 @if(!empty($question))
-                                                    @if($question->question_status == 2)
-                                                        <button type="button" class="btn btn-purple"><i class="fa fa-wrench"></i> Action</button><button data-toggle="dropdown" class="btn btn-purple dropdown-toggle"><span class="caret"></span></button>
-                                                        <ul class="dropdown-menu" role="menu">
-                                                            
-                                                            <li><a href="{{url('/requester/question/edit/id-'.$question->id)}}"><i class="fa fa-pencil"></i> Edit</a></li>
-
-                                                        </ul>
+                                                    @if((isset($question->campaign_status) && ($question->campaign_status == 2)) || ($question->question_status == 2))
+                                                        <a href="{{url('/requester/question/edit/id-'.$question->id)}}" class="label label-success"> Edit </a>
                                                     @else
-                                                        <button type="button" class="btn btn-success"> Active</button>
+                                                        <span class="label label-success">Active</span>
                                                     @endif
                                                 
                                                 @endif

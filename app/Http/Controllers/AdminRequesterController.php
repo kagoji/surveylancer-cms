@@ -1627,7 +1627,9 @@ class AdminRequesterController extends Controller
 
         $data['all_campaign'] =  \App\Campaign::orderby('id','desc')->where('campaign_requester_mobile',\Auth::user()->user_mobile)->get();
         $all_content = \DB::table('question_tbl')
-        		->where('question_created_by',\Auth::user()->id)->orderby('id','desc')
+                ->join('campaign_tbl', 'campaign_tbl.id', '=', 'question_tbl.question_campaign_id')
+        		->where('question_tbl.question_created_by',\Auth::user()->id)->orderby('question_tbl.id','desc')
+                ->select('campaign_tbl.id AS campaign_id', 'campaign_tbl.*', 'question_tbl.*')
         		->paginate(20);
         $all_content->setPath(url('/requester/question/list'));
         $pagination = $all_content->render();
@@ -1659,7 +1661,6 @@ class AdminRequesterController extends Controller
         $v = \Validator::make($request->all(), [
             'question_title' => 'required',
             'question_type' => 'required',
-            'question_campaign_name' => 'required',
             'question_campaign_id' => 'required',
             'question_position' => 'required',
             'question_option_1' => 'required',
@@ -1674,10 +1675,18 @@ class AdminRequesterController extends Controller
 
             try{
 
+                $question_campaign_id=$request->input('question_campaign_id');
+
+                $campaign_info = \DB::table('campaign_tbl')->where('id',$question_campaign_id)->first();
+                if(!empty($campaign_info)){
+                    $question_campaign_name=$campaign_info->campaign_name;
+                }else{
+                    return redirect()->back()->with('errormessage','Invalid Campaign');
+                }
 
                 $data['question_title']=$request->input('question_title');
                 $data['question_type']=$request->input('question_type');
-                $data['question_campaign_name']=$request->input('question_campaign_name');
+                $data['question_campaign_name']=$question_campaign_name;
                 $data['question_campaign_id']=$request->input('question_campaign_id');
                 $data['question_position']=$request->input('question_position');
                 $data['question_special']=$request->input('question_special');
@@ -1787,7 +1796,6 @@ class AdminRequesterController extends Controller
         $v = \Validator::make($request->all(), [
             'question_title' => 'required',
             'question_type' => 'required',
-            'question_campaign_name' => 'required',
             'question_campaign_id' => 'required',
             'question_position' => 'required',
             'question_option_1' => 'required',
@@ -1802,11 +1810,20 @@ class AdminRequesterController extends Controller
             try
             {
 
+                $question_campaign_id=$request->input('question_campaign_id');
+
+                $campaign_info = \DB::table('campaign_tbl')->where('id',$question_campaign_id)->first();
+                if(!empty($campaign_info)){
+                    $question_campaign_name=$campaign_info->campaign_name;
+                }else{
+                    return redirect()->back()->with('errormessage','Invalid Campaign');
+                }
+
                 $question_data= \DB::table('question_tbl')->where('id', $id)->first();
 
                 $data['question_title']=$request->input('question_title');
                 $data['question_type']=$request->input('question_type');
-                $data['question_campaign_name']=$request->input('question_campaign_name');
+                $data['question_campaign_name']=$question_campaign_name;
                 $data['question_campaign_id']=$request->input('question_campaign_id');
                 $data['question_position']=$request->input('question_position');
                 $data['question_special']=$request->input('question_special');
@@ -2300,6 +2317,20 @@ class AdminRequesterController extends Controller
                     $campaign_name=$request->input('campaign_name');
                     $all_question_id=$request->input('all_question_id');
 
+
+                    $question_title=$request->input('question_title');
+                    $question_option_1=$request->input('question_option_1');
+                    $question_option_2=$request->input('question_option_2');
+                    $question_option_3=$request->input('question_option_3');
+                    $question_option_4=$request->input('question_option_4');
+                    $question_option_5=$request->input('question_option_5');
+                    $question_option_6=$request->input('question_option_6');
+                    $question_option_7=$request->input('question_option_7');
+                    $question_option_8=$request->input('question_option_8');
+                    $question_option_9=$request->input('question_option_9');
+                    $question_option_10=$request->input('question_option_10');
+                    $question_option_11=$request->input('question_option_11');
+
                     $campaign_requester_id=$request->input('campaign_requester_id');
 
                     $requester_info = \App\Requester::where('id',$campaign_requester_id)->first();
@@ -2379,21 +2410,20 @@ class AdminRequesterController extends Controller
 
                                 $question_data['question_campaign_name']=$campaign_name;
                                 $question_data['question_campaign_id']=$campaign_insert;
-
-                                $question_data['question_title']=$demo_question_info->question_title;
+                                $question_data['question_title']=$question_title[$demo_question];
                                 $question_data['question_type']=$demo_question_info->question_type;
                                 $question_data['question_position']=$key+1;
-                                $question_data['question_option_1']=$demo_question_info->question_option_1;
-                                $question_data['question_option_2']=$demo_question_info->question_option_2;
-                                $question_data['question_option_3']=$demo_question_info->question_option_3;
-                                $question_data['question_option_4']=$demo_question_info->question_option_4;
-                                $question_data['question_option_5']=$demo_question_info->question_option_5;
-                                $question_data['question_option_6']=$demo_question_info->question_option_6;
-                                $question_data['question_option_7']=$demo_question_info->question_option_7;
-                                $question_data['question_option_8']=$demo_question_info->question_option_8;
-                                $question_data['question_option_9']=$demo_question_info->question_option_9;
-                                $question_data['question_option_10']=$demo_question_info->question_option_10;
-                                $question_data['question_option_11']=$demo_question_info->question_option_11;
+                                $question_data['question_option_1']=$question_option_1[$demo_question];
+                                $question_data['question_option_2']=$question_option_2[$demo_question];
+                                $question_data['question_option_3']=$question_option_3[$demo_question];
+                                $question_data['question_option_4']=$question_option_4[$demo_question];
+                                $question_data['question_option_5']=$question_option_5[$demo_question];
+                                $question_data['question_option_6']=$question_option_6[$demo_question];
+                                $question_data['question_option_7']=$question_option_7[$demo_question];
+                                $question_data['question_option_8']=$question_option_8[$demo_question];
+                                $question_data['question_option_9']=$question_option_9[$demo_question];
+                                $question_data['question_option_10']=$question_option_10[$demo_question];
+                                $question_data['question_option_11']=$question_option_11[$demo_question];
                                 $question_data['question_points']=0;
                                 $question_data['question_description']=$demo_question_info->question_description;
                                 // $question_data['question_special']=1;

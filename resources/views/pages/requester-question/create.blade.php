@@ -83,7 +83,6 @@
                                                         @if(!empty($all_campaign))
                                                         @foreach($all_campaign as $key =>$list)
                                                             <option value="{{$list->id}}">{{$list->campaign_name}}</option>
-                                                            <input type="hidden" class="form-control" name="question_campaign_name" value="{{$list->campaign_name}}">
                                                         @endforeach
                                                         @endif
 

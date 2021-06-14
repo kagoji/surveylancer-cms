@@ -223,7 +223,7 @@
                                                 <button type="button" class="btn btn-purple"><i class="fa fa-wrench"></i> Action</button><button data-toggle="dropdown" class="btn btn-purple dropdown-toggle"><span class="caret"></span></button><ul class="dropdown-menu" role="menu">
                                                     <li><a href="{{url('/question/edit/id-'.$question->id)}}"><i class="fa fa-pencil"></i> Edit</a></li>
 
-                                                    @if(isset($question->is_conditional_question) && ($question->is_conditional_question == 1))
+                                                    @if(isset($question->is_conditional_question) && ($question->is_conditional_question == "1"))
                                                         <li><a href="{{url('/conditional/question/create/'.$question->question_campaign_id.'/'.$question->id)}}"><i class="fa fa-pencil"></i> Conditional Question</a></li>
                                                     @endif
 
