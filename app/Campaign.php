@@ -43,6 +43,7 @@ class Campaign extends Model
         'answer_editable',
         'target_user_type',
         'is_conditional_question',
+        'is_hidden_campaign',
         'campaign_created_by',
         'campaign_updated_by'
     ];

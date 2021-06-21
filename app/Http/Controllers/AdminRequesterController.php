@@ -1710,16 +1710,15 @@ class AdminRequesterController extends Controller
                 $data['question_created_by'] = \Auth::user()->id;
                 $data['question_updated_by'] = \Auth::user()->id;
                
-
-
-                $question_insert = \App\Question::firstOrCreate(
+                $question_insert = \App\Question::insert($data);
+                /*$question_insert = \App\Question::firstOrCreate(
                     [
                         'question_title' => $data['question_title'],
                     ],
                     $data
-                );
+                );*/
 
-                if($question_insert->wasRecentlyCreated){
+                if($question_insert){
 
                     \App\System::EventLogWrite('insert,question_tbl',json_encode($data));
                     return redirect()->back()->with('message','Question Created Successfully');

@@ -118,7 +118,7 @@
                                 <span class="symbol required" aria-required="true"></span>
                             </label>
                             <div class="col-sm-6">
-                                <input type="text" class="form-control" name="question_title"  value="{{(isset($edit->question_title) && !empty($edit->question_title))? $edit->question_title:''}}">
+                                <input type="text" id="text_description" class="form-control" name="question_title"  value="{{(isset($edit->question_title) && !empty($edit->question_title))? $edit->question_title:''}}">
                             </div>
                         </div>
 
@@ -310,7 +310,7 @@
                                 <strong>Question Description</strong>
                             </label>
                             <div class="col-sm-6">
-                                <textarea name="question_description" class="form-control" cols="10" rows="7">{{(isset($edit->question_description) && !empty($edit->question_description))? $edit->question_description:''}}</textarea>
+                                <textarea id="text2_description" name="question_description" class="form-control" cols="10" rows="7">{{(isset($edit->question_description) && !empty($edit->question_description))? $edit->question_description:''}}</textarea>
                             </div>
                         </div>
 
@@ -368,6 +368,8 @@
     </div>
 @endsection
 @section('JScript')
+    <script src="{{asset('js/tinymce/jquery.tinymce.min.js')}}"></script>
+    <script src="{{asset('js/tinymce/tinymce.min.js')}}"></script>
     <script>
         $(function () {
             $('#question').validate({
@@ -440,6 +442,50 @@
                     }
                 });
             });
-        })
+        });
+
+        jQuery(function () {
+            tinymce.init({
+                selector: "#text_description",
+                theme: "modern",
+                plugins: [
+                    "advlist autolink lists link image charmap print preview hr anchor pagebreak",
+                    "searchreplace wordcount visualblocks visualchars code fullscreen",
+                    "insertdatetime media nonbreaking save table contextmenu directionality",
+                    "emoticons template paste textcolor colorpicker textpattern"
+                ],
+                toolbar1: "insertfile undo redo | styleselect | bold italic | alignleft aligncenter alignright alignjustify | bullist numlist outdent indent | link image | print preview media | forecolor backcolor emoticons",
+                //toolbar2: "",
+                image_advtab: true,
+                menubar: false, //hide menu bar
+                visualblocks:false, //text value show
+                templates: [
+                    {title: 'Test template 1', content: 'Test 1'},
+                    // {title: 'Test template 2', content: 'Test 2'}
+                ]
+            });
+        });
+
+        jQuery(function () {
+            tinymce.init({
+                selector: "#text2_description",
+                theme: "modern",
+                plugins: [
+                    "advlist autolink lists link image charmap print preview hr anchor pagebreak",
+                    "searchreplace wordcount visualblocks visualchars code fullscreen",
+                    "insertdatetime media nonbreaking save table contextmenu directionality",
+                    "emoticons template paste textcolor colorpicker textpattern"
+                ],
+                toolbar1: "insertfile undo redo | styleselect | bold italic | alignleft aligncenter alignright alignjustify | bullist numlist outdent indent | link image | print preview media | forecolor backcolor emoticons",
+                //toolbar2: "",
+                image_advtab: true,
+                menubar: false, //hide menu bar
+                visualblocks:false, //text value show
+                templates: [
+                    {title: 'Test template 1', content: 'Test 1'},
+                    // {title: 'Test template 2', content: 'Test 2'}
+                ]
+            });
+        });
     </script>
 @endsection
