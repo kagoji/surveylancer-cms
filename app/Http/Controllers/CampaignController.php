@@ -552,7 +552,6 @@ class CampaignController extends Controller
 
                     $campaign_insert=\DB::table('campaign_tbl')->insertGetId($data);
 
-
                     if(!$campaign_insert){
                         $error=1;
                     }
