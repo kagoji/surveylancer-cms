@@ -168,6 +168,15 @@
                                                         </select>
                                                     </div>
                                                 </div>
+                                                                                        
+                                                <div class="form-group">
+                                                    <div class="col-sm-4">
+                                                    </div>
+                                                    <label class="checkbox-inline col-sm-7">
+                                                        <input type="checkbox" value="1" class="grey" name="is_hidden_campaign">
+                                                        <strong>Is Free campaign? </strong>
+                                                    </label>
+                                                </div>
 
                                                 <div class="form-group">
                                                     <div class="col-sm-4">

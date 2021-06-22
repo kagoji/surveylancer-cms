@@ -99,7 +99,7 @@
                                     <option value="">&nbsp;Please Select a Type</option>
                                         @if(!empty($all_category))
                                         @foreach($all_category as $key =>$value)
-                                            <option {{($edit->campaign_category == $value->category_name) ? 'selected' : ''}} value="{{$value->category_name}}">{{$value->category_name}}</option>
+                                            <option {{($edit->campaign_category == $value->id) ? 'selected' : ''}} value="{{$value->id}}">{{$value->category_name}}</option>
                                         @endforeach
                                         @endif
                                 </select>
@@ -297,6 +297,15 @@
                                     </div>
                                 </div>
                             </div>
+                        </div>
+                                                                                            
+                        <div class="form-group">
+                            <div class="col-sm-2">
+                            </div>
+                            <label class="checkbox-inline col-sm-9">
+                                <input type="checkbox" value="1" class="grey" name="is_hidden_campaign" {{!empty($edit->is_hidden_campaign) && ($edit->is_hidden_campaign == 1 )? 'checked':''}}>
+                                <strong>Is Free campaign? </strong>
+                            </label>
                         </div>
 
                         <div class="form-group">

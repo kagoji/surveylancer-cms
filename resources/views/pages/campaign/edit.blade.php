@@ -284,7 +284,16 @@
                                 <strong>Is paid campaign? </strong>
                             </label>
                         </div>
-                        
+                                                                                            
+                        <div class="form-group">
+                            <div class="col-sm-2">
+                            </div>
+                            <label class="checkbox-inline col-sm-9">
+                                <input type="checkbox" value="1" class="grey" name="is_hidden_campaign" {{!empty($edit->is_hidden_campaign) && ($edit->is_hidden_campaign == 1 )? 'checked':''}}>
+                                <strong>Is hidden campaign? </strong>
+                            </label>
+                        </div>
+                                            
                         <div class="form-group">
                             <div class="col-sm-2">
                             </div>

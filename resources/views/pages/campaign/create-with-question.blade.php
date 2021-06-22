@@ -162,11 +162,29 @@
                                                     <div class="col-sm-4">
                                                     </div>
                                                     <label class="checkbox-inline col-sm-7">
+                                                        <input type="checkbox" value="1" class="grey" name="is_conditional_question">
+                                                        <strong>Is conditional campaign? </strong>
+                                                    </label>
+                                                </div>
+
+                                                <div class="form-group">
+                                                    <div class="col-sm-4">
+                                                    </div>
+                                                    <label class="checkbox-inline col-sm-7">
                                                         <input type="checkbox" value="1" class="grey" name="is_paid_campaign">
                                                         <strong>Is paid campaign? </strong>
                                                     </label>
                                                 </div>
-                                                
+                                                                                                                                        
+                                                <div class="form-group">
+                                                    <div class="col-sm-4">
+                                                    </div>
+                                                    <label class="checkbox-inline col-sm-7">
+                                                        <input type="checkbox" value="1" class="grey" name="is_hidden_campaign">
+                                                        <strong>Is hidden campaign? </strong>
+                                                    </label>
+                                                </div>
+
                                                 <div class="form-group">
                                                     <div class="col-sm-4">
                                                     </div>

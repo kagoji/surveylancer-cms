@@ -164,6 +164,7 @@ class CampaignController extends Controller
                 $data['campaign_description']=$request->input('campaign_description');
                 $data['campaign_is_in_general']=!empty($request->input('campaign_is_in_general')) && ($request->input('campaign_is_in_general') != '')? $request->input('campaign_is_in_general') : 0;
                 $data['is_paid_campaign']=!empty($request->input('is_paid_campaign')) && ($request->input('is_paid_campaign') != '')? $request->input('is_paid_campaign') : 0;
+                $data['is_hidden_campaign']=!empty($request->input('is_hidden_campaign')) && ($request->input('is_hidden_campaign') != '')? $request->input('is_hidden_campaign') : 0;
                 $data['is_disclose']=!empty($request->input('is_disclose')) && ($request->input('is_disclose') != '')? $request->input('is_disclose') : 0;
                 $data['is_kiosk']= !empty($request->input('is_kiosk')) && ($request->input('is_kiosk') != '')? $request->input('is_kiosk') : 0;
                 $data['is_conditional_question']= !empty($request->input('is_conditional_question')) && ($request->input('is_conditional_question') != '')? $request->input('is_conditional_question') : 0;
@@ -376,6 +377,7 @@ class CampaignController extends Controller
                 $data['campaign_description']=$request->input('campaign_description');
                 $data['campaign_is_in_general']=!empty($request->input('campaign_is_in_general')) && ($request->input('campaign_is_in_general') != '')? $request->input('campaign_is_in_general') : 0;
                 $data['is_paid_campaign']=!empty($request->input('is_paid_campaign')) && ($request->input('is_paid_campaign') != '')? $request->input('is_paid_campaign') : 0;
+                $data['is_hidden_campaign']=!empty($request->input('is_hidden_campaign')) && ($request->input('is_hidden_campaign') != '')? $request->input('is_hidden_campaign') : 0;
                 $data['is_disclose']=!empty($request->input('is_disclose')) && ($request->input('is_disclose') != '')? $request->input('is_disclose') : 0;
                 $data['is_kiosk']= !empty($request->input('is_kiosk')) && ($request->input('is_kiosk') != '')? $request->input('is_kiosk') : 0;
                 $data['is_conditional_question']= !empty($request->input('is_conditional_question')) && ($request->input('is_conditional_question') != '')? $request->input('is_conditional_question') : 0;
@@ -535,6 +537,8 @@ class CampaignController extends Controller
                     $data['campaign_description']=$request->input('campaign_description');
                     $data['campaign_is_in_general']=!empty($request->input('campaign_is_in_general')) && ($request->input('campaign_is_in_general') != '')? $request->input('campaign_is_in_general') : 0;
                     $data['is_paid_campaign']=!empty($request->input('is_paid_campaign')) && ($request->input('is_paid_campaign') != '')? $request->input('is_paid_campaign') : 0;
+                    $data['is_hidden_campaign']= !empty($request->input('is_hidden_campaign')) && ($request->input('is_hidden_campaign') != '')? $request->input('is_hidden_campaign') : 0;
+                    $data['is_conditional_question']= !empty($request->input('is_conditional_question')) && ($request->input('is_conditional_question') != '')? $request->input('is_conditional_question') : 0;
                     $data['is_disclose']=!empty($request->input('is_disclose')) && ($request->input('is_disclose') != '')? $request->input('is_disclose') : 0;
                     $data['is_kiosk']=!empty($request->input('is_kiosk')) && ($request->input('is_kiosk') != '')? $request->input('is_kiosk') : 0;
                     $data['target_user_type']=$request->input('target_user_type');
