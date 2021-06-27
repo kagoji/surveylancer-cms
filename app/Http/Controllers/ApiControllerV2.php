@@ -313,7 +313,8 @@ class ApiControllerV2 extends Controller
             $imei_no= isset($accessinfo['imei_no']) ? trim($accessinfo['imei_no']):'';
             $access_token= isset($accessinfo['access_token']) ? trim($accessinfo['access_token']):'';
 
-            if(!empty($accessinfo) && !empty($userinfo)){
+            // if(!empty($accessinfo) && !empty($userinfo)){
+            if(!empty($userinfo)){
 
                 $user_mobile = $userinfo['user_mobile'];
 
@@ -433,7 +434,8 @@ class ApiControllerV2 extends Controller
             $imei_no= isset($accessinfo['imei_no']) ? trim($accessinfo['imei_no']):'';
             $access_token= isset($accessinfo['access_token']) ? trim($accessinfo['access_token']):'';
 
-            if(!empty($accessinfo) && !empty($userinfo)){
+            // if(!empty($accessinfo) && !empty($userinfo)){
+            if(!empty($userinfo)){
 
                 $user_mobile = $userinfo['user_mobile'];
                 $otp = $userinfo['otp'];

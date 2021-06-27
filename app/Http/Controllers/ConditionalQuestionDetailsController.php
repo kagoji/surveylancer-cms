@@ -447,10 +447,9 @@ class ConditionalQuestionDetailsController extends Controller
 
             $userinfo = \Request::input('userinfo');
 
-            if(!empty($userinfo)){
+            if(isset($userinfo['campaign_id']) && !empty($userinfo['campaign_id'])){
 
                 $campaign_id= $userinfo['campaign_id'];
-                // $campaign_id= '17';
 
                 if(!empty($campaign_id)){
 
@@ -546,8 +545,6 @@ class ConditionalQuestionDetailsController extends Controller
 
                 $campaign_id= $userinfo['campaign_id'];
                 $question_id= $userinfo['question_id'];
-                /*$campaign_id= '17';
-                $question_id= '51';*/
 
                 if(!empty($campaign_id) && !empty($question_id)){
 

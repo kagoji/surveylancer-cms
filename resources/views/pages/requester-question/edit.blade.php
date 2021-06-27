@@ -98,7 +98,7 @@
                                 <span class="symbol required" aria-required="true"></span>
                             </label>
                             <div class="col-sm-6">
-                                <input id="text_description" type="text" class="form-control" name="question_title"  value="{{(isset($edit->question_title) && !empty($edit->question_title))? $edit->question_title:''}}">
+                                <input type="text" class="form-control" name="question_title"  value="{{(isset($edit->question_title) && !empty($edit->question_title))? $edit->question_title:''}}"> <!-- id="text_description" -->
                             </div>
                         </div>
 
@@ -255,7 +255,7 @@
                                 <strong>Question Description</strong>
                             </label>
                             <div class="col-sm-6">
-                                <textarea id="text2_description" name="question_description" class="form-control" cols="10" rows="7">{{(isset($edit->question_description) && !empty($edit->question_description))? $edit->question_description : ''}}</textarea>
+                                <textarea name="question_description" class="form-control" cols="10" rows="7">{{(isset($edit->question_description) && !empty($edit->question_description))? $edit->question_description : ''}}</textarea>  <!-- id="text2_description" -->
                             </div>
                         </div>
 
