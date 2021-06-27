@@ -112,7 +112,7 @@ class ConditionalQuestionDetailsController extends Controller
         try{
 
             $campaign_info = \DB::table('campaign_tbl')->whereNotIn('campaign_status', array('1','5'))->where('id',$campaign_id)->where('is_conditional_question',1)->first();
-            $question_info=\DB::table('question_tbl')->where('question_campaign_id',$campaign_id)->get();
+            $question_info=\DB::table('question_tbl')->where('question_campaign_id',$campaign_id)->where('id', '!=', $question_id)->get();
             $selected_question_info=\DB::table('question_tbl')->where('question_campaign_id',$campaign_id)->where('id',$question_id)->first();
 
             if(!empty($campaign_info) && !empty($question_info) && !empty($selected_question_info)){
@@ -280,7 +280,7 @@ class ConditionalQuestionDetailsController extends Controller
             return redirect()->back()->with('errormessage','You do not permission to allow this as a conditional question.');
         }
 
-        $data['question_info']=\DB::table('question_tbl')->where('question_campaign_id',$campaign_id)->get();
+        $data['question_info']=\DB::table('question_tbl')->where('question_campaign_id',$campaign_id)->where('id', '!=', $question_id)->get();
         $data['selected_question_info']=\DB::table('question_tbl')->where('question_campaign_id',$campaign_id)->where('id',$question_id)->first();
         $data['conditional_question_info'] = $conditional_question_info;
         $data['campaign_id'] = $campaign_id;
