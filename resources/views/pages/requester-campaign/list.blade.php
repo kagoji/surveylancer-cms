@@ -130,7 +130,7 @@
                                                         <div class="btn-group">
                                                             <button type="button" class="btn btn-purple"><i class="fa fa-wrench"></i> Action</button><button data-toggle="dropdown" class="btn btn-purple dropdown-toggle"><span class="caret"></span></button><ul class="dropdown-menu" role="menu">
 
-                                                                @if($list->campaign_status == 2)
+                                                                @if(($list->campaign_status == 2) || (($list->campaign_status == 0) && ($list->is_hidden_campaign == 1)))
                                                                     <li>
                                                                         <a href="{{url('/requester/campaign/edit/id-'.$list->id)}}">
                                                                             <i class="fa fa-pencil"></i> Edit

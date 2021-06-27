@@ -31,11 +31,11 @@
                                 <i class="green clip-feed"></i> Campaign List
                             </a>
                         </li>
-                        <li class="">
+                        <!-- <li class="">
                             <a href="{{url('/requester/demo/campaign/create')}}">
                                 <i class="green fa fa-bell"></i> Add Campaign From Demo
                             </a>
-                        </li>
+                        </li> -->
                     </ul>
                 </div>
 

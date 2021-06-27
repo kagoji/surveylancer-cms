@@ -52,6 +52,10 @@
 		            </tr>
 
 		            <tr>
+		                <th>Free Survey</th>
+		                <th>{{isset($campaign_info->is_hidden_campaign) && ($campaign_info->is_hidden_campaign == 1) ? 'Yes' : 'No'}}</th>
+		            </tr>
+		            <tr>
 		                <th>Campaign Description</th>
 		                <th>{{isset($campaign_info->campaign_description)? $campaign_info->campaign_description : ''}}</th>
 		            </tr>

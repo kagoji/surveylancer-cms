@@ -1321,6 +1321,8 @@ class AdminRequesterController extends Controller
             try{
 
                 $campaign_name=$request->input('campaign_name');
+                $is_hidden_campaign= !empty($request->input('is_hidden_campaign')) && ($request->input('is_hidden_campaign') != '')? $request->input('is_hidden_campaign') : '0';
+
                 if($request->file('campaign_image')!=null){
                     #ImageUpload
                     $image_wide = $request->file('campaign_image');
@@ -1329,7 +1331,6 @@ class AdminRequesterController extends Controller
                     $campaign_image=\App\Admin::campaignImageUpload($img_location_wide,$img_ext_wide,$image_type,$campaign_name);
 
                 }
-
 
                 $data['campaign_name']=$request->input('campaign_name');
                 $slug=explode(' ', strtolower($request->input('campaign_name')));
@@ -1355,12 +1356,12 @@ class AdminRequesterController extends Controller
                 $data['campaign_total_num_of_zone']=$request->input('campaign_total_num_of_zone');
                 $data['campaign_cost_for_surveyer']=$request->input('campaign_cost_for_surveyer');
                 $data['campaign_description']=$request->input('campaign_description');
-                $data['is_paid_campaign']=1;
+                $data['is_paid_campaign']=(!empty($is_hidden_campaign) && ($is_hidden_campaign == '1')) ? '0' : '1';
                 $data['is_kiosk']= !empty($request->input('is_kiosk')) && ($request->input('is_kiosk') != '')? $request->input('is_kiosk') : 0;
-                $data['is_hidden_campaign']= !empty($request->input('is_hidden_campaign')) && ($request->input('is_hidden_campaign') != '')? $request->input('is_hidden_campaign') : 0;
+                $data['is_hidden_campaign']= $is_hidden_campaign;
                 $data['target_user_type']=$request->input('target_user_type');
                 $data['campaign_published_status']= 0;
-                $data['campaign_status']= 2;
+                $data['campaign_status']= (!empty($is_hidden_campaign) && ($is_hidden_campaign == '1')) ? '1' : '2';
                 $data['campaign_image'] = $campaign_image;
                 $data['campaign_created_by'] = \Auth::user()->id;
                 $data['campaign_updated_by'] = \Auth::user()->id;
@@ -1439,6 +1440,8 @@ class AdminRequesterController extends Controller
                 $campaign_data=  \App\Campaign::where('id', $id)->first();
 
                 $campaign_name=$request->input('campaign_name');
+                $is_hidden_campaign= !empty($request->input('is_hidden_campaign')) && ($request->input('is_hidden_campaign') != '')? $request->input('is_hidden_campaign') : '0';
+
                 if($request->file('campaign_image')!=null){
                     #PosterImageLong
                     $image_wide = $request->file('campaign_image');
@@ -1472,10 +1475,11 @@ class AdminRequesterController extends Controller
                 $data['campaign_total_num_of_zone']=$request->input('campaign_total_num_of_zone');
                 $data['campaign_cost_for_surveyer']=$request->input('campaign_cost_for_surveyer');
                 $data['campaign_description']=$request->input('campaign_description');
-                $data['is_paid_campaign']=1;
+                $data['is_paid_campaign']=(!empty($is_hidden_campaign) && ($is_hidden_campaign == '1')) ? '0' : '1';
                 $data['is_kiosk']= !empty($request->input('is_kiosk')) && ($request->input('is_kiosk') != '')? $request->input('is_kiosk') : 0;
-                $data['is_hidden_campaign']= !empty($request->input('is_hidden_campaign')) && ($request->input('is_hidden_campaign') != '')? $request->input('is_hidden_campaign') : 0;
+                $data['is_hidden_campaign']= $is_hidden_campaign;
                 $data['target_user_type']=$request->input('target_user_type');
+                $data['campaign_status']= (!empty($is_hidden_campaign) && ($is_hidden_campaign == '1')) ? '1' : $campaign_data->campaign_status;
                 $data['campaign_image'] = $campaign_image;
                 $data['campaign_updated_by'] = \Auth::user()->id;
 

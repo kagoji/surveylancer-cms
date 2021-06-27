@@ -1269,6 +1269,7 @@ class ApiControllerV2 extends Controller
 
                     $campaign_info= \App\Campaign::where('campaign_status',1)
                         ->where('campaign_tbl.is_kiosk', 0)
+                        ->where('campaign_tbl.is_hidden_campaign', '0')
                         ->where('campaign_tbl.campaign_for','!=', 'surveyer')
                         ->join('category_tbl', 'campaign_tbl.campaign_category', '=', 'category_tbl.id')
                         ->select('campaign_tbl.campaign_category','campaign_tbl.campaign_title','campaign_tbl.campaign_name','campaign_tbl.campaign_requester_name','campaign_tbl.campaign_start_date','campaign_tbl.campaign_end_date','campaign_tbl.campaign_image','campaign_tbl.campaign_description','campaign_tbl.campaign_target_user','campaign_tbl.campaign_for','campaign_tbl.campaign_status','campaign_tbl.campaign_is_in_general','campaign_tbl.is_disclose','category_tbl.id','category_tbl.category_name')
@@ -1452,7 +1453,7 @@ class ApiControllerV2 extends Controller
 
                 $get_participate_question_answer_info = Cache::remember('participate_question_answer__info_details_'. $participate_mobile .'-'.$campaign_id, 1, function () use($participate_mobile, $campaign_id, $now) {
 
-                    $campaign_info= \App\Campaign::where('id', $campaign_id)->first();
+                    $campaign_info= \App\Campaign::where('id', $campaign_id)->where('campaign_tbl.is_hidden_campaign', '0')->first();
                     $all_content= \App\QuestionAnswer::where('answer_campaign_id', $campaign_id)->where('answer_participate_mobile', $participate_mobile)->orderBy('id','ASC')->get();
 
                     if( !empty($campaign_info) &&  !empty($all_content)){
@@ -1546,6 +1547,7 @@ class ApiControllerV2 extends Controller
 
                 $all_content= \App\Campaign::where('campaign_status',1)
                 ->where('campaign_tbl.is_kiosk', 0)
+                ->where('campaign_tbl.is_hidden_campaign', '0')
                 ->where('campaign_tbl.campaign_for','!=', 'surveyer')
                 ->select('id AS campaign_id','campaign_category','campaign_title','campaign_name','campaign_requester_name','campaign_start_date','campaign_end_date','campaign_image','campaign_description','campaign_target_user','campaign_for','campaign_status')
                 ->orderBy('id','DESC')->get();
@@ -1711,12 +1713,10 @@ class ApiControllerV2 extends Controller
 
                 $total_question = \DB::table('question_tbl')->where('question_campaign_id',$answer_campaign_id)->where('question_status','1')->select(DB::raw('count(*) as user_count'))->get();
 
-                $select_campaign = \DB::table('campaign_tbl')->where('id',$answer_campaign_id)->where('campaign_status','1')
-                ->orderby('id','desc')->first();
+                $select_campaign = \DB::table('campaign_tbl')->where('id',$answer_campaign_id)->where('campaign_status','1')->orderby('id','desc')->first();
 
 
                 if(isset($select_campaign)){
-
 
                     $success = \DB::transaction(function () use($campaign_participate_mobile, $answer_question_position, $current_question_info, $question_position, $total_question, $answer_campaign_id, $now, $select_campaign, $questionanswerinfo, $campaigninfo) {
 
@@ -2667,6 +2667,7 @@ class ApiControllerV2 extends Controller
 
                         $all_content =  \App\Campaign::orderby('campaign_tbl.id','desc')
                         ->where('campaign_tbl.is_kiosk', 0)
+                        ->where('campaign_tbl.is_hidden_campaign', '0')
                         ->join('surveyer_assign_tbl', 'surveyer_assign_tbl.assign_campaign_id', '=', 'campaign_tbl.id')
                         ->join('category_tbl', 'campaign_tbl.campaign_category', '=', 'category_tbl.id')
                         ->whereIn('campaign_tbl.id',$surveyer_assign_info)
@@ -2864,6 +2865,7 @@ class ApiControllerV2 extends Controller
 
                         $all_campaign =  \App\Campaign::orderby('id','desc')
                         ->where('campaign_tbl.is_kiosk', 0)
+                        ->where('campaign_tbl.is_hidden_campaign', '0')
                         ->whereIn('campaign_tbl.id',$surveyer_assign_info)
                         ->get();
                         $response["all_campaign"]=$all_campaign;
@@ -3181,10 +3183,7 @@ class ApiControllerV2 extends Controller
                                         // ->groupBy('question_answer_tbl.answer_campaign_id')
                                         ->get();
 
-
-
                         $response['all_content'] = $all_content;
-
 
                         $surveyer_assign_info =  \App\SurveyerAssign::
                             where('surveyer_assign_tbl.assign_surveyer_mobile',$surveyer_mobile)
@@ -3196,6 +3195,7 @@ class ApiControllerV2 extends Controller
 
                             $response['all_campaign'] =  \App\Campaign::orderby('id','desc')
                             ->where('campaign_tbl.is_kiosk', 0)
+                            ->where('campaign_tbl.is_hidden_campaign', '0')
                             ->where('campaign_tbl.campaign_for','!=', 'individual')
                             ->whereIn('campaign_tbl.id',$surveyer_assign_info)
                             ->get();
@@ -3685,6 +3685,7 @@ class ApiControllerV2 extends Controller
 
                     $response['select_campaign'] = \DB::table('campaign_tbl')
                                             ->where('campaign_tbl.id',$campaign_id)
+                                            ->where('campaign_tbl.is_hidden_campaign', '0')
                                             ->join('category_tbl', 'campaign_tbl.campaign_category', '=', 'category_tbl.id')
                                             ->select('campaign_tbl.*','category_tbl.category_name','category_tbl.id AS category_id')
                                             ->first();
@@ -6059,8 +6060,9 @@ class ApiControllerV2 extends Controller
                 if(!empty($category_info)){
                 	foreach ($category_info as $key => $value) {
 
-                		$total_campaign =\App\Campaign::where('campaign_tbl.campaign_category', $value->id)->count();
+                		$total_campaign =\App\Campaign::where('campaign_tbl.campaign_category', $value->id)->where('campaign_tbl.is_hidden_campaign', '0')->count();
                 		$total_active_campaign =\App\Campaign::where('campaign_status',1)
+                                                ->where('campaign_tbl.is_hidden_campaign', '0')
                                                 ->where('campaign_tbl.campaign_category', $value->id)
                                                 ->where('campaign_tbl.is_kiosk', 0)
                                                 ->count();
@@ -6139,6 +6141,7 @@ class ApiControllerV2 extends Controller
                         ->where('campaign_tbl.campaign_category', $category_id)
     	                ->where('campaign_tbl.campaign_for','!=', 'surveyer')
                         ->where('campaign_tbl.is_kiosk','!=', '1')
+                        ->where('campaign_tbl.is_hidden_campaign', '0')
                         ->join('category_tbl', 'campaign_tbl.campaign_category', '=', 'category_tbl.id')
     	                ->select('campaign_tbl.id AS campaign_id','campaign_tbl.campaign_category','campaign_tbl.campaign_title','campaign_tbl.campaign_name','campaign_tbl.campaign_requester_name','campaign_tbl.campaign_start_date','campaign_tbl.campaign_end_date','campaign_tbl.campaign_image','campaign_tbl.campaign_description','campaign_tbl.campaign_target_user','campaign_tbl.campaign_for','campaign_tbl.campaign_status','campaign_tbl.is_disclose','category_tbl.category_name','category_tbl.id AS category_id')
     	                ->orderBy('campaign_tbl.id','DESC')
@@ -6231,6 +6234,7 @@ class ApiControllerV2 extends Controller
                 $all_content= \App\Campaign::where('campaign_tbl.campaign_status',1)
                 ->where('campaign_tbl.campaign_for','!=', 'surveyer')
                 ->where('campaign_tbl.is_kiosk', 0)
+                ->where('campaign_tbl.is_hidden_campaign', '0')
                 ->join('category_tbl', 'campaign_tbl.campaign_category', '=', 'category_tbl.id')
                 ->select('campaign_tbl.id AS campaign_id','campaign_tbl.campaign_category','campaign_tbl.campaign_title','campaign_tbl.campaign_name','campaign_tbl.campaign_image','category_tbl.id','category_tbl.category_name')
                 ->orderBy('campaign_tbl.id','DESC')
@@ -6682,6 +6686,7 @@ class ApiControllerV2 extends Controller
                 $campaign_info= \App\Campaign::where('campaign_status',1)
                     ->where('campaign_tbl.campaign_is_in_general', 1)
                     ->where('campaign_tbl.is_kiosk', 0)
+                    ->where('campaign_tbl.is_hidden_campaign', '0')
                     ->join('category_tbl', 'campaign_tbl.campaign_category', '=', 'category_tbl.id')
                     ->select('campaign_tbl.campaign_category','campaign_tbl.campaign_title','campaign_tbl.campaign_name','campaign_tbl.campaign_requester_name','campaign_tbl.campaign_start_date','campaign_tbl.campaign_end_date','campaign_tbl.campaign_image','campaign_tbl.campaign_description','campaign_tbl.campaign_target_user','campaign_tbl.campaign_for','campaign_tbl.campaign_status','category_tbl.id','category_tbl.category_name')
                     ->orderBy('id','DESC')
