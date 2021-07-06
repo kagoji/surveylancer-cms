@@ -100,6 +100,22 @@ class Admin extends Model
         return $path2;
     }
 
+    /**
+     * Upload question option image.
+     *
+     * @param string $img_location, $slug, $img_ext
+     * @return user profile image.
+     */
+    public static function QuestionOptionImageUpload($img_location, $img_ext_wide)
+    {
+        $filename  = 'question_option_image'.'-'.time().'-'.rand(1111111,9999999).'.jpg';
+        if (!file_exists('images/question/option/')) {
+            mkdir('images/question/option/', 0777, true);
+        }
+        $path2 = 'images/question/option/'.$filename;
+        Image::make($img_location)->resize(150, 150)->save($path2);
+        return $path2;
+    }
 
     /**
      * Upload image_teaser

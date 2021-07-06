@@ -7,6 +7,7 @@ use App\User;
 use App\System;
 use App\Admin;
 use Exception;
+use App\Question;
 use File;
 use DB;
 use Image;
@@ -3769,6 +3770,77 @@ class ApiControllerV2 extends Controller
 
 
 
+
+    /********************************************
+    ## matrixQuestionInfo
+    *********************************************/
+
+    public function matrixQuestionInfo(){
+
+
+        try{
+
+            $now=date('Y-m-d H:i:s');
+
+            $accessinfo = \Request::input('accessinfo');
+            $userinfo = \Request::input('userinfo');
+            $campaigninfo = \Request::input('campaigninfo');
+
+            if( !empty($campaigninfo)){
+
+                $campaign_id=$campaigninfo['campaign_id']; 
+
+                $response['select_campaign'] = \DB::table('campaign_tbl')->where('id',$campaign_id)->where('campaign_status','1')->where('campaign_tbl.campaign_for','!=', 'surveyer')->orderby('id','desc')->first();
+
+                $response['all_question_onfo'] = \DB::table('question_tbl')->where('question_campaign_id',$campaign_id)->where('question_status','1')->orderby('id','desc')->get();
+
+                $response['set_wise_question'] = Question::where('question_campaign_id',$campaign_id)
+                                            ->where('question_status','1')
+                                            ->select("matrix_question_set", DB::raw("count(*) as user_count"))
+                                            ->groupBy('matrix_question_set')
+                                            ->get();
+
+                $response["success"]= [
+                    "statusCode"=> 200,
+                    "successMessage"=> "Get question info successfully.",
+                    "serverReferenceCode"=>$now
+                ];
+
+
+                \App\Api::ResponseLogWrite('Get question info successfully',json_encode($response));
+                return \Response::json($response);
+
+            }else{
+
+                $response["errors"]= [
+                        "statusCode"=> 403,
+                        "errorMessage"=> "Invalid parameter Info",
+                        "serverReferenceCode"=> $now
+                    ];
+
+                \App\Api::ResponseLogWrite('Invalid parameter Info',json_encode($response));
+
+                return \Response::json($response);
+            }
+
+        }catch(\Exception $e){
+
+            $response["errors"]= [
+                    "statusCode"=> 501,
+                    "errorMessage"=> "Missing or incorrect data, Sorry the requested resource does not exist",
+                    "serverReferenceCode"=> $now,
+                ];
+
+
+            $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
+
+            \App\System::ApiErrorLogWrite($message);
+            \App\Api::ResponseLogWrite($message,json_encode($response));
+            return \Response::json($response);
+        }
+
+
+    }
     
 
     /********************************************

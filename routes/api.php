@@ -178,6 +178,8 @@ Route::group(['prefix' => '/v2','middleware' => ['api']], function() {
 
 
         Route::post('/getCampaignQuestionInfo', array('as'=>'Get Campaign Question Info', 'uses'=>'ApiControllerV2@getCampaignQuestionInfo'));
+        
+        Route::post('/matrixQuestionInfo', array('as'=>'Get Matrix Question Info', 'uses'=>'ApiControllerV2@matrixQuestionInfo'));
 
         Route::post('/participateQuestionAnswerStore', array('as'=>'Participate Question Answer Store', 'uses'=>'ApiControllerV2@participateQuestionAnswerStore'));
 

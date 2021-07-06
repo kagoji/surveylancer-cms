@@ -187,4 +187,40 @@ class TagetUserListController extends Controller
         }
     }
 
+
+    /********************************************
+     * ## userTargetCustomerList
+     *********************************************/
+    public function userTargetCustomerList()
+    {
+        $target_root_user = isset($_GET['target_root_user'])? $_GET['target_root_user'] : 0;
+        $all_content=\DB::table('taget_user_list_tbl')
+                    /*->where(function($query){
+                        if(isset($_GET['target_root_user']) && ($_GET['target_root_user'] != 0)){
+                            $query->where(function ($q){
+                                $q->where('taget_user_list_tbl.target_root_user', $_GET['target_root_user']);
+                            });
+                        }
+                    })*/
+                    ->orderBy('taget_user_list_tbl.id','DESC')
+                    ->where('taget_user_list_tbl.target_root_user', $target_root_user)
+                    ->get();
+
+        if(isset($all_content) && !empty($all_content) && count($all_content)>0){
+            foreach ($all_content as $key => $value) {
+
+                var_dump($value);
+                echo "<br/><br/><br/>";
+
+            }
+        }else{
+            echo "Customer does not found";
+        }
+
+
+    }
+
+
+
+
 }

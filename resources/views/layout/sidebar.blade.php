@@ -653,6 +653,35 @@
             </li>
 
 
+
+            <li class="{{(isset($page_title) && (strpos($page_title,'Target')!== false )) ? 'active' : ''}}">
+                <a href="javascript:void (0)">
+                    <i class="fa fa-file-text" aria-hidden="true"></i>
+                    <span class="title"> Target User Panel</span><i class="icon-arrow"></i>
+                    <span class="selected"></span>
+                </a>
+                <ul class="sub-menu" style="display: {{( isset($page_title) && (strpos($page_title,'Target') !== false) ) ? 'block':'active'}};">
+
+                    <li class="{{isset($page_title) && ($page_title=='Target Customer List') ? 'active' : ''}}">
+                        <a href="{{url('/target/user/list')}}">
+                            <i class="fa fa-tasks" aria-hidden="true"></i> 
+                            <span class="title">Target User List</span>
+                            <span class="selected"></span>
+                        </a>
+                    </li>
+
+                    <li class="{{isset($page_title) && ($page_title=='Target Customer Create') ? 'active' : ''}}">
+                        <a href="{{url('/target/user/create')}}">
+                            <i class="fa fa-tasks" aria-hidden="true"></i>
+                            <span class="title">Target User Create</span>
+                            <span class="selected"></span>
+                        </a>
+                    </li>
+
+                </ul>
+            </li>
+
+
             <li class="{{(isset($page_title) && (strpos($page_title,'Subscriber')!== false )) ? 'active' : ''}}">
                 <a href="javascript:void (0)">
                     <i class="fa fa-file-text" aria-hidden="true"></i>

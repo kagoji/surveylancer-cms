@@ -825,6 +825,7 @@ class QuestionAnswerController extends Controller
 
         $all_question_info= \DB::table('question_tbl')
             ->where('question_campaign_id',$campaign_id)
+            ->whereNotIn('answer_type',array('audio','text'))
             ->orderby('question_position', 'ASC')
             ->get();
 
@@ -2109,7 +2110,9 @@ class QuestionAnswerController extends Controller
 
                     $question_summery =array();
                     $all_question_info= \DB::table('question_tbl')
-                        ->where('question_campaign_id',$_GET['search_campaign_id'])->get();
+                        ->where('question_campaign_id',$_GET['search_campaign_id'])
+                        ->whereNotIn('answer_type',array('audio','text'))
+                        ->get();
 
                     if(!empty($all_question_info)){
                         foreach ($all_question_info as $key => $value) {

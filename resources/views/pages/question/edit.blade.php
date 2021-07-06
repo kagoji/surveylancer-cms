@@ -89,28 +89,67 @@
                                 <span class="symbol required" aria-required="true"></span>
                             </label>
                             <div class="col-sm-6">
-                                <select id="form-field-select-3" class="form-control search-select" name="question_answer_type">
+                                <select id="option_image" class="form-control search-select" name="question_answer_type">
                                     <option {{($edit->answer_type == 'mcq') ? "selected" :''}}  value="mcq">MCQ</option>
+                                    <option {{($edit->answer_type == 'rating') ? "selected" :''}}  value="rating">Rating</option>
+                                    <option {{($edit->answer_type == 'matrix') ? "selected" :''}}  value="matrix">Matrix</option>
+                                    <option {{($edit->answer_type == 'dropdown') ? "selected" :''}}  value="dropdown">Dropdown</option>
+                                    <option {{($edit->answer_type == 'image') ? "selected" :''}}  value="image">Image</option>
+                                    <option {{($edit->answer_type == 'flash_image') ? "selected" :''}}  value="flash_image">Flash Image</option>
+                                    <option {{($edit->answer_type == 'slider') ? "selected" :''}}  value="slider">Slider</option>
+                                    <option {{($edit->answer_type == 'emoji') ? "selected" :''}}  value="emoji">Emoji</option>
                                     <option {{($edit->answer_type == 'text') ? "selected" :''}}  value="text">Text</option>
                                     <option {{($edit->answer_type == 'audio') ? "selected" :''}}  value="audio">Audio</option>
                                 </select>
                             </div>
                         </div>
 
-                        <div class="form-group">
+
+                        <!-- <div class="form-group setsingle">
                             <label class="col-sm-3 control-label">
                                 <strong>Question Type</strong>
                                 <span class="symbol required" aria-required="true"></span>
                             </label>
                             <div class="col-sm-6">
                                 <select id="form-field-select-3" class="form-control search-select" name="question_type">
-                                    <option value="">&nbsp;Please Select a Type</option>
+                                    <option {{($edit->question_type == 'single') ? "selected" :''}} value="single">Single</option>
+                                </select>
+                            </div>
+                        </div> -->
+
+                        <div class="form-group setall">
+                            <label class="col-sm-3 control-label">
+                                <strong>Question Type</strong>
+                                <span class="symbol required" aria-required="true"></span>
+                            </label>
+                            <div class="col-sm-6">
+                                <select id="form-field-select-3" class="form-control search-select" name="question_type">
                                     <option {{($edit->question_type == 'multi') ? "selected" :''}} value="multi">Multi</option>
                                     <option {{($edit->question_type == 'single') ? "selected" :''}} value="single">Single</option>
                                 </select>
                             </div>
                         </div>
 
+
+                        <div class="form-group setbox">
+                            <label class="col-sm-3 control-label">
+                                <strong>Matrix Question Set</strong>
+                            </label>
+                            <div class="col-sm-6">
+                                <select class="form-control search-select" name="matrix_question_set">
+                                    <option {{($edit->matrix_question_set == 'A') ? "selected" :''}} value="A">A</option>
+                                    <option {{($edit->matrix_question_set == 'B') ? "selected" :''}} value="B">B</option>
+                                    <option {{($edit->matrix_question_set == 'C') ? "selected" :''}} value="C">C</option>
+                                    <option {{($edit->matrix_question_set == 'D') ? "selected" :''}} value="D">D</option>
+                                    <option {{($edit->matrix_question_set == 'E') ? "selected" :''}} value="E">E</option>
+                                    <option {{($edit->matrix_question_set == 'F') ? "selected" :''}} value="F">F</option>
+                                    <option {{($edit->matrix_question_set == 'G') ? "selected" :''}} value="G">G</option>
+                                    <option {{($edit->matrix_question_set == 'H') ? "selected" :''}} value="H">H</option>
+                                    <option {{($edit->matrix_question_set == 'I') ? "selected" :''}} value="I">I</option>
+                                    <option {{($edit->matrix_question_set == 'J') ? "selected" :''}} value="J">J</option>
+                                </select>
+                            </div>
+                        </div>
 
                         <div class="form-group">
                             <label class="col-sm-3 control-label">
@@ -136,7 +175,7 @@
                                         $question_image = '/images/default.jpg';
                                     }
                                     ?>
-                                    <div class="fileupload-new thumbnail" style="width: 170px; height: 100px;">
+                                    <div class="fileupload-new thumbnail" style="width: 150px; height: 150px;">
                                         <img width="150px" height="150px" src="{{asset($question_image)}}" alt="">
                                     </div>
                                     <div class="fileupload-preview fileupload-exists"
@@ -160,7 +199,6 @@
                             </div>
                         </div>
 
-
                         <div class="form-group">
                             <label class="col-sm-3 control-label">
                                 <strong>Question Position</strong>
@@ -168,6 +206,16 @@
                             </label>
                             <div class="col-sm-6">
                                 <input type="number" class="form-control" name="question_position" value="{{(isset($edit->question_position) && !empty($edit->question_position))? $edit->question_position:''}}">
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="col-sm-3 control-label">
+                                <strong>Question Point</strong>
+                                <span class="symbol required" aria-required="true"></span>
+                            </label>
+                            <div class="col-sm-6">
+                                <input type="number" class="form-control" name="question_points" value="{{(isset($edit->question_points) && !empty($edit->question_points))? $edit->question_points:''}}">
                             </div>
                         </div>
 
@@ -181,6 +229,43 @@
                             </div>
                         </div>
 
+                        <div class="form-group box">
+                            <label class="col-sm-3 control-label">
+                                <strong>Option 1 Image </strong>
+                            </label>
+                            <div class="col-sm-9">
+                                <div class="fileupload fileupload-new" data-provides="fileupload">
+                                    <?php
+                                    if ($edit->question_option_1_image != '') {
+                                        $question_option_1_image = $edit->question_option_1_image;
+                                    } else {
+                                        $question_option_1_image = '/images/default.jpg';
+                                    }
+                                    ?>
+                                    <div class="fileupload-new thumbnail" style="width: 150px; height: 100px;">
+                                        <img width="150px" height="150px" src="{{asset($question_option_1_image)}}" alt="">
+                                    </div>
+                                    <div class="fileupload-preview fileupload-exists"
+                                         style="max-width: 150px; max-height: 150px; line-height: 20px;">
+                                    </div>
+                                    <div class="user-edit-image-buttons">
+                                        <span class="btn btn-light-grey btn-file">
+                                            <span class="fileupload-new"><i class="fa fa-picture"></i>
+                                                Select image
+                                            </span>
+                                            <span class="fileupload-exists"><i class="fa fa-picture"></i>
+                                                Change
+                                            </span>
+                                            <input type="file" name="question_option_1_image" value="{{ $edit->question_option_1_image }}">
+                                        </span>
+                                        <a href="#" class="btn fileupload-exists btn-light-grey" data-dismiss="fileupload">
+                                            <i class="fa fa-times"></i> Remove
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
                         <div class="form-group">
                             <label class="col-sm-3 control-label">
                                 <strong>Option 2</strong>
@@ -188,6 +273,43 @@
                             </label>
                             <div class="col-sm-6">
                                 <input type="text" class="form-control" name="question_option_2"  value="{{(isset($edit->question_option_2) && !empty($edit->question_option_2))? $edit->question_option_2:''}}">
+                            </div>
+                        </div>
+
+                        <div class="form-group box2">
+                            <label class="col-sm-3 control-label">
+                                <strong>Option 2 Image </strong>
+                            </label>
+                            <div class="col-sm-9">
+                                <div class="fileupload fileupload-new" data-provides="fileupload">
+                                    <?php
+                                    if ($edit->question_option_2_image != '') {
+                                        $question_option_2_image = $edit->question_option_2_image;
+                                    } else {
+                                        $question_option_2_image = '/images/default.jpg';
+                                    }
+                                    ?>
+                                    <div class="fileupload-new thumbnail" style="width: 150px; height: 100px;">
+                                        <img width="150px" height="150px" src="{{asset($question_option_2_image)}}" alt="">
+                                    </div>
+                                    <div class="fileupload-preview fileupload-exists"
+                                         style="max-width: 150px; max-height: 150px; line-height: 20px;">
+                                    </div>
+                                    <div class="user-edit-image-buttons">
+                                        <span class="btn btn-light-grey btn-file">
+                                            <span class="fileupload-new"><i class="fa fa-picture"></i>
+                                                Select image
+                                            </span>
+                                            <span class="fileupload-exists"><i class="fa fa-picture"></i>
+                                                Change
+                                            </span>
+                                            <input type="file" name="question_option_2_image" value="{{ $edit->question_option_2_image }}">
+                                        </span>
+                                        <a href="#" class="btn fileupload-exists btn-light-grey" data-dismiss="fileupload">
+                                            <i class="fa fa-times"></i> Remove
+                                        </a>
+                                    </div>
+                                </div>
                             </div>
                         </div>
 
@@ -201,12 +323,86 @@
                             </div>
                         </div>
 
+                        <div class="form-group box3">
+                            <label class="col-sm-3 control-label">
+                                <strong>Option 3 Image </strong>
+                            </label>
+                            <div class="col-sm-9">
+                                <div class="fileupload fileupload-new" data-provides="fileupload">
+                                    <?php
+                                    if ($edit->question_option_3_image != '') {
+                                        $question_option_3_image = $edit->question_option_3_image;
+                                    } else {
+                                        $question_option_3_image = '/images/default.jpg';
+                                    }
+                                    ?>
+                                    <div class="fileupload-new thumbnail" style="width: 150px; height: 100px;">
+                                        <img width="150px" height="150px" src="{{asset($question_option_3_image)}}" alt="">
+                                    </div>
+                                    <div class="fileupload-preview fileupload-exists"
+                                         style="max-width: 150px; max-height: 150px; line-height: 20px;">
+                                    </div>
+                                    <div class="user-edit-image-buttons">
+                                        <span class="btn btn-light-grey btn-file">
+                                            <span class="fileupload-new"><i class="fa fa-picture"></i>
+                                                Select image
+                                            </span>
+                                            <span class="fileupload-exists"><i class="fa fa-picture"></i>
+                                                Change
+                                            </span>
+                                            <input type="file" name="question_option_3_image" value="{{ $edit->question_option_3_image }}">
+                                        </span>
+                                        <a href="#" class="btn fileupload-exists btn-light-grey" data-dismiss="fileupload">
+                                            <i class="fa fa-times"></i> Remove
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
                         <div class="form-group">
                             <label class="col-sm-3 control-label">
                                 <strong>Option 4</strong>
                             </label>
                             <div class="col-sm-6">
                                 <input type="text" class="form-control" name="question_option_4"  value="{{(isset($edit->question_option_4) && !empty($edit->question_option_4))? $edit->question_option_4:''}}">
+                            </div>
+                        </div>
+
+                        <div class="form-group box4">
+                            <label class="col-sm-3 control-label">
+                                <strong>Option 4 Image </strong>
+                            </label>
+                            <div class="col-sm-9">
+                                <div class="fileupload fileupload-new" data-provides="fileupload">
+                                    <?php
+                                    if ($edit->question_option_4_image != '') {
+                                        $question_option_4_image = $edit->question_option_4_image;
+                                    } else {
+                                        $question_option_4_image = '/images/default.jpg';
+                                    }
+                                    ?>
+                                    <div class="fileupload-new thumbnail" style="width: 150px; height: 100px;">
+                                        <img width="150px" height="150px" src="{{asset($question_option_4_image)}}" alt="">
+                                    </div>
+                                    <div class="fileupload-preview fileupload-exists"
+                                         style="max-width: 150px; max-height: 150px; line-height: 20px;">
+                                    </div>
+                                    <div class="user-edit-image-buttons">
+                                        <span class="btn btn-light-grey btn-file">
+                                            <span class="fileupload-new"><i class="fa fa-picture"></i>
+                                                Select image
+                                            </span>
+                                            <span class="fileupload-exists"><i class="fa fa-picture"></i>
+                                                Change
+                                            </span>
+                                            <input type="file" name="question_option_4_image" value="{{ $edit->question_option_4_image }}">
+                                        </span>
+                                        <a href="#" class="btn fileupload-exists btn-light-grey" data-dismiss="fileupload">
+                                            <i class="fa fa-times"></i> Remove
+                                        </a>
+                                    </div>
+                                </div>
                             </div>
                         </div>
 
@@ -219,6 +415,43 @@
                             </div>
                         </div>
 
+                        <div class="form-group box5">
+                            <label class="col-sm-3 control-label">
+                                <strong>Option 5 Image </strong>
+                            </label>
+                            <div class="col-sm-9">
+                                <div class="fileupload fileupload-new" data-provides="fileupload">
+                                    <?php
+                                    if ($edit->question_option_5_image != '') {
+                                        $question_option_5_image = $edit->question_option_5_image;
+                                    } else {
+                                        $question_option_5_image = '/images/default.jpg';
+                                    }
+                                    ?>
+                                    <div class="fileupload-new thumbnail" style="width: 150px; height: 100px;">
+                                        <img width="150px" height="150px" src="{{asset($question_option_5_image)}}" alt="">
+                                    </div>
+                                    <div class="fileupload-preview fileupload-exists"
+                                         style="max-width: 150px; max-height: 150px; line-height: 20px;">
+                                    </div>
+                                    <div class="user-edit-image-buttons">
+                                        <span class="btn btn-light-grey btn-file">
+                                            <span class="fileupload-new"><i class="fa fa-picture"></i>
+                                                Select image
+                                            </span>
+                                            <span class="fileupload-exists"><i class="fa fa-picture"></i>
+                                                Change
+                                            </span>
+                                            <input type="file" name="question_option_5_image" value="{{ $edit->question_option_5_image }}">
+                                        </span>
+                                        <a href="#" class="btn fileupload-exists btn-light-grey" data-dismiss="fileupload">
+                                            <i class="fa fa-times"></i> Remove
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
                         <div class="form-group">
                             <label class="col-sm-3 control-label">
                                 <strong>Option 6</strong>
@@ -227,6 +460,43 @@
                                 <input type="text" class="form-control" name="question_option_6" value="{{(isset($edit->question_option_6) && !empty($edit->question_option_6))? $edit->question_option_6:''}}">
                             </div>
                         </div>
+
+                        <!-- <div class="form-group box6">
+                            <label class="col-sm-3 control-label">
+                                <strong>Option 6 Image </strong>
+                            </label>
+                            <div class="col-sm-9">
+                                <div class="fileupload fileupload-new" data-provides="fileupload">
+                                    <?php
+                                    if ($edit->question_option_6_image != '') {
+                                        $question_option_6_image = $edit->question_option_6_image;
+                                    } else {
+                                        $question_option_6_image = '/images/default.jpg';
+                                    }
+                                    ?>
+                                    <div class="fileupload-new thumbnail" style="width: 150px; height: 100px;">
+                                        <img width="150px" height="150px" src="{{asset($question_option_6_image)}}" alt="">
+                                    </div>
+                                    <div class="fileupload-preview fileupload-exists"
+                                         style="max-width: 150px; max-height: 150px; line-height: 20px;">
+                                    </div>
+                                    <div class="user-edit-image-buttons">
+                                        <span class="btn btn-light-grey btn-file">
+                                            <span class="fileupload-new"><i class="fa fa-picture"></i>
+                                                Select image
+                                            </span>
+                                            <span class="fileupload-exists"><i class="fa fa-picture"></i>
+                                                Change
+                                            </span>
+                                            <input type="file" name="question_option_6_image" value="{{ $edit->question_option_6_image }}">
+                                        </span>
+                                        <a href="#" class="btn fileupload-exists btn-light-grey" data-dismiss="fileupload">
+                                            <i class="fa fa-times"></i> Remove
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div> -->
 
                         <div class="form-group">
                             <label class="col-sm-3 control-label">
@@ -237,6 +507,43 @@
                             </div>
                         </div>
 
+                        <!-- <div class="form-group box7">
+                            <label class="col-sm-3 control-label">
+                                <strong>Option 7 Image </strong>
+                            </label>
+                            <div class="col-sm-9">
+                                <div class="fileupload fileupload-new" data-provides="fileupload">
+                                    <?php
+                                    if ($edit->question_option_7_image != '') {
+                                        $question_option_7_image = $edit->question_option_7_image;
+                                    } else {
+                                        $question_option_7_image = '/images/default.jpg';
+                                    }
+                                    ?>
+                                    <div class="fileupload-new thumbnail" style="width: 150px; height: 100px;">
+                                        <img width="150px" height="150px" src="{{asset($question_option_7_image)}}" alt="">
+                                    </div>
+                                    <div class="fileupload-preview fileupload-exists"
+                                         style="max-width: 150px; max-height: 150px; line-height: 20px;">
+                                    </div>
+                                    <div class="user-edit-image-buttons">
+                                        <span class="btn btn-light-grey btn-file">
+                                            <span class="fileupload-new"><i class="fa fa-picture"></i>
+                                                Select image
+                                            </span>
+                                            <span class="fileupload-exists"><i class="fa fa-picture"></i>
+                                                Change
+                                            </span>
+                                            <input type="file" name="question_option_7_image" value="{{ $edit->question_option_7_image }}">
+                                        </span>
+                                        <a href="#" class="btn fileupload-exists btn-light-grey" data-dismiss="fileupload">
+                                            <i class="fa fa-times"></i> Remove
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div> -->
+
                         <div class="form-group">
                             <label class="col-sm-3 control-label">
                                 <strong>Option 8</strong>
@@ -245,6 +552,43 @@
                                 <input type="text" class="form-control" name="question_option_8" value="{{(isset($edit->question_option_8) && !empty($edit->question_option_8))? $edit->question_option_8:''}}">
                             </div>
                         </div>
+
+                        <!-- <div class="form-group box8">
+                            <label class="col-sm-3 control-label">
+                                <strong>Option 8 Image </strong>
+                            </label>
+                            <div class="col-sm-9">
+                                <div class="fileupload fileupload-new" data-provides="fileupload">
+                                    <?php
+                                    if ($edit->question_option_8_image != '') {
+                                        $question_option_8_image = $edit->question_option_8_image;
+                                    } else {
+                                        $question_option_8_image = '/images/default.jpg';
+                                    }
+                                    ?>
+                                    <div class="fileupload-new thumbnail" style="width: 150px; height: 100px;">
+                                        <img width="150px" height="150px" src="{{asset($question_option_8_image)}}" alt="">
+                                    </div>
+                                    <div class="fileupload-preview fileupload-exists"
+                                         style="max-width: 150px; max-height: 150px; line-height: 20px;">
+                                    </div>
+                                    <div class="user-edit-image-buttons">
+                                        <span class="btn btn-light-grey btn-file">
+                                            <span class="fileupload-new"><i class="fa fa-picture"></i>
+                                                Select image
+                                            </span>
+                                            <span class="fileupload-exists"><i class="fa fa-picture"></i>
+                                                Change
+                                            </span>
+                                            <input type="file" name="question_option_8_image" value="{{ $edit->question_option_8_image }}">
+                                        </span>
+                                        <a href="#" class="btn fileupload-exists btn-light-grey" data-dismiss="fileupload">
+                                            <i class="fa fa-times"></i> Remove
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div> -->
 
                         <div class="form-group">
                             <label class="col-sm-3 control-label">
@@ -255,6 +599,43 @@
                             </div>
                         </div>
 
+                        <!-- <div class="form-group box9">
+                            <label class="col-sm-3 control-label">
+                                <strong>Option 9 Image </strong>
+                            </label>
+                            <div class="col-sm-9">
+                                <div class="fileupload fileupload-new" data-provides="fileupload">
+                                    <?php
+                                    if ($edit->question_option_9_image != '') {
+                                        $question_option_9_image = $edit->question_option_9_image;
+                                    } else {
+                                        $question_option_9_image = '/images/default.jpg';
+                                    }
+                                    ?>
+                                    <div class="fileupload-new thumbnail" style="width: 150px; height: 100px;">
+                                        <img width="150px" height="150px" src="{{asset($question_option_9_image)}}" alt="">
+                                    </div>
+                                    <div class="fileupload-preview fileupload-exists"
+                                         style="max-width: 150px; max-height: 150px; line-height: 20px;">
+                                    </div>
+                                    <div class="user-edit-image-buttons">
+                                        <span class="btn btn-light-grey btn-file">
+                                            <span class="fileupload-new"><i class="fa fa-picture"></i>
+                                                Select image
+                                            </span>
+                                            <span class="fileupload-exists"><i class="fa fa-picture"></i>
+                                                Change
+                                            </span>
+                                            <input type="file" name="question_option_9_image" value="{{ $edit->question_option_9_image }}">
+                                        </span>
+                                        <a href="#" class="btn fileupload-exists btn-light-grey" data-dismiss="fileupload">
+                                            <i class="fa fa-times"></i> Remove
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div> -->
+
                         <div class="form-group">
                             <label class="col-sm-3 control-label">
                                 <strong>Option 10</strong>
@@ -264,6 +645,43 @@
                             </div>
                         </div>
 
+                        <!-- <div class="form-group box10">
+                            <label class="col-sm-3 control-label">
+                                <strong>Option 10 Image </strong>
+                            </label>
+                            <div class="col-sm-9">
+                                <div class="fileupload fileupload-new" data-provides="fileupload">
+                                    <?php
+                                    if ($edit->question_option_10_image != '') {
+                                        $question_option_10_image = $edit->question_option_10_image;
+                                    } else {
+                                        $question_option_10_image = '/images/default.jpg';
+                                    }
+                                    ?>
+                                    <div class="fileupload-new thumbnail" style="width: 150px; height: 100px;">
+                                        <img width="150px" height="150px" src="{{asset($question_option_10_image)}}" alt="">
+                                    </div>
+                                    <div class="fileupload-preview fileupload-exists"
+                                         style="max-width: 150px; max-height: 150px; line-height: 20px;">
+                                    </div>
+                                    <div class="user-edit-image-buttons">
+                                        <span class="btn btn-light-grey btn-file">
+                                            <span class="fileupload-new"><i class="fa fa-picture"></i>
+                                                Select image
+                                            </span>
+                                            <span class="fileupload-exists"><i class="fa fa-picture"></i>
+                                                Change
+                                            </span>
+                                            <input type="file" name="question_option_10_image" value="{{ $edit->question_option_10_image }}">
+                                        </span>
+                                        <a href="#" class="btn fileupload-exists btn-light-grey" data-dismiss="fileupload">
+                                            <i class="fa fa-times"></i> Remove
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div> -->
+
                         <div class="form-group">
                             <label class="col-sm-3 control-label">
                                 <strong>Option 11</strong>
@@ -272,6 +690,43 @@
                                 <input type="text" class="form-control" name="question_option_11" value="{{(isset($edit->question_option_11) && !empty($edit->question_option_11))? $edit->question_option_11:''}}">
                             </div>
                         </div>
+
+                        <!-- <div class="form-group box11">
+                            <label class="col-sm-3 control-label">
+                                <strong>Option 11 Image </strong>
+                            </label>
+                            <div class="col-sm-9">
+                                <div class="fileupload fileupload-new" data-provides="fileupload">
+                                    <?php
+                                    if ($edit->question_option_11_image != '') {
+                                        $question_option_11_image = $edit->question_option_11_image;
+                                    } else {
+                                        $question_option_11_image = '/images/default.jpg';
+                                    }
+                                    ?>
+                                    <div class="fileupload-new thumbnail" style="width: 150px; height: 100px;">
+                                        <img width="150px" height="150px" src="{{asset($question_option_11_image)}}" alt="">
+                                    </div>
+                                    <div class="fileupload-preview fileupload-exists"
+                                         style="max-width: 150px; max-height: 150px; line-height: 20px;">
+                                    </div>
+                                    <div class="user-edit-image-buttons">
+                                        <span class="btn btn-light-grey btn-file">
+                                            <span class="fileupload-new"><i class="fa fa-picture"></i>
+                                                Select image
+                                            </span>
+                                            <span class="fileupload-exists"><i class="fa fa-picture"></i>
+                                                Change
+                                            </span>
+                                            <input type="file" name="question_option_11_image" value="{{ $edit->question_option_11_image }}">
+                                        </span>
+                                        <a href="#" class="btn fileupload-exists btn-light-grey" data-dismiss="fileupload">
+                                            <i class="fa fa-times"></i> Remove
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div> -->
 
                         <!-- <div class="form-group">
                             <label class="col-sm-3 control-label">
@@ -294,16 +749,6 @@
                             </div>
                         </div>
 
-
-                        <div class="form-group">
-                            <label class="col-sm-3 control-label">
-                                <strong>Question Point</strong>
-                                <span class="symbol required" aria-required="true"></span>
-                            </label>
-                            <div class="col-sm-6">
-                                <input type="number" class="form-control" name="question_points" value="{{(isset($edit->question_points) && !empty($edit->question_points))? $edit->question_points:''}}">
-                            </div>
-                        </div>
                         
                         <div class="form-group">
                             <label class="col-sm-3 control-label">
@@ -486,6 +931,56 @@
                     // {title: 'Test template 2', content: 'Test 2'}
                 ]
             });
+        });
+    </script>
+    <script>
+        $(document).ready(function(){
+            $("#option_image").change(function(){
+                $(this).find("option:selected").each(function(){
+                    var optionValue = $(this).attr("value");
+
+                    if(optionValue == "image" || optionValue == "flash_image" || optionValue == "emoji"){
+                        $('.box').show();
+                        $('.box2').show();
+                        $('.box3').show();
+                        $('.box4').show();
+                        $('.box5').show();
+                        $('.box6').show();
+                        $('.box7').show();
+                        $('.box8').show();
+                        $('.box9').show();
+                        $('.box10').show();
+                        $('.box11').show();
+                    } else{
+                        $(".box").hide();
+                        $(".box2").hide();
+                        $(".box3").hide();
+                        $(".box4").hide();
+                        $(".box5").hide();
+                        $(".box6").hide();
+                        $(".box7").hide();
+                        $(".box8").hide();
+                        $(".box9").hide();
+                        $(".box10").hide();
+                        $(".box11").hide();
+                    }
+
+                    if(optionValue == "matrix"){
+                        $(".setbox").show();
+                    } else{
+                        $(".setbox").hide();
+                    }
+
+                    /*if(optionValue == "mcq"){
+                        $(".setsingle").hide();
+                        $(".setall").show();
+                    } else{
+                        $(".setsingle").show();
+                        $(".setall").hide();
+                    }*/
+
+                });
+            }).change();
         });
     </script>
 @endsection

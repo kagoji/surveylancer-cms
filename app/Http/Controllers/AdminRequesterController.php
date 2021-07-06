@@ -1669,9 +1669,9 @@ class AdminRequesterController extends Controller
             'question_type' => 'required',
             'question_campaign_id' => 'required',
             'question_position' => 'required',
-            'question_option_1' => 'required',
+            /*'question_option_1' => 'required',
             'question_option_2' => 'required',
-            'question_option_3' => 'required',
+            'question_option_3' => 'required',*/
             'question_points' => 'required',
             'question_description' => 'max:190',
         ]);
@@ -1690,8 +1690,166 @@ class AdminRequesterController extends Controller
                     return redirect()->back()->with('errormessage','Invalid Campaign');
                 }
 
+                if(!empty($request->input('question_answer_type')) && ($request->input('question_answer_type') == 'mcq')){
+
+                    if(empty($request->input('question_option_1')) && empty($request->input('question_option_2'))){
+                        return redirect()->back()->with('errormessage','Question option is required.');
+                    }
+
+                }
+
+                $question_title=$request->input('question_title');
+                $slug=explode(' ', strtolower($request->input('question_title')));
+                $question_title_slug=implode('-', $slug);
+
+                if(!empty($request->file('question_image'))){
+
+                    $image_wide = $request->file('question_image');
+                    $img_location_wide=$image_wide->getRealPath();
+                    $img_ext_wide=$image_wide->getClientOriginalExtension();
+                    $question_image=\App\Admin::QuestionImageUpload($img_location_wide,$img_ext_wide,$question_title_slug);
+
+                }
+                else{
+                    $question_image='';
+                }
+
+                if(!empty($request->input('question_option_1')) && !empty($request->file('question_option_1_image'))){
+
+                    $image_wide = $request->file('question_option_1_image');
+                    $img_location_wide=$image_wide->getRealPath();
+                    $img_ext_wide=$image_wide->getClientOriginalExtension();
+                    $question_option_1_image=\App\Admin::QuestionOptionImageUpload($img_location_wide,$img_ext_wide);
+
+                }
+                else{
+                    $question_option_1_image='';
+                }
+
+                if(!empty($request->input('question_option_2')) && !empty($request->file('question_option_2_image'))){
+
+                    $image_wide = $request->file('question_option_2_image');
+                    $img_location_wide=$image_wide->getRealPath();
+                    $img_ext_wide=$image_wide->getClientOriginalExtension();
+                    $question_option_2_image=\App\Admin::QuestionOptionImageUpload($img_location_wide,$img_ext_wide);
+
+                }
+                else{
+                    $question_option_2_image='';
+                }
+                
+                if(!empty($request->input('question_option_3')) && !empty($request->file('question_option_3_image'))){
+
+                    $image_wide = $request->file('question_option_3_image');
+                    $img_location_wide=$image_wide->getRealPath();
+                    $img_ext_wide=$image_wide->getClientOriginalExtension();
+                    $question_option_3_image=\App\Admin::QuestionOptionImageUpload($img_location_wide,$img_ext_wide);
+
+                }
+                else{
+                    $question_option_3_image='';
+                }
+
+                if(!empty($request->input('question_option_4')) && !empty($request->file('question_option_4_image'))){
+
+                    $image_wide = $request->file('question_option_4_image');
+                    $img_location_wide=$image_wide->getRealPath();
+                    $img_ext_wide=$image_wide->getClientOriginalExtension();
+                    $question_option_4_image=\App\Admin::QuestionOptionImageUpload($img_location_wide,$img_ext_wide);
+
+                }
+                else{
+                    $question_option_4_image='';
+                }
+                
+                if(!empty($request->input('question_option_5')) && !empty($request->file('question_option_5_image'))){
+
+                    $image_wide = $request->file('question_option_5_image');
+                    $img_location_wide=$image_wide->getRealPath();
+                    $img_ext_wide=$image_wide->getClientOriginalExtension();
+                    $question_option_5_image=\App\Admin::QuestionOptionImageUpload($img_location_wide,$img_ext_wide);
+
+                }
+                else{
+                    $question_option_5_image='';
+                }
+
+                if(!empty($request->input('question_option_6')) && !empty($request->file('question_option_6_image'))){
+
+                    $image_wide = $request->file('question_option_6_image');
+                    $img_location_wide=$image_wide->getRealPath();
+                    $img_ext_wide=$image_wide->getClientOriginalExtension();
+                    $question_option_6_image=\App\Admin::QuestionOptionImageUpload($img_location_wide,$img_ext_wide);
+
+                }
+                else{
+                    $question_option_6_image='';
+                }
+                
+                if(!empty($request->input('question_option_7')) && !empty($request->file('question_option_7_image'))){
+
+                    $image_wide = $request->file('question_option_7_image');
+                    $img_location_wide=$image_wide->getRealPath();
+                    $img_ext_wide=$image_wide->getClientOriginalExtension();
+                    $question_option_7_image=\App\Admin::QuestionOptionImageUpload($img_location_wide,$img_ext_wide);
+
+                }
+                else{
+                    $question_option_7_image='';
+                }
+
+                if(!empty($request->input('question_option_8')) && !empty($request->file('question_option_8_image'))){
+
+                    $image_wide = $request->file('question_option_8_image');
+                    $img_location_wide=$image_wide->getRealPath();
+                    $img_ext_wide=$image_wide->getClientOriginalExtension();
+                    $question_option_8_image=\App\Admin::QuestionOptionImageUpload($img_location_wide,$img_ext_wide);
+
+                }
+                else{
+                    $question_option_8_image='';
+                }
+
+                if(!empty($request->input('question_option_9')) && !empty($request->file('question_option_9_image'))){
+
+                    $image_wide = $request->file('question_option_9_image');
+                    $img_location_wide=$image_wide->getRealPath();
+                    $img_ext_wide=$image_wide->getClientOriginalExtension();
+                    $question_option_9_image=\App\Admin::QuestionOptionImageUpload($img_location_wide,$img_ext_wide);
+
+                }
+                else{
+                    $question_option_9_image='';
+                }
+
+                if(!empty($request->input('question_option_10')) && !empty($request->file('question_option_10_image'))){
+
+                    $image_wide = $request->file('question_option_10_image');
+                    $img_location_wide=$image_wide->getRealPath();
+                    $img_ext_wide=$image_wide->getClientOriginalExtension();
+                    $question_option_10_image=\App\Admin::QuestionOptionImageUpload($img_location_wide,$img_ext_wide);
+
+                }
+                else{
+                    $question_option_10_image='';
+                }
+                
+                if(!empty($request->input('question_option_11')) && !empty($request->file('question_option_11_image'))){
+
+                    $image_wide = $request->file('question_option_11_image');
+                    $img_location_wide=$image_wide->getRealPath();
+                    $img_ext_wide=$image_wide->getClientOriginalExtension();
+                    $question_option_11_image=\App\Admin::QuestionOptionImageUpload($img_location_wide,$img_ext_wide);
+
+                }
+                else{
+                    $question_option_11_image='';
+                }
+
                 $data['question_title']=$request->input('question_title');
+                $data['answer_type']=$request->input('question_answer_type');
                 $data['question_type']=$request->input('question_type');
+                $data['matrix_question_set']=$request->input('matrix_question_set');
                 $data['question_campaign_name']=$question_campaign_name;
                 $data['question_campaign_id']=$request->input('question_campaign_id');
                 $data['question_position']=$request->input('question_position');
@@ -1711,10 +1869,27 @@ class AdminRequesterController extends Controller
                 $data['question_points']=$request->input('question_points');
                 $data['question_description']=$request->input('question_description');
                 $data['question_answer_editable']=$request->input('question_answer_editable');
+                $data['is_nps']=$request->input('is_nps');
+                $data['is_ces']=$request->input('is_ces');
+                $data['is_csat']=$request->input('is_csat');
+                $data['question_image']=$question_image;
+                $data['question_option_1_image']=$question_option_1_image;
+                $data['question_option_2_image']=$question_option_2_image;
+                $data['question_option_3_image']=$question_option_3_image;
+                $data['question_option_4_image']=$question_option_4_image;
+                $data['question_option_5_image']=$question_option_5_image;
+                $data['question_option_6_image']=$question_option_6_image;
+                $data['question_option_7_image']=$question_option_7_image;
+                $data['question_option_8_image']=$question_option_8_image;
+                $data['question_option_9_image']=$question_option_9_image;
+                $data['question_option_10_image']=$question_option_10_image;
+                $data['question_option_11_image']=$question_option_11_image;
                 $data['question_published_status']=0;
                 $data['question_status']=1;
                 $data['question_created_by'] = \Auth::user()->id;
                 $data['question_updated_by'] = \Auth::user()->id;
+                $data['created_at'] = $now;
+                $data['updated_at'] = $now;
                
                 $question_insert = \App\Question::insert($data);
                 /*$question_insert = \App\Question::firstOrCreate(
@@ -1802,18 +1977,19 @@ class AdminRequesterController extends Controller
             'question_title' => 'required',
             'question_type' => 'required',
             'question_campaign_id' => 'required',
-            'question_position' => 'required',
+            /*'question_position' => 'required',
             'question_option_1' => 'required',
             'question_option_2' => 'required',
-            'question_option_3' => 'required',
+            'question_option_3' => 'required',*/
             'question_points' => 'required',
             'question_description' => 'max:190',
         ]);
 
         if($v->passes()){
 
-            try
-            {
+            try{
+            
+                $now = date('Y-m-d H:i:s');
 
                 $question_campaign_id=$request->input('question_campaign_id');
 
@@ -1824,10 +2000,168 @@ class AdminRequesterController extends Controller
                     return redirect()->back()->with('errormessage','Invalid Campaign');
                 }
 
+                if(!empty($request->input('question_answer_type')) && ($request->input('question_answer_type') == 'mcq')){
+
+                    if(empty($request->input('question_option_1')) && empty($request->input('question_option_2'))){
+                        return redirect()->back()->with('errormessage','Question option is required.');
+                    }
+
+                }
+
                 $question_data= \DB::table('question_tbl')->where('id', $id)->first();
 
+                $question_title=$request->input('question_title');
+                $slug=explode(' ', strtolower($request->input('question_title')));
+                $question_title_slug=implode('-', $slug);
+
+                if(!empty($request->file('question_image'))){
+
+                    $image_wide = $request->file('question_image');
+                    $img_location_wide=$image_wide->getRealPath();
+                    $img_ext_wide=$image_wide->getClientOriginalExtension();
+                    $question_image=\App\Admin::QuestionImageUpload($img_location_wide,$img_ext_wide,$question_title_slug);
+
+                }
+                else{
+                    $question_image=$question_data->question_image;
+                }
+
+                if(!empty($request->input('question_option_1')) && !empty($request->file('question_option_1_image'))){
+
+                    $image_wide = $request->file('question_option_1_image');
+                    $img_location_wide=$image_wide->getRealPath();
+                    $img_ext_wide=$image_wide->getClientOriginalExtension();
+                    $question_option_1_image=\App\Admin::QuestionOptionImageUpload($img_location_wide,$img_ext_wide);
+
+                }
+                else{
+                    $question_option_1_image=$question_data->question_option_1_image;
+                }
+
+                if(!empty($request->input('question_option_2')) && !empty($request->file('question_option_2_image'))){
+
+                    $image_wide = $request->file('question_option_2_image');
+                    $img_location_wide=$image_wide->getRealPath();
+                    $img_ext_wide=$image_wide->getClientOriginalExtension();
+                    $question_option_2_image=\App\Admin::QuestionOptionImageUpload($img_location_wide,$img_ext_wide);
+
+                }
+                else{
+                    $question_option_2_image=$question_data->question_option_2_image;
+                }
+                
+                if(!empty($request->input('question_option_3')) && !empty($request->file('question_option_3_image'))){
+
+                    $image_wide = $request->file('question_option_3_image');
+                    $img_location_wide=$image_wide->getRealPath();
+                    $img_ext_wide=$image_wide->getClientOriginalExtension();
+                    $question_option_3_image=\App\Admin::QuestionOptionImageUpload($img_location_wide,$img_ext_wide);
+
+                }
+                else{
+                    $question_option_3_image=$question_data->question_option_3_image;
+                }
+
+                if(!empty($request->input('question_option_4')) && !empty($request->file('question_option_4_image'))){
+
+                    $image_wide = $request->file('question_option_4_image');
+                    $img_location_wide=$image_wide->getRealPath();
+                    $img_ext_wide=$image_wide->getClientOriginalExtension();
+                    $question_option_4_image=\App\Admin::QuestionOptionImageUpload($img_location_wide,$img_ext_wide);
+
+                }
+                else{
+                    $question_option_4_image=$question_data->question_option_4_image;
+                }
+                
+                if(!empty($request->input('question_option_5')) && !empty($request->file('question_option_5_image'))){
+
+                    $image_wide = $request->file('question_option_5_image');
+                    $img_location_wide=$image_wide->getRealPath();
+                    $img_ext_wide=$image_wide->getClientOriginalExtension();
+                    $question_option_5_image=\App\Admin::QuestionOptionImageUpload($img_location_wide,$img_ext_wide);
+
+                }
+                else{
+                    $question_option_5_image=$question_data->question_option_5_image;
+                }
+
+                if(!empty($request->input('question_option_6')) && !empty($request->file('question_option_6_image'))){
+
+                    $image_wide = $request->file('question_option_6_image');
+                    $img_location_wide=$image_wide->getRealPath();
+                    $img_ext_wide=$image_wide->getClientOriginalExtension();
+                    $question_option_6_image=\App\Admin::QuestionOptionImageUpload($img_location_wide,$img_ext_wide);
+
+                }
+                else{
+                    $question_option_6_image=$question_data->question_option_6_image;
+                }
+                
+                if(!empty($request->input('question_option_7')) && !empty($request->file('question_option_7_image'))){
+
+                    $image_wide = $request->file('question_option_7_image');
+                    $img_location_wide=$image_wide->getRealPath();
+                    $img_ext_wide=$image_wide->getClientOriginalExtension();
+                    $question_option_7_image=\App\Admin::QuestionOptionImageUpload($img_location_wide,$img_ext_wide);
+
+                }
+                else{
+                    $question_option_7_image=$question_data->question_option_7_image;
+                }
+
+                if(!empty($request->input('question_option_8')) && !empty($request->file('question_option_8_image'))){
+
+                    $image_wide = $request->file('question_option_8_image');
+                    $img_location_wide=$image_wide->getRealPath();
+                    $img_ext_wide=$image_wide->getClientOriginalExtension();
+                    $question_option_8_image=\App\Admin::QuestionOptionImageUpload($img_location_wide,$img_ext_wide);
+
+                }
+                else{
+                    $question_option_8_image=$question_data->question_option_8_image;
+                }
+
+                if(!empty($request->input('question_option_9')) && !empty($request->file('question_option_9_image'))){
+
+                    $image_wide = $request->file('question_option_9_image');
+                    $img_location_wide=$image_wide->getRealPath();
+                    $img_ext_wide=$image_wide->getClientOriginalExtension();
+                    $question_option_9_image=\App\Admin::QuestionOptionImageUpload($img_location_wide,$img_ext_wide);
+
+                }
+                else{
+                    $question_option_9_image=$question_data->question_option_9_image;
+                }
+
+                if(!empty($request->input('question_option_10')) && !empty($request->file('question_option_10_image'))){
+
+                    $image_wide = $request->file('question_option_10_image');
+                    $img_location_wide=$image_wide->getRealPath();
+                    $img_ext_wide=$image_wide->getClientOriginalExtension();
+                    $question_option_10_image=\App\Admin::QuestionOptionImageUpload($img_location_wide,$img_ext_wide);
+
+                }
+                else{
+                    $question_option_10_image=$question_data->question_option_10_image;
+                }
+                
+                if(!empty($request->input('question_option_11')) && !empty($request->file('question_option_11_image'))){
+
+                    $image_wide = $request->file('question_option_11_image');
+                    $img_location_wide=$image_wide->getRealPath();
+                    $img_ext_wide=$image_wide->getClientOriginalExtension();
+                    $question_option_11_image=\App\Admin::QuestionOptionImageUpload($img_location_wide,$img_ext_wide);
+
+                }
+                else{
+                    $question_option_11_image=$question_data->question_option_11_image;
+                }
+
                 $data['question_title']=$request->input('question_title');
+                $data['answer_type']=$request->input('question_answer_type');
                 $data['question_type']=$request->input('question_type');
+                $data['matrix_question_set']=$request->input('matrix_question_set');
                 $data['question_campaign_name']=$question_campaign_name;
                 $data['question_campaign_id']=$request->input('question_campaign_id');
                 $data['question_position']=$request->input('question_position');
@@ -1847,7 +2181,23 @@ class AdminRequesterController extends Controller
                 $data['question_points']=$request->input('question_points');
                 $data['question_description']=$request->input('question_description');
                 $data['question_answer_editable']=$request->input('question_answer_editable');
+                $data['is_nps']=$request->input('is_nps');
+                $data['is_ces']=$request->input('is_ces');
+                $data['is_csat']=$request->input('is_csat');
+                $data['question_image']=$question_image;
+                $data['question_option_1_image']=$question_option_1_image;
+                $data['question_option_2_image']=$question_option_2_image;
+                $data['question_option_3_image']=$question_option_3_image;
+                $data['question_option_4_image']=$question_option_4_image;
+                $data['question_option_5_image']=$question_option_5_image;
+                $data['question_option_6_image']=$question_option_6_image;
+                $data['question_option_7_image']=$question_option_7_image;
+                $data['question_option_8_image']=$question_option_8_image;
+                $data['question_option_9_image']=$question_option_9_image;
+                $data['question_option_10_image']=$question_option_10_image;
+                $data['question_option_11_image']=$question_option_11_image;
                 $data['question_updated_by'] = \Auth::user()->id;
+                $data['updated_at'] = $now;
 
                 $update=\DB::table('question_tbl')->where('id', $id)->update($data);
 
@@ -2108,7 +2458,9 @@ class AdminRequesterController extends Controller
 
                     $question_summery =array();
                     $all_question_info= \DB::table('question_tbl')
-                        ->where('question_campaign_id',$_GET['search_campaign_id'])->get();
+                        ->where('question_campaign_id',$_GET['search_campaign_id'])
+                        ->whereNotIn('answer_type',array('audio','text'))
+                        ->get();
 
                     if(!empty($all_question_info)){
                         foreach ($all_question_info as $key => $value) {

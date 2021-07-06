@@ -52,6 +52,7 @@ class AnalyticReportController extends Controller
 
                 $question_info= \DB::table('question_tbl')
                                 ->where('id', $_GET['search_question_id'])
+                                ->whereNotIn('answer_type',array('audio','text'))
                                 ->first();
 
                 if(!empty($question_info)){
@@ -120,7 +121,7 @@ class AnalyticReportController extends Controller
                     $number_of_responses = $total_check_content;
                     $first_part = $question_answer_option_10 + $question_answer_option_11;
                     $second_part = $question_answer_option_1 + $question_answer_option_2 +$question_answer_option_3 + $question_answer_option_4 +$question_answer_option_5 + $question_answer_option_6 + $question_answer_option_7;
-                    $nps_value = ($question_answer_option_1 - $second_part);
+                    $nps_value = ($first_part - $second_part);
                     // $nps_value = ($question_answer_option_1 - $question_answer_option_3);
                     $nps_percent_value = round((($nps_value/$number_of_responses)*100), 2);
 
@@ -205,6 +206,7 @@ class AnalyticReportController extends Controller
 
                 $question_info= \DB::table('question_tbl')
                                 ->where('id', $_GET['search_question_id'])
+                                ->whereNotIn('answer_type',array('audio','text'))
                                 ->first();
 
                 if(!empty($question_info)){
@@ -272,9 +274,9 @@ class AnalyticReportController extends Controller
                     $data['answer_question_id'] = $answer_question_id;
 
                     $number_of_responses = $total_check_content;
-                    $first_customer_score= $question_answer_option_1*3;
+                    $first_customer_score= $question_answer_option_1*1;
                     $second_customer_score= $question_answer_option_2*2;
-                    $third_customer_score= $question_answer_option_3*1;
+                    $third_customer_score= $question_answer_option_3*3;
                     $fourth_customer_score= $question_answer_option_4*4;
                     $fifth_customer_score= $question_answer_option_5*5;
                     $sixth_customer_score= $question_answer_option_6*6;
@@ -361,6 +363,7 @@ class AnalyticReportController extends Controller
 
                 $question_info= \DB::table('question_tbl')
                                 ->where('id', $_GET['search_question_id'])
+                                ->whereNotIn('answer_type',array('audio','text'))
                                 ->first();
 
                 if(!empty($question_info)){
@@ -510,6 +513,7 @@ class AnalyticReportController extends Controller
                 $question_answer_option = '';
                 $data['all_question_info']= \DB::table('question_tbl')
                                 ->where('question_campaign_id', $_GET['search_campaign_id'])
+                                ->whereNotIn('answer_type',array('audio','text'))
                                 ->get();
 
                 if(!empty($_GET['search_campaign_id']) && !empty($_GET['search_question_id']) && !empty($_GET['independent_question'])){
@@ -834,6 +838,7 @@ class AnalyticReportController extends Controller
 
                     $question_info = \DB::table('question_tbl')
                                     ->where('id', $question_id)
+                                    ->whereNotIn('answer_type',array('audio','text'))
                                     ->first();
 
                     if(!empty($question_info)){
@@ -1039,6 +1044,7 @@ class AnalyticReportController extends Controller
 
                 $question_info= \DB::table('question_tbl')
                                 ->where('id', $_GET['search_question_id'])
+                                ->whereNotIn('answer_type',array('audio','text'))
                                 ->first();
 
                 if(!empty($select_campaign_info) && !empty($question_info)){
@@ -1111,8 +1117,8 @@ class AnalyticReportController extends Controller
                     # (10+11) - (1+2+3+4+5+6+7)
                     $first_part = $question_answer_option_10 + $question_answer_option_11;
                     $second_part = $question_answer_option_1 + $question_answer_option_2 +$question_answer_option_3 + $question_answer_option_4 +$question_answer_option_5 + $question_answer_option_6 + $question_answer_option_7;
-                    $nps_value = ($question_answer_option_1 - $second_part);
-                    // $nps_value = ($first_part - $question_answer_option_3);
+                    $nps_value = ($first_part - $second_part);
+                    // $nps_value = ($question_answer_option_1 - $question_answer_option_3);
                     $nps_percent_value = round((($nps_value/$number_of_responses)*100), 2);
 
                     $question_summery =[
@@ -1131,9 +1137,9 @@ class AnalyticReportController extends Controller
                         'question_option_11' =>$question_option_11,
                         'question_option_new' =>$question_option_new,
                         'total_check_content'=>$total_check_content,
-                        'question_answer_option_1'=>$question_answer_option_1, //a. 9-10
-                        'question_answer_option_2'=>$question_answer_option_2, //b. 7 - 8
-                        'question_answer_option_3'=>$question_answer_option_3, //c. 0 - 6
+                        'question_answer_option_1'=>$question_answer_option_1,
+                        'question_answer_option_2'=>$question_answer_option_2,
+                        'question_answer_option_3'=>$question_answer_option_3,
                         'question_answer_option_4'=>$question_answer_option_4,
                         'question_answer_option_5'=>$question_answer_option_5,
                         'question_answer_option_6'=>$question_answer_option_6,
@@ -1196,6 +1202,7 @@ class AnalyticReportController extends Controller
 
                 $question_info= \DB::table('question_tbl')
                                 ->where('id', $_GET['search_question_id'])
+                                ->whereNotIn('answer_type',array('audio','text'))
                                 ->first();
 
                 if(!empty($select_campaign_info) && !empty($question_info)){
@@ -1287,9 +1294,9 @@ class AnalyticReportController extends Controller
                         'question_option_11' =>$question_option_11,
                         'question_option_new' =>$question_option_new,
                         'total_check_content'=>$total_check_content,
-                        'question_answer_option_1'=>$question_answer_option_1, //a. 3
-                        'question_answer_option_2'=>$question_answer_option_2, //b. 2
-                        'question_answer_option_3'=>$question_answer_option_3, //c. 1
+                        'question_answer_option_1'=>$question_answer_option_1,
+                        'question_answer_option_2'=>$question_answer_option_2,
+                        'question_answer_option_3'=>$question_answer_option_3,
                         'question_answer_option_4'=>$question_answer_option_4,
                         'question_answer_option_5'=>$question_answer_option_5,
                         'question_answer_option_6'=>$question_answer_option_6,
@@ -1350,6 +1357,7 @@ class AnalyticReportController extends Controller
 
                 $question_info= \DB::table('question_tbl')
                                 ->where('id', $_GET['search_question_id'])
+                                ->whereNotIn('answer_type',array('audio','text'))
                                 ->first();
 
                 if(!empty($select_campaign_info) && !empty($question_info)){
@@ -1437,9 +1445,9 @@ class AnalyticReportController extends Controller
                         'question_option_11' =>$question_option_11,
                         'question_option_new' =>$question_option_new,
                         'total_check_content'=>$total_check_content,
-                        'question_answer_option_1'=>$question_answer_option_1, //a. 9-10
-                        'question_answer_option_2'=>$question_answer_option_2, //b. 7 - 8
-                        'question_answer_option_3'=>$question_answer_option_3, //c. 0 - 6
+                        'question_answer_option_1'=>$question_answer_option_1,
+                        'question_answer_option_2'=>$question_answer_option_2,
+                        'question_answer_option_3'=>$question_answer_option_3,
                         'question_answer_option_4'=>$question_answer_option_4,
                         'question_answer_option_5'=>$question_answer_option_5,
                         'question_answer_option_6'=>$question_answer_option_6,
@@ -1499,6 +1507,7 @@ class AnalyticReportController extends Controller
                 $question_answer_option = '';
                 $data['all_question_info']= \DB::table('question_tbl')
                                 ->where('question_campaign_id', $_GET['search_campaign_id'])
+                                ->whereNotIn('answer_type',array('audio','text'))
                                 ->get();
 
                 if(!empty($_GET['search_campaign_id']) && !empty($_GET['search_question_id']) && !empty($_GET['independent_question'])){
@@ -1827,6 +1836,7 @@ class AnalyticReportController extends Controller
 
                     $question_info = \DB::table('question_tbl')
                                     ->where('id', $question_id)
+                                    ->whereNotIn('answer_type',array('audio','text'))
                                     ->first();
 
                     if(!empty($question_info) && !empty($select_campaign_info)){
