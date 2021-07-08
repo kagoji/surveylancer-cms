@@ -352,6 +352,15 @@
                             <span class="selected"></span>
                         </a>
                     </li>
+
+                    <li class="{{isset($page_title) && ($page_title=='Text Question Answer Countdown') ? 'active' : ''}}">
+                        <a href="{{url('/text/question/answer/participate/countdown')}}">
+                            <i class="fa fa-tasks" aria-hidden="true"></i>
+                            <span class="title">Text Question Answer Countdown</span>
+                            <span class="selected"></span>
+                        </a>
+                    </li>
+                    
                     <li class="{{isset($page_title) && ($page_title=='Question Audio Answer List') ? 'active' : ''}}">
                         <a href="{{url('/question/audio/answer/list')}}">
                             <i class="fa fa-tasks" aria-hidden="true"></i>
@@ -754,6 +763,15 @@
                         <a href="{{url('/requester/date/wise/survey/countdown')}}">
                             <i class="fa fa-tasks" aria-hidden="true"></i>
                             <span class="title">Date Wise Campaign Countdown</span>
+                            <span class="selected"></span>
+                        </a>
+                    </li> -->
+
+
+                    <!-- <li class="{{isset($page_title) && ($page_title=='Text Answer Campaign Countdown') ? 'active' : ''}}">
+                        <a href="{{url('/requester/text/question/answer/participate/countdown')}}">
+                            <i class="fa fa-tasks" aria-hidden="true"></i>
+                            <span class="title">Text Answer Countdown</span>
                             <span class="selected"></span>
                         </a>
                     </li> -->

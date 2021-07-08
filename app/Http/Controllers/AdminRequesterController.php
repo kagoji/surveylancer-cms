@@ -2618,6 +2618,76 @@ class AdminRequesterController extends Controller
 
 
 
+    /********************************************
+    ## Show the list of all Text Question Report
+     *********************************************/
+    public function textQuestionReport()
+    {
+        try{
+
+            if(!empty($_GET['search_campaign_id']) && !empty($_GET['search_question_id']) && !empty($_GET['search_text'])){
+
+                $select_campaign_info =  \App\Campaign::where('id',$_GET['search_campaign_id'])->where('campaign_requester_mobile',\Auth::user()->user_mobile)->first();
+                $campaign_id= isset($select_campaign_info->id)? $select_campaign_info->id : 0;
+                $question_info= \DB::table('question_tbl')
+                                ->where('question_campaign_id', $campaign_id)
+                                ->where('id', $_GET['search_question_id'])
+                                ->where('answer_type','text')
+                                ->first();
+
+                if(!empty($select_campaign_info) && !empty($question_info)){
+
+                    $question_summery =array();
+
+                    $answer_question_id = $question_info->id;
+
+                    $data['question_info'] = $question_info;
+                    $data['campaign_info'] = $select_campaign_info;
+
+                    $total_content= \DB::table('question_answer_tbl')
+                        ->where('answer_question_id',$answer_question_id)
+                        ->where('question_answer_text_value', 'like', '%'.$_GET['search_text'].'%')
+                        ->count();
+
+                    $data['total_content'] = $total_content;
+
+                    $data['list'] = $question_summery;
+
+                }else{
+                    return redirect()->back()->with('errormessage','Invalid campaign or invalid text question.');
+                }
+
+            }
+
+            $data['all_campaign'] =  \App\Campaign::orderby('id','desc')->where('campaign_requester_mobile',\Auth::user()->user_mobile)->get();
+            $data['page_title'] = $this->page_title;
+            $data['page_desc'] = $this->page_desc;
+            return view('pages.requester-analytic-report.text-answer-report',$data);
+ 
+        }catch (\Exception $e){
+            $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
+            \App\System::ErrorLogWrite($message);
+            return redirect()->back()->with('errormessage','Something wrong happend');
+        }
+    }
+
+
+    /********************************************
+    ##  AjaxGetTextQuestion
+     *********************************************/
+    public function AjaxGetTextQuestion($campaign)
+    {
+
+        $data['question_info'] =  \App\Question::where('question_campaign_id',$campaign)
+                                                ->where('answer_type','text')
+                                                ->get();
+        $data['page_title'] = $this->page_title;
+        $data['page_desc'] = $this->page_desc;
+        return view('pages.requester-analytic-report.ajax-text-question',$data);
+    }
+
+
+
 
     /********************************************
     ##  Create Campaign From Demo
