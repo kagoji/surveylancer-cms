@@ -9,7 +9,7 @@
             <div class="AnalyticalReportMenueItemWrap">
                 <div class="graphTabContent">
                     <a href="{{url('/requester/nps/report')}}" class="btn graphTabItem"><span data-toggle="tooltip" title="Net Promoter Score.">NPS Net Promoter Score</span></a>
-                    <a href="{{url('/requester/ces/report')}}" class="btn graphTabItem active"><span data-toggle="tooltip" title="Customer Effort Score.">CES Customer Satisfaction</span></a>
+                    <a href="{{url('/requester/ces/report')}}" class="btn graphTabItem active"><span data-toggle="tooltip" title="Customer Effort Score.">CES Customer Effort Score </span></a>
                     <a href="{{url('/requester/csat/report')}}" class="btn graphTabItem"><span data-toggle="tooltip" title="Customer Satisfaction Score">CSAT Customer Satisfaction</span></a>
                     <a href="{{url('/requester/corelation/report?search_campaign_id='.(isset($_GET['search_campaign_id']) ? $_GET['search_campaign_id'] : ''))}}" class="btn graphTabItem"><span data-toggle="tooltip" title="Relation between 2 questions.">Correlation</span></a>
                 </div>
@@ -188,31 +188,17 @@
                     </h3>
                     <div class="FollowUpWrap align-items-center">
                         <table class="table FollowUpTable cesFollowUpTable">
-                            <!-- <tr>
-                                <td class="text-center" style="background: none; border-bottom: none;"></td>
-                                <td class="text-center" style="background: none; border-bottom: none;"></td>
-                                <td class="text-center" style="background: none; border-bottom: none;"></td>
-                                <td class="text-center" style="background: none; border-bottom: none;"></td>
-                                <td class="text-center" style="background: none; border-bottom: none;"></td>
-                                <td class="text-center" style="background: none; border-bottom: none;"></td>
-                                <td class="text-center" style="background: none; border-bottom: none;"></td>
-                                <td class="text-center" style="background: none; border-bottom: none;"></td>
-                                <td class="text-center" style="background: none; border-bottom: none;"></td>
-                                <td class="text-center" style="background: none; border-bottom: none;"></td>
-                                <td class="text-center" style="background: none; border-bottom: none;"></td>
-                                <td class="text-center" style="background: none; border-bottom: none;"></td>
-                                <td class="text-center" style="background: none; border-bottom: none;"></td>
-                            </tr> -->
+
                             <tr>
-                                <td colspan="{{round(isset($question_summery['option_1_percent'])? $question_summery['option_1_percent']/10 : 0)+1}}" class="text-center">
+                                <td colspan="{{round(isset($question_summery['difficult'])? $question_summery['difficult']/10 : 0)+1}}" class="text-center">
                                     <p>&nbsp;</p>
                                     <h5>&nbsp;</h5>
                                 </td>
-                                <td colspan="{{round(isset($question_summery['option_2_percent'])? $question_summery['option_2_percent']/10 : 0)+1}}" class="text-center Passives">
+                                <td colspan="{{round(isset($question_summery['moderate'])? $question_summery['moderate']/10 : 0)+1}}" class="text-center Passives">
                                     <p>&nbsp;</p>
                                     <h5>&nbsp;</h5>
                                 </td>
-                                <td colspan="{{round(isset($question_summery['option_3_percent'])? $question_summery['option_3_percent']/10 : 0)+1}}" class="text-center promoter">
+                                <td colspan="{{round(isset($question_summery['easy'])? $question_summery['easy']/10 : 0)+1}}" class="text-center promoter">
                                     <p>&nbsp;</p>
                                     <h5>&nbsp;</h5>
                                 </td>
@@ -223,16 +209,16 @@
                         <div class="cesScoreTable">
 
                             <div class="cesScoreItem">
-                                <p>Very High Effort</p>
-                                <h5>({{isset($question_summery['option_1_percent'])? $question_summery['option_1_percent'] : 0}}%)</h5>
+                                <p>Very Difficult</p>
+                                <h5>({{isset($question_summery['difficult'])? $question_summery['difficult'] : 0}}%)</h5>
                             </div>
                             <div class="cesScoreItem">
-                                <p>Very High Effort</p>
-                                <h5>({{isset($question_summery['option_1_percent'])? $question_summery['option_1_percent'] : 0}}%)</h5>
+                                <p>Moderate</p>
+                                <h5>({{isset($question_summery['moderate'])? $question_summery['moderate'] : 0}}%)</h5>
                             </div>
                             <div class="cesScoreItem">
-                                <p>Very High Effort</p>
-                                <h5>({{isset($question_summery['option_1_percent'])? $question_summery['option_1_percent'] : 0}}%)</h5>
+                                <p>Very Easy</p>
+                                <h5>({{isset($question_summery['easy'])? $question_summery['easy'] : 0}}%)</h5>
                             </div>
                         </div>
 

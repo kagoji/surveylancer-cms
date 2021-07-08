@@ -274,13 +274,27 @@ class AnalyticReportController extends Controller
                     $data['answer_question_id'] = $answer_question_id;
 
                     $number_of_responses = $total_check_content;
-                    $first_customer_score= $question_answer_option_1*1;
+                    /*$first_customer_score= $question_answer_option_1*1;
                     $second_customer_score= $question_answer_option_2*2;
                     $third_customer_score= $question_answer_option_3*3;
                     $fourth_customer_score= $question_answer_option_4*4;
                     $fifth_customer_score= $question_answer_option_5*5;
                     $sixth_customer_score= $question_answer_option_6*6;
-                    $seven_customer_score= $question_answer_option_7*7;
+                    $seven_customer_score= $question_answer_option_7*7;*/
+                    // multiply bad hobe
+
+                    $first_customer_score= $question_answer_option_1;
+                    $second_customer_score= $question_answer_option_2;
+                    $third_customer_score= $question_answer_option_3;
+                    $fourth_customer_score= $question_answer_option_4;
+                    $fifth_customer_score= $question_answer_option_5;
+                    $sixth_customer_score= $question_answer_option_6;
+                    $seven_customer_score= $question_answer_option_7;
+
+                    $difficult = round(((($question_answer_option_1+$question_answer_option_2+$question_answer_option_3) / $number_of_responses)*100), 2);
+                    $moderate = round(((($question_answer_option_4+$question_answer_option_5) / $number_of_responses)*100), 2);
+                    $easy = round(((($question_answer_option_6+$question_answer_option_7) / $number_of_responses)*100), 2);
+
                     $total_customer_score= $first_customer_score+$second_customer_score+$third_customer_score+$fourth_customer_score+$fifth_customer_score+$sixth_customer_score+$seven_customer_score;
                     $ces_value = round(($total_customer_score / $number_of_responses) ,2);
 
@@ -324,6 +338,9 @@ class AnalyticReportController extends Controller
                         'option_10_percent'=>round((($question_answer_option_10 / $total_check_content)*100), 2),
                         'option_11_percent'=>round((($question_answer_option_11 / $total_check_content)*100), 2),
                         'optional_percent'=>round((($question_answer_text_value / $total_check_content)*100), 2),
+                        'difficult'=>$difficult,
+                        'moderate'=>$moderate,
+                        'easy'=>$easy,
                         'ces_value'=>$ces_value,
                     ];
 
@@ -1212,6 +1229,7 @@ class AnalyticReportController extends Controller
                     $answer_question_id = $question_info->id;
 
                     $data['question_info'] = $question_info;
+                    $data['campaign_info'] = $select_campaign_info;
 
                     $total_content= \DB::table('question_answer_tbl')
                         ->where('answer_question_id',$answer_question_id)
@@ -1268,13 +1286,27 @@ class AnalyticReportController extends Controller
                     #(mulipy by accending order value 1-7), divide by num of responce
 
                     $number_of_responses = $total_check_content;
-                    $first_customer_score= $question_answer_option_1*1;
+                    /*$first_customer_score= $question_answer_option_1*1;
                     $second_customer_score= $question_answer_option_2*2;
                     $third_customer_score= $question_answer_option_3*3;
                     $fourth_customer_score= $question_answer_option_4*4;
                     $fifth_customer_score= $question_answer_option_5*5;
                     $sixth_customer_score= $question_answer_option_6*6;
-                    $seven_customer_score= $question_answer_option_7*7;
+                    $seven_customer_score= $question_answer_option_7*7;*/
+                    // multiply bad hobe
+
+                    $first_customer_score= $question_answer_option_1;
+                    $second_customer_score= $question_answer_option_2;
+                    $third_customer_score= $question_answer_option_3;
+                    $fourth_customer_score= $question_answer_option_4;
+                    $fifth_customer_score= $question_answer_option_5;
+                    $sixth_customer_score= $question_answer_option_6;
+                    $seven_customer_score= $question_answer_option_7;
+
+                    $difficult = round(((($question_answer_option_1+$question_answer_option_2+$question_answer_option_3) / $number_of_responses)*100), 2);
+                    $moderate = round(((($question_answer_option_4+$question_answer_option_5) / $number_of_responses)*100), 2);
+                    $easy = round(((($question_answer_option_6+$question_answer_option_7) / $number_of_responses)*100), 2);
+
                     $total_customer_score= $first_customer_score+$second_customer_score+$third_customer_score+$fourth_customer_score+$fifth_customer_score+$sixth_customer_score+$seven_customer_score;
                     $ces_value = round(($total_customer_score / $number_of_responses), 2);
 
@@ -1318,6 +1350,9 @@ class AnalyticReportController extends Controller
                         'option_10_percent'=>round((($question_answer_option_10 / $total_check_content)*100), 2),
                         'option_11_percent'=>round((($question_answer_option_11 / $total_check_content)*100), 2),
                         'optional_percent'=>round((($question_answer_text_value / $total_check_content)*100), 2),
+                        'difficult'=>$difficult,
+                        'moderate'=>$moderate,
+                        'easy'=>$easy,
                         'ces_value'=>$ces_value,
                     ];
 
