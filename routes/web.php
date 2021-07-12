@@ -607,7 +607,8 @@ Route::group(['middleware' => ['admin_auth']], function () {
 
       Route::get('/ajax/get/text/question/by/campaign-{campaign_id}',array('as'=>'Text Question List' , 'desc'=>'entry & edit', 'uses' =>'QuestionAnswerController@AjaxGetTextQuestion'));
 
-
+      #Campaign Report Genarate
+      Route::get('/campaign/report/genarate',array('as'=>'Campaign Report Genarate' , 'desc'=>'entry & edit', 'uses' =>'AllReportController@generateAllReport'));
 
       #Campaign Answer Question
       Route::get('/admin/campaign/participate/question-{question_id}',array('as'=>'Campaign Participate' , 'desc'=>'entry & edit', 'uses' =>'QuestionAnswerController@getAllSingleQuestionAnswer'));
