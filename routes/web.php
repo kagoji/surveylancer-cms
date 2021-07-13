@@ -439,6 +439,10 @@ Route::group(['middleware' => ['admin_auth']], function () {
       #StoreForDemo
       Route::post('/demo/campaign/save',array('as'=>'Campaign Save' , 'desc'=>'entry & edit', 'uses' =>'CampaignController@StoreForDemo'));
 
+      #AllReport
+      Route::get('/all/report/list',array('as'=>'All Report List' , 'desc'=>'entry & edit', 'uses' =>'CampaignController@getAllReport'));
+
+
       /*################
       ## Campaign Payment Settings
       #################*/
@@ -602,13 +606,20 @@ Route::group(['middleware' => ['admin_auth']], function () {
       Route::get('/admin/campaign/participate/countdown',array('as'=>'Campaign Survey Countdown' , 'desc'=>'entry & edit', 'uses' =>'QuestionAnswerController@getAllContentCountdown'));
 
       Route::get('/question/campaign/participate/countdown',array('as'=>'Campaign Survey Countdown' , 'desc'=>'entry & edit', 'uses' =>'QuestionAnswerController@getAllQuestionContentCountdown'));
+      //Final Report
+      Route::get('/campaign/final/report',array('as'=>'Campaign Final Report' , 'desc'=>'entry & edit', 'uses' =>'AllReportController@getCampaignFinalReport'));
+
 
       Route::get('/text/question/answer/participate/countdown',array('as'=>'Text Question Answer Countdown' , 'desc'=>'entry & edit', 'uses' =>'QuestionAnswerController@textQuestionReport'));
 
       Route::get('/ajax/get/text/question/by/campaign-{campaign_id}',array('as'=>'Text Question List' , 'desc'=>'entry & edit', 'uses' =>'QuestionAnswerController@AjaxGetTextQuestion'));
 
+
+
       #Campaign Report Genarate
       Route::get('/campaign/report/genarate',array('as'=>'Campaign Report Genarate' , 'desc'=>'entry & edit', 'uses' =>'AllReportController@generateAllReport'));
+
+
 
       #Campaign Answer Question
       Route::get('/admin/campaign/participate/question-{question_id}',array('as'=>'Campaign Participate' , 'desc'=>'entry & edit', 'uses' =>'QuestionAnswerController@getAllSingleQuestionAnswer'));

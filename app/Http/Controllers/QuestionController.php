@@ -282,6 +282,8 @@ class QuestionController extends Controller
                 $data['question_type']=$request->input('question_type');
                 $data['answer_type']=$request->input('question_answer_type');
                 $data['matrix_question_set']=$request->input('matrix_question_set');
+                $data['matrix_set_title']=$request->input('matrix_set_title');
+                $data['is_matrix_title']=$request->input('is_matrix_title');
                 $data['question_campaign_name']=$question_campaign_name;
                 $data['question_campaign_id']=$request->input('question_campaign_id');
                 $data['question_position']=$request->input('question_position');
@@ -595,6 +597,8 @@ class QuestionController extends Controller
                 $data['question_type']=$request->input('question_type');
                 $data['answer_type']=$request->input('question_answer_type');
                 $data['matrix_question_set']=$request->input('matrix_question_set');
+                $data['matrix_set_title']=$request->input('matrix_set_title');
+                $data['is_matrix_title']=$request->input('is_matrix_title');
                 $data['question_campaign_name']=$question_campaign_name;
                 $data['question_campaign_id']=$request->input('question_campaign_id');
                 $data['question_position']=$request->input('question_position');

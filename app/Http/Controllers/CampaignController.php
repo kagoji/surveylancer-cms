@@ -35,24 +35,25 @@ class CampaignController extends Controller
             $all_content =  \App\Campaign::where(function($query){
                 if(isset($_GET['campaign_status'])){
                     $query->where(function ($q){
-                        $q->where('campaign_status', $_GET['campaign_status']);
+                        $q->where('campaign_tbl.campaign_status', $_GET['campaign_status']);
                     });
                 }
             })
-                ->orderBy('id','DESC')
+                // ->join('report_tbl', 'report_tbl.report_campaign_id', '=', 'campaign_tbl.id')
+                // ->select('campaign_tbl.*','report_tbl.report_campaign_id','report_tbl.number_of_participant')
+                ->orderBy('campaign_tbl.id','DESC')
                 ->paginate(20);
 
             $campaign_status = isset($_GET['campaign_status'])? $_GET['campaign_status']:0;
-            $blog_type = isset($_GET['blog_type'])? $_GET['blog_type']:'all';
 
             $all_content->setPath(url('/campaign/list'));
-            $pagination = $all_content->appends(['campaign_status' => $campaign_status, 'BLOG_TYPE'=> $blog_type])->render();
+            $pagination = $all_content->appends(['campaign_status' => $campaign_status])->render();
             $data['pagination'] = $pagination;
             $data['perPage'] = $all_content->perPage();
             $data['all_content'] = $all_content;
 
         } else{
-            $all_content= \App\Campaign::orderBy('id','DESC')->paginate(20);
+            $all_content= \App\Campaign::orderBy('campaign_tbl.id','DESC')->paginate(20);
             $all_content->setPath(url('/campaign/list'));
             $pagination = $all_content->render();
             $data['perPage'] = $all_content->perPage();
@@ -629,6 +630,24 @@ class CampaignController extends Controller
         } else{
             return redirect()->back()->withErrors($v)->withInput();
         }
+    }
+
+
+    /********************************************
+    ## Show the list of all Content
+     *********************************************/
+    public function getAllReport()
+    {
+
+        $all_content= \App\Report::orderBy('id','DESC')->paginate(20);
+        $all_content->setPath(url('/all/report/list'));
+        $pagination = $all_content->render();
+        $data['perPage'] = $all_content->perPage();
+        $data['pagination'] = $pagination;
+        $data['all_content'] = $all_content;
+        $data['page_title'] = $this->page_title;
+        $data['page_desc'] = $this->page_desc;
+        return view('pages.campaign.report-list',$data);
     }
 
 

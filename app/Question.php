@@ -40,6 +40,8 @@ class Question extends Model
         'question_option_11_image',
         'question_option_new',
         'matrix_question_set',
+        'matrix_set_title',
+        'is_matrix_title',
         'question_image',
         'question_video',
         'question_special',

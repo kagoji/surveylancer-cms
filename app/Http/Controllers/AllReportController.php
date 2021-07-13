@@ -53,60 +53,29 @@ class AllReportController extends Controller
 
 	                    $total_assign_surveyer =  \App\SurveyerAssign::where('assign_campaign_id', $campaign_id)->count();
 
-	                    $total_participate =  \App\CampaignParticipate::where(function($query){
-	                        if(isset($campaign_id)){
-	                            $query->where(function ($q){
-	                                $q->where('participate_campaign_id', $campaign_id);
-	                            });
-	                        }
-	                    })
-	                        ->count();
+	                    $total_participate =  \App\CampaignParticipate::where('participate_campaign_id', $campaign_id)->count();
 
 
-	                    /*$total_valid_participate =  \App\CampaignParticipate::where(function($query){
-	                        if(isset($campaign_id)){
-	                            $query->where(function ($q){
-	                                $q->where('participate_campaign_id', $campaign_id);
-	                            });
-	                        }
-	                    })
-	                        ->where('complete_participation', "1")
+	                    /*$total_valid_participate =  \App\CampaignParticipate::where('participate_campaign_id', $campaign_id)
+	                    	->where('complete_participation', "1")
 	                        // ->where('campaign_participate_tbl.campaign_participate_mobile','!=',Null)
 	                        ->count();*/
 
 
 
-	                    $total_field_participate =  \App\CampaignParticipate::where(function($query){
-	                        if(isset($campaign_id)){
-	                            $query->where(function ($q){
-	                                $q->where('participate_campaign_id', $campaign_id);
-	                            });
-	                        }
-	                    })
+	                    $total_field_participate =  \App\CampaignParticipate::where('participate_campaign_id', $campaign_id)
 	                        ->where('campaign_participate_tbl.campaign_participate_surveyer_mobile','!=',Null)
 	                        ->count();
 
 
 
-	                    $total_anonymous_participate =  \App\CampaignParticipate::where(function($query){
-	                        if(isset($campaign_id)){
-	                            $query->where(function ($q){
-	                                $q->where('participate_campaign_id', $campaign_id);
-	                            });
-	                        }
-	                    })
+	                    $total_anonymous_participate =  \App\CampaignParticipate::where('participate_campaign_id', $campaign_id)
 	                        ->where('campaign_participate_tbl.campaign_participate_mobile',Null)
 	                        ->count();
 
 
 
-	                    $total_hidden_participate =  \App\CampaignParticipate::where(function($query){
-	                        if(isset($campaign_id)){
-	                            $query->where(function ($q){
-	                                $q->where('participate_campaign_id', $campaign_id);
-	                            });
-	                        }
-	                    })
+	                    $total_hidden_participate =  \App\CampaignParticipate::where('participate_campaign_id', $campaign_id)
 	                        ->where('campaign_participate_tbl.disclose_name','1')
 	                        ->count();
 
@@ -115,7 +84,7 @@ class AllReportController extends Controller
 	                    $target_participant = isset($campaign_info->campaign_target_user)? $campaign_info->campaign_target_user : '';
 	                    $report_campaign_title = isset($campaign_info->campaign_title)? $campaign_info->campaign_title : '';
 	                    $total_count_participate = isset($total_participate) && ($total_participate != 0)? $total_participate : 1;
-	                    $response_rate = round((($target_user / $total_count_participate)*100), 2);
+	                    $response_rate = round((($total_count_participate / $target_user)*100), 2);
 
 			            $data['report_campaign_id']=$campaign_id;
 		                $data['report_campaign_title']=$report_campaign_title;
@@ -375,7 +344,8 @@ class AllReportController extends Controller
 	                    if(!isset($error)){
 	                        \App\System::EventLogWrite('insert,report_tbl',json_encode($data));
 		            		DB::commit();
-		            		return redirect()->to('question/campaign/participate/countdown')->with('message','Report Genarate Successfully');
+		            		// return redirect()->to('question/campaign/participate/countdown')->with('message','Report Genarate Successfully');
+		            		return "Report Genarate Successfully";
 	                        
 	                    }else{
 	                        throw new Exception("Error Processing Request", 1);
@@ -385,11 +355,13 @@ class AllReportController extends Controller
 
 
 	            }else{
-            		return redirect()->back()->with('errormessage','Invalid Campaign Info');
+            		// return redirect()->back()->with('errormessage','Invalid Campaign Info');
+            		return "Invalid Campaign Info";
 	            }
 
             }else{
-            	return redirect()->back()->with('errormessage','Invalid Campaign parameter');
+            	// return redirect()->back()->with('errormessage','Invalid Campaign parameter');
+            	return "Invalid Campaign parameter";
             }
 
 
@@ -397,8 +369,55 @@ class AllReportController extends Controller
             $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
             \App\System::ErrorLogWrite($message);
             DB::rollback();
-            return redirect()->back()->with('errormessage','Something wrong happend');
+            // return redirect()->back()->with('errormessage','Something wrong happend');
+            return "Something wrong happend";
         }
+    }
+
+
+    /********************************************
+    ## Show the list of all Content
+     *********************************************/
+    public function getCampaignFinalReport()
+    {
+        // try{
+
+            if(isset($_GET['search_campaign_id'])){
+
+        		$report_info= \App\Report::where('report_campaign_id',$_GET['search_campaign_id'])->first();
+
+                if(!empty($report_info)){
+
+					$data['report_info'] = $report_info;
+					$report_date = isset($report_info->updated_at)? date("Y-m-d", strtotime($report_info->updated_at)) : '';
+                    $start_date = isset($report_info->survey_start_date)? $report_info->survey_start_date : '';
+                    $end_date = isset($report_info->survey_end_date)? $report_info->survey_end_date : '';
+                    $final_report_date=date_create($report_date);
+                    $from=date_create($start_date);
+                    $to=date_create($end_date);
+                    $ago_diff=date_diff($from,$final_report_date);
+                    $data['ago'] = $ago_diff->format("%a");
+
+                    $left_diff=date_diff($final_report_date,$to);
+                    if($end_date > $report_date){ $left = $left_diff->format("%a"); }else{ $left = 0; }
+                    $data['left'] = $left;
+                    $data['report_date'] = $report_date;
+                    $data['report_details_info'] = \App\ReportDetails::where('report_details_campaign_id',$_GET['search_campaign_id'])->get();
+
+                }
+
+            }
+
+            $data['all_campaign'] =  \App\Campaign::orderby('id','desc')->get();
+            $data['page_title'] = $this->page_title;
+            $data['page_desc'] = $this->page_desc;
+            return view('pages.report.final-report',$data);
+
+        /*}catch (\Exception $e){
+            $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
+            \App\System::ErrorLogWrite($message);
+            return redirect()->back()->with('errormessage','Something wrong happend');
+        }*/
     }
 
 

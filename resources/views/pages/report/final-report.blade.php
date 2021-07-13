@@ -41,7 +41,7 @@
 				<div class="col-sm-6 col-xs-12 p-35 pc-40">
 					<div class="tabbable">
 						<div class="panel-body">
-							<form method="get" action="{{url('/question/campaign/participate/countdown')}}">
+							<form method="get" action="{{url('/campaign/final/report')}}">
 								<div class="row">
 									<div class="col-md-8">
 										<div class="form-group has-feedback ">
@@ -108,7 +108,7 @@
 					<div class="container">
 						<div class="row pc-40">
 							<div class="col-xs-12 pc-40">
-								<h2 class="Title">{{isset($target_info->campaign_title)? $target_info->campaign_title : ''}} </h1>
+								<h2 class="Title">{{isset($report_info->report_campaign_title)? $report_info->report_campaign_title : ''}} </h1>
 									<h3 class="secTitle">Survey Results </h3>
 							</div>
 						</div>
@@ -117,8 +117,7 @@
 								<div class="row">
 									<div class="col-md-6 col-sm-12 col-xs-12">
 										<div class="singleBox bgGray br20 p20">
-											<h1 class="singleBoxTitle">{{isset($response_rate)? $response_rate : 0}}%</h1>
-											<!-- <h5 class="singleBoxSubTitle">Response Rate</h5> -->
+											<h1 class="singleBoxTitle">{{isset($report_info->completaion_status)? $report_info->completaion_status : 0}}%</h1>
 											<h5 class="singleBoxSubTitle">Completation Status</h5>
 											<div class="icon">
 												<img src="{{asset('assets/images/sustainability.png')}}" alt="icon" class="img-responsive">
@@ -127,7 +126,7 @@
 									</div>
 									<div class="col-md-6 col-sm-12 col-xs-12">
 										<div class="singleBox bgGray br20 p20">
-											<h1 class="singleBoxTitle">{{isset($total_participate)? $total_participate : ''}}</h1>
+											<h1 class="singleBoxTitle">{{isset($report_info->number_of_participant)? $report_info->number_of_participant : ''}}</h1>
 											<h5 class="singleBoxSubTitle">Number of Participant</h5>
 											<div class="icon">
 												<img src="{{asset('assets/images/Paticipatation.png')}}" alt="icon" class="img-responsive">
@@ -139,23 +138,23 @@
 							<div class="col-lg-6 col-md-12 col-sm-12 col-xs-12 p-35 pc-40">
 								<div class="singleBox bgGray br20 SurveyorCountBoxContent">
 									<div class="SurveyorCountBox">
-										<h3 class="SurveyorTitle text-center">{{isset($total_assign_surveyer)? $total_assign_surveyer : ''}}</h3>
+										<h3 class="SurveyorTitle text-center">{{isset($report_info->assign_surveyer)? $report_info->assign_surveyer : ''}}</h3>
 										<p class="SurveyorType text-center">Assigned Surveyor</p>
 									</div>
 									<div class="SurveyorCountBox">
-										<h3 class="SurveyorTitle text-center">{{isset($total_participate)? $total_participate : ''}}</h3>
+										<h3 class="SurveyorTitle text-center">{{isset($report_info->individual_participant)? $report_info->individual_participant : ''}}</h3>
 										<p class="SurveyorType text-center">Individual User</p>
 									</div>
 									<div class="SurveyorCountBox">
-										<h3 class="SurveyorTitle text-center">{{isset($total_anonymous_participate)? $total_anonymous_participate : ''}}</h3>
+										<h3 class="SurveyorTitle text-center">{{isset($report_info->anonymous_participant)? $report_info->anonymous_participant : ''}}</h3>
 										<p class="SurveyorType text-center">Anonymous User</p>
 									</div>
 									<div class="SurveyorCountBox">
-										<h3 class="SurveyorTitle text-center">{{isset($total_hidden_participate)? $total_hidden_participate : ''}}</h3>
+										<h3 class="SurveyorTitle text-center">{{isset($report_info->hidden_participant)? $report_info->hidden_participant : ''}}</h3>
 										<p class="SurveyorType text-center">Hidden User</p>
 									</div>
 									<div class="SurveyorCountBox active">
-										<h3 class="SurveyorTitle text-center">{{isset($total_num_of_surveyer)? $total_num_of_surveyer : ''}}</h3>
+										<h3 class="SurveyorTitle text-center">{{isset($report_info->total_surveyer)? $report_info->total_surveyer : ''}}</h3>
 										<p class="SurveyorType text-center">Total Surveyor</p>
 									</div>
 								</div>
@@ -183,34 +182,26 @@
 									<div class="col-md-6 col-sm-6 col-xs-12">
 										<div class="singleBox bgGray br20 SurveyorCountBoxContent">
 											<div class="SurveyorCountBox text-center">
-												<h3 class="SurveyorTitle">{{isset($target_info->campaign_target_user)? $target_info->campaign_target_user : ''}}</h3>
+												<h3 class="SurveyorTitle">{{isset($report_info->target_participant)? $report_info->target_participant : ''}}</h3>
 												<p class="SurveyorType">Target Number of Survey</p>
 											</div>
 										</div>
 									</div>
-									<!-- <div class="col-md-3 col-sm-6 col-xs-12">
-												<div class="singleBox bgGray br20 SurveyorCountBoxContent">
-													<div class="SurveyorCountBox">
-														<h3 class="SurveyorTitle">{{isset($response_rate)? $response_rate : 0}}%</h3>
-														<p class="SurveyorType">Completation <br> Status</p>
-													</div>
-												</div>
-											</div> -->
 								</div>
 							</div>
 							<div class="col-lg-6 col-md-12 col-sm-12 col-xs-12 p-35 pc-40">
 								<div class="singleBox bgGray br20 SurveyorCountBoxContent">
 									<div class="SurveyorCountBox reportDate">
-										<h3 class="SurveyorTitle text-center">{{isset($report_date)? date("d M", strtotime($report_date)) : ''}}</h3>
-										<p class="SurveyorType text-center"> <small>{{isset($report_date)? date("Y", strtotime($report_date)) : ''}}</small> <br> Report Date</p>
+										<h3 class="SurveyorTitle text-center">{{isset($report_info->updated_at)? date("d M", strtotime($report_info->updated_at)) : ''}}</h3>
+										<p class="SurveyorType text-center"> <small>{{isset($report_info->updated_at)? date("Y", strtotime($report_info->updated_at)) : ''}}</small> <br> Report Date</p>
 									</div>
 									<div class="SurveyorCountBox">
-										<h3 class="SurveyorTitle text-center">{{isset($target_info->campaign_start_date)? date("d M", strtotime($target_info->campaign_start_date)) : ''}}</h3>
-										<p class="SurveyorType text-center"> <small>{{isset($target_info->campaign_end_date)? date("Y", strtotime($target_info->campaign_end_date)) : ''}}</small> <br> Survey Start Date</p>
+										<h3 class="SurveyorTitle text-center">{{isset($report_info->survey_start_date)? date("d M", strtotime($report_info->survey_start_date)) : ''}}</h3>
+										<p class="SurveyorType text-center"> <small>{{isset($report_info->survey_start_date)? date("Y", strtotime($report_info->survey_start_date)) : ''}}</small> <br> Survey Start Date</p>
 									</div>
 									<div class="SurveyorCountBox">
-										<h3 class="SurveyorTitle text-center">{{isset($target_info->campaign_end_date)? date("d M", strtotime($target_info->campaign_end_date)) : ''}}</h3>
-										<p class="SurveyorType text-center"> <small>{{isset($target_info->campaign_end_date)? date("Y", strtotime($target_info->campaign_end_date)) : ''}}</small> <br> Survey End Date</p>
+										<h3 class="SurveyorTitle text-center">{{isset($report_info->survey_end_date)? date("d M", strtotime($report_info->survey_end_date)) : ''}}</h3>
+										<p class="SurveyorType text-center"> <small>{{isset($target_info->survey_end_date)? date("Y", strtotime($report_info->survey_end_date)) : ''}}</small> <br> Survey End Date</p>
 									</div>
 								</div>
 							</div>
@@ -242,10 +233,11 @@
 						<div class="row">
 							<div class="col-xs-12 p-70">
 								<div class="tab-content">
+
 									<div role="tabpanel" class="tab-pane active" id="Pie">
 										<div class="row mc-40">
-											@if(!empty($question_summery))
-											@foreach($question_summery as $key => $list)
+											@if(!empty($report_details_info))
+											@foreach($report_details_info as $key => $list)
 
 											<!-- ####piechart###### -->
 											<script type="text/javascript">
@@ -258,22 +250,21 @@
 
 													var data = google.visualization.arrayToDataTable([
 														['Option', 'Answer'],
-														['<?php echo $list['question_option_1']; ?>', <?php echo $list['question_answer_option_1']; ?>],
-														['<?php echo $list['question_option_2']; ?>', <?php echo $list['question_answer_option_2']; ?>],
-														['<?php echo $list['question_option_3']; ?>', <?php echo $list['question_answer_option_3']; ?>],
-														['<?php echo $list['question_option_4']; ?>', <?php echo $list['question_answer_option_4']; ?>],
-														['<?php echo $list['question_option_5']; ?>', <?php echo $list['question_answer_option_5']; ?>],
-														['<?php echo $list['question_option_6']; ?>', <?php echo $list['question_answer_option_6']; ?>],
-														['<?php echo $list['question_option_7']; ?>', <?php echo $list['question_answer_option_7']; ?>],
-														['<?php echo $list['question_option_8']; ?>', <?php echo $list['question_answer_option_8']; ?>],
-														['<?php echo $list['question_option_9']; ?>', <?php echo $list['question_answer_option_9']; ?>],
-														['<?php echo $list['question_option_10']; ?>', <?php echo $list['question_answer_option_10']; ?>],
-														['<?php echo $list['question_option_11']; ?>', <?php echo $list['question_answer_option_11']; ?>]
-														// ['<?php echo $list['question_option_new']; ?>',    <?php echo $list['question_answer_text_value']; ?>],
+														['<?php echo $list->report_question_option_1; ?>', <?php echo $list->report_answer_option_1_count; ?>],
+														['<?php echo $list->report_question_option_2; ?>', <?php echo $list->report_answer_option_2_count; ?>],
+														['<?php echo $list->report_question_option_3; ?>', <?php echo $list->report_answer_option_3_count; ?>],
+														['<?php echo $list->report_question_option_4; ?>', <?php echo $list->report_answer_option_4_count; ?>],
+														['<?php echo $list->report_question_option_5; ?>', <?php echo $list->report_answer_option_5_count; ?>],
+														['<?php echo $list->report_question_option_6; ?>', <?php echo $list->report_answer_option_6_count; ?>],
+														['<?php echo $list->report_question_option_7; ?>', <?php echo $list->report_answer_option_7_count; ?>],
+														['<?php echo $list->report_question_option_8; ?>', <?php echo $list->report_answer_option_8_count; ?>],
+														['<?php echo $list->report_question_option_9; ?>', <?php echo $list->report_answer_option_9_count; ?>],
+														['<?php echo $list->report_question_option_10; ?>', <?php echo $list->report_answer_option_10_count; ?>],
+														['<?php echo $list->report_question_option_11; ?>', <?php echo $list->report_answer_option_11_count; ?>]
 													]);
 
 													var options = {
-														// title: '<?php echo $list['question_title']; ?>',
+														// title: '<?php echo $list->report_details_question_title; ?>',
 														pieHole: 0.5,
 													};
 
@@ -292,18 +283,15 @@
 														<div class="panel panel-default chartBody">
 															<div class="panel-heading">
 																<div class="qTitleWrap">
-																	<div class="qnumber">Q<?php echo $key; ?></div>
+																	<div class="qnumber">Q<?php echo $key+1; ?></div>
 																	<h3 class="qTitle">
-																		{{$list['question_title']}}
+																		{{$list->report_details_question_title}}
 																	</h3>
 																</div>
 															</div>
 															<div class="panel-body">
 																<div id="piechart<?php echo $key; ?>" style="width: 100%; height: 350px; align-content: center;"></div>
 
-
-
-																<!-- <table class="table table-striped table-bordered table-hover table-full-width" id="sample_<?php echo $key + 3; ?>"> -->
 																<table class="table table-striped table-bordered table-hover table-full-width">
 																	<thead>
 																		<tr>
@@ -315,72 +303,73 @@
 																	</thead>
 																	<tbody>
 
-																		@if(isset($list['question_option_1']) && !empty($list['question_option_1']))
+																		@if(isset($list->report_question_option_1) && !empty($list->report_question_option_1))
 
 																		<tr>
 																			<td class="hidden-xs">1</td>
-																			<td><a href="{{url('/all/admin/campaign/participate/question-'.$list['answer_question_id'].'/1')}}" target="_blank">{{isset($list['question_option_1'])? $list['question_option_1'] : ''}}</a></td>
-																			<td>{{isset($list['question_answer_option_1'])? $list['question_answer_option_1'] : ''}}</td>
+																			<td><a href="{{url('/all/admin/campaign/participate/question-'.$list->report_details_question_id.'/1')}}" target="_blank">{{isset($list->report_question_option_1)? $list->report_question_option_1 : ''}}</a></td>
+																			<td>{{isset($list->report_answer_option_1_count)? $list->report_answer_option_1_count : ''}}</td>
 																			<td>
 																				<div class="ansPercen">
-																					<p style="width: {{isset($list['option_1_percent'])? $list['option_1_percent'] : '0'}}%;">&nbsp;</p> {{isset($list['option_1_percent'])? $list['option_1_percent'] : '0'}}%
+																					<p style="width: {{isset($list->report_answer_1_percentage)? $list->report_answer_1_percentage : '0'}}%;">&nbsp;</p> {{isset($list->report_answer_1_percentage)? $list->report_answer_1_percentage : '0'}}%
 																				</div>
 																			</td>
 																		</tr>
 
 																		@endif
-																		@if(isset($list['question_option_2']) && !empty($list['question_option_2']))
+
+																		@if(isset($list->report_question_option_2) && !empty($list->report_question_option_2))
 
 																		<tr>
 																			<td class="hidden-xs">2</td>
-																			<td><a href="{{url('/all/admin/campaign/participate/question-'.$list['answer_question_id'].'/2')}}" target="_blank">{{isset($list['question_option_2'])? $list['question_option_2'] : ''}}</a></td>
-																			<td>{{isset($list['question_answer_option_2'])? $list['question_answer_option_2'] : ''}}</td>
+																			<td><a href="{{url('/all/admin/campaign/participate/question-'.$list->report_details_question_id.'/2')}}" target="_blank">{{isset($list->report_question_option_2)? $list->report_question_option_2 : ''}}</a></td>
+																			<td>{{isset($list->report_answer_option_2_count)? $list->report_answer_option_2_count : ''}}</td>
 																			<td>
 																				<div class="ansPercen">
-																					<p style="width: {{isset($list['option_2_percent'])? $list['option_2_percent'] : '0'}}%;">&nbsp;</p> {{isset($list['option_2_percent'])? $list['option_2_percent'] : '0'}}%
+																					<p style="width: {{isset($list->report_answer_2_percentage)? $list->report_answer_2_percentage : '0'}}%;">&nbsp;</p> {{isset($list->report_answer_2_percentage)? $list->report_answer_2_percentage : '0'}}%
 																				</div>
 																			</td>
 																		</tr>
 
 																		@endif
-																		@if(isset($list['question_option_3']) && !empty($list['question_option_3']))
+																		@if(isset($list->report_question_option_3) && !empty($list->report_question_option_3))
 
 																		<tr>
 																			<td class="hidden-xs">3</td>
-																			<td><a href="{{url('/all/admin/campaign/participate/question-'.$list['answer_question_id'].'/3')}}" target="_blank">{{isset($list['question_option_3'])? $list['question_option_3'] : ''}}</a></td>
-																			<td>{{isset($list['question_answer_option_3'])? $list['question_answer_option_3'] : ''}}</td>
+																			<td><a href="{{url('/all/admin/campaign/participate/question-'.$list->answer_question_id.'/3')}}" target="_blank">{{isset($list->report_question_option_3)? $list->report_question_option_3 : ''}}</a></td>
+																			<td>{{isset($list->report_answer_option_3_count)? $list->report_answer_option_3_count : ''}}</td>
 																			<td>
 																				<div class="ansPercen">
-																					<p style="width: {{isset($list['option_3_percent'])? $list['option_3_percent'] : '0'}}%;">&nbsp;</p> {{isset($list['option_3_percent'])? $list['option_3_percent'] : '0'}}%
+																					<p style="width: {{isset($list->report_answer_3_percentage)? $list->report_answer_3_percentage : '0'}}%;">&nbsp;</p> {{isset($list->report_answer_3_percentage)? $list->report_answer_3_percentage : '0'}}%
 																				</div>
 																			</td>
 																		</tr>
 
 																		@endif
-																		@if(isset($list['question_option_4']) && !empty($list['question_option_4']))
+																		@if(isset($list->report_question_option_4) && !empty($list->report_question_option_4))
 
 																		<tr>
 																			<td class="hidden-xs">4</td>
-																			<td><a href="{{url('/all/admin/campaign/participate/question-'.$list['answer_question_id'].'/4')}}" target="_blank">{{isset($list['question_option_4'])? $list['question_option_4'] : ''}}</a></td>
-																			<td>{{isset($list['question_answer_option_4'])? $list['question_answer_option_4'] : ''}}</td>
+																			<td><a href="{{url('/all/admin/campaign/participate/question-'.$list->answer_question_id.'/4')}}" target="_blank">{{isset($list->report_question_option_4)? $list->report_question_option_4 : ''}}</a></td>
+																			<td>{{isset($list->report_answer_option_4_count)? $list->report_answer_option_4_count : ''}}</td>
 																			<td>
 																				<div class="ansPercen">
-																					<p style="width: {{isset($list['option_4_percent'])? $list['option_4_percent'] : '0'}}%;">&nbsp;</p> {{isset($list['option_4_percent'])? $list['option_4_percent'] : '0'}}%
+																					<p style="width: {{isset($list->report_answer_4_percentage)? $list->report_answer_4_percentage : '0'}}%;">&nbsp;</p> {{isset($list->report_answer_4_percentage)? $list->report_answer_4_percentage : '0'}}%
 																				</div>
 																			</td>
 																		</tr>
 
 																		@endif
 
-																		@if(isset($list['question_option_5']) && !empty($list['question_option_5']))
+																		@if(isset($list->report_question_option_5) && !empty($list->report_question_option_5))
 
 																			<tr>
 																				<td class="hidden-xs">5</td>
-																				<td><a href="{{url('/all/admin/campaign/participate/question-'.$list['answer_question_id'].'/5')}}" target="_blank">{{isset($list['question_option_5'])? $list['question_option_5'] : ''}}</a></td>
-																				<td>{{isset($list['question_answer_option_5'])? $list['question_answer_option_5'] : ''}}</td>
+																				<td><a href="{{url('/all/admin/campaign/participate/question-'.$list->answer_question_id.'/5')}}" target="_blank">{{isset($list->report_question_option_5)? $list->report_question_option_5 : ''}}</a></td>
+																				<td>{{isset($list->report_answer_option_5_count)? $list->report_answer_option_5_count : ''}}</td>
 																				<td>
 																					<div class="ansPercen">
-																						<p style="width: {{isset($list['option_5_percent'])? $list['option_5_percent'] : '0'}}%;">&nbsp;</p> {{isset($list['option_5_percent'])? $list['option_5_percent'] : '0'}}%
+																						<p style="width: {{isset($list->report_answer_5_percentage)? $list->report_answer_5_percentage : '0'}}%;">&nbsp;</p> {{isset($list->report_answer_5_percentage)? $list->report_answer_5_percentage : '0'}}%
 																					</div>
 																				</td>
 																			</tr>
@@ -388,90 +377,90 @@
 																		@endif
 
 
-																		@if(isset($list['question_option_6']) && !empty($list['question_option_6']))
+																		@if(isset($list->report_question_option_6) && !empty($list->report_question_option_6))
 
 																			<tr>
 																				<td class="hidden-xs">6</td>
-																				<td><a href="{{url('/all/admin/campaign/participate/question-'.$list['answer_question_id'].'/6')}}" target="_blank">{{isset($list['question_option_6'])? $list['question_option_6'] : ''}}</a></td>
-																				<td>{{isset($list['question_answer_option_6'])? $list['question_answer_option_6'] : ''}}</td>
+																				<td><a href="{{url('/all/admin/campaign/participate/question-'.$list->answer_question_id.'/6')}}" target="_blank">{{isset($list->report_question_option_6)? $list->report_question_option_6 : ''}}</a></td>
+																				<td>{{isset($list->report_answer_option_6_count)? $list->report_answer_option_6_count : ''}}</td>
 																				<td>
 																					<div class="ansPercen">
-																						<p style="width: {{isset($list['option_6_percent'])? $list['option_6_percent'] : '0'}}%;">&nbsp;</p> {{isset($list['option_6_percent'])? $list['option_6_percent'] : '0'}}%
+																						<p style="width: {{isset($list->report_answer_6_percentage)? $list->report_answer_6_percentage : '0'}}%;">&nbsp;</p> {{isset($list->report_answer_6_percentage)? $list->report_answer_6_percentage : '0'}}%
 																					</div>
 																				</td>
 																			</tr>
 
 																		@endif
 
-																		@if(isset($list['question_option_7']) && !empty($list['question_option_7']))
+																		@if(isset($list->report_question_option_7) && !empty($list->report_question_option_7))
 
 																			<tr>
 																				<td class="hidden-xs">7</td>
-																				<td><a href="{{url('/all/admin/campaign/participate/question-'.$list['answer_question_id'].'/7')}}" target="_blank">{{isset($list['question_option_7'])? $list['question_option_7'] : ''}}</a></td>
-																				<td>{{isset($list['question_answer_option_7'])? $list['question_answer_option_7'] : ''}}</td>
+																				<td><a href="{{url('/all/admin/campaign/participate/question-'.$list->answer_question_id.'/7')}}" target="_blank">{{isset($list->report_question_option_7)? $list->report_question_option_7 : ''}}</a></td>
+																				<td>{{isset($list->report_answer_option_7_count)? $list->report_answer_option_7_count : ''}}</td>
 																				<td>
 																					<div class="ansPercen">
-																						<p style="width: {{isset($list['option_7_percent'])? $list['option_7_percent'] : '0'}}%;">&nbsp;</p> {{isset($list['option_7_percent'])? $list['option_7_percent'] : '0'}}%
+																						<p style="width: {{isset($list->report_answer_7_percentage)? $list->report_answer_7_percentage : '0'}}%;">&nbsp;</p> {{isset($list->report_answer_7_percentage)? $list->report_answer_7_percentage : '0'}}%
 																					</div>
 																				</td>
 																			</tr>
 
 																		@endif
 
-																		@if(isset($list['question_option_8']) && !empty($list['question_option_8']))
+																		@if(isset($list->report_question_option_8) && !empty($list->report_question_option_8))
 
 																			<tr>
 																				<td class="hidden-xs">8</td>
-																				<td><a href="{{url('/all/admin/campaign/participate/question-'.$list['answer_question_id'].'/8')}}" target="_blank">{{isset($list['question_option_8'])? $list['question_option_8'] : ''}}</a></td>
-																				<td>{{isset($list['question_answer_option_8'])? $list['question_answer_option_8'] : ''}}</td>
+																				<td><a href="{{url('/all/admin/campaign/participate/question-'.$list->answer_question_id.'/8')}}" target="_blank">{{isset($list->report_question_option_8)? $list->report_question_option_8 : ''}}</a></td>
+																				<td>{{isset($list->report_answer_option_8_count)? $list->report_answer_option_8_count : ''}}</td>
 																				<td>
 																					<div class="ansPercen">
-																						<p style="width: {{isset($list['option_8_percent'])? $list['option_8_percent'] : '0'}}%;">&nbsp;</p> {{isset($list['option_8_percent'])? $list['option_8_percent'] : '0'}}%
+																						<p style="width: {{isset($list->report_answer_8_percentage)? $list->report_answer_8_percentage : '0'}}%;">&nbsp;</p> {{isset($list->report_answer_8_percentage)? $list->report_answer_8_percentage : '0'}}%
 																					</div>
 																				</td>
 																			</tr>
 
 																		@endif
 
-																		@if(isset($list['question_option_9']) && !empty($list['question_option_9']))
+																		@if(isset($list->report_question_option_9) && !empty($list->report_question_option_9))
 
 																			<tr>
 																				<td class="hidden-xs">9</td>
-																				<td><a href="{{url('/all/admin/campaign/participate/question-'.$list['answer_question_id'].'/9')}}" target="_blank">{{isset($list['question_option_9'])? $list['question_option_9'] : ''}}</a></td>
-																				<td>{{isset($list['question_answer_option_9'])? $list['question_answer_option_9'] : ''}}</td>
+																				<td><a href="{{url('/all/admin/campaign/participate/question-'.$list->answer_question_id.'/9')}}" target="_blank">{{isset($list->report_question_option_9)? $list->report_question_option_9 : ''}}</a></td>
+																				<td>{{isset($list->report_answer_option_9_count)? $list->report_answer_option_9_count : ''}}</td>
 																				<td>
 																					<div class="ansPercen">
-																						<p style="width: {{isset($list['option_9_percent'])? $list['option_9_percent'] : '0'}}%;">&nbsp;</p> {{isset($list['option_9_percent'])? $list['option_9_percent'] : '0'}}%
+																						<p style="width: {{isset($list->report_answer_9_percentage)? $list->report_answer_9_percentage : '0'}}%;">&nbsp;</p> {{isset($list->report_answer_9_percentage)? $list->report_answer_9_percentage : '0'}}%
 																					</div>
 																				</td>
 																			</tr>
 
 																		@endif
 
-																		@if(isset($list['question_option_10']) && !empty($list['question_option_10']))
+																		@if(isset($list->report_question_option_10) && !empty($list->report_question_option_10))
 
 																			<tr>
 																				<td class="hidden-xs">10</td>
-																				<td><a href="{{url('/all/admin/campaign/participate/question-'.$list['answer_question_id'].'/10')}}" target="_blank">{{isset($list['question_option_10'])? $list['question_option_10'] : ''}}</a></td>
-																				<td>{{isset($list['question_answer_option_10'])? $list['question_answer_option_10'] : ''}}</td>
+																				<td><a href="{{url('/all/admin/campaign/participate/question-'.$list->answer_question_id.'/10')}}" target="_blank">{{isset($list->report_question_option_10)? $list->report_question_option_10 : ''}}</a></td>
+																				<td>{{isset($list->report_answer_option_10_count)? $list->report_answer_option_10_count : ''}}</td>
 																				<td>
 																					<div class="ansPercen">
-																						<p style="width: {{isset($list['option_10_percent'])? $list['option_10_percent'] : '0'}}%;">&nbsp;</p> {{isset($list['option_10_percent'])? $list['option_10_percent'] : '0'}}%
+																						<p style="width: {{isset($list->report_answer_10_percentage)? $list->report_answer_10_percentage : '0'}}%;">&nbsp;</p> {{isset($list->report_answer_10_percentage)? $list->report_answer_10_percentage : '0'}}%
 																					</div>
 																				</td>
 																			</tr>
 
 																		@endif
 
-																		@if(isset($list['question_option_11']) && !empty($list['question_option_11']))
+																		@if(isset($list->report_question_option_11) && !empty($list->report_question_option_11))
 
 																			<tr>
 																				<td class="hidden-xs">11</td>
-																				<td><a href="{{url('/all/admin/campaign/participate/question-'.$list['answer_question_id'].'/11')}}" target="_blank">{{isset($list['question_option_11'])? $list['question_option_11'] : ''}}</a></td>
-																				<td>{{isset($list['question_answer_option_11'])? $list['question_answer_option_11'] : ''}}</td>
+																				<td><a href="{{url('/all/admin/campaign/participate/question-'.$list->answer_question_id.'/11')}}" target="_blank">{{isset($list->report_question_option_11)? $list->report_question_option_11 : ''}}</a></td>
+																				<td>{{isset($list->report_answer_option_11_count)? $list->report_answer_option_11_count : ''}}</td>
 																				<td>
 																					<div class="ansPercen">
-																						<p style="width: {{isset($list['option_11_percent'])? $list['option_11_percent'] : '0'}}%;">&nbsp;</p> {{isset($list['option_11_percent'])? $list['option_11_percent'] : '0'}}%
+																						<p style="width: {{isset($list->report_answer_11_percentage)? $list->report_answer_11_percentage : '0'}}%;">&nbsp;</p> {{isset($list->report_answer_11_percentage)? $list->report_answer_11_percentage : '0'}}%
 																					</div>
 																				</td>
 																			</tr>
@@ -495,12 +484,13 @@
 
 										</div>
 									</div>
+
 									<div role="tabpanel" class="tab-pane" id="Bar">
 
 										<div class="row m-35 mc-40">
 
-											@if(!empty($question_summery))
-											@foreach($question_summery as $key => $list)
+											@if(!empty($report_details_info))
+											@foreach($report_details_info as $key => $list)
 
 
 											<!-- ####columnbarchart###### -->
@@ -516,39 +506,36 @@
 														['Option', 'Answer', {
 															role: "style"
 														}],
-														["<?php echo $list['question_option_1']; ?>", <?php echo $list['question_answer_option_1']; ?>, "#b87333"],
-														["<?php echo $list['question_option_2']; ?>", <?php echo $list['question_answer_option_2']; ?>, "silver"],
+														["<?php echo $list->report_question_option_1; ?>", <?php echo $list->report_answer_option_1_count; ?>, "#b87333"],
+														["<?php echo $list->report_question_option_2; ?>", <?php echo $list->report_answer_option_2_count; ?>, "silver"],
 
-														<?php if (isset($list['question_option_3']) && !empty($list['question_option_3'])) { ?>
-														["<?php echo $list['question_option_3']; ?>", <?php echo $list['question_answer_option_3']; ?>, "gold"],
+														<?php if (isset($list->report_question_option_3) && !empty($list->report_question_option_3)) { ?>
+														["<?php echo $list->report_question_option_3; ?>", <?php echo $list->report_answer_option_3_count; ?>, "gold"],
 														<?php } ?>
-														<?php if (isset($list['question_option_4']) && !empty($list['question_option_4'])) { ?>
-														["<?php echo $list['question_option_4']; ?>", <?php echo $list['question_answer_option_4']; ?>, "#b87333"],
+														<?php if (isset($list->report_question_option_4) && !empty($list->report_question_option_4)) { ?>
+														["<?php echo $list->report_question_option_4; ?>", <?php echo $list->report_answer_option_4_count; ?>, "#b87333"],
 														<?php } ?>
-														<?php if (isset($list['question_option_5']) && !empty($list['question_option_5'])) { ?>
-														["<?php echo $list['question_option_5']; ?>", <?php echo $list['question_answer_option_5']; ?>, "#b87333"],
+														<?php if (isset($list->report_question_option_5) && !empty($list->report_question_option_5)) { ?>
+														["<?php echo $list->report_question_option_5; ?>", <?php echo $list->report_answer_option_5_count; ?>, "#b87333"],
 														<?php } ?>
-														<?php if (isset($list['question_option_6']) && !empty($list['question_option_6'])) { ?>
-														["<?php echo $list['question_option_6']; ?>", <?php echo $list['question_answer_option_6']; ?>, "#b87333"],
+														<?php if (isset($list->report_question_option_6) && !empty($list->report_question_option_6)) { ?>
+														["<?php echo $list->report_question_option_6; ?>", <?php echo $list->report_answer_option_6_count; ?>, "#b87333"],
 														<?php } ?>
-														<?php if (isset($list['question_option_7']) && !empty($list['question_option_7'])) { ?>
-														["<?php echo $list['question_option_7']; ?>", <?php echo $list['question_answer_option_7']; ?>, "#b87333"],
+														<?php if (isset($list->report_question_option_7) && !empty($list->report_question_option_7)) { ?>
+														["<?php echo $list->report_question_option_7; ?>", <?php echo $list->report_answer_option_7_count; ?>, "#b87333"],
 														<?php } ?>
-														<?php if (isset($list['question_option_8']) && !empty($list['question_option_8'])) { ?>
-														["<?php echo $list['question_option_8']; ?>", <?php echo $list['question_answer_option_8']; ?>, "#b87333"],
+														<?php if (isset($list->report_question_option_8) && !empty($list->report_question_option_8)) { ?>
+														["<?php echo $list->report_question_option_8; ?>", <?php echo $list->report_answer_option_8_count; ?>, "#b87333"],
 														<?php } ?>
-														<?php if (isset($list['question_option_9']) && !empty($list['question_option_9'])) { ?>
-														["<?php echo $list['question_option_9']; ?>", <?php echo $list['question_answer_option_9']; ?>, "#b87333"],
+														<?php if (isset($list->report_question_option_9) && !empty($list->report_question_option_9)) { ?>
+														["<?php echo $list->report_question_option_9; ?>", <?php echo $list->report_answer_option_9_count; ?>, "#b87333"],
 														<?php } ?>
-														<?php if (isset($list['question_option_10']) && !empty($list['question_option_10'])) { ?>
-														["<?php echo $list['question_option_10']; ?>", <?php echo $list['question_answer_option_10']; ?>, "#b87333"],
+														<?php if (isset($list->report_question_option_10) && !empty($list->report_question_option_10)) { ?>
+														["<?php echo $list->report_question_option_10; ?>", <?php echo $list->report_answer_option_10_count; ?>, "#b87333"],
 														<?php } ?>
-														<?php if (isset($list['question_option_11']) && !empty($list['question_option_11'])) { ?>
-														["<?php echo $list['question_option_11']; ?>", <?php echo $list['question_answer_option_11']; ?>, "#b87333"]
+														<?php if (isset($list->report_question_option_11) && !empty($list->report_question_option_11)) { ?>
+														["<?php echo $list->report_question_option_11; ?>", <?php echo $list->report_answer_option_11_count; ?>, "#b87333"]
 														<?php } ?>
-														// <?php if (isset($list['question_option_new']) && !empty($list['question_answer_text_value'])) { ?>
-														// ['<?php echo $list['question_option_new']; ?>', <?php echo $list['question_answer_text_value']; ?>, "#b87333"]
-														// <?php } ?>
 
 													]);
 
@@ -560,7 +547,7 @@
 															position: 'none'
 														},
 														chart: {
-															// title: '<?php echo $list['question_title']; ?>'
+															// title: '<?php echo $list->report_details_question_title; ?>'
 														},
 														axes: {
 															x: {
@@ -591,16 +578,15 @@
 														<div class="panel panel-default chartBody">
 															<div class="panel-heading">
 																<div class="qTitleWrap">
-																	<div class="qnumber">Q<?php echo $key; ?></div>
+																	<div class="qnumber">Q<?php echo $key+1; ?></div>
 																	<h3 class="qTitle">
-																		{{$list['question_title']}}
+																		{{$list->report_details_question_title}}
 																	</h3>
 																</div>
 
 															</div>
 															<div class="panel-body">
 																<div class="top_x_div_bar" id="top_x_div<?php echo $key; ?>" style="width: 100% !important; height: 400px; align-content: center;">barchart_values<?php echo $key; ?></div><br />
-																<!-- <table class="table table-striped table-bordered table-hover table-full-width" id="sample_<?php echo $key + 3; ?>"> -->
 																<table class="table table-striped table-bordered table-hover table-full-width">
 																	<thead>
 																		<tr>
@@ -612,156 +598,156 @@
 																	</thead>
 																	<tbody>
 
-																		@if(isset($list['question_option_1']) && !empty($list['question_option_1']))
+																		@if(isset($list->report_question_option_1) && !empty($list->report_question_option_1))
 
 																		<tr>
 																			<td class="hidden-xs">1</td>
-																			<td><a href="{{url('/all/admin/campaign/participate/question-'.$list['answer_question_id'].'/1')}}" target="_blank">{{isset($list['question_option_1'])? $list['question_option_1'] : ''}}</a></td>
-																			<td>{{isset($list['question_answer_option_1'])? $list['question_answer_option_1'] : ''}}</td>
+																			<td><a href="{{url('/all/admin/campaign/participate/question-'.$list->report_details_question_id.'/1')}}" target="_blank">{{isset($list->report_question_option_1)? $list->report_question_option_1 : ''}}</a></td>
+																			<td>{{isset($list->report_answer_option_1_count)? $list->report_answer_option_1_count : ''}}</td>
 																			<td>
 																				<div class="ansPercen">
-																					<p style="width: {{isset($list['option_1_percent'])? $list['option_1_percent'] : '0'}}%;">&nbsp;</p> {{isset($list['option_1_percent'])? $list['option_1_percent'] : '0'}}%
+																					<p style="width: {{isset($list->report_answer_1_percentage)? $list->report_answer_1_percentage : '0'}}%;">&nbsp;</p> {{isset($list->report_answer_1_percentage)? $list->report_answer_1_percentage : '0'}}%
 																				</div>
 																			</td>
 																		</tr>
 
 																		@endif
-																		@if(isset($list['question_option_2']) && !empty($list['question_option_2']))
+																		@if(isset($list->report_question_option_2) && !empty($list->report_question_option_2))
 
 																		<tr>
 																			<td class="hidden-xs">2</td>
-																			<td><a href="{{url('/all/admin/campaign/participate/question-'.$list['answer_question_id'].'/1')}}" target="_blank">{{isset($list['question_option_2'])? $list['question_option_2'] : ''}}</a></td>
-																			<td>{{isset($list['question_answer_option_2'])? $list['question_answer_option_2'] : ''}}</td>
+																			<td><a href="{{url('/all/admin/campaign/participate/question-'.$list->report_details_question_id.'/1')}}" target="_blank">{{isset($list->report_question_option_2)? $list->report_question_option_2 : ''}}</a></td>
+																			<td>{{isset($list->report_answer_option_2_count)? $list->report_answer_option_2_count : ''}}</td>
 																			<td>
 																				<div class="ansPercen">
-																					<p style="width: {{isset($list['option_2_percent'])? $list['option_2_percent'] : '0'}}%;">&nbsp;</p> {{isset($list['option_2_percent'])? $list['option_2_percent'] : '0'}}%
+																					<p style="width: {{isset($list->report_answer_2_percentage)? $list->report_answer_2_percentage : '0'}}%;">&nbsp;</p> {{isset($list->report_answer_2_percentage)? $list->report_answer_2_percentage : '0'}}%
 																				</div>
 																			</td>
 																		</tr>
 
 																		@endif
-																		@if(isset($list['question_option_3']) && !empty($list['question_option_3']))
+																		@if(isset($list->report_question_option_3) && !empty($list->report_question_option_3))
 
 																		<tr>
 																			<td class="hidden-xs">3</td>
-																			<td><a href="{{url('/all/admin/campaign/participate/question-'.$list['answer_question_id'].'/1')}}" target="_blank">{{isset($list['question_option_3'])? $list['question_option_3'] : ''}}</a></td>
-																			<td>{{isset($list['question_answer_option_3'])? $list['question_answer_option_3'] : ''}}</td>
+																			<td><a href="{{url('/all/admin/campaign/participate/question-'.$list->report_details_question_id.'/1')}}" target="_blank">{{isset($list->report_question_option_3)? $list->report_question_option_3 : ''}}</a></td>
+																			<td>{{isset($list->report_answer_option_3_count)? $list->report_answer_option_3_count : ''}}</td>
 																			<td>
 																				<div class="ansPercen">
-																					<p style="width: {{isset($list['option_3_percent'])? $list['option_3_percent'] : '0'}}%;">&nbsp;</p> {{isset($list['option_3_percent'])? $list['option_3_percent'] : '0'}}%
+																					<p style="width: {{isset($list->report_answer_3_percentage)? $list->report_answer_3_percentage : '0'}}%;">&nbsp;</p> {{isset($list->report_answer_3_percentage)? $list->report_answer_3_percentage : '0'}}%
 																				</div>
 																			</td>
 																		</tr>
 
 																		@endif
 
-																		@if(isset($list['question_option_4']) && !empty($list['question_option_4']))
+																		@if(isset($list->report_question_option_4) && !empty($list->report_question_option_4))
 
 																		<tr>
 																			<td class="hidden-xs">4</td>
-																			<td><a href="{{url('/all/admin/campaign/participate/question-'.$list['answer_question_id'].'/1')}}" target="_blank">{{isset($list['question_option_4'])? $list['question_option_4'] : ''}}</a></td>
-																			<td>{{isset($list['question_answer_option_4'])? $list['question_answer_option_4'] : ''}}</td>
+																			<td><a href="{{url('/all/admin/campaign/participate/question-'.$list->report_details_question_id.'/1')}}" target="_blank">{{isset($list->report_question_option_4)? $list->report_question_option_4 : ''}}</a></td>
+																			<td>{{isset($list->report_answer_option_4_count)? $list->report_answer_option_4_count : ''}}</td>
 																			<td>
 																				<div class="ansPercen">
-																					<p style="width: {{isset($list['option_4_percent'])? $list['option_4_percent'] : '0'}}%;">&nbsp;</p> {{isset($list['option_4_percent'])? $list['option_4_percent'] : '0'}}%
+																					<p style="width: {{isset($list->report_answer_4_percentage)? $list->report_answer_4_percentage : '0'}}%;">&nbsp;</p> {{isset($list->report_answer_4_percentage)? $list->report_answer_4_percentage : '0'}}%
 																				</div>
 																			</td>
 																		</tr>
 																		@endif
 
-																		@if(isset($list['question_option_5']) && !empty($list['question_option_5']))
+																		@if(isset($list->report_question_option_5) && !empty($list->report_question_option_5))
 
 																		<tr>
 																			<td class="hidden-xs">5</td>
-																			<td><a href="{{url('/all/admin/campaign/participate/question-'.$list['answer_question_id'].'/5')}}" target="_blank">{{isset($list['question_option_5'])? $list['question_option_5'] : ''}}</a></td>
-																			<td>{{isset($list['question_answer_option_5'])? $list['question_answer_option_5'] : ''}}</td>
+																			<td><a href="{{url('/all/admin/campaign/participate/question-'.$list->report_details_question_id.'/5')}}" target="_blank">{{isset($list->report_question_option_5)? $list->report_question_option_5 : ''}}</a></td>
+																			<td>{{isset($list->report_answer_option_5_count)? $list->report_answer_option_5_count : ''}}</td>
 																			<td>
 																				<div class="ansPercen">
-																					<p style="width: {{isset($list['option_5_percent'])? $list['option_5_percent'] : '0'}}%;">&nbsp;</p> {{isset($list['option_5_percent'])? $list['option_5_percent'] : '0'}}%
+																					<p style="width: {{isset($list->report_answer_5_percentage)? $list->report_answer_5_percentage : '0'}}%;">&nbsp;</p> {{isset($list->report_answer_5_percentage)? $list->report_answer_5_percentage : '0'}}%
 																				</div>
 																			</td>
 																		</tr>
 																		@endif
 
-																		@if(isset($list['question_option_6']) && !empty($list['question_option_6']))
+																		@if(isset($list->report_question_option_6) && !empty($list->report_question_option_6))
 
 																		<tr>
 																			<td class="hidden-xs">6</td>
-																			<td><a href="{{url('/all/admin/campaign/participate/question-'.$list['answer_question_id'].'/6')}}" target="_blank">{{isset($list['question_option_6'])? $list['question_option_6'] : ''}}</a></td>
-																			<td>{{isset($list['question_answer_option_6'])? $list['question_answer_option_6'] : ''}}</td>
+																			<td><a href="{{url('/all/admin/campaign/participate/question-'.$list->report_details_question_id.'/6')}}" target="_blank">{{isset($list->report_question_option_6)? $list->report_question_option_6 : ''}}</a></td>
+																			<td>{{isset($list->report_answer_option_6_count)? $list->report_answer_option_6_count : ''}}</td>
 																			<td>
 																				<div class="ansPercen">
-																					<p style="width: {{isset($list['option_6_percent'])? $list['option_6_percent'] : '0'}}%;">&nbsp;</p> {{isset($list['option_6_percent'])? $list['option_6_percent'] : '0'}}%
+																					<p style="width: {{isset($list->report_answer_6_percentage)? $list->report_answer_6_percentage : '0'}}%;">&nbsp;</p> {{isset($list->report_answer_6_percentage)? $list->report_answer_6_percentage : '0'}}%
 																				</div>
 																			</td>
 																		</tr>
 																		@endif
 
-																		@if(isset($list['question_option_7']) && !empty($list['question_option_7']))
+																		@if(isset($list->report_question_option_7) && !empty($list->report_question_option_7))
 
 																		<tr>
 																			<td class="hidden-xs">7</td>
-																			<td><a href="{{url('/all/admin/campaign/participate/question-'.$list['answer_question_id'].'/7')}}" target="_blank">{{isset($list['question_option_7'])? $list['question_option_7'] : ''}}</a></td>
-																			<td>{{isset($list['question_answer_option_7'])? $list['question_answer_option_7'] : ''}}</td>
+																			<td><a href="{{url('/all/admin/campaign/participate/question-'.$list->report_details_question_id.'/7')}}" target="_blank">{{isset($list->report_question_option_7)? $list->report_question_option_7 : ''}}</a></td>
+																			<td>{{isset($list->report_answer_option_7_count)? $list->report_answer_option_7_count : ''}}</td>
 																			<td>
 																				<div class="ansPercen">
-																					<p style="width: {{isset($list['option_7_percent'])? $list['option_7_percent'] : '0'}}%;">&nbsp;</p> {{isset($list['option_7_percent'])? $list['option_7_percent'] : '0'}}%
+																					<p style="width: {{isset($list->report_answer_7_percentage)? $list->report_answer_7_percentage : '0'}}%;">&nbsp;</p> {{isset($list->report_answer_7_percentage)? $list->report_answer_7_percentage : '0'}}%
 																				</div>
 																			</td>
 																		</tr>
 																		@endif
 
-																		@if(isset($list['question_option_8']) && !empty($list['question_option_8']))
+																		@if(isset($list->report_question_option_8) && !empty($list->report_question_option_8))
 
 																		<tr>
 																			<td class="hidden-xs">8</td>
-																			<td><a href="{{url('/all/admin/campaign/participate/question-'.$list['answer_question_id'].'/8')}}" target="_blank">{{isset($list['question_option_8'])? $list['question_option_8'] : ''}}</a></td>
-																			<td>{{isset($list['question_answer_option_8'])? $list['question_answer_option_8'] : ''}}</td>
+																			<td><a href="{{url('/all/admin/campaign/participate/question-'.$list->report_details_question_id.'/8')}}" target="_blank">{{isset($list->report_question_option_8)? $list->report_question_option_8 : ''}}</a></td>
+																			<td>{{isset($list->report_answer_option_8_count)? $list->report_answer_option_8_count : ''}}</td>
 																			<td>
 																				<div class="ansPercen">
-																					<p style="width: {{isset($list['option_8_percent'])? $list['option_8_percent'] : '0'}}%;">&nbsp;</p> {{isset($list['option_8_percent'])? $list['option_8_percent'] : '0'}}%
+																					<p style="width: {{isset($list->report_answer_8_percentage)? $list->report_answer_8_percentage : '0'}}%;">&nbsp;</p> {{isset($list->report_answer_8_percentage)? $list->report_answer_8_percentage : '0'}}%
 																				</div>
 																			</td>
 																		</tr>
 																		@endif
 
-																		@if(isset($list['question_option_9']) && !empty($list['question_option_9']))
+																		@if(isset($list->report_question_option_9) && !empty($list->report_question_option_9))
 
 																		<tr>
 																			<td class="hidden-xs">9</td>
-																			<td><a href="{{url('/all/admin/campaign/participate/question-'.$list['answer_question_id'].'/9')}}" target="_blank">{{isset($list['question_option_9'])? $list['question_option_9'] : ''}}</a></td>
-																			<td>{{isset($list['question_answer_option_9'])? $list['question_answer_option_9'] : ''}}</td>
+																			<td><a href="{{url('/all/admin/campaign/participate/question-'.$list->report_details_question_id.'/9')}}" target="_blank">{{isset($list->report_question_option_9)? $list->report_question_option_9 : ''}}</a></td>
+																			<td>{{isset($list->report_answer_option_9_count)? $list->report_answer_option_9_count : ''}}</td>
 																			<td>
 																				<div class="ansPercen">
-																					<p style="width: {{isset($list['option_9_percent'])? $list['option_9_percent'] : '0'}}%;">&nbsp;</p> {{isset($list['option_9_percent'])? $list['option_9_percent'] : '0'}}%
+																					<p style="width: {{isset($list->report_answer_9_percentage)? $list->report_answer_9_percentage : '0'}}%;">&nbsp;</p> {{isset($list->report_answer_9_percentage)? $list->report_answer_9_percentage : '0'}}%
 																				</div>
 																			</td>
 																		</tr>
 																		@endif
 
-																		@if(isset($list['question_option_10']) && !empty($list['question_option_10']))
+																		@if(isset($list->report_question_option_10) && !empty($list->report_question_option_10))
 
 																		<tr>
 																			<td class="hidden-xs">10</td>
-																			<td><a href="{{url('/all/admin/campaign/participate/question-'.$list['answer_question_id'].'/10')}}" target="_blank">{{isset($list['question_option_10'])? $list['question_option_10'] : ''}}</a></td>
-																			<td>{{isset($list['question_answer_option_10'])? $list['question_answer_option_10'] : ''}}</td>
+																			<td><a href="{{url('/all/admin/campaign/participate/question-'.$list->report_details_question_id.'/10')}}" target="_blank">{{isset($list->report_question_option_10)? $list->report_question_option_10 : ''}}</a></td>
+																			<td>{{isset($list->report_answer_option_10_count)? $list->report_answer_option_10_count : ''}}</td>
 																			<td>
 																				<div class="ansPercen">
-																					<p style="width: {{isset($list['option_10_percent'])? $list['option_10_percent'] : '0'}}%;">&nbsp;</p> {{isset($list['option_10_percent'])? $list['option_10_percent'] : '0'}}%
+																					<p style="width: {{isset($list->report_answer_10_percentage)? $list->report_answer_10_percentage : '0'}}%;">&nbsp;</p> {{isset($list->report_answer_10_percentage)? $list->report_answer_10_percentage : '0'}}%
 																				</div>
 																			</td>
 																		</tr>
 																		@endif
 
-																		@if(isset($list['question_option_11']) && !empty($list['question_option_11']))
+																		@if(isset($list->report_question_option_11) && !empty($list->report_question_option_11))
 
 																		<tr>
 																			<td class="hidden-xs">11</td>
-																			<td><a href="{{url('/all/admin/campaign/participate/question-'.$list['answer_question_id'].'/11')}}" target="_blank">{{isset($list['question_option_11'])? $list['question_option_11'] : ''}}</a></td>
-																			<td>{{isset($list['question_answer_option_11'])? $list['question_answer_option_11'] : ''}}</td>
+																			<td><a href="{{url('/all/admin/campaign/participate/question-'.$list->report_details_question_id.'/11')}}" target="_blank">{{isset($list->report_question_option_11)? $list->report_question_option_11 : ''}}</a></td>
+																			<td>{{isset($list->report_answer_option_11_count)? $list->report_answer_option_11_count : ''}}</td>
 																			<td>
 																				<div class="ansPercen">
-																					<p style="width: {{isset($list['option_11_percent'])? $list['option_11_percent'] : '0'}}%;">&nbsp;</p> {{isset($list['option_11_percent'])? $list['option_11_percent'] : '0'}}%
+																					<p style="width: {{isset($list->option_11_percent)? $list->option_11_percent : '0'}}%;">&nbsp;</p> {{isset($list->option_11_percent)? $list->option_11_percent : '0'}}%
 																				</div>
 																			</td>
 																		</tr>
@@ -780,13 +766,14 @@
 
 										</div>
 									</div>
+
 									<div role="tabpanel" class="tab-pane" id="Line">
 
 										<div class="row m-35 mc-40">
 
 
-											@if(!empty($question_summery))
-											@foreach($question_summery as $key => $list)
+											@if(!empty($report_details_info))
+											@foreach($report_details_info as $key => $list)
 
 											<!-- ####linechart###### -->
 											<script type="text/javascript">
@@ -798,38 +785,38 @@
 												function drawChart<?php echo $key; ?>() {
 													var data = google.visualization.arrayToDataTable([
 														['Option', 'Answer'],
-														["<?php echo $list['question_option_1']; ?>", <?php echo $list['question_answer_option_1']; ?>],
-														["<?php echo $list['question_option_2']; ?>", <?php echo $list['question_answer_option_2']; ?>],
-														<?php if (isset($list['question_option_3']) && !empty($list['question_option_3'])) { ?>["<?php echo $list['question_option_3']; ?>", <?php echo $list['question_answer_option_3']; ?>],
+														["<?php echo $list->report_question_option_1; ?>", <?php echo $list->report_answer_option_1_count; ?>],
+														["<?php echo $list->report_question_option_2; ?>", <?php echo $list->report_answer_option_2_count; ?>],
+														<?php if (isset($list->report_question_option_3) && !empty($list->report_question_option_3)) { ?>["<?php echo $list->report_question_option_3; ?>", <?php echo $list->report_answer_option_3_count; ?>],
 														<?php } ?>
-														<?php if (isset($list['question_option_4']) && !empty($list['question_option_4'])) { ?>["<?php echo $list['question_option_4']; ?>", <?php echo $list['question_answer_option_4']; ?>],
-														<?php } ?>
-
-														<?php if (isset($list['question_option_5']) && !empty($list['question_option_5'])) { ?>["<?php echo $list['question_option_5']; ?>", <?php echo $list['question_answer_option_5']; ?>],
+														<?php if (isset($list->report_question_option_4) && !empty($list->report_question_option_4)) { ?>["<?php echo $list->report_question_option_4; ?>", <?php echo $list->report_answer_option_4_count; ?>],
 														<?php } ?>
 
-														<?php if (isset($list['question_option_6']) && !empty($list['question_option_6'])) { ?>["<?php echo $list['question_option_6']; ?>", <?php echo $list['question_answer_option_6']; ?>],
+														<?php if (isset($list->report_question_option_5) && !empty($list->report_question_option_5)) { ?>["<?php echo $list->report_question_option_5; ?>", <?php echo $list->report_answer_option_5_count; ?>],
 														<?php } ?>
 
-														<?php if (isset($list['question_option_7']) && !empty($list['question_option_7'])) { ?>["<?php echo $list['question_option_7']; ?>", <?php echo $list['question_answer_option_7']; ?>],
+														<?php if (isset($list->report_question_option_6) && !empty($list->report_question_option_6)) { ?>["<?php echo $list->report_question_option_6; ?>", <?php echo $list->report_answer_option_6_count; ?>],
 														<?php } ?>
 
-														<?php if (isset($list['question_option_8']) && !empty($list['question_option_8'])) { ?>["<?php echo $list['question_option_8']; ?>", <?php echo $list['question_answer_option_8']; ?>],
+														<?php if (isset($list->report_question_option_7) && !empty($list->report_question_option_7)) { ?>["<?php echo $list->report_question_option_7; ?>", <?php echo $list->report_answer_option_7_count; ?>],
 														<?php } ?>
 
-														<?php if (isset($list['question_option_9']) && !empty($list['question_option_9'])) { ?>["<?php echo $list['question_option_9']; ?>", <?php echo $list['question_answer_option_9']; ?>],
+														<?php if (isset($list->report_question_option_8) && !empty($list->report_question_option_8)) { ?>["<?php echo $list->report_question_option_8; ?>", <?php echo $list->report_answer_option_8_count; ?>],
 														<?php } ?>
 
-														<?php if (isset($list['question_option_10']) && !empty($list['question_option_10'])) { ?>["<?php echo $list['question_option_10']; ?>", <?php echo $list['question_answer_option_10']; ?>],
+														<?php if (isset($list->report_question_option_9) && !empty($list->report_question_option_9)) { ?>["<?php echo $list->report_question_option_9; ?>", <?php echo $list->report_answer_option_9_count; ?>],
 														<?php } ?>
 
-														<?php if (isset($list['question_option_11']) && !empty($list['question_option_11'])) { ?>["<?php echo $list['question_option_11']; ?>", <?php echo $list['question_answer_option_11']; ?>]
+														<?php if (isset($list->report_question_option_10) && !empty($list->report_question_option_10)) { ?>["<?php echo $list->report_question_option_10; ?>", <?php echo $list->report_answer_option_10_count; ?>],
 														<?php } ?>
-														// ["<?php echo $list['question_option_new']; ?>", <?php echo $list['question_answer_text_value']; ?>]
+
+														<?php if (isset($list->report_question_option_11) && !empty($list->report_question_option_11)) { ?>["<?php echo $list->report_question_option_11; ?>", <?php echo $list->report_answer_option_11_count; ?>]
+														<?php } ?>
+														
 													]);
 
 													var options = {
-														// title: '<?php echo $list['question_title']; ?>',
+														// title: '<?php echo $list->report_details_question_title; ?>',
 														curveType: 'function',
 														legend: {
 															position: 'bottom'
@@ -857,7 +844,7 @@
 																<div class="qTitleWrap">
 																	<div class="qnumber">Q<?php echo $key; ?></div>
 																	<h3 class="qTitle">
-																		{{$list['question_title']}}
+																		{{$list->report_details_question_title}}
 																	</h3>
 																</div>
 
@@ -866,7 +853,6 @@
 																<div id="curve_chart<?php echo $key; ?>" style="width: 100%; height: 400px"></div>
 
 
-																<!-- <table class="table table-striped table-bordered table-hover table-full-width" id="sample_<?php echo $key + 3; ?>"> -->
 																<table class="table table-striped table-bordered table-hover table-full-width">
 																	<thead>
 																		<tr>
@@ -878,73 +864,73 @@
 																	</thead>
 																	<tbody>
 
-																		@if(isset($list['question_option_1']) && !empty($list['question_option_1']))
+																		@if(isset($list->report_question_option_1) && !empty($list->report_question_option_1))
 
 																		<tr>
 																			<td class="hidden-xs">1</td>
-																			<td><a href="{{url('/all/admin/campaign/participate/question-'.$list['answer_question_id'].'/1')}}" target="_blank">{{isset($list['question_option_1'])? $list['question_option_1'] : ''}}</a></td>
-																			<td>{{isset($list['question_answer_option_1'])? $list['question_answer_option_1'] : ''}}</td>
+																			<td><a href="{{url('/all/admin/campaign/participate/question-'.$list->report_details_question_id.'/1')}}" target="_blank">{{isset($list->report_question_option_1)? $list->report_question_option_1 : ''}}</a></td>
+																			<td>{{isset($list->report_answer_option_1_count)? $list->report_answer_option_1_count : ''}}</td>
 																			<td>
 																				<div class="ansPercen">
-																					<p style="width: {{isset($list['option_1_percent'])? $list['option_1_percent'] : '0'}}%;">&nbsp;</p> {{isset($list['option_1_percent'])? $list['option_1_percent'] : '0'}}%
+																					<p style="width: {{isset($list->report_answer_1_percentage)? $list->report_answer_1_percentage : '0'}}%;">&nbsp;</p> {{isset($list->report_answer_1_percentage)? $list->report_answer_1_percentage : '0'}}%
 																				</div>
 																			</td>
 																		</tr>
 
 																		@endif
-																		@if(isset($list['question_option_2']) && !empty($list['question_option_2']))
+																		@if(isset($list->report_question_option_2) && !empty($list->report_question_option_2))
 
 																		<tr>
 																			<td class="hidden-xs">2</td>
-																			<td><a href="{{url('/all/admin/campaign/participate/question-'.$list['answer_question_id'].'/2')}}" target="_blank">{{isset($list['question_option_2'])? $list['question_option_2'] : ''}}</a></td>
-																			<td>{{isset($list['question_answer_option_2'])? $list['question_answer_option_2'] : ''}}</td>
+																			<td><a href="{{url('/all/admin/campaign/participate/question-'.$list->report_details_question_id.'/2')}}" target="_blank">{{isset($list->report_question_option_2)? $list->report_question_option_2 : ''}}</a></td>
+																			<td>{{isset($list->report_answer_option_2_count)? $list->report_answer_option_2_count : ''}}</td>
 																			<td>
 																				<div class="ansPercen">
-																					<p style="width: {{isset($list['option_2_percent'])? $list['option_2_percent'] : '0'}}%;">&nbsp;</p> {{isset($list['option_2_percent'])? $list['option_2_percent'] : '0'}}%
+																					<p style="width: {{isset($list->report_answer_2_percentage)? $list->report_answer_2_percentage : '0'}}%;">&nbsp;</p> {{isset($list->report_answer_2_percentage)? $list->report_answer_2_percentage : '0'}}%
 																				</div>
 																			</td>
 																		</tr>
 
 																		@endif
-																		@if(isset($list['question_option_3']) && !empty($list['question_option_3']))
+																		@if(isset($list->report_question_option_3) && !empty($list->report_question_option_3))
 
 																		<tr>
 																			<td class="hidden-xs">3</td>
-																			<td><a href="{{url('/all/admin/campaign/participate/question-'.$list['answer_question_id'].'/3')}}" target="_blank">{{isset($list['question_option_3'])? $list['question_option_3'] : ''}}</a></td>
-																			<td>{{isset($list['question_answer_option_3'])? $list['question_answer_option_3'] : ''}}</td>
+																			<td><a href="{{url('/all/admin/campaign/participate/question-'.$list->report_details_question_id.'/3')}}" target="_blank">{{isset($list->report_question_option_3)? $list->report_question_option_3 : ''}}</a></td>
+																			<td>{{isset($list->report_answer_option_3_count)? $list->report_answer_option_3_count : ''}}</td>
 																			<td>
 																				<div class="ansPercen">
-																					<p style="width: {{isset($list['option_3_percent'])? $list['option_3_percent'] : '0'}}%;">&nbsp;</p> {{isset($list['option_3_percent'])? $list['option_3_percent'] : '0'}}%
+																					<p style="width: {{isset($list->report_answer_3_percentage)? $list->report_answer_3_percentage : '0'}}%;">&nbsp;</p> {{isset($list->report_answer_3_percentage)? $list->report_answer_3_percentage : '0'}}%
 																				</div>
 																			</td>
 																		</tr>
 
 																		@endif
 
-																		@if(isset($list['question_option_4']) && !empty($list['question_option_4']))
+																		@if(isset($list->report_question_option_4) && !empty($list->report_question_option_4))
 
 																		<tr>
 																			<td class="hidden-xs">4</td>
-																			<td><a href="{{url('/all/admin/campaign/participate/question-'.$list['answer_question_id'].'/4')}}" target="_blank">{{isset($list['question_option_4'])? $list['question_option_4'] : ''}}</a></td>
-																			<td>{{isset($list['question_answer_option_4'])? $list['question_answer_option_4'] : ''}}</td>
+																			<td><a href="{{url('/all/admin/campaign/participate/question-'.$list->report_details_question_id.'/4')}}" target="_blank">{{isset($list->report_question_option_4)? $list->report_question_option_4 : ''}}</a></td>
+																			<td>{{isset($list->report_answer_option_4_count)? $list->report_answer_option_4_count : ''}}</td>
 																			<td>
 																				<div class="ansPercen">
-																					<p style="width: {{isset($list['option_4_percent'])? $list['option_4_percent'] : '0'}}%;">&nbsp;</p> {{isset($list['option_4_percent'])? $list['option_4_percent'] : '0'}}%
+																					<p style="width: {{isset($list->report_answer_4_percentage)? $list->report_answer_4_percentage : '0'}}%;">&nbsp;</p> {{isset($list->report_answer_4_percentage)? $list->report_answer_4_percentage : '0'}}%
 																				</div>
 																			</td>
 																		</tr>
 
 																		@endif
 
-																		@if(isset($list['question_option_5']) && !empty($list['question_option_5']))
+																		@if(isset($list->report_question_option_5) && !empty($list->report_question_option_5))
 
 																			<tr>
 																				<td class="hidden-xs">5</td>
-																				<td><a href="{{url('/all/admin/campaign/participate/question-'.$list['answer_question_id'].'/5')}}" target="_blank">{{isset($list['question_option_5'])? $list['question_option_5'] : ''}}</a></td>
-																				<td>{{isset($list['question_answer_option_5'])? $list['question_answer_option_5'] : ''}}</td>
+																				<td><a href="{{url('/all/admin/campaign/participate/question-'.$list->report_details_question_id.'/5')}}" target="_blank">{{isset($list->report_question_option_5)? $list->report_question_option_5 : ''}}</a></td>
+																				<td>{{isset($list->report_answer_option_5_count)? $list->report_answer_option_5_count : ''}}</td>
 																				<td>
 																					<div class="ansPercen">
-																						<p style="width: {{isset($list['option_5_percent'])? $list['option_5_percent'] : '0'}}%;">&nbsp;</p> {{isset($list['option_5_percent'])? $list['option_5_percent'] : '0'}}%
+																						<p style="width: {{isset($list->report_answer_5_percentage)? $list->report_answer_5_percentage : '0'}}%;">&nbsp;</p> {{isset($list->report_answer_5_percentage)? $list->report_answer_5_percentage : '0'}}%
 																					</div>
 																				</td>
 																			</tr>
@@ -952,15 +938,15 @@
 																		@endif
 
 
-																		@if(isset($list['question_option_6']) && !empty($list['question_option_6']))
+																		@if(isset($list->report_question_option_6) && !empty($list->report_question_option_6))
 
 																			<tr>
 																				<td class="hidden-xs">6</td>
-																				<td><a href="{{url('/all/admin/campaign/participate/question-'.$list['answer_question_id'].'/6')}}" target="_blank">{{isset($list['question_option_6'])? $list['question_option_6'] : ''}}</a></td>
-																				<td>{{isset($list['question_answer_option_6'])? $list['question_answer_option_6'] : ''}}</td>
+																				<td><a href="{{url('/all/admin/campaign/participate/question-'.$list->report_details_question_id.'/6')}}" target="_blank">{{isset($list->report_question_option_6)? $list->report_question_option_6 : ''}}</a></td>
+																				<td>{{isset($list->report_answer_option_6_count)? $list->report_answer_option_6_count : ''}}</td>
 																				<td>
 																					<div class="ansPercen">
-																						<p style="width: {{isset($list['option_6_percent'])? $list['option_6_percent'] : '0'}}%;">&nbsp;</p> {{isset($list['option_6_percent'])? $list['option_6_percent'] : '0'}}%
+																						<p style="width: {{isset($list->report_answer_6_percentage)? $list->report_answer_6_percentage : '0'}}%;">&nbsp;</p> {{isset($list->report_answer_6_percentage)? $list->report_answer_6_percentage : '0'}}%
 																					</div>
 																				</td>
 																			</tr>
@@ -968,60 +954,60 @@
 																		@endif
 
 
-																		@if(isset($list['question_option_7']) && !empty($list['question_option_7']))
+																		@if(isset($list->report_question_option_7) && !empty($list->report_question_option_7))
 
 																			<tr>
 																				<td class="hidden-xs">7</td>
-																				<td><a href="{{url('/all/admin/campaign/participate/question-'.$list['answer_question_id'].'/7')}}" target="_blank">{{isset($list['question_option_7'])? $list['question_option_7'] : ''}}</a></td>
-																				<td>{{isset($list['question_answer_option_7'])? $list['question_answer_option_7'] : ''}}</td>
+																				<td><a href="{{url('/all/admin/campaign/participate/question-'.$list->report_details_question_id.'/7')}}" target="_blank">{{isset($list->report_question_option_7)? $list->report_question_option_7 : ''}}</a></td>
+																				<td>{{isset($list->report_answer_option_7_count)? $list->report_answer_option_7_count : ''}}</td>
 																				<td>
 																					<div class="ansPercen">
-																						<p style="width: {{isset($list['option_7_percent'])? $list['option_7_percent'] : '0'}}%;">&nbsp;</p> {{isset($list['option_7_percent'])? $list['option_7_percent'] : '0'}}%
+																						<p style="width: {{isset($list->report_answer_7_percentage)? $list->report_answer_7_percentage : '0'}}%;">&nbsp;</p> {{isset($list->report_answer_7_percentage)? $list->report_answer_7_percentage : '0'}}%
 																					</div>
 																				</td>
 																			</tr>
 
 																		@endif
 
-																		@if(isset($list['question_option_8']) && !empty($list['question_option_8']))
+																		@if(isset($list->report_question_option_8) && !empty($list->report_question_option_8))
 
 																			<tr>
 																				<td class="hidden-xs">8</td>
-																				<td><a href="{{url('/all/admin/campaign/participate/question-'.$list['answer_question_id'].'/8')}}" target="_blank">{{isset($list['question_option_8'])? $list['question_option_8'] : ''}}</a></td>
-																				<td>{{isset($list['question_answer_option_8'])? $list['question_answer_option_8'] : ''}}</td>
+																				<td><a href="{{url('/all/admin/campaign/participate/question-'.$list->report_details_question_id.'/8')}}" target="_blank">{{isset($list->report_question_option_8)? $list->report_question_option_8 : ''}}</a></td>
+																				<td>{{isset($list->report_answer_option_8_count)? $list->report_answer_option_8_count : ''}}</td>
 																				<td>
 																					<div class="ansPercen">
-																						<p style="width: {{isset($list['option_8_percent'])? $list['option_8_percent'] : '0'}}%;">&nbsp;</p> {{isset($list['option_8_percent'])? $list['option_8_percent'] : '0'}}%
+																						<p style="width: {{isset($list->report_answer_8_percentage)? $list->report_answer_8_percentage : '0'}}%;">&nbsp;</p> {{isset($list->report_answer_8_percentage)? $list->report_answer_8_percentage : '0'}}%
 																					</div>
 																				</td>
 																			</tr>
 
 																		@endif
 
-																		@if(isset($list['question_option_9']) && !empty($list['question_option_9']))
+																		@if(isset($list->report_question_option_9) && !empty($list->report_question_option_9))
 
 																			<tr>
 																				<td class="hidden-xs">9</td>
-																				<td><a href="{{url('/all/admin/campaign/participate/question-'.$list['answer_question_id'].'/9')}}" target="_blank">{{isset($list['question_option_9'])? $list['question_option_9'] : ''}}</a></td>
-																				<td>{{isset($list['question_answer_option_9'])? $list['question_answer_option_9'] : ''}}</td>
+																				<td><a href="{{url('/all/admin/campaign/participate/question-'.$list->report_details_question_id.'/9')}}" target="_blank">{{isset($list->report_question_option_9)? $list->report_question_option_9 : ''}}</a></td>
+																				<td>{{isset($list->report_answer_option_9_count)? $list->report_answer_option_9_count : ''}}</td>
 																				<td>
 																					<div class="ansPercen">
-																						<p style="width: {{isset($list['option_9_percent'])? $list['option_9_percent'] : '0'}}%;">&nbsp;</p> {{isset($list['option_9_percent'])? $list['option_9_percent'] : '0'}}%
+																						<p style="width: {{isset($list->report_answer_9_percentage)? $list->report_answer_9_percentage : '0'}}%;">&nbsp;</p> {{isset($list->report_answer_9_percentage)? $list->report_answer_9_percentage : '0'}}%
 																					</div>
 																				</td>
 																			</tr>
 
 																		@endif
 
-																		@if(isset($list['question_option_10']) && !empty($list['question_option_10']))
+																		@if(isset($list->report_question_option_10) && !empty($list->report_question_option_10))
 
 																			<tr>
 																				<td class="hidden-xs">10</td>
-																				<td><a href="{{url('/all/admin/campaign/participate/question-'.$list['answer_question_id'].'/10')}}" target="_blank">{{isset($list['question_option_10'])? $list['question_option_10'] : ''}}</a></td>
-																				<td>{{isset($list['question_answer_option_10'])? $list['question_answer_option_10'] : ''}}</td>
+																				<td><a href="{{url('/all/admin/campaign/participate/question-'.$list->report_details_question_id.'/10')}}" target="_blank">{{isset($list->report_question_option_10)? $list->report_question_option_10 : ''}}</a></td>
+																				<td>{{isset($list->report_answer_option_10_count)? $list->report_answer_option_10_count : ''}}</td>
 																				<td>
 																					<div class="ansPercen">
-																						<p style="width: {{isset($list['option_10_percent'])? $list['option_10_percent'] : '0'}}%;">&nbsp;</p> {{isset($list['option_10_percent'])? $list['option_10_percent'] : '0'}}%
+																						<p style="width: {{isset($list->report_answer_10_percentage)? $list->report_answer_10_percentage : '0'}}%;">&nbsp;</p> {{isset($list->report_answer_10_percentage)? $list->report_answer_10_percentage : '0'}}%
 																					</div>
 																				</td>
 																			</tr>
@@ -1029,15 +1015,15 @@
 																		@endif
 
 																	
-																		@if(isset($list['question_option_11']) && !empty($list['question_option_11']))
+																		@if(isset($list->report_question_option_11) && !empty($list->report_question_option_11))
 
 																			<tr>
 																				<td class="hidden-xs">11</td>
-																				<td><a href="{{url('/all/admin/campaign/participate/question-'.$list['answer_question_id'].'/11')}}" target="_blank">{{isset($list['question_option_11'])? $list['question_option_11'] : ''}}</a></td>
-																				<td>{{isset($list['question_answer_option_11'])? $list['question_answer_option_11'] : ''}}</td>
+																				<td><a href="{{url('/all/admin/campaign/participate/question-'.$list->report_details_question_id.'/11')}}" target="_blank">{{isset($list->report_question_option_11)? $list->report_question_option_11 : ''}}</a></td>
+																				<td>{{isset($list->report_answer_option_11_count)? $list->report_answer_option_11_count : ''}}</td>
 																				<td>
 																					<div class="ansPercen">
-																						<p style="width: {{isset($list['option_11_percent'])? $list['option_11_percent'] : '0'}}%;">&nbsp;</p> {{isset($list['option_11_percent'])? $list['option_11_percent'] : '0'}}%
+																						<p style="width: {{isset($list->report_answer_11_percentage)? $list->report_answer_11_percentage : '0'}}%;">&nbsp;</p> {{isset($list->report_answer_11_percentage)? $list->report_answer_11_percentage : '0'}}%
 																					</div>
 																				</td>
 																			</tr>
@@ -1063,6 +1049,7 @@
 
 										</div>
 									</div>
+
 								</div>
 							</div>
 						</div>
@@ -1072,34 +1059,6 @@
 			</div>
 		</div>
 		<div role="tabpanel" class="tab-pane" id="Analytical">
-			<div class="AnalyticalWrap p-70">
-				<div class="container">
-					<div class="row">
-						<div class="col-xs-12">
-							<div class="AnalyticalListItemWrap">
-								<ul class="AnalyticalList">
-									<li><a href="#">NPS Net Promoter Score</a></li>
-									<li><a href="#">CSAT Customer Satisfaction</a></li>
-									<li><a href="#">CES Customer Satisfaction</a></li>
-									<li><a href="#">Correlation</a></li>
-								</ul>
-							</div>
-						</div>
-					</div>
-					<div class="row m-35">
-						<div class="col-md-6 col-sm-6 col-xs-12 p-35">
-							<div class="selectnpsq">
-								<select>
-									<option value="0">option 1</option>
-									<option value="0">option 2</option>
-									<option value="0">option 3</option>
-								</select>
-							</div>
-						</div>
-					</div>
-				</div>
-			</div>
-
 			<script type="text/javascript">
 				google.charts.load('current', {
 					'packages': ['gauge']

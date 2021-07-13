@@ -119,6 +119,51 @@
                                                 </div>
                                             </div>
 
+
+                                            <div class="form-group setbox">
+                                                <label class="col-sm-3 control-label">
+                                                    <strong>Matrix Question Set</strong>
+                                                </label>
+                                                <div class="col-sm-6">
+                                                    <select class="form-control search-select" name="matrix_question_set">
+                                                        <option value="">&nbsp;Please Select a Set</option>
+                                                        <option value="A">A</option>
+                                                        <option value="B">B</option>
+                                                        <option value="C">C</option>
+                                                        <option value="D">D</option>
+                                                        <option value="E">E</option>
+                                                        <option value="F">F</option>
+                                                        <option value="G">G</option>
+                                                        <option value="H">H</option>
+                                                        <option value="I">I</option>
+                                                        <option value="J">J</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+
+                                            <div class="form-group setbox2">
+                                                <label class="col-sm-3 control-label">
+                                                    <strong>Is Matrix Title?</strong>
+                                                </label>
+                                                <div class="col-sm-6">
+                                                    <select id="form-field-select-3" class="form-control search-select" name="is_matrix_title">
+                                                        <option value="0">No</option>
+                                                        <option value="1">Yes</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+
+
+                                            <div class="form-group setbox3">
+                                                <label class="col-sm-3 control-label">
+                                                    <strong>Matrix Title </strong>(If Is Matrix Title is yes)
+                                                </label>
+                                                <div class="col-sm-6">
+                                                    <input type="text" class="form-control" name="matrix_set_title">
+                                                </div>
+                                            </div>
+
+
                                             <!-- <div class="form-group setsingle">
                                                 <label class="col-sm-3 control-label">
                                                     <strong>Question Type</strong>
@@ -141,27 +186,6 @@
                                                         <option value="">&nbsp;Please Select a Type</option>
                                                         <option value="multi">Multi</option>
                                                         <option value="single">Single</option>
-                                                    </select>
-                                                </div>
-                                            </div>
-
-                                            <div class="form-group setbox">
-                                                <label class="col-sm-3 control-label">
-                                                    <strong>Matrix Question Set</strong>
-                                                </label>
-                                                <div class="col-sm-6">
-                                                    <select class="form-control search-select" name="matrix_question_set">
-                                                        <option value="">&nbsp;Please Select a Set</option>
-                                                        <option value="A">A</option>
-                                                        <option value="B">B</option>
-                                                        <option value="C">C</option>
-                                                        <option value="D">D</option>
-                                                        <option value="E">E</option>
-                                                        <option value="F">F</option>
-                                                        <option value="G">G</option>
-                                                        <option value="H">H</option>
-                                                        <option value="I">I</option>
-                                                        <option value="J">J</option>
                                                     </select>
                                                 </div>
                                             </div>
@@ -785,9 +809,13 @@
 
                     if(optionValue == "matrix"){
                         $(".setbox").show();
+                        $(".setbox2").show();
+                        $(".setbox3").show();
                     } else{
                         $(".setbox").hide();
-                    } 
+                        $(".setbox2").hide();
+                        $(".setbox3").hide();
+                    }
 
                     /*if(optionValue == "mcq"){
                         $(".setsingle").hide();

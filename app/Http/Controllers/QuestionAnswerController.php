@@ -2001,10 +2001,10 @@ class QuestionAnswerController extends Controller
 
             if(isset($_GET['search_campaign_id'])){
 
-                $data['target_info'] =  \App\Campaign::where('id',$_GET['search_campaign_id'])->first();
+                $target_info =  \App\Campaign::where('id',$_GET['search_campaign_id'])->first();
+                $data['target_info'] =  $target_info;
 
                 if(!empty($data['target_info'])){
-
 
                     $report_date =  date('Y-m-d');
                     $start_date = isset($data['target_info']->campaign_start_date)? $data['target_info']->campaign_start_date : '';
@@ -2233,7 +2233,8 @@ class QuestionAnswerController extends Controller
 
                     $target_user = isset($target_info->campaign_target_user)? $target_info->campaign_target_user : 1;
                     $total_count_participate = isset($total_participate) && ($total_participate != 0)? $total_participate : 1;
-                    $data['response_rate'] = round((($target_user / $total_count_participate)*100), 2);
+                    // $data['response_rate'] = round((($target_user / $total_count_participate)*100), 2);
+                    $data['response_rate'] = round((($total_count_participate / $target_user)*100), 2);
                 }
 
             }

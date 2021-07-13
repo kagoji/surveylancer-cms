@@ -95,6 +95,7 @@
                                             <th>Paid Campaign</th>
                                             <th>Is Conditional?</th>
                                             <th>Campaign Status</th>
+                                            <th>Report Generate</th>
                                             <th>Action</th>
                                             <th>Push</th>
                                         </tr>
@@ -143,6 +144,13 @@
                                                             <span class="label label-danger btn-squared">Unpublished</span>
                                                         @endif
                                                     </td>
+
+                                                    <td>
+                                                        <a class="campaign-report btn btn-success" data-campaign-id="{{$list->id}}" title="Click for Report Generate">
+                                                            Report
+                                                        </a>
+                                                    </td>
+
 
                                                     <td style="width:14%">
                                                         <div class="btn-group">
@@ -406,6 +414,43 @@
                                 $.ajax({
                                     type: 'GET',
                                     url: site_url+'/campaign-push/'+campaign_id+'/send',
+                                }).done(function(response){
+                                    bootbox.alert(response,
+                                        function(){
+                                            location.reload(true);
+                                        }
+                                    );
+                                }).fail(function(response){
+                                    bootbox.alert(response);
+                                })
+                            }
+                        }
+                    }
+                });
+            });
+
+            // campaign delete
+            $('.campaign-report').on('click', function (e) {
+                e.preventDefault();
+                var campaign_id = $(this).data('campaign-id');
+                bootbox.dialog({
+                    message: "Are you sure to complete & genarate report of this campaign?",
+                    title: "<i class='glyphicon glyphicon-eye-open'></i> Report Genarate !",
+                    buttons: {
+                        success: {
+                            label: "No",
+                            className: "btn-success btn-squared",
+                            callback: function() {
+                                $('.bootbox').modal('hide');
+                            }
+                        },
+                        danger: {
+                            label: "Yes!",
+                            className: "btn-danger btn-squared",
+                            callback: function() {
+                                $.ajax({
+                                    type: 'GET',
+                                    url: site_url+'/campaign/report/genarate?search_campaign_id='+campaign_id,
                                 }).done(function(response){
                                     bootbox.alert(response,
                                         function(){

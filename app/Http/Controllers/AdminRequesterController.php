@@ -1850,6 +1850,8 @@ class AdminRequesterController extends Controller
                 $data['answer_type']=$request->input('question_answer_type');
                 $data['question_type']=$request->input('question_type');
                 $data['matrix_question_set']=$request->input('matrix_question_set');
+                $data['matrix_set_title']=$request->input('matrix_set_title');
+                $data['is_matrix_title']=$request->input('is_matrix_title');
                 $data['question_campaign_name']=$question_campaign_name;
                 $data['question_campaign_id']=$request->input('question_campaign_id');
                 $data['question_position']=$request->input('question_position');
@@ -2162,6 +2164,8 @@ class AdminRequesterController extends Controller
                 $data['answer_type']=$request->input('question_answer_type');
                 $data['question_type']=$request->input('question_type');
                 $data['matrix_question_set']=$request->input('matrix_question_set');
+                $data['matrix_set_title']=$request->input('matrix_set_title');
+                $data['is_matrix_title']=$request->input('is_matrix_title');
                 $data['question_campaign_name']=$question_campaign_name;
                 $data['question_campaign_id']=$request->input('question_campaign_id');
                 $data['question_position']=$request->input('question_position');
@@ -2350,7 +2354,8 @@ class AdminRequesterController extends Controller
 
             if(isset($_GET['search_campaign_id'])){
 
-                $data['target_info'] =  \App\Campaign::where('id',$_GET['search_campaign_id'])->first();
+                $target_info =  \App\Campaign::where('id',$_GET['search_campaign_id'])->first();
+                $data['target_info'] = $target_info;
 
                 if(!empty($data['target_info'])){
 
@@ -2586,7 +2591,7 @@ class AdminRequesterController extends Controller
 
                     $target_user = isset($target_info->campaign_target_user)? $target_info->campaign_target_user : 1;
                     $total_count_participate = isset($total_participate) && ($total_participate != 0)? $total_participate : 1;
-                    $data['response_rate'] = round((($target_user / $total_count_participate)*100), 2);
+                    $data['response_rate'] = round((($total_count_participate / $target_user)*100), 2);
 
                 }
 

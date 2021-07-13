@@ -105,6 +105,48 @@
                         </div>
 
 
+                        <div class="form-group setbox">
+                            <label class="col-sm-3 control-label">
+                                <strong>Matrix Question Set</strong>
+                            </label>
+                            <div class="col-sm-6">
+                                <select class="form-control search-select" name="matrix_question_set">
+                                    <option {{($edit->matrix_question_set == 'A') ? "selected" :''}} value="A">A</option>
+                                    <option {{($edit->matrix_question_set == 'B') ? "selected" :''}} value="B">B</option>
+                                    <option {{($edit->matrix_question_set == 'C') ? "selected" :''}} value="C">C</option>
+                                    <option {{($edit->matrix_question_set == 'D') ? "selected" :''}} value="D">D</option>
+                                    <option {{($edit->matrix_question_set == 'E') ? "selected" :''}} value="E">E</option>
+                                    <option {{($edit->matrix_question_set == 'F') ? "selected" :''}} value="F">F</option>
+                                    <option {{($edit->matrix_question_set == 'G') ? "selected" :''}} value="G">G</option>
+                                    <option {{($edit->matrix_question_set == 'H') ? "selected" :''}} value="H">H</option>
+                                    <option {{($edit->matrix_question_set == 'I') ? "selected" :''}} value="I">I</option>
+                                    <option {{($edit->matrix_question_set == 'J') ? "selected" :''}} value="J">J</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group setbox2">
+                            <label class="col-sm-3 control-label">
+                                <strong>Is Matrix Title?</strong>
+                            </label>
+                            <div class="col-sm-6">
+                                <select id="form-field-select-3" class="form-control search-select" name="is_matrix_title">
+                                    <option {{($edit->is_matrix_title == '0') ? "selected" :''}} value="0">No</option>
+                                    <option {{($edit->is_matrix_title == '1') ? "selected" :''}} value="1">Yes</option>
+                                </select>
+                            </div>
+                        </div>
+
+
+                        <div class="form-group setbox3">
+                            <label class="col-sm-3 control-label">
+                                <strong>Matrix Title </strong>(If Is Matrix Title is yes)
+                            </label>
+                            <div class="col-sm-6">
+                                <input type="text" class="form-control" name="matrix_set_title" value="{{(isset($edit->matrix_set_title) && !empty($edit->matrix_set_title))? $edit->matrix_set_title:''}}">
+                            </div>
+                        </div>
+
                         <!-- <div class="form-group setsingle">
                             <label class="col-sm-3 control-label">
                                 <strong>Question Type</strong>
@@ -126,27 +168,6 @@
                                 <select id="form-field-select-3" class="form-control search-select" name="question_type">
                                     <option {{($edit->question_type == 'multi') ? "selected" :''}} value="multi">Multi</option>
                                     <option {{($edit->question_type == 'single') ? "selected" :''}} value="single">Single</option>
-                                </select>
-                            </div>
-                        </div>
-
-
-                        <div class="form-group setbox">
-                            <label class="col-sm-3 control-label">
-                                <strong>Matrix Question Set</strong>
-                            </label>
-                            <div class="col-sm-6">
-                                <select class="form-control search-select" name="matrix_question_set">
-                                    <option {{($edit->matrix_question_set == 'A') ? "selected" :''}} value="A">A</option>
-                                    <option {{($edit->matrix_question_set == 'B') ? "selected" :''}} value="B">B</option>
-                                    <option {{($edit->matrix_question_set == 'C') ? "selected" :''}} value="C">C</option>
-                                    <option {{($edit->matrix_question_set == 'D') ? "selected" :''}} value="D">D</option>
-                                    <option {{($edit->matrix_question_set == 'E') ? "selected" :''}} value="E">E</option>
-                                    <option {{($edit->matrix_question_set == 'F') ? "selected" :''}} value="F">F</option>
-                                    <option {{($edit->matrix_question_set == 'G') ? "selected" :''}} value="G">G</option>
-                                    <option {{($edit->matrix_question_set == 'H') ? "selected" :''}} value="H">H</option>
-                                    <option {{($edit->matrix_question_set == 'I') ? "selected" :''}} value="I">I</option>
-                                    <option {{($edit->matrix_question_set == 'J') ? "selected" :''}} value="J">J</option>
                                 </select>
                             </div>
                         </div>
@@ -967,8 +988,12 @@
 
                     if(optionValue == "matrix"){
                         $(".setbox").show();
+                        $(".setbox2").show();
+                        $(".setbox3").show();
                     } else{
                         $(".setbox").hide();
+                        $(".setbox2").hide();
+                        $(".setbox3").hide();
                     }
 
                     /*if(optionValue == "mcq"){
