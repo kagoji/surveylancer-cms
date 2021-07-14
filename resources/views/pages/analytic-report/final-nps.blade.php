@@ -3,16 +3,14 @@
 <!--SHOW ERROR MESSAGE DIV-->
 <link rel="stylesheet" href="{{ asset('assets/css/chartCustom.css') }}" type="text/css" />
 
-
-
 <div class="container">
     <div class="row">
         <div class="col-xs-12">
             <div class="AnalyticalReportMenueItemWrap">
                 <div class="graphTabContent">
-                    <a href="{{url('/nps/report')}}" class="btn graphTabItem active"><span data-toggle="tooltip" title="Net Promoter Score.">NPS Net Promoter Score</span></a>
-                    <a href="{{url('/ces/report')}}" class="btn graphTabItem"><span data-toggle="tooltip" title="Customer Effort Score.">CES Customer Effort Score</span></a>
-                    <a href="{{url('/csat/report')}}" class="btn graphTabItem"><span data-toggle="tooltip" title="Customer Satisfaction Score">CSAT Customer Satisfaction</span></a>
+                    <a href="{{url('/final/nps/report')}}" class="btn graphTabItem active"><span data-toggle="tooltip" title="Net Promoter Score.">NPS Net Promoter Score</span></a>
+                    <a href="{{url('/final/ces/report')}}" class="btn graphTabItem"><span data-toggle="tooltip" title="Customer Effort Score.">CES Customer Effort Score</span></a>
+                    <a href="{{url('/final/csat/report')}}" class="btn graphTabItem"><span data-toggle="tooltip" title="Customer Satisfaction Score">CSAT Customer Satisfaction</span></a>
                     <a href="{{url('/corelation/report?search_campaign_id='.(isset($_GET['search_campaign_id']) ? $_GET['search_campaign_id'] : ''))}}" class="btn graphTabItem"><span data-toggle="tooltip" title="Relation between 2 questions.">Correlation</span></a>
                 </div>
             </div>
@@ -20,44 +18,39 @@
     </div>
 </div>
 
-
-<div class="row page_row">
-    <div class="col-md-12">
-        @if ($errors->count() > 0 )
-        <div class="alert alert-danger">
-            <a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
-            <h6>The following errors have occurred:</h6>
-            <ul>
-                @foreach( $errors->all() as $message )
-                <li>{{ $message }}</li>
-                @endforeach
-            </ul>
-        </div>
-        @endif
-        @if (Session::has('message'))
-        <div class="alert alert-success" role="alert">
-            <a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
-            {{ Session::get('message') }}
-        </div>
-        @endif
-        @if (Session::has('errormessage'))
-        <div class="alert alert-danger" role="alert">
-            <a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
-            {{ Session::get('errormessage') }}
-        </div>
-        @endif
-    </div>
-</div>
-<!--END ERROR MESSAGE DIV-->
-
 <div class="campTabBody">
     <div class="container">
         <div class="row m-35 pc-40">
             <div class="col-sm-6 col-xs-12 p-35 pc-40">
                 <div class="tabbable">
                     <div class="panel-body">
-                        <form method="get" action="{{url('/nps/report')}}">
+                        <form method="get" action="{{url('/final/nps/report')}}">
                             <div class="row">
+                                <div class="col-md-12">
+                                    @if ($errors->count() > 0 )
+                                    <div class="alert alert-danger">
+                                        <a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
+                                        <h6>The following errors have occurred:</h6>
+                                        <ul>
+                                            @foreach( $errors->all() as $message )
+                                            <li>{{ $message }}</li>
+                                            @endforeach
+                                        </ul>
+                                    </div>
+                                    @endif
+                                    @if (Session::has('message'))
+                                    <div class="alert alert-success" role="alert">
+                                        <a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
+                                        {{ Session::get('message') }}
+                                    </div>
+                                    @endif
+                                    @if (Session::has('errormessage'))
+                                    <div class="alert alert-danger" role="alert">
+                                        <a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
+                                        {{ Session::get('errormessage') }}
+                                    </div>
+                                    @endif
+                                </div>
                                 <div class="col-md-6">
                                     <div class="form-group has-feedback ">
                                         <label for="search_from">
@@ -94,8 +87,8 @@
                             <strong> &nbsp; </strong>
                         </label>
                         <ul class="nav nav-tabs">
-                            <li role="presentation"><a href="{{url('question/campaign/participate/countdown')}}"><span data-toggle="tooltip" title="Overall report of the survey.">General</span></a></li>
-                            <li role="presentation" class="active"><a href="{{url('nps/report')}}"><span data-toggle="tooltip" title="Several analytical reports.">Analytical</span></a></li>
+                            <li role="presentation"><a href="{{url('campaign/final/report')}}"><span data-toggle="tooltip" title="Overall report of the survey.">General</span></a></li>
+                            <li role="presentation" class="active"><a href="{{url('final/nps/report')}}"><span data-toggle="tooltip" title="Several analytical reports.">Analytical</span></a></li>
                         </ul>
                     </div>
                 </div>
@@ -122,11 +115,11 @@
         var data = new google.visualization.arrayToDataTable([
             ['Opening Move', 'Percentage'],
             [" ", 0],
-            ["Detractors", <?php echo isset($question_summery['option_3_percent']) ? $question_summery['option_3_percent'] : 0; ?>],
+            ["Detractors", <?php echo isset($report_info->analytic_report_nps_detractors) ? $report_info->analytic_report_nps_detractors : 0; ?>],
             [" ", 0],
-            ["Passives", <?php echo isset($question_summery['option_2_percent']) ? $question_summery['option_2_percent'] : 0; ?>],
+            ["Passives", <?php echo isset($report_info->analytic_report_nps_passives) ? $report_info->analytic_report_nps_passives : 0; ?>],
             [" ", 0],
-            ["Promoters", <?php echo isset($question_summery['option_1_percent']) ? $question_summery['option_1_percent'] : 0; ?>],
+            ["Promoters", <?php echo isset($report_info->analytic_report_nps_promoters) ? $report_info->analytic_report_nps_promoters : 0; ?>],
             [" ", 0],
         ]);
 
@@ -137,7 +130,7 @@
                 position: 'none'
             },
             chart: {
-                // title: '<?php echo $list['question_title']; ?>'
+                // title: '<?php echo $report_info->analytic_report_details_question_title; ?>'
             },
             axes: {
                 x: {
@@ -161,22 +154,17 @@
     <div class="container">
         <div class="row m-35 pc-40">
             <div class="col-md-12 col-sm-12 col-xs-12 p-35 pc-40">
-                <h5><b>Campaign :</b> {{isset($campaign_info->campaign_title)? $campaign_info->campaign_title : ''}}</h5>
-                <h5><b>Question :</b> {{isset($question_info->question_title)? $question_info->question_title : ''}}</h5>
+                <h5><b>Campaign :</b> {{isset($report_info->analytic_report_campaign_title)? $report_info->analytic_report_campaign_title : ''}}</h5>
+                <h5><b>Question :</b> {{isset($report_info->analytic_report_details_question_title)? $report_info->analytic_report_details_question_title : ''}}</h5>
                 <p>&nbsp;</p>
             </div>
         </div>
         <div class="row m-35 pc-40">
-            <!-- <div class="col-md-6 col-sm-6 col-xs-12 p-35">
-                <h3>Campaign : {{isset($campaign_info->campaign_title)? $campaign_info->campaign_title : ''}}</h3>
-            </div>
-            <div class="col-md-6 col-sm-6 col-xs-12 p-35">
-                <h3>Question : {{isset($question_info->question_title)? $question_info->question_title : ''}}</h3>
-            </div> -->
+
             <div class="col-lg-6 col-md-12 col-sm-12 col-xs-12 p-35 pc-40">
                 <div class="npsSingleBox borderGray br20 p20">
                     <h3 class="qTitle text-center">
-                        Average NPS score per customer toucvpoint
+                        Average NPS score per customer touchpoint
                     </h3>
                     <div class="npsSpeedMeterWrap">
                         <div id='myChart'></div>
@@ -189,7 +177,7 @@
                         Net Promote Score
                     </h3>
                     <div class="PromoteScore">
-                        <p>{{isset($question_summery['nps_value'])? $question_summery['nps_value'] : 0}}</p>
+                        <p>{{isset($report_info->analytic_report_nps_value)? $report_info->analytic_report_nps_value : 0}}</p>
                     </div>
                 </div>
             </div>
@@ -229,15 +217,15 @@
                             <tr>
                                 <td class="text-center">
                                     <p>Detractors</p>
-                                    <h5>({{isset($question_summery['option_3_percent'])? $question_summery['option_3_percent'] : 0}}%)</h5>
+                                    <h5>({{isset($report_info->analytic_report_nps_detractors)? $report_info->analytic_report_nps_detractors : 0}}%)</h5>
                                 </td>
                                 <td class="text-center">
                                     <p>Passives</p>
-                                    <h5>({{isset($question_summery['option_2_percent'])? $question_summery['option_2_percent'] : 0}}%)</h5>
+                                    <h5>({{isset($report_info->analytic_report_nps_passives)? $report_info->analytic_report_nps_passives : 0}}%)</h5>
                                 </td>
                                 <td class="text-center">
                                     <p>Promoters</p>
-                                    <h5>({{isset($question_summery['option_1_percent'])? $question_summery['option_1_percent'] : 0}}%)</h5>
+                                    <h5>({{isset($report_info->analytic_report_nps_promoters)? $report_info->analytic_report_nps_promoters : 0}}%)</h5>
                                 </td>
                             </tr>
                         </table>
@@ -361,7 +349,7 @@
                 //     resetTimeout:1000
                 // },
                 series: [{
-                    values: [<?php echo isset($question_summery['nps_percent_value']) ? $question_summery['nps_percent_value'] : 0; ?>], // starting value
+                    values: [<?php echo isset($report_info->analytic_report_nps_percent_value) ? $report_info->analytic_report_nps_percent_value : 0; ?>], // starting value
                     backgroundColor: 'black',
                     indicator: [5, 0.5, 5, 5, 0.5],
                     animation: {

@@ -49,31 +49,29 @@ class AllReportController extends Controller
 	                    $from=date_create($start_date);
 	                    $to=date_create($end_date);
 
-	                    $total_num_of_surveyer =  \App\Surveyer::count();
+	                    // $total_num_of_surveyer =  \App\Surveyer::count();
+                    	$total_num_of_surveyer =  "";
 
 	                    $total_assign_surveyer =  \App\SurveyerAssign::where('assign_campaign_id', $campaign_id)->count();
 
 	                    $total_participate =  \App\CampaignParticipate::where('participate_campaign_id', $campaign_id)->count();
 
 
-	                    /*$total_valid_participate =  \App\CampaignParticipate::where('participate_campaign_id', $campaign_id)
-	                    	->where('complete_participation', "1")
-	                        // ->where('campaign_participate_tbl.campaign_participate_mobile','!=',Null)
-	                        ->count();*/
+	                    $valid_participant =  \App\CampaignParticipate::where('participate_campaign_id', $campaign_id)
+	                        ->where('campaign_participate_tbl.campaign_participate_mobile','!=',Null)
+	                        ->count();
 
-
-
-	                    $total_field_participate =  \App\CampaignParticipate::where('participate_campaign_id', $campaign_id)
+	                    $surveyer_participant =  \App\CampaignParticipate::where('participate_campaign_id', $campaign_id)
 	                        ->where('campaign_participate_tbl.campaign_participate_surveyer_mobile','!=',Null)
 	                        ->count();
 
-
+	                    $individual_participant =  \App\CampaignParticipate::where('participate_campaign_id', $campaign_id)
+	                        ->where('campaign_participate_tbl.campaign_participate_surveyer_mobile','=',Null)
+	                        ->count();
 
 	                    $total_anonymous_participate =  \App\CampaignParticipate::where('participate_campaign_id', $campaign_id)
 	                        ->where('campaign_participate_tbl.campaign_participate_mobile',Null)
 	                        ->count();
-
-
 
 	                    $total_hidden_participate =  \App\CampaignParticipate::where('participate_campaign_id', $campaign_id)
 	                        ->where('campaign_participate_tbl.disclose_name','1')
@@ -86,6 +84,7 @@ class AllReportController extends Controller
 	                    $total_count_participate = isset($total_participate) && ($total_participate != 0)? $total_participate : 1;
 	                    $response_rate = round((($total_count_participate / $target_user)*100), 2);
 
+
 			            $data['report_campaign_id']=$campaign_id;
 		                $data['report_campaign_title']=$report_campaign_title;
 		                $data['survey_start_date']=$start_date;
@@ -95,7 +94,9 @@ class AllReportController extends Controller
 		                $data['target_participant']=$target_participant;
 		                $data['number_of_participant']=$total_participate;
 		                $data['completaion_status']=$response_rate;
-		                $data['individual_participant']=$total_field_participate;
+		                $data['valid_participant']=$valid_participant;
+		                $data['surveyer_participant']=$surveyer_participant;
+		                $data['individual_participant']=$individual_participant;
 		                $data['anonymous_participant']=$total_anonymous_participate;
 		                $data['hidden_participant']=$total_hidden_participate;
 		                $data['report_status']= '1';
@@ -380,7 +381,7 @@ class AllReportController extends Controller
      *********************************************/
     public function getCampaignFinalReport()
     {
-        // try{
+        try{
 
             if(isset($_GET['search_campaign_id'])){
 
@@ -404,6 +405,8 @@ class AllReportController extends Controller
                     $data['report_date'] = $report_date;
                     $data['report_details_info'] = \App\ReportDetails::where('report_details_campaign_id',$_GET['search_campaign_id'])->get();
 
+                }else{
+	            	return redirect()->back()->with('errormessage','Report does not generated yet');
                 }
 
             }
@@ -413,12 +416,100 @@ class AllReportController extends Controller
             $data['page_desc'] = $this->page_desc;
             return view('pages.report.final-report',$data);
 
-        /*}catch (\Exception $e){
+        }catch (\Exception $e){
             $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
             \App\System::ErrorLogWrite($message);
             return redirect()->back()->with('errormessage','Something wrong happend');
-        }*/
+        }
     }
 
+
+    /********************************************
+    ## get NPS Report
+     *********************************************/
+    public function getNPSFinalReport()
+    {
+        try{
+
+            if(!empty($_GET['search_campaign_id']) && !empty($_GET['search_question_id'])){
+
+            	$report_info =  \App\ReportAnalytic::where('analytic_report_campaign_id',$_GET['search_campaign_id'])->where('analytic_report_details_question_id',$_GET['search_question_id'])->where('analytic_report_is_nps','1')->first();
+            	$data['report_info'] =  $report_info;
+
+                if(empty($report_info)){
+	            	return redirect()->back()->with('errormessage','Not Found');
+	            }
+            }
+
+            $data['all_campaign'] =  \App\Campaign::orderby('id','desc')->get();
+            $data['page_title'] = $this->page_title;
+            $data['page_desc'] = $this->page_desc;
+            return view('pages.analytic-report.final-nps',$data);
+
+        }catch (\Exception $e){
+            $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
+            \App\System::ErrorLogWrite($message);
+            return redirect()->back()->with('errormessage','Something wrong happend');
+        }
+    }
+
+
+    /********************************************
+    ## get CES Report
+     *********************************************/
+    public function getCESFinalReport()
+    {
+        try{
+
+            if(!empty($_GET['search_campaign_id']) && !empty($_GET['search_question_id'])){
+
+            	$report_info =  \App\ReportAnalytic::where('analytic_report_campaign_id',$_GET['search_campaign_id'])->where('analytic_report_details_question_id',$_GET['search_question_id'])->where('analytic_report_is_ces','1')->first();
+            	$data['report_info'] =  $report_info;
+
+                if(empty($report_info)){
+	            	return redirect()->back()->with('errormessage','Not Found');
+	            }
+            }
+
+            $data['all_campaign'] =  \App\Campaign::orderby('id','desc')->get();
+            $data['page_title'] = $this->page_title;
+            $data['page_desc'] = $this->page_desc;
+            return view('pages.analytic-report.final-ces',$data);
+
+        }catch (\Exception $e){
+            $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
+            \App\System::ErrorLogWrite($message);
+            return redirect()->back()->with('errormessage','Something wrong happend');
+        }
+    }
+
+    /********************************************
+    ## get CSAT Report
+     *********************************************/
+    public function getCSATFinalReport()
+    {
+        try{
+
+            if(!empty($_GET['search_campaign_id']) && !empty($_GET['search_question_id'])){
+
+            	$report_info =  \App\ReportAnalytic::where('analytic_report_campaign_id',$_GET['search_campaign_id'])->where('analytic_report_details_question_id',$_GET['search_question_id'])->where('analytic_report_is_csat','1')->first();
+            	$data['report_info'] =  $report_info;
+
+                if(empty($report_info)){
+	            	return redirect()->back()->with('errormessage','Not Found');
+	            }
+            }
+
+            $data['all_campaign'] =  \App\Campaign::orderby('id','desc')->get();
+            $data['page_title'] = $this->page_title;
+            $data['page_desc'] = $this->page_desc;
+            return view('pages.analytic-report.final-csat',$data);
+
+        }catch (\Exception $e){
+            $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
+            \App\System::ErrorLogWrite($message);
+            return redirect()->back()->with('errormessage','Something wrong happend');
+        }
+    }
 
 }

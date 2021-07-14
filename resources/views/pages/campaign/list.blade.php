@@ -187,10 +187,6 @@
                                                                     @endif
                                                                 </li>
 
-
-
-
-
                                                                 <!-- <li>
                                                                     <a href="{{url('/question/answer/1/'.$list->id.'/1')}}">
                                                                         <i class="fa fa-pencil"></i> Play
@@ -429,7 +425,7 @@
                 });
             });
 
-            // campaign delete
+            // campaign report
             $('.campaign-report').on('click', function (e) {
                 e.preventDefault();
                 var campaign_id = $(this).data('campaign-id');

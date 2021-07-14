@@ -606,7 +606,7 @@ Route::group(['middleware' => ['admin_auth']], function () {
       Route::get('/admin/campaign/participate/countdown',array('as'=>'Campaign Survey Countdown' , 'desc'=>'entry & edit', 'uses' =>'QuestionAnswerController@getAllContentCountdown'));
 
       Route::get('/question/campaign/participate/countdown',array('as'=>'Campaign Survey Countdown' , 'desc'=>'entry & edit', 'uses' =>'QuestionAnswerController@getAllQuestionContentCountdown'));
-      //Final Report
+      #Final Report
       Route::get('/campaign/final/report',array('as'=>'Campaign Final Report' , 'desc'=>'entry & edit', 'uses' =>'AllReportController@getCampaignFinalReport'));
 
 
@@ -706,6 +706,9 @@ Route::group(['middleware' => ['admin_auth']], function () {
       Route::get('/add/date/wise/survey/countdown',array('as'=>'Add Date Wise Campaign Countdown' , 'desc'=>'entry & edit', 'uses' =>'CampaignCountdownSummeryController@getAllContentCountdown'));
 
 
+      /*################
+      ## Analatic Report
+      #################*/
       Route::get('/nps/report',array('as'=>'NPS Report' , 'desc'=>'entry & edit', 'uses' =>'AnalyticReportController@NpsReport'));
 
       Route::get('/ces/report',array('as'=>'CES Report' , 'desc'=>'entry & edit', 'uses' =>'AnalyticReportController@CesReport'));
@@ -719,6 +722,12 @@ Route::group(['middleware' => ['admin_auth']], function () {
       Route::get('/ajax/get/answer/by/question-{question_id}',array('as'=>'Answer List' , 'desc'=>'entry & edit', 'uses' =>'AnalyticReportController@AjaxGetAnswer'));
 
       Route::get('/corelation/user/details/{campaign_id}/{question_id}/{option}/{independent_question}/{independent_option}',array('as'=>'Corelation Wise Participate' , 'desc'=>'entry & edit', 'uses' =>'AnalyticReportController@CorelationUserDetails'));
+
+      Route::get('/final/nps/report',array('as'=>'NPS Report' , 'desc'=>'entry & edit', 'uses' =>'AllReportController@getNPSFinalReport'));
+
+      Route::get('/final/ces/report',array('as'=>'CES Report' , 'desc'=>'entry & edit', 'uses' =>'AllReportController@getCESFinalReport'));
+
+      Route::get('/final/csat/report',array('as'=>'CSAT Report' , 'desc'=>'entry & edit', 'uses' =>'AllReportController@getCSATFinalReport'));
 
 
       /*################
@@ -935,6 +944,17 @@ Route::group(['middleware' => ['requester_auth']], function () {
       Route::get('/requester/ajax/get/answer/by/question-{question_id}',array('as'=>'Requester Answer List' , 'desc'=>'entry & edit', 'uses' =>'AnalyticReportController@RequesterAjaxGetAnswer'));
 
       Route::get('/requester/corelation/user/details/{campaign_id}/{question_id}/{option}/{independent_question}/{independent_option}',array('as'=>'Requester Corelation Wise Participate' , 'desc'=>'entry & edit', 'uses' =>'AnalyticReportController@RequesterCorelationUserDetails'));
+
+      #final report
+      Route::get('/requester/campaign/final/report',array('as'=>'Campaign Status' , 'desc'=>'entry & edit', 'uses' =>'RequesterAllReportController@getCampaignFinalReport'));
+
+      Route::get('/requester/campaign/report/genarate',array('as'=>'Campaign Report Generate' , 'desc'=>'entry & edit', 'uses' =>'RequesterAllReportController@generateAllReport'));
+      
+      Route::get('/requester/final/nps/report',array('as'=>'NPS Report' , 'desc'=>'entry & edit', 'uses' =>'RequesterAllReportController@getNPSFinalReport'));
+
+      Route::get('/requester/final/ces/report',array('as'=>'CES Report' , 'desc'=>'entry & edit', 'uses' =>'RequesterAllReportController@getCESFinalReport'));
+
+      Route::get('/requester/final/csat/report',array('as'=>'CSAT Report' , 'desc'=>'entry & edit', 'uses' =>'RequesterAllReportController@getCSATFinalReport'));
 
 });
  

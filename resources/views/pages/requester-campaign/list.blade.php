@@ -91,6 +91,7 @@
                                             <th>Target User</th>
                                             <th>Description</th>
                                             <th>View</th>
+                                            <th>Report Generate</th>
                                             <th>Campaign Status</th>
                                             <th>Action</th>
                                         </tr>
@@ -119,8 +120,19 @@
                                                     </td>
 
                                                     <td>
+                                                        @if($list->campaign_status == 5)
+                                                            <a class="campaign-report btn btn-success" data-campaign-id="{{$list->id}}" title="Click for Report Generate">
+                                                                Generate
+                                                            </a>
+                                                        @else
+                                                            <span class="label label-success btn-squared">Pending</span>
+                                                        @endif
+                                                    </td>
+                                                    <td>
                                                         @if($list->campaign_status == 1)
                                                             <span class="label label-success btn-squared">Published</span>
+                                                        @elseif($list->campaign_status == 5)
+                                                            <span class="label label-success btn-squared">Complete</span>
                                                         @else
                                                             <span class="label label-danger btn-squared">Unpublished</span>
                                                         @endif
@@ -160,6 +172,14 @@
                                                                     @else
                                                                         <a class="status-change " title="Click for publish" data-campaign-publish-status="1" data-campaign-id="{{ $list->id}}">
                                                                             <i class="fa fa-unlock"></i> Publish
+                                                                        </a>
+                                                                    @endif
+                                                                </li>
+
+                                                                <li>
+                                                                    @if($list->campaign_status == 1)
+                                                                        <a class="status-change" data-campaign-publish-status="5" data-campaign-id="{{ $list->id}}" title="Click for unpublish">
+                                                                            <i class="fa fa-lock"></i> Complete
                                                                         </a>
                                                                     @endif
                                                                 </li>
@@ -246,6 +266,41 @@
                             }
                         }
                     });
+
+                } else if(campaign_publish_status == 5) {
+                    bootbox.dialog({
+                        message: "Are you sure you want to complete ?",
+                        title: "<i class='glyphicon glyphicon-eye-close'></i> Unpublish !",
+                        buttons: {
+                            danger: {
+                                label: "No!",
+                                className: "btn-danger btn-squared",
+                                callback: function() {
+                                    $('.bootbox').modal('hide');
+                                }
+                            },
+                            success: {
+                                label: "Yes!",
+                                className: "btn-success btn-squared",
+                                callback: function() {
+                                    $.ajax({
+                                        type: 'GET',
+                                        url: site_url+'/requester/campaign/change/status/'+id+'/'+campaign_publish_status
+                                    }).done(function(response){
+                                        bootbox.alert(response,
+                                            function(){
+                                                location.reload(true);
+                                            }
+                                        );
+
+                                    }).fail(function(response){
+                                        bootbox.alert(response);
+                                    })
+                                }
+                            }
+                        }
+                    });
+
                 } else {
                     bootbox.dialog({
                         message: "Are you sure you want to publish ?",
@@ -279,6 +334,44 @@
                         }
                     });
                 }
+            });
+
+
+            // campaign report
+            $('.campaign-report').on('click', function (e) {
+                e.preventDefault();
+                var campaign_id = $(this).data('campaign-id');
+                bootbox.dialog({
+                    message: "Are you sure to complete & genarate report of this campaign?",
+                    title: "<i class='glyphicon glyphicon-eye-open'></i> Report Genarate !",
+                    buttons: {
+                        success: {
+                            label: "No",
+                            className: "btn-success btn-squared",
+                            callback: function() {
+                                $('.bootbox').modal('hide');
+                            }
+                        },
+                        danger: {
+                            label: "Yes!",
+                            className: "btn-danger btn-squared",
+                            callback: function() {
+                                $.ajax({
+                                    type: 'GET',
+                                    url: site_url+'/requester/campaign/report/genarate?search_campaign_id='+campaign_id,
+                                }).done(function(response){
+                                    bootbox.alert(response,
+                                        function(){
+                                            location.reload(true);
+                                        }
+                                    );
+                                }).fail(function(response){
+                                    bootbox.alert(response);
+                                })
+                            }
+                        }
+                    }
+                });
             });
 
 

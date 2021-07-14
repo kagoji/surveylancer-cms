@@ -55,6 +55,18 @@
 		                <th>Free Survey</th>
 		                <th>{{isset($campaign_info->is_hidden_campaign) && ($campaign_info->is_hidden_campaign == 1) ? 'Yes' : 'No'}}</th>
 		            </tr>
+		           	<tr>
+		                <th>Campaign URL</th>
+		                <th>
+		                	@php
+		                		$is_hidden_campaign = isset($campaign_info->is_hidden_campaign) && ($campaign_info->is_hidden_campaign == 1) ? 'Yes' : 'No';
+		                		$campaign_id=base64_encode('maz_'.$campaign_info->id);
+		                	@endphp
+	                		@if($is_hidden_campaign == 'Yes')
+	                			<a href="http://beta.surveylancer.com/question/classified/{{$campaign_id}}">http://beta.surveylancer.com/question/classified/{{$campaign_id}}</a>
+	                		@endif
+		                </th>
+		            </tr>
 		            <tr>
 		                <th>Campaign Description</th>
 		                <th>{{isset($campaign_info->campaign_description)? $campaign_info->campaign_description : ''}}</th>

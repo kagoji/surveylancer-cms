@@ -3,37 +3,6 @@
 
 <link rel="stylesheet" href="{{ asset('assets/css/chartCustom.css') }}" type="text/css" />
 
-<!--SHOW ERROR MESSAGE DIV-->
-<div class="row page_row">
-	<div class="col-md-12">
-		@if ($errors->count() > 0 )
-		<div class="alert alert-danger">
-			<a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
-			<h6>The following errors have occurred:</h6>
-			<ul>
-				@foreach( $errors->all() as $message )
-				<li>{{ $message }}</li>
-				@endforeach
-			</ul>
-		</div>
-		@endif
-		@if (Session::has('message'))
-		<div class="alert alert-success" role="alert">
-			<a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
-			{{ Session::get('message') }}
-		</div>
-		@endif
-		@if (Session::has('errormessage'))
-		<div class="alert alert-danger" role="alert">
-			<a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
-			{{ Session::get('errormessage') }}
-		</div>
-		@endif
-	</div>
-</div>
-<!--END ERROR MESSAGE DIV-->
-
-
 <div class="campBody">
 	<div class="campTabBody">
 		<div class="container">
@@ -43,6 +12,31 @@
 						<div class="panel-body">
 							<form method="get" action="{{url('/campaign/final/report')}}">
 								<div class="row">
+									<div class="col-md-12">
+										@if ($errors->count() > 0 )
+										<div class="alert alert-danger">
+											<a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
+											<h6>The following errors have occurred:</h6>
+											<ul>
+												@foreach( $errors->all() as $message )
+												<li>{{ $message }}</li>
+												@endforeach
+											</ul>
+										</div>
+										@endif
+										@if (Session::has('message'))
+										<div class="alert alert-success" role="alert">
+											<a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
+											{{ Session::get('message') }}
+										</div>
+										@endif
+										@if (Session::has('errormessage'))
+										<div class="alert alert-danger" role="alert">
+											<a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
+											{{ Session::get('errormessage') }}
+										</div>
+										@endif
+									</div>
 									<div class="col-md-8">
 										<div class="form-group has-feedback ">
 											<label for="search_from">
@@ -80,11 +74,11 @@
 							@if(!empty($_GET['search_campaign_id']))
 								<ul class="nav nav-tabs">
 									<li role="presentation" class="active">
-										<a href="{{url('question/campaign/participate/countdown')}}">
+										<a href="{{url('campaign/final/report')}}">
 											<span data-toggle="tooltip" title="Overall report of the survey.">General</span>
 										</a>
 									</li>
-									<li role="presentation"><a href="{{url('corelation/report?search_campaign_id='.(isset($_GET['search_campaign_id']) ? $_GET['search_campaign_id'] : ''))}}">
+									<li role="presentation"><a href="{{url('/final/nps/report')}}">
 										<span data-toggle="tooltip" title="Several analytical reports.">Analytical</span>
 									</a></li>
 								</ul>
@@ -138,24 +132,24 @@
 							<div class="col-lg-6 col-md-12 col-sm-12 col-xs-12 p-35 pc-40">
 								<div class="singleBox bgGray br20 SurveyorCountBoxContent">
 									<div class="SurveyorCountBox">
-										<h3 class="SurveyorTitle text-center">{{isset($report_info->assign_surveyer)? $report_info->assign_surveyer : ''}}</h3>
-										<p class="SurveyorType text-center">Assigned Surveyor</p>
+										<h3 class="SurveyorTitle text-center">{{isset($report_info->individual_participant)? $report_info->individual_participant : ''}}</h3>
+										<p class="SurveyorType text-center">Individual Surveyor</p>
 									</div>
 									<div class="SurveyorCountBox">
-										<h3 class="SurveyorTitle text-center">{{isset($report_info->individual_participant)? $report_info->individual_participant : ''}}</h3>
-										<p class="SurveyorType text-center">Individual User</p>
+										<h3 class="SurveyorTitle text-center">{{isset($report_info->surveyer_participant)? $report_info->surveyer_participant : ''}}</h3>
+										<p class="SurveyorType text-center">Through Field Surveyor</p>
 									</div>
 									<div class="SurveyorCountBox">
 										<h3 class="SurveyorTitle text-center">{{isset($report_info->anonymous_participant)? $report_info->anonymous_participant : ''}}</h3>
-										<p class="SurveyorType text-center">Anonymous User</p>
+										<p class="SurveyorType text-center">Anonymous</p>
 									</div>
 									<div class="SurveyorCountBox">
 										<h3 class="SurveyorTitle text-center">{{isset($report_info->hidden_participant)? $report_info->hidden_participant : ''}}</h3>
-										<p class="SurveyorType text-center">Hidden User</p>
+										<p class="SurveyorType text-center">Hidden Surveyor</p>
 									</div>
-									<div class="SurveyorCountBox active">
-										<h3 class="SurveyorTitle text-center">{{isset($report_info->total_surveyer)? $report_info->total_surveyer : ''}}</h3>
-										<p class="SurveyorType text-center">Total Surveyor</p>
+									<div class="SurveyorCountBox">
+										<h3 class="SurveyorTitle text-center">{{isset($report_info->valid_participant)? $report_info->valid_participant : ''}}</h3>
+										<p class="SurveyorType text-center">Valid Surveyor</p>
 									</div>
 								</div>
 							</div>
@@ -184,6 +178,7 @@
 											<div class="SurveyorCountBox text-center">
 												<h3 class="SurveyorTitle">{{isset($report_info->target_participant)? $report_info->target_participant : ''}}</h3>
 												<p class="SurveyorType">Target Number of Survey</p>
+												<p class="SurveyorType"> Assign Surveyer : {{isset($report_info->assign_surveyer)? $report_info->assign_surveyer : ''}}</p>
 											</div>
 										</div>
 									</div>
@@ -227,7 +222,8 @@
 				</div>
 
 
-				<script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
+				<!-- <script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script> -->
+    			<script src="{{asset('charts/loader.js')}}"></script>
 				<div class="chartMainBody">
 					<div class="container">
 						<div class="row">

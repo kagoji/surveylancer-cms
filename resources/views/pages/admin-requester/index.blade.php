@@ -77,7 +77,7 @@
                 </div>
             </div>
 
-            <div class="col-md-3"  onclick="location.href='{{url('/requester/campaign/participate/countdown')}}';" >
+            <div class="col-md-3"  onclick="location.href='{{url('/requester/campaign/final/report')}}';" >
                 <div class="core-box">
                     <div class="heading">
                         <i class="fa fa-tasks  circle-icon circle-teal"></i>

@@ -2400,13 +2400,19 @@ class AdminRequesterController extends Controller
                             });
                         }
                     })
-                        ->where('complete_participation', "1")
-                        // ->where('campaign_participate_tbl.campaign_participate_mobile','!=',Null)
+                        // ->where('complete_participation', "1")
+                        ->where('campaign_participate_tbl.campaign_participate_mobile','!=',Null)
                         ->count();
 
                     $data['total_valid_participate'] = $total_valid_participate;
 
 
+                    $total_individual_participant =  \App\CampaignParticipate::where('participate_campaign_id', $_GET['search_campaign_id'])
+                        ->where('campaign_participate_tbl.campaign_participate_surveyer_mobile','=',Null)
+                        ->count();
+
+                    $data['total_individual_participant'] = $total_individual_participant;
+                    
                     $total_field_participate =  \App\CampaignParticipate::where(function($query){
                         if(isset($_GET['search_campaign_id'])){
                             $query->where(function ($q){

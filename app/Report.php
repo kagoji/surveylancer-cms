@@ -19,6 +19,8 @@ class Report extends Model
         'target_participant',
         'number_of_participant',
         'completaion_status',
+        'valid_participant',
+        'surveyer_participant',
         'individual_participant',
         'anonymous_participant',
         'hidden_participant',

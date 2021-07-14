@@ -137,26 +137,28 @@
 							</div>
 							<div class="col-col-md-6 col-sm-6 col-12 p-35">
 								<div class="singleBox bgGray br20 SurveyorCountBoxContent">
+									
 									<div class="SurveyorCountBox">
-										<h3 class="SurveyorTitle text-center">{{isset($total_assign_surveyer)? $total_assign_surveyer : ''}}</h3>
-										<p class="SurveyorType text-center">Assigned Surveyor</p>
+										<h3 class="SurveyorTitle text-center">{{isset($total_individual_participant)? $total_individual_participant : ''}}</h3>
+										<p class="SurveyorType text-center">Individual Surveyor</p>
 									</div>
 									<div class="SurveyorCountBox">
-										<h3 class="SurveyorTitle text-center">{{isset($total_participate)? $total_participate : ''}}</h3>
-										<p class="SurveyorType text-center">Individual User</p>
+										<h3 class="SurveyorTitle text-center">{{isset($total_field_participate)? $total_field_participate : ''}}</h3>
+										<p class="SurveyorType text-center">Througn Field Surveyor</p>
 									</div>
 									<div class="SurveyorCountBox">
 										<h3 class="SurveyorTitle text-center">{{isset($total_anonymous_participate)? $total_anonymous_participate : ''}}</h3>
-										<p class="SurveyorType text-center">Anonymous User</p>
+										<p class="SurveyorType text-center">Anonymous</p>
 									</div>
 									<div class="SurveyorCountBox">
 										<h3 class="SurveyorTitle text-center">{{isset($total_hidden_participate)? $total_hidden_participate : ''}}</h3>
-										<p class="SurveyorType text-center">Hidden User</p>
+										<p class="SurveyorType text-center">Hidden Surveyor</p>
 									</div>
-									<div class="SurveyorCountBox active">
-										<h3 class="SurveyorTitle text-center">{{isset($total_num_of_surveyer)? $total_num_of_surveyer : ''}}</h3>
-										<p class="SurveyorType text-center">Total Surveyor</p>
+									<div class="SurveyorCountBox">
+										<h3 class="SurveyorTitle text-center">{{isset($total_valid_participate)? $total_valid_participate : ''}}</h3>
+										<p class="SurveyorType text-center">Valid Surveyor</p>
 									</div>
+
 								</div>
 							</div>
 						</div>

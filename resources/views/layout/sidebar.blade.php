@@ -279,7 +279,16 @@
                     <li class="{{isset($page_title) && ($page_title=='Campaign Survey Countdown') ? 'active' : ''}}">
                         <a href="{{url('/question/campaign/participate/countdown')}}">
                             <i class="fa fa-tasks" aria-hidden="true"></i>
-                            <span class="title">Campaign Survey Countdown</span>
+                            <span class="title">Campaign Realtime Report</span>
+                            <span class="selected"></span>
+                        </a>
+                    </li>
+
+
+                    <li class="{{isset($page_title) && ($page_title=='Campaign Final Report') ? 'active' : ''}}">
+                        <a href="{{url('/campaign/final/report')}}">
+                            <i class="fa fa-tasks" aria-hidden="true"></i>
+                            <span class="title">Campaign Final Report</span>
                             <span class="selected"></span>
                         </a>
                     </li>
@@ -593,21 +602,21 @@
                 </a>
                 <ul class="sub-menu" style="display: {{( isset($page_title) && (strpos($page_title,'Partner') !== false) ) ? 'block':'active'}};">
                     <li class="{{isset($page_title) && ($page_title=='NPS Report') ? 'active' : ''}}">
-                        <a href="{{url('/nps/report')}}">
+                        <a href="{{url('/final/nps/report')}}">
                             <i class="clip-plus-circle"></i>
                             <span class="title"> NPS Report </span>
                             <span class="selected"></span>
                         </a>
                     </li>
                     <li class="{{isset($page_title) && ($page_title=='CES Report') ? 'active' : ''}}">
-                        <a href="{{url('/ces/report')}}">
+                        <a href="{{url('/final/ces/report')}}">
                             <i class="fa fa-tasks" aria-hidden="true"></i>
                             <span class="title">CES Report</span>
                             <span class="selected"></span>
                         </a>
                     </li>
                     <li class="{{isset($page_title) && ($page_title=='CSAT Report') ? 'active' : ''}}">
-                        <a href="{{url('/csat/report')}}">
+                        <a href="{{url('/final/csat/report')}}">
                             <i class="fa fa-tasks" aria-hidden="true"></i>
                             <span class="title">CSAT Report</span>
                             <span class="selected"></span>
@@ -749,14 +758,21 @@
                         </a>
                     </li>
 
+                    <li class="{{isset($page_title) && ($page_title=='Campaign Status') ? 'active' : ''}}">
+                        <a href="{{url('/requester/campaign/final/report')}}">
+                            <i class="fa fa-tasks" aria-hidden="true"></i>
+                            <span class="title">Campaign Status</span>
+                            <span class="selected"></span>
+                        </a>
+                    </li>
 
-                    <li class="{{isset($page_title) && ($page_title=='Campaign Participate Countdown') ? 'active' : ''}}">
+                    <!-- <li class="{{isset($page_title) && ($page_title=='Campaign Participate Countdown') ? 'active' : ''}}">
                         <a href="{{url('/requester/campaign/participate/countdown')}}">
                             <i class="fa fa-tasks" aria-hidden="true"></i>
                             <span class="title">Campaign Countdown</span>
                             <span class="selected"></span>
                         </a>
-                    </li>
+                    </li> -->
 
 
                     <!-- <li class="{{isset($page_title) && ($page_title=='Date Wise Requester Campaign Countdown') ? 'active' : ''}}">
@@ -813,7 +829,7 @@
                     <span class="selected"></span>
                 </a>
                 <ul class="sub-menu" style="display: {{( isset($page_title) && (strpos($page_title,'Partner') !== false) ) ? 'block':'active'}};">
-                    <li class="{{isset($page_title) && ($page_title=='Requester NPS Report') ? 'active' : ''}}">
+                    <!-- <li class="{{isset($page_title) && ($page_title=='Requester NPS Report') ? 'active' : ''}}">
                         <a href="{{url('/requester/nps/report')}}">
                             <i class="clip-plus-circle"></i>
                             <span class="title"> NPS Report </span>
@@ -829,6 +845,27 @@
                     </li>
                     <li class="{{isset($page_title) && ($page_title=='Requester CSAT Report') ? 'active' : ''}}">
                         <a href="{{url('/requester/csat/report')}}">
+                            <i class="fa fa-tasks" aria-hidden="true"></i>
+                            <span class="title">CSAT Report</span>
+                            <span class="selected"></span>
+                        </a>
+                    </li> -->
+                    <li class="{{isset($page_title) && ($page_title=='NPS Report') ? 'active' : ''}}">
+                        <a href="{{url('/requester/final/nps/report')}}">
+                            <i class="clip-plus-circle"></i>
+                            <span class="title"> NPS Report </span>
+                            <span class="selected"></span>
+                        </a>
+                    </li>
+                    <li class="{{isset($page_title) && ($page_title=='CES Report') ? 'active' : ''}}">
+                        <a href="{{url('/requester/final/ces/report')}}">
+                            <i class="fa fa-tasks" aria-hidden="true"></i>
+                            <span class="title">CES Report</span>
+                            <span class="selected"></span>
+                        </a>
+                    </li>
+                    <li class="{{isset($page_title) && ($page_title=='CSAT Report') ? 'active' : ''}}">
+                        <a href="{{url('/requester/final/csat/report')}}">
                             <i class="fa fa-tasks" aria-hidden="true"></i>
                             <span class="title">CSAT Report</span>
                             <span class="selected"></span>
