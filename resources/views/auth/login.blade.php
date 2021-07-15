@@ -59,7 +59,7 @@
 <div class="main-login col-md-4 col-md-offset-4 col-sm-6 col-sm-offset-3">
     <div class="logo" style="color: #fff">
         <!-- Survey <i class="clip-lamp"></i> CMS<br/> -->
-        <img style="width: 300px; height: auto" src="{{asset('/images/surveylancerlogo.png')}}" alt="Survey CMS">
+        <img style="width: 300px; height: auto" src="{{asset('/surveylancerlogo.png')}}" alt="Survey CMS">
     </div>
     <!-- start: LOGIN BOX -->
     <div class="box-login btn-squared">
