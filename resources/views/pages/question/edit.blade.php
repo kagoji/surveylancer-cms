@@ -97,7 +97,6 @@
                                     <option {{($edit->answer_type == 'image') ? "selected" :''}}  value="image">Image</option>
                                     <option {{($edit->answer_type == 'flash_image') ? "selected" :''}}  value="flash_image">Flash Image</option>
                                     <option {{($edit->answer_type == 'slider') ? "selected" :''}}  value="slider">Slider</option>
-                                    <option {{($edit->answer_type == 'emoji') ? "selected" :''}}  value="emoji">Emoji</option>
                                     <option {{($edit->answer_type == 'text') ? "selected" :''}}  value="text">Text</option>
                                     <option {{($edit->answer_type == 'audio') ? "selected" :''}}  value="audio">Audio</option>
                                 </select>
@@ -960,7 +959,7 @@
                 $(this).find("option:selected").each(function(){
                     var optionValue = $(this).attr("value");
 
-                    if(optionValue == "image" || optionValue == "flash_image" || optionValue == "emoji"){
+                    if(optionValue == "image" || optionValue == "flash_image"){
                         $('.box').show();
                         $('.box2').show();
                         $('.box3').show();

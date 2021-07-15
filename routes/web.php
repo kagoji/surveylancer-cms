@@ -619,6 +619,9 @@ Route::group(['middleware' => ['admin_auth']], function () {
       #Campaign Report Genarate
       Route::get('/campaign/report/genarate',array('as'=>'Campaign Report Genarate' , 'desc'=>'entry & edit', 'uses' =>'AllReportController@generateAllReport'));
 
+      Route::get('/question/details/report/genarate',array('as'=>'Question Details Report Genarate' , 'desc'=>'entry & edit', 'uses' =>'AllReportController@generateQuestionDetailsReport'));
+
+      Route::get('/question/details/info',array('as'=>'Question Details Info' , 'desc'=>'entry & edit', 'uses' =>'AllReportController@getQuestionDetailsFinalReport'));
 
 
       #Campaign Answer Question

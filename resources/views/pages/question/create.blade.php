@@ -112,7 +112,6 @@
                                                         <option value="image">Image</option>
                                                         <option value="flash_image">Flash Image</option>
                                                         <option value="slider">Slider</option>
-                                                        <option value="emoji">Emoji</option>
                                                         <option value="text">Text</option>
                                                         <option value="audio">Audio</option>
                                                     </select>
@@ -778,7 +777,7 @@
                 $(this).find("option:selected").each(function(){
                     var optionValue = $(this).attr("value");
 
-                    if(optionValue == "image" || optionValue == "flash_image" || optionValue == "emoji"){
+                    if(optionValue == "image" || optionValue == "flash_image"){
                         // $(".box").not("." + optionValue).hide();
                         // $("." + optionValue).show();
                         // $('.imgBoxHide').show();

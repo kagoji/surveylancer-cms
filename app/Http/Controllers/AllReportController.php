@@ -425,6 +425,844 @@ class AllReportController extends Controller
 
 
     /********************************************
+    ## Generate Question Details Report
+     *********************************************/
+    public function generateQuestionDetailsReport()
+    {
+        try{
+        	
+            $now = date('Y-m-d H:i:s');
+
+            if(isset($_GET['question_id'])){
+
+            	$question_id = $_GET['question_id'];
+            	$answer_question_id = $_GET['question_id'];
+
+		        $question_info= \DB::table('question_tbl')->where('id',$question_id)->first();
+
+	            if(!empty($question_info)){
+
+	        		DB::beginTransaction();
+
+			        $data['question_info'] = $question_info;
+
+			        $total_content= \DB::table('question_answer_tbl')->where('answer_question_id',$question_id)->count();
+			        $data['total_content'] = $total_content;
+			        $data['total_content_check'] = ($total_content != 0 )? $total_content : 1;
+
+			        if(!empty($question_info->question_option_1)){
+
+			            $data['question_answer_count'] = \DB::table('question_answer_tbl')->where('answer_question_id', $question_id)->where('question_answer_option_1','!=', '')->count();
+			            $data['question_answer_anonymous_count'] = \DB::table('question_answer_tbl')->where('answer_question_id', $question_id)->where('question_answer_option_1','!=', '')->where('answer_participate_mobile', NULL)->count();
+			            $data['question_option'] = isset($question_info->question_option_1)? $question_info->question_option_1 : "Option 1";
+
+			            $data['question_answer_option_by_age'] = \DB::table('question_answer_tbl')
+			                            ->where('question_answer_tbl.answer_question_id', $question_id)
+			                            ->where('question_answer_tbl.question_answer_option_1','!=', '')
+			                            ->join('participate_tbl', 'participate_tbl.participate_mobile', '=', 'question_answer_tbl.answer_participate_mobile')
+			                            ->select('participate_tbl.participate_age', DB::raw('count(*) as total'))
+			                            ->groupBy('participate_tbl.participate_age')
+			                            ->get();
+
+			            $data['question_answer_option_by_profession'] = \DB::table('question_answer_tbl')
+			                            ->where('question_answer_tbl.answer_question_id', $question_id)
+			                            ->where('question_answer_tbl.question_answer_option_1','!=', '')
+			                            ->join('participate_tbl', 'participate_tbl.participate_mobile', '=', 'question_answer_tbl.answer_participate_mobile')
+			                            ->select('participate_tbl.participate_occupation', DB::raw('count(*) as total'))
+			                            ->groupBy('participate_tbl.participate_occupation')
+			                            ->get();
+
+			            $data['question_answer_option_by_gender'] = \DB::table('question_answer_tbl')
+			                            ->where('question_answer_tbl.answer_question_id', $question_id)
+			                            ->where('question_answer_tbl.question_answer_option_1','!=', '')
+			                            ->join('participate_tbl', 'participate_tbl.participate_mobile', '=', 'question_answer_tbl.answer_participate_mobile')
+			                            ->select('participate_tbl.participate_gender', DB::raw('count(*) as total'))
+			                            ->groupBy('participate_tbl.participate_gender')
+			                            ->get();
+
+
+			            $data['question_answer_option_by_district'] = \DB::table('question_answer_tbl')
+			                            ->where('question_answer_tbl.answer_question_id', $question_id)
+			                            ->where('question_answer_tbl.question_answer_option_1','!=', '')
+			                            ->join('participate_tbl', 'participate_tbl.participate_mobile', '=', 'question_answer_tbl.answer_participate_mobile')
+			                            ->select('participate_tbl.participate_district', DB::raw('count(*) as total'))
+			                            ->groupBy('participate_tbl.participate_district')
+			                            ->get();
+
+			            $option_1['option_details_question_id']=$question_id;
+		                $option_1['option_details_question_title']=$question_info->question_title;
+		                $option_1['option_details_option']=1;
+		                $option_1['option_details_option_title']=$question_info->question_option_1;
+		                $option_1['option_details_answer_count']=$data['question_answer_count'];
+		                $option_1['question_answer_anonymous_count']=$data['question_answer_anonymous_count'];
+		                $option_1['option_details_age']=serialize($data['question_answer_option_by_age']);
+		                $option_1['option_details_profession']=serialize($data['question_answer_option_by_profession']);
+		                $option_1['option_details_gender']=serialize($data['question_answer_option_by_gender']);
+		                $option_1['option_details_location']=serialize($data['question_answer_option_by_district']);
+		                $option_1['option_details_status']= '1';
+		                $option_1['option_details_updated_by'] = \Auth::user()->id;
+		                $option_1['updated_at'] = $now;
+
+	                    $report_option_details_info= \App\ReportOptionDetails::where('option_details_question_id',$question_id)->where('option_details_option',1)->first();
+
+	                    if(!empty($report_option_details_info)){
+
+	                    	$report_store=\App\ReportOptionDetails::where('option_details_question_id', $question_id)->where('option_details_option',$question_info->question_option_1)->update($option_1);
+
+	                    }else{
+
+			                $option_1['option_details_created_by'] = \Auth::user()->id;
+			                $option_1['created_at'] = $now;
+	                    	$report_store= \App\ReportOptionDetails::insert($option_1);
+
+	                    }
+
+			        }
+
+			        if (!empty($question_info->question_option_2)) {
+
+			            $data['question_answer_count'] = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_2','!=', '')->count();
+			            $data['question_answer_anonymous_count'] = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_2','!=', '')->where('answer_participate_mobile', NULL)->count();
+			            $data['question_option'] = isset($question_info->question_option_2)? $question_info->question_option_2 : "Option 2";
+
+			            $data['question_answer_option_by_age'] = \DB::table('question_answer_tbl')
+			                            ->where('question_answer_tbl.answer_question_id', $answer_question_id)
+			                            ->where('question_answer_tbl.question_answer_option_2','!=', '')
+			                            ->join('participate_tbl', 'participate_tbl.participate_mobile', '=', 'question_answer_tbl.answer_participate_mobile')
+			                            ->select('participate_tbl.participate_age', DB::raw('count(*) as total'))
+			                            ->groupBy('participate_tbl.participate_age')
+			                            ->get();
+
+			            $data['question_answer_option_by_profession'] = \DB::table('question_answer_tbl')
+			                            ->where('question_answer_tbl.answer_question_id', $answer_question_id)
+			                            ->where('question_answer_tbl.question_answer_option_2','!=', '')
+			                            ->join('participate_tbl', 'participate_tbl.participate_mobile', '=', 'question_answer_tbl.answer_participate_mobile')
+			                            ->select('participate_tbl.participate_occupation', DB::raw('count(*) as total'))
+			                            ->groupBy('participate_tbl.participate_occupation')
+			                            ->get();
+
+
+			            $data['question_answer_option_by_gender'] = \DB::table('question_answer_tbl')
+			                            ->where('question_answer_tbl.answer_question_id', $answer_question_id)
+			                            ->where('question_answer_tbl.question_answer_option_2','!=', '')
+			                            ->join('participate_tbl', 'participate_tbl.participate_mobile', '=', 'question_answer_tbl.answer_participate_mobile')
+			                            ->select('participate_tbl.participate_gender', DB::raw('count(*) as total'))
+			                            ->groupBy('participate_tbl.participate_gender')
+			                            ->get();
+
+
+			            $data['question_answer_option_by_district'] = \DB::table('question_answer_tbl')
+			                            ->where('question_answer_tbl.answer_question_id', $answer_question_id)
+			                            ->where('question_answer_tbl.question_answer_option_2','!=', '')
+			                            ->join('participate_tbl', 'participate_tbl.participate_mobile', '=', 'question_answer_tbl.answer_participate_mobile')
+			                            ->select('participate_tbl.participate_district', DB::raw('count(*) as total'))
+			                            ->groupBy('participate_tbl.participate_district')
+			                            ->get();
+
+			            $option_2['option_details_question_id']=$question_id;
+		                $option_2['option_details_question_title']=$question_info->question_title;
+		                $option_2['option_details_option']=2;
+		                $option_2['option_details_option_title']=$question_info->question_option_2;
+		                $option_2['option_details_answer_count']=$data['question_answer_count'];
+		                $option_2['question_answer_anonymous_count']=$data['question_answer_anonymous_count'];
+		                $option_2['option_details_age']=serialize($data['question_answer_option_by_age']);
+		                $option_2['option_details_profession']=serialize($data['question_answer_option_by_profession']);
+		                $option_2['option_details_gender']=serialize($data['question_answer_option_by_gender']);
+		                $option_2['option_details_location']=serialize($data['question_answer_option_by_district']);
+		                $option_2['option_details_status']= '1';
+		                $option_2['option_details_updated_by'] = \Auth::user()->id;
+		                $option_2['updated_at'] = $now;
+
+	                    $report_option_details_info= \App\ReportOptionDetails::where('option_details_question_id',$question_id)->where('option_details_option','2')->first();
+
+	                    if(!empty($report_option_details_info)){
+
+	                    	$report_store=\App\ReportOptionDetails::where('option_details_question_id', $question_id)->where('option_details_option','2')->update($option_2);
+
+	                    }else{
+
+			                $option_2['option_details_created_by'] = \Auth::user()->id;
+			                $option_2['created_at'] = $now;
+	                    	$report_store= \App\ReportOptionDetails::insert($option_2);
+
+	                    }
+			        }
+
+			        if (!empty($question_info->question_option_3)) {
+
+			            $data['question_answer_count'] = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_3','!=', '')->count();
+			            $data['question_answer_anonymous_count'] = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_3','!=', '')->where('answer_participate_mobile', NULL)->count();
+			            $data['question_option'] = isset($question_info->question_option_3)? $question_info->question_option_3 : "Option 3";
+
+			            $data['question_answer_option_by_age'] = \DB::table('question_answer_tbl')
+			                            ->where('question_answer_tbl.answer_question_id', $answer_question_id)
+			                            ->where('question_answer_tbl.question_answer_option_3','!=', '')
+			                            ->join('participate_tbl', 'participate_tbl.participate_mobile', '=', 'question_answer_tbl.answer_participate_mobile')
+			                            ->select('participate_tbl.participate_age', DB::raw('count(*) as total'))
+			                            ->groupBy('participate_tbl.participate_age')
+			                            ->get();
+
+			            $data['question_answer_option_by_profession'] = \DB::table('question_answer_tbl')
+			                            ->where('question_answer_tbl.answer_question_id', $answer_question_id)
+			                            ->where('question_answer_tbl.question_answer_option_3','!=', '')
+			                            ->join('participate_tbl', 'participate_tbl.participate_mobile', '=', 'question_answer_tbl.answer_participate_mobile')
+			                            ->select('participate_tbl.participate_occupation', DB::raw('count(*) as total'))
+			                            ->groupBy('participate_tbl.participate_occupation')
+			                            ->get();
+
+			            $data['question_answer_option_by_gender'] = \DB::table('question_answer_tbl')
+			                            ->where('question_answer_tbl.answer_question_id', $answer_question_id)
+			                            ->where('question_answer_tbl.question_answer_option_3','!=', '')
+			                            ->join('participate_tbl', 'participate_tbl.participate_mobile', '=', 'question_answer_tbl.answer_participate_mobile')
+			                            ->select('participate_tbl.participate_gender', DB::raw('count(*) as total'))
+			                            ->groupBy('participate_tbl.participate_gender')
+			                            ->get();
+
+
+			            $data['question_answer_option_by_district'] = \DB::table('question_answer_tbl')
+			                            ->where('question_answer_tbl.answer_question_id', $answer_question_id)
+			                            ->where('question_answer_tbl.question_answer_option_3','!=', '')
+			                            ->join('participate_tbl', 'participate_tbl.participate_mobile', '=', 'question_answer_tbl.answer_participate_mobile')
+			                            ->select('participate_tbl.participate_district', DB::raw('count(*) as total'))
+			                            ->groupBy('participate_tbl.participate_district')
+			                            ->get();
+
+			            $option_3['option_details_question_id']=$question_id;
+		                $option_3['option_details_question_title']=$question_info->question_title;
+		                $option_3['option_details_option']=3;
+		                $option_3['option_details_option_title']=$question_info->question_option_3;
+		                $option_3['option_details_answer_count']=$data['question_answer_count'];
+		                $option_3['question_answer_anonymous_count']=$data['question_answer_anonymous_count'];
+		                $option_3['option_details_age']=serialize($data['question_answer_option_by_age']);
+		                $option_3['option_details_profession']=serialize($data['question_answer_option_by_profession']);
+		                $option_3['option_details_gender']=serialize($data['question_answer_option_by_gender']);
+		                $option_3['option_details_location']=serialize($data['question_answer_option_by_district']);
+		                $option_3['option_details_status']= '1';
+		                $option_3['option_details_updated_by'] = \Auth::user()->id;
+		                $option_3['updated_at'] = $now;
+
+	                    $report_option_details_info= \App\ReportOptionDetails::where('option_details_question_id',$question_id)->where('option_details_option','3')->first();
+
+	                    if(!empty($report_option_details_info)){
+
+	                    	$report_store=\App\ReportOptionDetails::where('option_details_question_id', $question_id)->where('option_details_option','3')->update($option_3);
+
+	                    }else{
+
+			                $option_3['option_details_created_by'] = \Auth::user()->id;
+			                $option_3['created_at'] = $now;
+	                    	$report_store= \App\ReportOptionDetails::insert($option_3);
+
+	                    }
+			        }
+
+			        if (!empty($question_info->question_option_4)) {
+
+			            $data['question_answer_count'] = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_4','!=', '')->count();
+			            $data['question_answer_anonymous_count'] = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_4','!=', '')->where('answer_participate_mobile', NULL)->count();
+			            $data['question_option'] = isset($question_info->question_option_4)? $question_info->question_option_4 : "Option 4";
+
+			            $data['question_answer_option_by_age'] = \DB::table('question_answer_tbl')
+			                            ->where('question_answer_tbl.answer_question_id', $answer_question_id)
+			                            ->where('question_answer_tbl.question_answer_option_4','!=', '')
+			                            ->join('participate_tbl', 'participate_tbl.participate_mobile', '=', 'question_answer_tbl.answer_participate_mobile')
+			                            ->select('participate_tbl.participate_age', DB::raw('count(*) as total'))
+			                            ->groupBy('participate_tbl.participate_age')
+			                            ->get();
+
+			            $data['question_answer_option_by_profession'] = \DB::table('question_answer_tbl')
+			                            ->where('question_answer_tbl.answer_question_id', $answer_question_id)
+			                            ->where('question_answer_tbl.question_answer_option_4','!=', '')
+			                            ->join('participate_tbl', 'participate_tbl.participate_mobile', '=', 'question_answer_tbl.answer_participate_mobile')
+			                            ->select('participate_tbl.participate_occupation', DB::raw('count(*) as total'))
+			                            ->groupBy('participate_tbl.participate_occupation')
+			                            ->get();
+
+			            $data['question_answer_option_by_gender'] = \DB::table('question_answer_tbl')
+			                            ->where('question_answer_tbl.answer_question_id', $answer_question_id)
+			                            ->where('question_answer_tbl.question_answer_option_4','!=', '')
+			                            ->join('participate_tbl', 'participate_tbl.participate_mobile', '=', 'question_answer_tbl.answer_participate_mobile')
+			                            ->select('participate_tbl.participate_gender', DB::raw('count(*) as total'))
+			                            ->groupBy('participate_tbl.participate_gender')
+			                            ->get();
+
+
+			            $data['question_answer_option_by_district'] = \DB::table('question_answer_tbl')
+			                            ->where('question_answer_tbl.answer_question_id', $answer_question_id)
+			                            ->where('question_answer_tbl.question_answer_option_4','!=', '')
+			                            ->join('participate_tbl', 'participate_tbl.participate_mobile', '=', 'question_answer_tbl.answer_participate_mobile')
+			                            ->select('participate_tbl.participate_district', DB::raw('count(*) as total'))
+			                            ->groupBy('participate_tbl.participate_district')
+			                            ->get();
+
+			            $option_4['option_details_question_id']=$question_id;
+		                $option_4['option_details_question_title']=$question_info->question_title;
+		                $option_4['option_details_option']=4;
+		                $option_4['option_details_option_title']=$question_info->question_option_4;
+		                $option_4['option_details_answer_count']=$data['question_answer_count'];
+		                $option_4['question_answer_anonymous_count']=$data['question_answer_anonymous_count'];
+		                $option_4['option_details_age']=serialize($data['question_answer_option_by_age']);
+		                $option_4['option_details_profession']=serialize($data['question_answer_option_by_profession']);
+		                $option_4['option_details_gender']=serialize($data['question_answer_option_by_gender']);
+		                $option_4['option_details_location']=serialize($data['question_answer_option_by_district']);
+		                $option_4['option_details_status']= '1';
+		                $option_4['option_details_updated_by'] = \Auth::user()->id;
+		                $option_4['updated_at'] = $now;
+
+	                    $report_option_details_info= \App\ReportOptionDetails::where('option_details_question_id',$question_id)->where('option_details_option',$question_info->question_option_4)->first();
+
+	                    if(!empty($report_option_details_info)){
+
+	                    	$report_store=\App\ReportOptionDetails::where('option_details_question_id', $question_id)->where('option_details_option',$question_info->question_option_4)->update($option_4);
+
+	                    }else{
+
+			                $option_4['option_details_created_by'] = \Auth::user()->id;
+			                $option_4['created_at'] = $now;
+	                    	$report_store= \App\ReportOptionDetails::insert($option_4);
+
+	                    }
+			        }
+
+			        if (!empty($question_info->question_option_5)) {
+
+			            $data['question_answer_count'] = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_5','!=', '')->count();
+			            $data['question_answer_anonymous_count'] = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_5','!=', '')->where('answer_participate_mobile', NULL)->count();
+			            $data['question_option'] = isset($question_info->question_option_5)? $question_info->question_option_5 : "Option 5";
+
+			            $data['question_answer_option_by_age'] = \DB::table('question_answer_tbl')
+			                            ->where('question_answer_tbl.answer_question_id', $answer_question_id)
+			                            ->where('question_answer_tbl.question_answer_option_5','!=', '')
+			                            ->join('participate_tbl', 'participate_tbl.participate_mobile', '=', 'question_answer_tbl.answer_participate_mobile')
+			                            ->select('participate_tbl.participate_age', DB::raw('count(*) as total'))
+			                            ->groupBy('participate_tbl.participate_age')
+			                            ->get();
+
+			            $data['question_answer_option_by_profession'] = \DB::table('question_answer_tbl')
+			                            ->where('question_answer_tbl.answer_question_id', $answer_question_id)
+			                            ->where('question_answer_tbl.question_answer_option_5','!=', '')
+			                            ->join('participate_tbl', 'participate_tbl.participate_mobile', '=', 'question_answer_tbl.answer_participate_mobile')
+			                            ->select('participate_tbl.participate_occupation', DB::raw('count(*) as total'))
+			                            ->groupBy('participate_tbl.participate_occupation')
+			                            ->get();
+
+			            $data['question_answer_option_by_gender'] = \DB::table('question_answer_tbl')
+			                            ->where('question_answer_tbl.answer_question_id', $answer_question_id)
+			                            ->where('question_answer_tbl.question_answer_option_5','!=', '')
+			                            ->join('participate_tbl', 'participate_tbl.participate_mobile', '=', 'question_answer_tbl.answer_participate_mobile')
+			                            ->select('participate_tbl.participate_gender', DB::raw('count(*) as total'))
+			                            ->groupBy('participate_tbl.participate_gender')
+			                            ->get();
+
+
+			            $data['question_answer_option_by_district'] = \DB::table('question_answer_tbl')
+			                            ->where('question_answer_tbl.answer_question_id', $answer_question_id)
+			                            ->where('question_answer_tbl.question_answer_option_5','!=', '')
+			                            ->join('participate_tbl', 'participate_tbl.participate_mobile', '=', 'question_answer_tbl.answer_participate_mobile')
+			                            ->select('participate_tbl.participate_district', DB::raw('count(*) as total'))
+			                            ->groupBy('participate_tbl.participate_district')
+			                            ->get();
+
+			            $option_5['option_details_question_id']=$question_id;
+		                $option_5['option_details_question_title']=$question_info->question_title;
+		                $option_5['option_details_option']=5;
+		                $option_5['option_details_option_title']=$question_info->question_option_5;
+		                $option_5['option_details_answer_count']=$data['question_answer_count'];
+		                $option_5['question_answer_anonymous_count']=$data['question_answer_anonymous_count'];
+		                $option_5['option_details_age']=serialize($data['question_answer_option_by_age']);
+		                $option_5['option_details_profession']=serialize($data['question_answer_option_by_profession']);
+		                $option_5['option_details_gender']=serialize($data['question_answer_option_by_gender']);
+		                $option_5['option_details_location']=serialize($data['question_answer_option_by_district']);
+		                $option_5['option_details_status']= '1';
+		                $option_5['option_details_updated_by'] = \Auth::user()->id;
+		                $option_5['updated_at'] = $now;
+
+	                    $report_option_details_info= \App\ReportOptionDetails::where('option_details_question_id',$question_id)->where('option_details_option',$question_info->question_option_5)->first();
+
+	                    if(!empty($report_option_details_info)){
+
+	                    	$report_store=\App\ReportOptionDetails::where('option_details_question_id', $question_id)->where('option_details_option',$question_info->question_option_5)->update($option_5);
+
+	                    }else{
+
+			                $option_5['option_details_created_by'] = \Auth::user()->id;
+			                $option_5['created_at'] = $now;
+	                    	$report_store= \App\ReportOptionDetails::insert($option_5);
+
+	                    }
+			        }
+
+			        if (!empty($question_info->question_option_6)) {
+
+			            $data['question_answer_count'] = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_6','!=', '')->count();
+			            $data['question_answer_anonymous_count'] = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_6','!=', '')->where('answer_participate_mobile', NULL)->count();
+			            $data['question_option'] = isset($question_info->question_option_6)? $question_info->question_option_6 : "Option 6";
+
+			            $data['question_answer_option_by_age'] = \DB::table('question_answer_tbl')
+			                            ->where('question_answer_tbl.answer_question_id', $answer_question_id)
+			                            ->where('question_answer_tbl.question_answer_option_6','!=', '')
+			                            ->join('participate_tbl', 'participate_tbl.participate_mobile', '=', 'question_answer_tbl.answer_participate_mobile')
+			                            ->select('participate_tbl.participate_age', DB::raw('count(*) as total'))
+			                            ->groupBy('participate_tbl.participate_age')
+			                            ->get();
+
+			            $data['question_answer_option_by_profession'] = \DB::table('question_answer_tbl')
+			                            ->where('question_answer_tbl.answer_question_id', $answer_question_id)
+			                            ->where('question_answer_tbl.question_answer_option_6','!=', '')
+			                            ->join('participate_tbl', 'participate_tbl.participate_mobile', '=', 'question_answer_tbl.answer_participate_mobile')
+			                            ->select('participate_tbl.participate_occupation', DB::raw('count(*) as total'))
+			                            ->groupBy('participate_tbl.participate_occupation')
+			                            ->get();
+
+			            $data['question_answer_option_by_gender'] = \DB::table('question_answer_tbl')
+			                            ->where('question_answer_tbl.answer_question_id', $answer_question_id)
+			                            ->where('question_answer_tbl.question_answer_option_6','!=', '')
+			                            ->join('participate_tbl', 'participate_tbl.participate_mobile', '=', 'question_answer_tbl.answer_participate_mobile')
+			                            ->select('participate_tbl.participate_gender', DB::raw('count(*) as total'))
+			                            ->groupBy('participate_tbl.participate_gender')
+			                            ->get();
+
+
+			            $data['question_answer_option_by_district'] = \DB::table('question_answer_tbl')
+			                            ->where('question_answer_tbl.answer_question_id', $answer_question_id)
+			                            ->where('question_answer_tbl.question_answer_option_6','!=', '')
+			                            ->join('participate_tbl', 'participate_tbl.participate_mobile', '=', 'question_answer_tbl.answer_participate_mobile')
+			                            ->select('participate_tbl.participate_district', DB::raw('count(*) as total'))
+			                            ->groupBy('participate_tbl.participate_district')
+			                            ->get();
+
+
+			            $option_6['option_details_question_id']=$question_id;
+		                $option_6['option_details_question_title']=$question_info->question_title;
+		                $option_6['option_details_option']=6;
+		                $option_6['option_details_option_title']=$question_info->question_option_6;
+		                $option_6['option_details_answer_count']=$data['question_answer_count'];
+		                $option_6['question_answer_anonymous_count']=$data['question_answer_anonymous_count'];
+		                $option_6['option_details_age']=serialize($data['question_answer_option_by_age']);
+		                $option_6['option_details_profession']=serialize($data['question_answer_option_by_profession']);
+		                $option_6['option_details_gender']=serialize($data['question_answer_option_by_gender']);
+		                $option_6['option_details_location']=serialize($data['question_answer_option_by_district']);
+		                $option_6['option_details_status']= '1';
+		                $option_6['option_details_updated_by'] = \Auth::user()->id;
+		                $option_6['updated_at'] = $now;
+
+	                    $report_option_details_info= \App\ReportOptionDetails::where('option_details_question_id',$question_id)->where('option_details_option',$question_info->question_option_6)->first();
+
+	                    if(!empty($report_option_details_info)){
+
+	                    	$report_store=\App\ReportOptionDetails::where('option_details_question_id', $question_id)->where('option_details_option',$question_info->question_option_6)->update($option_6);
+
+	                    }else{
+
+			                $option_6['option_details_created_by'] = \Auth::user()->id;
+			                $option_6['created_at'] = $now;
+	                    	$report_store= \App\ReportOptionDetails::insert($option_6);
+
+	                    }
+			        }
+
+			        if (!empty($question_info->question_option_7)) {
+
+			            $data['question_answer_count'] = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_7','!=', '')->count();
+			            $data['question_answer_anonymous_count'] = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_7','!=', '')->where('answer_participate_mobile', NULL)->count();
+			            $data['question_option'] = isset($question_info->question_option_7)? $question_info->question_option_7 : "Option 7";
+
+			            $data['question_answer_option_by_age'] = \DB::table('question_answer_tbl')
+			                            ->where('question_answer_tbl.answer_question_id', $answer_question_id)
+			                            ->where('question_answer_tbl.question_answer_option_7','!=', '')
+			                            ->join('participate_tbl', 'participate_tbl.participate_mobile', '=', 'question_answer_tbl.answer_participate_mobile')
+			                            ->select('participate_tbl.participate_age', DB::raw('count(*) as total'))
+			                            ->groupBy('participate_tbl.participate_age')
+			                            ->get();
+
+			            $data['question_answer_option_by_profession'] = \DB::table('question_answer_tbl')
+			                            ->where('question_answer_tbl.answer_question_id', $answer_question_id)
+			                            ->where('question_answer_tbl.question_answer_option_7','!=', '')
+			                            ->join('participate_tbl', 'participate_tbl.participate_mobile', '=', 'question_answer_tbl.answer_participate_mobile')
+			                            ->select('participate_tbl.participate_occupation', DB::raw('count(*) as total'))
+			                            ->groupBy('participate_tbl.participate_occupation')
+			                            ->get();
+
+			            $data['question_answer_option_by_gender'] = \DB::table('question_answer_tbl')
+			                            ->where('question_answer_tbl.answer_question_id', $answer_question_id)
+			                            ->where('question_answer_tbl.question_answer_option_7','!=', '')
+			                            ->join('participate_tbl', 'participate_tbl.participate_mobile', '=', 'question_answer_tbl.answer_participate_mobile')
+			                            ->select('participate_tbl.participate_gender', DB::raw('count(*) as total'))
+			                            ->groupBy('participate_tbl.participate_gender')
+			                            ->get();
+
+
+			            $data['question_answer_option_by_district'] = \DB::table('question_answer_tbl')
+			                            ->where('question_answer_tbl.answer_question_id', $answer_question_id)
+			                            ->where('question_answer_tbl.question_answer_option_7','!=', '')
+			                            ->join('participate_tbl', 'participate_tbl.participate_mobile', '=', 'question_answer_tbl.answer_participate_mobile')
+			                            ->select('participate_tbl.participate_district', DB::raw('count(*) as total'))
+			                            ->groupBy('participate_tbl.participate_district')
+			                            ->get();
+
+			            $option_7['option_details_question_id']=$question_id;
+		                $option_7['option_details_question_title']=$question_info->question_title;
+		                $option_7['option_details_option']=7;
+		                $option_7['option_details_option_title']=$question_info->question_option_7;
+		                $option_7['option_details_answer_count']=$data['question_answer_count'];
+		                $option_7['question_answer_anonymous_count']=$data['question_answer_anonymous_count'];
+		                $option_7['option_details_age']=serialize($data['question_answer_option_by_age']);
+		                $option_7['option_details_profession']=serialize($data['question_answer_option_by_profession']);
+		                $option_7['option_details_gender']=serialize($data['question_answer_option_by_gender']);
+		                $option_7['option_details_location']=serialize($data['question_answer_option_by_district']);
+		                $option_7['option_details_status']= '1';
+		                $option_7['option_details_updated_by'] = \Auth::user()->id;
+		                $option_7['updated_at'] = $now;
+
+	                    $report_option_details_info= \App\ReportOptionDetails::where('option_details_question_id',$question_id)->where('option_details_option',$question_info->question_option_7)->first();
+
+	                    if(!empty($report_option_details_info)){
+
+	                    	$report_store=\App\ReportOptionDetails::where('option_details_question_id', $question_id)->where('option_details_option',$question_info->question_option_7)->update($option_7);
+
+	                    }else{
+
+			                $option_7['option_details_created_by'] = \Auth::user()->id;
+			                $option_7['created_at'] = $now;
+	                    	$report_store= \App\ReportOptionDetails::insert($option_7);
+
+	                    }
+			        }
+
+			        if (!empty($question_info->question_option_8)) {
+
+			            $data['question_answer_count'] = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_8','!=', '')->count();
+			            $data['question_answer_anonymous_count'] = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_8','!=', '')->where('answer_participate_mobile', NULL)->count();
+			            $data['question_option'] = isset($question_info->question_option_8)? $question_info->question_option_8 : "Option 8";
+
+			            $data['question_answer_option_by_age'] = \DB::table('question_answer_tbl')
+			                            ->where('question_answer_tbl.answer_question_id', $answer_question_id)
+			                            ->where('question_answer_tbl.question_answer_option_8','!=', '')
+			                            ->join('participate_tbl', 'participate_tbl.participate_mobile', '=', 'question_answer_tbl.answer_participate_mobile')
+			                            ->select('participate_tbl.participate_age', DB::raw('count(*) as total'))
+			                            ->groupBy('participate_tbl.participate_age')
+			                            ->get();
+
+			            $data['question_answer_option_by_profession'] = \DB::table('question_answer_tbl')
+			                            ->where('question_answer_tbl.answer_question_id', $answer_question_id)
+			                            ->where('question_answer_tbl.question_answer_option_8','!=', '')
+			                            ->join('participate_tbl', 'participate_tbl.participate_mobile', '=', 'question_answer_tbl.answer_participate_mobile')
+			                            ->select('participate_tbl.participate_occupation', DB::raw('count(*) as total'))
+			                            ->groupBy('participate_tbl.participate_occupation')
+			                            ->get();
+
+			            $data['question_answer_option_by_gender'] = \DB::table('question_answer_tbl')
+			                            ->where('question_answer_tbl.answer_question_id', $answer_question_id)
+			                            ->where('question_answer_tbl.question_answer_option_8','!=', '')
+			                            ->join('participate_tbl', 'participate_tbl.participate_mobile', '=', 'question_answer_tbl.answer_participate_mobile')
+			                            ->select('participate_tbl.participate_gender', DB::raw('count(*) as total'))
+			                            ->groupBy('participate_tbl.participate_gender')
+			                            ->get();
+
+
+			            $data['question_answer_option_by_district'] = \DB::table('question_answer_tbl')
+			                            ->where('question_answer_tbl.answer_question_id', $answer_question_id)
+			                            ->where('question_answer_tbl.question_answer_option_8','!=', '')
+			                            ->join('participate_tbl', 'participate_tbl.participate_mobile', '=', 'question_answer_tbl.answer_participate_mobile')
+			                            ->select('participate_tbl.participate_district', DB::raw('count(*) as total'))
+			                            ->groupBy('participate_tbl.participate_district')
+			                            ->get();
+
+			            $option_8['option_details_question_id']=$question_id;
+		                $option_8['option_details_question_title']=$question_info->question_title;
+		                $option_8['option_details_option']=8;
+		                $option_8['option_details_option_title']=$question_info->question_option_8;
+		                $option_8['option_details_answer_count']=$data['question_answer_count'];
+		                $option_8['question_answer_anonymous_count']=$data['question_answer_anonymous_count'];
+		                $option_8['option_details_age']=serialize($data['question_answer_option_by_age']);
+		                $option_8['option_details_profession']=serialize($data['question_answer_option_by_profession']);
+		                $option_8['option_details_gender']=serialize($data['question_answer_option_by_gender']);
+		                $option_8['option_details_location']=serialize($data['question_answer_option_by_district']);
+		                $option_8['option_details_status']= '1';
+		                $option_8['option_details_updated_by'] = \Auth::user()->id;
+		                $option_8['updated_at'] = $now;
+
+	                    $report_option_details_info= \App\ReportOptionDetails::where('option_details_question_id',$question_id)->where('option_details_option',$question_info->question_option_8)->first();
+
+	                    if(!empty($report_option_details_info)){
+
+	                    	$report_store=\App\ReportOptionDetails::where('option_details_question_id', $question_id)->where('option_details_option',$question_info->question_option_8)->update($option_8);
+
+	                    }else{
+
+			                $option_8['option_details_created_by'] = \Auth::user()->id;
+			                $option_8['created_at'] = $now;
+	                    	$report_store= \App\ReportOptionDetails::insert($option_8);
+
+	                    }
+			        }
+
+			        if (!empty($question_info->question_option_9)) {
+
+			            $data['question_answer_count'] = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_9','!=', '')->count();
+			            $data['question_answer_anonymous_count'] = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_9','!=', '')->where('answer_participate_mobile', NULL)->count();
+			            $data['question_option'] = isset($question_info->question_option_9)? $question_info->question_option_9 : "Option 9";
+
+			            $data['question_answer_option_by_age'] = \DB::table('question_answer_tbl')
+			                            ->where('question_answer_tbl.answer_question_id', $answer_question_id)
+			                            ->where('question_answer_tbl.question_answer_option_9','!=', '')
+			                            ->join('participate_tbl', 'participate_tbl.participate_mobile', '=', 'question_answer_tbl.answer_participate_mobile')
+			                            ->select('participate_tbl.participate_age', DB::raw('count(*) as total'))
+			                            ->groupBy('participate_tbl.participate_age')
+			                            ->get();
+
+			            $data['question_answer_option_by_profession'] = \DB::table('question_answer_tbl')
+			                            ->where('question_answer_tbl.answer_question_id', $answer_question_id)
+			                            ->where('question_answer_tbl.question_answer_option_9','!=', '')
+			                            ->join('participate_tbl', 'participate_tbl.participate_mobile', '=', 'question_answer_tbl.answer_participate_mobile')
+			                            ->select('participate_tbl.participate_occupation', DB::raw('count(*) as total'))
+			                            ->groupBy('participate_tbl.participate_occupation')
+			                            ->get();
+
+			            $data['question_answer_option_by_gender'] = \DB::table('question_answer_tbl')
+			                            ->where('question_answer_tbl.answer_question_id', $answer_question_id)
+			                            ->where('question_answer_tbl.question_answer_option_9','!=', '')
+			                            ->join('participate_tbl', 'participate_tbl.participate_mobile', '=', 'question_answer_tbl.answer_participate_mobile')
+			                            ->select('participate_tbl.participate_gender', DB::raw('count(*) as total'))
+			                            ->groupBy('participate_tbl.participate_gender')
+			                            ->get();
+
+
+			            $data['question_answer_option_by_district'] = \DB::table('question_answer_tbl')
+			                            ->where('question_answer_tbl.answer_question_id', $answer_question_id)
+			                            ->where('question_answer_tbl.question_answer_option_9','!=', '')
+			                            ->join('participate_tbl', 'participate_tbl.participate_mobile', '=', 'question_answer_tbl.answer_participate_mobile')
+			                            ->select('participate_tbl.participate_district', DB::raw('count(*) as total'))
+			                            ->groupBy('participate_tbl.participate_district')
+			                            ->get();
+
+			            $option_9['option_details_question_id']=$question_id;
+		                $option_9['option_details_question_title']=$question_info->question_title;
+		                $option_9['option_details_option']=9;
+		                $option_9['option_details_option_title']=$question_info->question_option_9;
+		                $option_9['option_details_answer_count']=$data['question_answer_count'];
+		                $option_9['question_answer_anonymous_count']=$data['question_answer_anonymous_count'];
+		                $option_9['option_details_age']=serialize($data['question_answer_option_by_age']);
+		                $option_9['option_details_profession']=serialize($data['question_answer_option_by_profession']);
+		                $option_9['option_details_gender']=serialize($data['question_answer_option_by_gender']);
+		                $option_9['option_details_location']=serialize($data['question_answer_option_by_district']);
+		                $option_9['option_details_status']= '1';
+		                $option_9['option_details_updated_by'] = \Auth::user()->id;
+		                $option_9['updated_at'] = $now;
+
+	                    $report_option_details_info= \App\ReportOptionDetails::where('option_details_question_id',$question_id)->where('option_details_option',$question_info->question_option_9)->first();
+
+	                    if(!empty($report_option_details_info)){
+
+	                    	$report_store=\App\ReportOptionDetails::where('option_details_question_id', $question_id)->where('option_details_option',$question_info->question_option_9)->update($option_9);
+
+	                    }else{
+
+			                $option_9['option_details_created_by'] = \Auth::user()->id;
+			                $option_9['created_at'] = $now;
+	                    	$report_store= \App\ReportOptionDetails::insert($option_9);
+
+	                    }
+			        }
+
+			        if (!empty($question_info->question_option_10)) {
+
+			            $data['question_answer_count'] = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_10','!=', '')->count();
+			            $data['question_answer_anonymous_count'] = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_10','!=', '')->where('answer_participate_mobile', NULL)->count();
+			            $data['question_option'] = isset($question_info->question_option_10)? $question_info->question_option_10 : "Option 10";
+
+			            $data['question_answer_option_by_age'] = \DB::table('question_answer_tbl')
+			                            ->where('question_answer_tbl.answer_question_id', $answer_question_id)
+			                            ->where('question_answer_tbl.question_answer_option_10','!=', '')
+			                            ->join('participate_tbl', 'participate_tbl.participate_mobile', '=', 'question_answer_tbl.answer_participate_mobile')
+			                            ->select('participate_tbl.participate_age', DB::raw('count(*) as total'))
+			                            ->groupBy('participate_tbl.participate_age')
+			                            ->get();
+
+			            $data['question_answer_option_by_profession'] = \DB::table('question_answer_tbl')
+			                            ->where('question_answer_tbl.answer_question_id', $answer_question_id)
+			                            ->where('question_answer_tbl.question_answer_option_10','!=', '')
+			                            ->join('participate_tbl', 'participate_tbl.participate_mobile', '=', 'question_answer_tbl.answer_participate_mobile')
+			                            ->select('participate_tbl.participate_occupation', DB::raw('count(*) as total'))
+			                            ->groupBy('participate_tbl.participate_occupation')
+			                            ->get();
+
+			            $data['question_answer_option_by_gender'] = \DB::table('question_answer_tbl')
+			                            ->where('question_answer_tbl.answer_question_id', $answer_question_id)
+			                            ->where('question_answer_tbl.question_answer_option_10','!=', '')
+			                            ->join('participate_tbl', 'participate_tbl.participate_mobile', '=', 'question_answer_tbl.answer_participate_mobile')
+			                            ->select('participate_tbl.participate_gender', DB::raw('count(*) as total'))
+			                            ->groupBy('participate_tbl.participate_gender')
+			                            ->get();
+
+
+			            $data['question_answer_option_by_district'] = \DB::table('question_answer_tbl')
+			                            ->where('question_answer_tbl.answer_question_id', $answer_question_id)
+			                            ->where('question_answer_tbl.question_answer_option_10','!=', '')
+			                            ->join('participate_tbl', 'participate_tbl.participate_mobile', '=', 'question_answer_tbl.answer_participate_mobile')
+			                            ->select('participate_tbl.participate_district', DB::raw('count(*) as total'))
+			                            ->groupBy('participate_tbl.participate_district')
+			                            ->get();
+
+			            $option_10['option_details_question_id']=$question_id;
+		                $option_10['option_details_question_title']=$question_info->question_title;
+		                $option_10['option_details_option']=10;
+		                $option_10['option_details_option_title']=$question_info->question_option_10;
+		                $option_10['option_details_answer_count']=$data['question_answer_count'];
+		                $option_10['question_answer_anonymous_count']=$data['question_answer_anonymous_count'];
+		                $option_10['option_details_age']=serialize($data['question_answer_option_by_age']);
+		                $option_10['option_details_profession']=serialize($data['question_answer_option_by_profession']);
+		                $option_10['option_details_gender']=serialize($data['question_answer_option_by_gender']);
+		                $option_10['option_details_location']=serialize($data['question_answer_option_by_district']);
+		                $option_10['option_details_status']= '1';
+		                $option_10['option_details_updated_by'] = \Auth::user()->id;
+		                $option_10['updated_at'] = $now;
+
+	                    $report_option_details_info= \App\ReportOptionDetails::where('option_details_question_id',$question_id)->where('option_details_option',$question_info->question_option_10)->first();
+
+	                    if(!empty($report_option_details_info)){
+
+	                    	$report_store=\App\ReportOptionDetails::where('option_details_question_id', $question_id)->where('option_details_option',$question_info->question_option_10)->update($option_10);
+
+	                    }else{
+
+			                $option_10['option_details_created_by'] = \Auth::user()->id;
+			                $option_10['created_at'] = $now;
+	                    	$report_store= \App\ReportOptionDetails::insert($option_10);
+
+	                    }
+			        }
+
+			        if (!empty($question_info->question_option_11)) {
+
+			            $data['question_answer_count'] = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_11','!=', '')->count();
+			            $data['question_answer_anonymous_count'] = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_11','!=', '')->where('answer_participate_mobile', NULL)->count();
+			            $data['question_option'] = isset($question_info->question_option_11)? $question_info->question_option_11 : "Option 11";
+
+			            $data['question_answer_option_by_age'] = \DB::table('question_answer_tbl')
+			                            ->where('question_answer_tbl.answer_question_id', $answer_question_id)
+			                            ->where('question_answer_tbl.question_answer_option_11','!=', '')
+			                            ->join('participate_tbl', 'participate_tbl.participate_mobile', '=', 'question_answer_tbl.answer_participate_mobile')
+			                            ->select('participate_tbl.participate_age', DB::raw('count(*) as total'))
+			                            ->groupBy('participate_tbl.participate_age')
+			                            ->get();
+
+			            $data['question_answer_option_by_profession'] = \DB::table('question_answer_tbl')
+			                            ->where('question_answer_tbl.answer_question_id', $answer_question_id)
+			                            ->where('question_answer_tbl.question_answer_option_11','!=', '')
+			                            ->join('participate_tbl', 'participate_tbl.participate_mobile', '=', 'question_answer_tbl.answer_participate_mobile')
+			                            ->select('participate_tbl.participate_occupation', DB::raw('count(*) as total'))
+			                            ->groupBy('participate_tbl.participate_occupation')
+			                            ->get();
+
+			            $data['question_answer_option_by_gender'] = \DB::table('question_answer_tbl')
+			                            ->where('question_answer_tbl.answer_question_id', $answer_question_id)
+			                            ->where('question_answer_tbl.question_answer_option_11','!=', '')
+			                            ->join('participate_tbl', 'participate_tbl.participate_mobile', '=', 'question_answer_tbl.answer_participate_mobile')
+			                            ->select('participate_tbl.participate_gender', DB::raw('count(*) as total'))
+			                            ->groupBy('participate_tbl.participate_gender')
+			                            ->get();
+
+
+			            $data['question_answer_option_by_district'] = \DB::table('question_answer_tbl')
+			                            ->where('question_answer_tbl.answer_question_id', $answer_question_id)
+			                            ->where('question_answer_tbl.question_answer_option_11','!=', '')
+			                            ->join('participate_tbl', 'participate_tbl.participate_mobile', '=', 'question_answer_tbl.answer_participate_mobile')
+			                            ->select('participate_tbl.participate_district', DB::raw('count(*) as total'))
+			                            ->groupBy('participate_tbl.participate_district')
+			                            ->get();
+
+			            $option_11['option_details_question_id']=$question_id;
+		                $option_11['option_details_question_title']=$question_info->question_title;
+		                $option_11['option_details_option']=11;
+		                $option_11['option_details_option_title']=$question_info->question_option_11;
+		                $option_11['option_details_answer_count']=$data['question_answer_count'];
+		                $option_11['question_answer_anonymous_count']=$data['question_answer_anonymous_count'];
+		                $option_11['option_details_age']=serialize($data['question_answer_option_by_age']);
+		                $option_11['option_details_profession']=serialize($data['question_answer_option_by_profession']);
+		                $option_11['option_details_gender']=serialize($data['question_answer_option_by_gender']);
+		                $option_11['option_details_location']=serialize($data['question_answer_option_by_district']);
+		                $option_11['option_details_status']= '1';
+		                $option_11['option_details_updated_by'] = \Auth::user()->id;
+		                $option_11['updated_at'] = $now;
+
+	                    $report_option_details_info= \App\ReportOptionDetails::where('option_details_question_id',$question_id)->where('option_details_option',$question_info->question_option_11)->first();
+
+	                    if(!empty($report_option_details_info)){
+
+	                    	$report_store=\App\ReportOptionDetails::where('option_details_question_id', $question_id)->where('option_details_option',$question_info->question_option_11)->update($option_11);
+
+	                    }else{
+
+			                $option_11['option_details_created_by'] = \Auth::user()->id;
+			                $option_11['created_at'] = $now;
+	                    	$report_store= \App\ReportOptionDetails::insert($option_11);
+
+	                    }
+			        }
+
+
+                    \App\System::EventLogWrite('insert,report_option_details_tbl',json_encode($question_id));
+            		DB::commit();
+            		// return redirect()->to('question/campaign/participate/countdown')->with('message','Report Genarate Successfully');
+            		return "Report Genarate Successfully";
+
+	            }else{
+            		// return redirect()->back()->with('errormessage','Invalid Question Info');
+            		return "Invalid Question Info";
+	            }
+
+            }else{
+            	// return redirect()->back()->with('errormessage','Invalid Question parameter');
+            	return "Invalid Question parameter";
+            }
+
+        }catch (\Exception $e){
+            $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
+            \App\System::ErrorLogWrite($message);
+            DB::rollback();
+            // return redirect()->back()->with('errormessage','Something wrong happend');
+            return "Something wrong happend";
+        }
+    }
+
+
+    /********************************************
+    ## Get Question Details Final Report
+     *********************************************/
+    public function getQuestionDetailsFinalReport()
+    {
+        try{
+
+            if(isset($_GET['question_id']) && !empty($_GET['question_id']) && isset($_GET['option']) && !empty($_GET['option'])){
+
+        		$report_detail_info= \App\ReportOptionDetails::where('option_details_question_id',$_GET['question_id'])->where('option_details_option',$_GET['option'])->first();
+
+				$data['report_detail_info'] = $report_detail_info;
+
+				$data['question_answer_option_by_age'] = isset($report_detail_info->option_details_age)? unserialize($report_detail_info->option_details_age) : '';
+				$data['question_answer_option_by_profession'] = isset($report_detail_info->option_details_profession)? unserialize($report_detail_info->option_details_profession) : '';
+				$data['question_answer_option_by_gender'] = isset($report_detail_info->option_details_gender)? unserialize($report_detail_info->option_details_gender) : '';
+				$data['question_answer_option_by_district'] = isset($report_detail_info->option_details_location)? unserialize($report_detail_info->option_details_location) : '';
+				$data['question_answer_count'] = isset($report_detail_info->option_details_answer_count)? $report_detail_info->option_details_answer_count : '';
+				$data['question_answer_anonymous_count'] = isset($report_detail_info->question_answer_anonymous_count)? $report_detail_info->question_answer_anonymous_count : '';
+
+            }else{
+            	return redirect()->back()->with('errormessage','Invalid parameter');
+            }
+
+            $data['page_title'] = $this->page_title;
+            $data['page_desc'] = $this->page_desc;
+            return view('pages.question-answer.option-wise-countdown',$data);
+
+        }catch (\Exception $e){
+            $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
+            \App\System::ErrorLogWrite($message);
+            return redirect()->back()->with('errormessage','Something wrong happend');
+        }
+    }
+
+    /********************************************
     ## get NPS Report
      *********************************************/
     public function getNPSFinalReport()
