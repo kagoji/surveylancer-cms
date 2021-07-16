@@ -6686,7 +6686,7 @@ class ApiControllerV2 extends Controller
                 $participate_mobile= $userinfo['participate_mobile'];
 
 
-                $all_content=\DB::table('push_notification_tbl')
+                /*$all_content=\DB::table('push_notification_tbl')
                         ->orderBy('id','DESC')
                         // ->get();
                         ->paginate($content_count);
@@ -6703,7 +6703,14 @@ class ApiControllerV2 extends Controller
                     throw new \Exception("No data available for push history.");
 
                 $response["push_history_info"]=$all_content;
-                $response["nextPageUrl"]=$nextPageUrl;
+                $response["nextPageUrl"]=$nextPageUrl;*/
+
+                $all_content=\DB::table('push_notification_tbl')
+                        ->orderBy('id','DESC')
+                        ->limit(20)
+                        ->get();
+
+                $response["push_history_info"]=$all_content;
 
                 $response["success"]= [
                     "statusCode"=> 200,
