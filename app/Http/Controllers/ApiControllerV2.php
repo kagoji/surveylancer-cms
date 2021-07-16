@@ -6672,7 +6672,7 @@ class ApiControllerV2 extends Controller
     public function getPushHistory(){
         $now=date('Y-m-d H:i:s');
 
-        // try{
+        try{
 
             $page = (isset($_REQUEST['page'])&&!empty($_REQUEST['page']))? $_REQUEST['page']:0;
             $content_count = (isset($_GET['content_count']) && is_numeric($_GET['content_count']))? $_GET['content_count']:20;
@@ -6683,8 +6683,6 @@ class ApiControllerV2 extends Controller
 
                 $imei_no= isset($accessinfo['imei_no']) ? trim($accessinfo['imei_no']):'';
                 $access_token= isset($accessinfo['token']) ? trim($accessinfo['token']):'';
-                // $participate_mobile= $userinfo['participate_mobile'];
-
 
                 /*$all_content=\DB::table('push_notification_tbl')
                         ->orderBy('id','DESC')
@@ -6724,7 +6722,7 @@ class ApiControllerV2 extends Controller
 
 
 
-        /*}catch(\Exception $e){
+        }catch(\Exception $e){
 
             $response["errors"]= [
                     "statusCode"=> 501,
@@ -6739,7 +6737,7 @@ class ApiControllerV2 extends Controller
             \App\System::ApiErrorLogWrite($message);
             \App\Api::ResponseLogWrite($message,json_encode($response));
             return \Response::json($response);
-        }*/
+        }
 
     }
 
