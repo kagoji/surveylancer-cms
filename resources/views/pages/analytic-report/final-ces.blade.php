@@ -169,17 +169,11 @@
                             <table class="table FollowUpTable cesFollowUpTable">
                                
                                 <tr>
-                                    <td colspan="{{round(isset($report_info->analytic_report_ces_difficult)? $report_info->analytic_report_ces_difficult/10 : 0)+1}}" class="text-center">
-                                        <p>&nbsp;</p>
-                                        <h5>&nbsp;</h5>
+                                    <td style="width: {{isset($report_info->analytic_report_ces_difficult)? $report_info->analytic_report_ces_difficult : 0}}%" class="text-center">
                                     </td>
-                                    <td colspan="{{round(isset($report_info->analytic_report_ces_moderate)? $report_info->analytic_report_ces_moderate/10 : 0)+1}}" class="text-center Passives">
-                                        <p>&nbsp;</p>
-                                        <h5>&nbsp;</h5>
+                                    <td style="width: {{isset($report_info->analytic_report_ces_moderate)? $report_info->analytic_report_ces_moderate : 0}}%" class="text-center Passives">
                                     </td>
-                                    <td colspan="{{round(isset($report_info->analytic_report_ces_easy)? $report_info->analytic_report_ces_easy/10 : 0)+1}}" class="text-center promoter">
-                                        <p>&nbsp;</p>
-                                        <h5>&nbsp;</h5>
+                                    <td style="width: {{isset($report_info->analytic_report_ces_easy)? $report_info->analytic_report_ces_easy : 0}}%" class="text-center promoter">
                                     </td>
                                 </tr>
                             </table>
