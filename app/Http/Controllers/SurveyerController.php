@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Common;
 use App\Surveyer;
+use File;
 
 class SurveyerController extends Controller
 {

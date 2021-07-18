@@ -22,7 +22,7 @@ class Admin extends Model
             mkdir('images/user/admin/small/', 0777, true);
         }
         $path2 = 'images/user/admin/small/' . $filename;
-        Image::make($img_location)->resize(30, 30)->save($path2);
+        Image::make($img_location)->resize(150, 150)->save($path2);
         return $path2;
     }
 

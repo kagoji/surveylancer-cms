@@ -11,6 +11,7 @@ use Exception;
 use Maatwebsite\Excel\Excel as BaseExcel;
 use Maatwebsite\Excel\Facades\Excel;
 use Response;
+use File;
 
 class AdminController extends Controller
 {

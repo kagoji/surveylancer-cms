@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use File;
 
 class QuestionController extends Controller
 {
@@ -485,6 +486,9 @@ class QuestionController extends Controller
                     $img_ext_wide=$image_wide->getClientOriginalExtension();
                     $question_option_2_image=\App\Admin::QuestionOptionImageUpload($img_location_wide,$img_ext_wide);
 
+                    if(File::exists($question_data->question_option_2_image)){
+                        unlink($question_data->question_option_2_image);
+                    }
                 }
                 else{
                     $question_option_2_image=$question_data->question_option_2_image;
@@ -497,6 +501,9 @@ class QuestionController extends Controller
                     $img_ext_wide=$image_wide->getClientOriginalExtension();
                     $question_option_3_image=\App\Admin::QuestionOptionImageUpload($img_location_wide,$img_ext_wide);
 
+                    if(File::exists($question_data->question_option_3_image)){
+                        unlink($question_data->question_option_3_image);
+                    }
                 }
                 else{
                     $question_option_3_image=$question_data->question_option_3_image;
@@ -509,6 +516,9 @@ class QuestionController extends Controller
                     $img_ext_wide=$image_wide->getClientOriginalExtension();
                     $question_option_4_image=\App\Admin::QuestionOptionImageUpload($img_location_wide,$img_ext_wide);
 
+                    if(File::exists($question_data->question_option_4_image)){
+                        unlink($question_data->question_option_4_image);
+                    }
                 }
                 else{
                     $question_option_4_image=$question_data->question_option_4_image;
@@ -521,6 +531,9 @@ class QuestionController extends Controller
                     $img_ext_wide=$image_wide->getClientOriginalExtension();
                     $question_option_5_image=\App\Admin::QuestionOptionImageUpload($img_location_wide,$img_ext_wide);
 
+                    if(File::exists($question_data->question_option_5_image)){
+                        unlink($question_data->question_option_5_image);
+                    }
                 }
                 else{
                     $question_option_5_image=$question_data->question_option_5_image;
@@ -533,6 +546,9 @@ class QuestionController extends Controller
                     $img_ext_wide=$image_wide->getClientOriginalExtension();
                     $question_option_6_image=\App\Admin::QuestionOptionImageUpload($img_location_wide,$img_ext_wide);
 
+                    if(File::exists($question_data->question_option_6_image)){
+                        unlink($question_data->question_option_6_image);
+                    }
                 }
                 else{
                     $question_option_6_image=$question_data->question_option_6_image;
@@ -545,6 +561,9 @@ class QuestionController extends Controller
                     $img_ext_wide=$image_wide->getClientOriginalExtension();
                     $question_option_7_image=\App\Admin::QuestionOptionImageUpload($img_location_wide,$img_ext_wide);
 
+                    if(File::exists($question_data->question_option_7_image)){
+                        unlink($question_data->question_option_7_image);
+                    }
                 }
                 else{
                     $question_option_7_image=$question_data->question_option_7_image;
@@ -557,6 +576,9 @@ class QuestionController extends Controller
                     $img_ext_wide=$image_wide->getClientOriginalExtension();
                     $question_option_8_image=\App\Admin::QuestionOptionImageUpload($img_location_wide,$img_ext_wide);
 
+                    if(File::exists($question_data->question_option_8_image)){
+                        unlink($question_data->question_option_8_image);
+                    }
                 }
                 else{
                     $question_option_8_image=$question_data->question_option_8_image;
@@ -569,6 +591,9 @@ class QuestionController extends Controller
                     $img_ext_wide=$image_wide->getClientOriginalExtension();
                     $question_option_9_image=\App\Admin::QuestionOptionImageUpload($img_location_wide,$img_ext_wide);
 
+                    if(File::exists($question_data->question_option_9_image)){
+                        unlink($question_data->question_option_9_image);
+                    }
                 }
                 else{
                     $question_option_9_image=$question_data->question_option_9_image;
@@ -581,6 +606,9 @@ class QuestionController extends Controller
                     $img_ext_wide=$image_wide->getClientOriginalExtension();
                     $question_option_10_image=\App\Admin::QuestionOptionImageUpload($img_location_wide,$img_ext_wide);
 
+                    if(File::exists($question_data->question_option_10_image)){
+                        unlink($question_data->question_option_10_image);
+                    }
                 }
                 else{
                     $question_option_10_image=$question_data->question_option_10_image;
@@ -593,6 +621,9 @@ class QuestionController extends Controller
                     $img_ext_wide=$image_wide->getClientOriginalExtension();
                     $question_option_11_image=\App\Admin::QuestionOptionImageUpload($img_location_wide,$img_ext_wide);
 
+                    if(File::exists($question_data->question_option_11_image)){
+                        unlink($question_data->question_option_11_image);
+                    }
                 }
                 else{
                     $question_option_11_image=$question_data->question_option_11_image;
