@@ -163,13 +163,17 @@ class AdminController extends Controller
             $img_ext = $image->getClientOriginalExtension();
             $user_profile_image = \App\Admin::UserImageUpload($img_location, $request->input('email'), $img_ext);
             $user_profile_image = $user_profile_image;
+            
+            if(File::exists($user->user_profile_image)){
+                unlink($user->user_profile_image);
+            }
         } else {
             $user_profile_image = $user->user_profile_image;
         }
         $user_info_update_data = array(
             'name' => ucwords($request->input('name')),
-            'email' => $request->input('email'),
-            'user_mobile' => $request->input('user_mobile'),
+            // 'email' => $request->input('email'),
+            // 'user_mobile' => $request->input('user_mobile'),
             'user_profile_image' => $user_profile_image,
             'updated_at' => $now,
         );

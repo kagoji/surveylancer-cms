@@ -311,6 +311,10 @@ class RequesterController extends Controller
                         $img_location_wide=$image_wide->getRealPath();
                         $img_ext_wide=$image_wide->getClientOriginalExtension();
                         $requester_profile_image=\App\Admin::CommonImageUpload($img_location_wide,$img_ext_wide,$image_type,$requester_name);
+                                    
+                        if(File::exists($current_data->requester_profile_image)){
+                            unlink($current_data->requester_profile_image);
+                        }
                     }else{
                         $requester_profile_image=$current_data->requester_profile_image;
                     }
