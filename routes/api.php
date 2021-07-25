@@ -146,7 +146,7 @@ Route::group(['prefix' => '/v2','middleware' => ['api']], function() {
     });
 
 
-    Route::group(['middleware' => 'jwt-auth'], function () {
+    // Route::group(['middleware' => 'jwt-auth'], function () {
         
 
         Route::post('hello',function (){
@@ -278,7 +278,7 @@ Route::group(['prefix' => '/v2','middleware' => ['api']], function() {
         Route::post('/kioskPerticipateAdd', array('as'=>'kiosk Perticipate Add', 'uses'=>'RequesterApiController@kioskPerticipateAdd'));
         Route::post('/kioskQuestionAnswerStore', array('as'=>'Kiosk Question Answer Store', 'uses'=>'RequesterApiController@kioskQuestionAnswerStore'));
 
-    });
+    // });
 
 
         Route::post('/getNewsInfo', array('as'=>'News Info', 'uses'=>'ApiControllerV2@getNewsInfo'));
