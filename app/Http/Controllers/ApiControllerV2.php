@@ -7687,6 +7687,217 @@ class ApiControllerV2 extends Controller
     }
 
 
+    /********************************************
+    ## multipleQuestionAnswerInfo
+    *********************************************/
+
+    public function multipleQuestionAnswerInfo(){
+
+
+        try{
+
+            $now=date('Y-m-d H:i:s');
+            $accessinfo = \Request::input('accessinfo');
+            $userinfo = \Request::input('userinfo');
+            $campaigninfo = \Request::input('campaigninfo');
+            $questionanswerinfo = \Request::input('answerinfo');
+            $questionidinfo = \Request::input('questionidinfo');
+
+            if( !empty($userinfo) &&  !empty($campaigninfo) &&  !empty($questionidinfo)){
+
+                $answer_campaign_id=$campaigninfo['campaign_id'];
+                $all_question_id=$questionidinfo['question_id'];
+                $campaign_participate_mobile=$userinfo['participate_mobile'];
+
+                // $campaign_participate_anonymous = System::DeviceMacAddress();
+                $campaign_participate_anonymous = "";
+
+                $campaign_check = \DB::table('campaign_participate_tbl')->where('participate_campaign_id', $answer_campaign_id)->where('campaign_participate_mobile', $campaign_participate_mobile)->first();
+
+                $anonymous = 0;
+                if (isset($campaign_check->id))
+                    $anonymous = 1;
+
+                $participate_info = \DB::table('participate_tbl')->where('participate_mobile', $campaign_participate_mobile)->first();
+
+                $all_question_answer_data = [];
+                $total_earn_points = 0;
+
+                \DB::beginTransaction();
+                if (!empty($all_question_id)) {
+
+                    foreach ($all_question_id as $key => $question) {
+
+                        $questionanswerinfo = \Request::input('answerinfo'.$question);
+
+                        $question_info = \DB::table('question_tbl')
+                                        ->where('question_tbl.question_campaign_id',$answer_campaign_id)
+                                        ->where('question_tbl.id',$question)
+                                        ->join('campaign_tbl', 'campaign_tbl.id', '=', 'question_tbl.question_campaign_id')
+                                        ->select('question_tbl.*','campaign_tbl.campaign_name','campaign_tbl.campaign_title')
+                                        ->first();
+
+
+                        $question_answer_data = [];
+                        #GetAnswerOption
+                        $question_answer_array = 'question_' . $question;
+
+                        if (!empty($question_info) && !empty($questionanswerinfo)) {
+
+                            $total_earn_points = $total_earn_points + $question_info->question_points;
+
+                            $question_answer_data['answer_campaign_id'] = $answer_campaign_id;
+                            $question_answer_data['answer_question_id'] = $question;
+
+                            // if ($anonymous == 0)
+                            if (!empty($campaign_participate_mobile))
+                                $question_answer_data['answer_participate_mobile'] = $campaign_participate_mobile;
+                            else
+                                $campaign_participate_data['answer_participate_anonymous'] = $campaign_participate_anonymous;
+
+
+                            $question_answer_data['question_answer_type'] = isset($question_info->question_type) ? $question_info->question_type : '';
+                            $question_answer_data['question_answer_title'] = isset($question_info->question_title) ? $question_info->question_title : '';
+
+                            $question_answer_data['question_answer_status'] = 0;
+                            $question_answer_data['updated_at'] = $now;
+
+                            $question_answer_data['question_answer_option_1'] = $questionanswerinfo['question_option_1'];
+                            $question_answer_data['question_answer_option_2'] = $questionanswerinfo['question_option_2'];
+                            $question_answer_data['question_answer_option_3'] = $questionanswerinfo['question_option_3'];
+                            $question_answer_data['question_answer_option_4'] = $questionanswerinfo['question_option_4'];
+                            $question_answer_data['question_answer_option_5'] = isset($questionanswerinfo['question_option_5'])? $questionanswerinfo['question_option_5'] : '';
+                            $question_answer_data['question_answer_option_6'] = isset($questionanswerinfo['question_option_6'])? $questionanswerinfo['question_option_6'] : '';
+                            $question_answer_data['question_answer_option_7'] = isset($questionanswerinfo['question_option_7'])? $questionanswerinfo['question_option_7'] : '';
+                            $question_answer_data['question_answer_option_8'] = isset($questionanswerinfo['question_option_8'])? $questionanswerinfo['question_option_8'] : '';
+                            $question_answer_data['question_answer_option_9'] = isset($questionanswerinfo['question_option_9'])? $questionanswerinfo['question_option_9'] : '';
+                            $question_answer_data['question_answer_option_10'] = isset($questionanswerinfo['question_option_10'])? $questionanswerinfo['question_option_10'] : '';
+                            $question_answer_data['question_answer_option_11'] = isset($questionanswerinfo['question_option_11'])? $questionanswerinfo['question_option_11'] : '';
+                            $question_answer_data['question_answer_text_value'] = isset($questionanswerinfo['question_answer_text_value'])? $questionanswerinfo['question_answer_text_value'] : '';
+
+                            $all_question_answer_data[] = $question_answer_data;
+
+                            $question_answer_submit = \App\QuestionAnswer::updateOrCreate(
+                                [
+                                    'answer_participate_mobile' => $campaign_participate_mobile,
+                                    'answer_question_id' => $question,
+                                ],
+                                $question_answer_data
+                            );
+                            System::EventLogWrite('Insert.QuestionAnswer Table', json_encode($question_answer_data));
+                        }
+
+                    }
+                }
+
+                #AnswerSubmit
+                if (count($all_question_answer_data) > 0) {
+
+                    $select_campaign = \DB::table('campaign_tbl')->where('id',$answer_campaign_id)->first();
+
+                    #CampaingParticaipateInsert
+                    $campaign_participate_data['participate_campaign_id'] = $answer_campaign_id;
+                    $campaign_participate_data['participate_campaign_name'] = $select_campaign->campaign_title;
+                    $campaign_participate_data['campaign_participate_status'] = 1;
+                    $campaign_participate_data['complete_participation'] = count($all_question_answer_data) == count($all_question_id) ? 1 : 0;
+                    $campaign_participate_data['participate_prize_amount'] = $total_earn_points;
+                    $campaign_participate_data['updated_at'] = $now;
+                    $campaign_participate_data['permission_for_analysis'] = isset($campaigninfo['permission_for_analysis']) && (($campaigninfo['permission_for_analysis']) == '1') ? 1 : 0;
+                    $campaign_participate_data['created_at'] = $now;
+
+
+                    if ($anonymous == 0) {
+
+                        $campaign_participate_data['campaign_participate_mobile'] = $campaign_participate_mobile;
+                        $campaign_participate_data['campaign_participate_occupation'] = $participate_info->participate_occupation;
+                        $campaign_participate_data['campaign_participate_age'] = $participate_info->participate_age;
+                        $campaign_participate_data['campaign_participate_district'] = $participate_info->participate_district;
+                        $campaign_participate_data['campaign_participate_post_code'] = $participate_info->participate_post_code;
+                        $campaign_participate_data['campaign_participate_zone'] = $participate_info->participate_zone;
+                        $campaign_participate_data['campaign_participate_address'] = $participate_info->participate_address;
+                        $campaign_participate_data['disclose_name'] = isset($campaigninfo['disclose_name']) && (($campaigninfo['disclose_name']) == '1') ? 1 : 0;;
+
+                        $campaign_participate_insertOrUpdate = \App\CampaignParticipate::updateOrCreate(
+                            [
+                                'campaign_participate_mobile' => $campaign_participate_data['campaign_participate_mobile'],
+                                'participate_campaign_id' => $answer_campaign_id,
+                            ],
+                            $campaign_participate_data
+                        );
+
+                        #QuestionPointUpdate
+                        $participate_points = ($participate_info->participate_total_earn_points) + ($total_earn_points);
+                        $participate_point_update = \DB::table('participate_tbl')->where('participate_mobile', $campaign_participate_mobile)->update(array('participate_total_earn_points' => $participate_points));
+
+                        System::EventLogWrite('Update.Participate Points', $participate_points);
+
+
+                    } else {
+
+                        $campaign_participate_data['campaign_participate_anonymous'] = $campaign_participate_anonymous;
+                        $campaign_participate_data['disclose_name'] = 1;
+                        $campaign_participate_insertOrUpdate = \App\CampaignParticipate::updateOrCreate(
+                            [
+                                'campaign_participate_anonymous' => $campaign_participate_anonymous,
+                                'participate_campaign_id' => $answer_campaign_id,
+                            ],
+                            $campaign_participate_data
+                        );
+
+                    }
+
+                    System::EventLogWrite('Insert.CampaginParticiapte Table', json_encode($campaign_participate_insertOrUpdate));
+
+                }
+
+                \DB::commit();
+
+                $response["success"]= [
+                    "statusCode"=> 200,
+                    "successMessage"=> "Question Answer Submitted Successfully.",
+                    "serverReferenceCode"=>$now
+                ];
+
+
+                \App\System::APILogWrite('Question Answer Submitted Successfully',$response);
+                return \Response::json($response);
+
+
+
+            }else{
+
+                $response["errors"]= [
+                        "statusCode"=> 403,
+                        "errorMessage"=> "Invalid parameter info",
+                        "serverReferenceCode"=> $now
+                    ];
+
+                \App\Api::ResponseLogWrite('Invalid parameter info',json_encode($response));
+
+                return \Response::json($response);
+            }
+
+
+        }catch(\Exception $e){
+
+            $response["errors"]= [
+                    "statusCode"=> 501,
+                    "errorMessage"=> "Missing or incorrect data, Sorry the requested resource does not exist",
+                    "serverReferenceCode"=> $now,
+                ];
+
+
+            $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
+
+            \App\System::ApiErrorLogWrite($message);
+            \App\Api::ResponseLogWrite($message,json_encode($response));
+            return \Response::json($response);
+        }
+
+
+    }
+
+
 
 
 

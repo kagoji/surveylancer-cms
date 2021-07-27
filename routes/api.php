@@ -310,6 +310,23 @@ Route::group(['prefix' => '/v2','middleware' => ['api']], function() {
         Route::post('/getConditionalCampaignQuestionInfo', array('as'=>'Get Conditional Campaign Question Info', 'uses'=>'ConditionalQuestionDetailsController@getConditionalCampaignQuestionInfo'));
         Route::post('/getConditionalSingleQuestionInfo', array('as'=>'Get Conditional Single Question Info', 'uses'=>'ConditionalQuestionDetailsController@getConditionalSingleQuestionInfo'));
 
+        Route::post('/multipleQuestionAnswerInfo', array('as'=>'Multiple Question Answer Info', 'uses'=>'ApiControllerV2@multipleQuestionAnswerInfo'));
+
+
 });
 
+Route::group(['prefix' => '/v3','middleware' => ['api']], function() {
+
+
+        Route::get('/getNewsInfo', array('as'=>'News Info', 'uses'=>'ApiControllerV2@getNewsInfo'));
+
+        Route::get('/getSliderInfo', array('as'=>'Slider Info', 'uses'=>'ApiControllerV2@getSliderInfo'));
+
+        Route::get('/getHomeDetailsInfo', array('as'=>'Home Details Info', 'uses'=>'ApiControllerV2@getHomeDetailsInfo'));
+        
+        Route::get('/requirementInfo', array('as'=>'Requirement Info', 'uses'=>'ApiControllerV2@requirementInfo'));
+
+        Route::get('/getCampaignDetails', array('as'=>'Get Campaign Details', 'uses'=>'ApiControllerV2@getCampaignDetails'));
+
+});
 
