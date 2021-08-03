@@ -964,7 +964,8 @@ class ApiControllerV2 extends Controller
                         }
                         if(!empty($userinfo['participate_post_code'])){
                             $participate_registration_update['participate_post_code']=$userinfo['participate_post_code'];
-                            $point5=5;
+                            // $point5=5;
+                            $point5=10;
                         }
                         if(!empty($userinfo['participate_address'])){
                             $participate_registration_update['participate_address']=$userinfo['participate_address'];
@@ -972,7 +973,8 @@ class ApiControllerV2 extends Controller
                         }
                         if(!empty($userinfo['participate_nid'])){
                             $participate_registration_update['participate_nid']=$userinfo['participate_nid'];
-                            $point7=5;
+                            // $point7=5;
+                            $point7=0;
                         }
                         if(!empty($userinfo['participate_gender'])){
                             $participate_registration_update['participate_gender']=$userinfo['participate_gender'];
@@ -2357,13 +2359,15 @@ class ApiControllerV2 extends Controller
                                 $point4=10;
                             }
                             if(!empty($userinfo['surveyer_post_code'])){
-                                $point5=5;
+                                // $point5=5;
+                                $point5=10;
                             }
                             if(!empty($userinfo['surveyer_address'])){
                                 $point6=10;
                             }
                             if(!empty($userinfo['surveyer_nid'])){
-                                $point7=5;
+                                // $point7=5;
+                                $point7=0;
                             }
                             if(!empty($userinfo['surveyer_gender'])){
                                 $point8=10;
