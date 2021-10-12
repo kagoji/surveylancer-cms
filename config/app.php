@@ -56,6 +56,8 @@ return [
 
     'asset_url' => env('ASSET_URL', null),
 
+    'survey_question_site_url' => env('SURVEY_QUESTION_SITE_URL', 'https://surveylancer.com'),
+
     /*
     |--------------------------------------------------------------------------
     | Application Timezone

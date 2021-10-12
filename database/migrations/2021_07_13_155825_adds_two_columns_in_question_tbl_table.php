@@ -16,7 +16,7 @@ class AddsTwoColumnsInQuestionTblTable extends Migration
         Schema::table('question_tbl', function (Blueprint $table) {
             $table->string('matrix_set_title')->after('matrix_question_set')->nullable();
             $table->string('is_matrix_title')->after('matrix_set_title')->default(0);
-            
+
         });
     }
 

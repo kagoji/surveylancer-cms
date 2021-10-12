@@ -12,7 +12,7 @@ use File;
 use DB;
 use Image;
 use Cache;
-
+use Illuminate\Support\Facades\Config;
 
 class ApiControllerV2 extends Controller
 {
@@ -40,7 +40,7 @@ class ApiControllerV2 extends Controller
             $app_key= isset($accessinfo['user_app_key']) ? \App\Api::AppKeyChecker($accessinfo['user_app_key']):'';
             $user_mobile= isset($accessinfo['user_mobile']) ? \App\Api::AppKeyChecker($accessinfo['user_mobile']):'';
             $email= isset($accessinfo['email']) ? \App\Api::AppKeyChecker($accessinfo['email']):'';
-           
+
 
 
             $app_key = $request->input('user_app_key');
@@ -169,7 +169,7 @@ class ApiControllerV2 extends Controller
         }
     }
 
-    
+
 
     /********************************************
     ## GetMSISDN
@@ -300,7 +300,7 @@ class ApiControllerV2 extends Controller
 
 
     /********************************************
-    ## otpSend 
+    ## otpSend
     *********************************************/
     public function otpSend(){
 
@@ -422,7 +422,7 @@ class ApiControllerV2 extends Controller
 
 
     /********************************************
-    ## otpVerify 
+    ## otpVerify
     *********************************************/
     public function otpVerify(){
 
@@ -518,7 +518,7 @@ class ApiControllerV2 extends Controller
 
 
     }
-    
+
 
     /********************************************
     ## participateRegistration
@@ -684,7 +684,7 @@ class ApiControllerV2 extends Controller
                                 \App\System::ApiEventLogWrite('updateOrCreate, participate_tbl',json_encode($participate_registration_confirm));
                                 \DB::commit();
 
-                                
+
                             }else{
                                 \DB::rollback();
                                 throw new Exception("Error Processing Request", 1);
@@ -707,7 +707,7 @@ class ApiControllerV2 extends Controller
                         return \Response::json($response);
 
 
-                        
+
                     }else{
 
                         $response["success"]= [
@@ -720,7 +720,7 @@ class ApiControllerV2 extends Controller
 
                         return \Response::json($response);
                     }
-                    
+
 
 
                 }else{
@@ -734,7 +734,7 @@ class ApiControllerV2 extends Controller
                     \App\Api::ResponseLogWrite('Invalid Mobile Number.',json_encode($response));
 
                     return \Response::json($response);
-                } 
+                }
 
 
             }else{
@@ -812,7 +812,7 @@ class ApiControllerV2 extends Controller
                         $user_update_data=[
                             "updated_at"=>$now,
                         ];
-                                                
+
                         $client_registration_update=\DB::table('users')->where('id', $current_user_info->id)->update($user_update_data);
 
                         $update_user_info=\DB::table('users')
@@ -822,7 +822,7 @@ class ApiControllerV2 extends Controller
                             ->where('status','active')
                             ->first();
 
-                                
+
                         $response["success"]= [
                             "statusCode"=> 200,
                             "successMessage"=> "Successfully Logged In.",
@@ -945,7 +945,7 @@ class ApiControllerV2 extends Controller
                             $participate_name=$userinfo['participate_name'];
                             $slug=explode(' ', strtolower($userinfo['participate_name']));
                             $participate_name_slug=implode('-', $slug);
-                                                    
+
                             $participate_registration_update['participate_name']=$userinfo['participate_name'];
                             $participate_registration_update['participate_name_slug']=$participate_name_slug;
 
@@ -1023,7 +1023,7 @@ class ApiControllerV2 extends Controller
                         }
                         if(!empty($userinfo['participate_family_member'])){
                             $participate_registration_update['participate_family_member']=$userinfo['participate_family_member'];
-                        }                    
+                        }
                         if(!empty($userinfo['participate_family_details'])){
                             $participate_registration_update['participate_family_details']=$userinfo['participate_family_details'];
                         }
@@ -1074,7 +1074,7 @@ class ApiControllerV2 extends Controller
                         }
 
                         $participate_registration_info=\DB::table('participate_tbl')->where('participate_mobile',$userinfo['participate_mobile'])->update($participate_registration_update);
-                        
+
                         #18-10-2020 start
                         $login_data['password']=isset($userinfo['password'])? bcrypt($userinfo['password']) : $user_data_info->password;
                         $login_data['plain_password']=isset($userinfo['plain_password'])? $userinfo['plain_password'] : $user_data_info->plain_password;
@@ -1112,7 +1112,7 @@ class ApiControllerV2 extends Controller
                     \App\Api::ResponseLogWrite('Invalid User.',json_encode($response));
 
                     return \Response::json($response);
-                } 
+                }
 
 
             }else{
@@ -1453,7 +1453,7 @@ class ApiControllerV2 extends Controller
 
             if(isset($userinfo['participate_mobile']) && !empty($userinfo['participate_mobile']) && isset($campaigninfo['campaign_id']) && !empty($campaigninfo['campaign_id'])){
 
-                $campaign_id=$campaigninfo['campaign_id'];                
+                $campaign_id=$campaigninfo['campaign_id'];
                 $participate_mobile=$userinfo['participate_mobile'];
 
                 $get_participate_question_answer_info = Cache::remember('participate_question_answer__info_details_'. $participate_mobile .'-'.$campaign_id, 1, function () use($participate_mobile, $campaign_id, $now) {
@@ -1622,7 +1622,7 @@ class ApiControllerV2 extends Controller
 
             if( !empty($userinfo)){
 
-                $campaign_id=$campaigninfo['campaign_id']; 
+                $campaign_id=$campaigninfo['campaign_id'];
 
                 $participate_mobile=$userinfo['participate_mobile'];
 
@@ -1832,8 +1832,8 @@ class ApiControllerV2 extends Controller
 
                         }else{
 
-                            
-                            
+
+
                             $participate_info = \DB::table('participate_tbl')->where('participate_mobile',$campaign_participate_mobile)->first();
 
                             if(!empty($participate_info) && !empty($question_point)){
@@ -1871,7 +1871,7 @@ class ApiControllerV2 extends Controller
                             \App\System::ApiEventLogWrite('insert,question_answer_tbl',json_encode($question_answer_data));
                             \DB::commit();
 
-                            
+
                         }else{
                             \DB::rollback();
                             throw new Exception("Error Processing Request", 1);
@@ -1962,11 +1962,11 @@ class ApiControllerV2 extends Controller
 
             if( !empty($userinfo)){
 
-                $campaign_id=$campaigninfo['campaign_id']; 
+                $campaign_id=$campaigninfo['campaign_id'];
 
                 $question_position=$campaigninfo['question_position'];
 
-                $participate_mobile=$userinfo['participate_mobile'];          
+                $participate_mobile=$userinfo['participate_mobile'];
 
                 $response['select_campaign'] = \DB::table('campaign_tbl')->where('id',$campaign_id)->where('campaign_status','1')->where('campaign_tbl.campaign_for','!=', 'surveyer')->orderby('id','desc')->first();
 
@@ -2092,7 +2092,7 @@ class ApiControllerV2 extends Controller
                             $data['surveyer_status']=1;
                             $data['created_at']=$now;
                             $data['updated_at']=$now;
-                           
+
                             if(!empty($surveyer_info)){
                                 $surveyer_insert=\App\Surveyer::where('surveyer_mobile', $surveyer_info->surveyer_mobile)->update($data);
 
@@ -2202,7 +2202,7 @@ class ApiControllerV2 extends Controller
                                 \DB::rollback();
                                 throw new Exception("Error Processing Request", 1);
                             }
-                            
+
                         });
 
 
@@ -2263,7 +2263,7 @@ class ApiControllerV2 extends Controller
                     \App\Api::ResponseLogWrite('Please Provide  Mobile Number.',json_encode($response));
 
                     return \Response::json($response);
-                } 
+                }
 
 
             }else{
@@ -2388,7 +2388,7 @@ class ApiControllerV2 extends Controller
 
                             if(isset($login_data_info->profile_complete_status) && ($login_data_info->profile_complete_status != '1')){
 
-                                $login_data['profile_complete_percent']=$totalPoint;                          
+                                $login_data['profile_complete_percent']=$totalPoint;
                                 if($totalPoint == 100){
                                     $participate_registration_update['participate_total_earn_points']=($participate_info->participate_total_earn_points)+($profile_complete_point_info);
                                     $login_data['profile_complete_status']=1;
@@ -2421,7 +2421,7 @@ class ApiControllerV2 extends Controller
                             $data['updated_at']=$now;
 
 
-                           
+
                             $surveyer_update=\App\Surveyer::where('surveyer_mobile', $surveyer_info->surveyer_mobile)->update($data);
 
 
@@ -2469,7 +2469,7 @@ class ApiControllerV2 extends Controller
                             \App\System::ApiEventLogWrite('update,participate_tbl',json_encode($participate_registration_update));
                             \App\System::ApiEventLogWrite('update,users',json_encode($login_data));
 
-                            
+
 
 
                             $response["surveyerinfo"] =\App\Surveyer::where('surveyer_mobile',$surveyer_mobile)->first();
@@ -2514,7 +2514,7 @@ class ApiControllerV2 extends Controller
                     \App\Api::ResponseLogWrite('Invalid User.',json_encode($response));
 
                     return \Response::json($response);
-                } 
+                }
 
 
             }else{
@@ -2584,7 +2584,7 @@ class ApiControllerV2 extends Controller
                     ->first();
 
                     $user_data_info=\App\User::where('user_mobile',$surveyer_mobile)->first();
-                        
+
                     if( !empty($surveyer_info)){
 
 
@@ -2826,28 +2826,28 @@ class ApiControllerV2 extends Controller
                         ->orderBy('question_answer_tbl.id','DESC')
                         // ->select('question_answer_tbl.id AS question_answer_id', 'campaign_tbl.*' , 'question_tbl.*', 'question_answer_tbl.*')
                         ->select('question_answer_tbl.id AS question_answer_id',
-                         'campaign_tbl.campaign_name' , 
-                         'campaign_tbl.campaign_category' , 
-                         'campaign_tbl.campaign_title' , 
-                         'campaign_tbl.campaign_requester_name' , 
-                         'campaign_tbl.campaign_start_date' , 
-                         'campaign_tbl.campaign_end_date' , 
-                         'campaign_tbl.campaign_cost_for_surveyer' , 
-                         'campaign_tbl.campaign_prize_amount' , 
-                         'campaign_tbl.campaign_physical_prize' , 
-                         'campaign_tbl.campaign_total_num_of_zone' , 
-                         'campaign_tbl.campaign_description' , 
-                         'campaign_tbl.campaign_for' , 
-                         'campaign_tbl.campaign_published_status' , 
-                         'campaign_tbl.campaign_payment_status' , 
-                         'campaign_tbl.campaign_status' , 
-                         'question_tbl.question_campaign_id', 
-                         'question_tbl.question_type', 
-                         'question_tbl.question_position', 
-                         'question_tbl.question_title', 
-                         'question_tbl.question_option_1', 
-                         'question_tbl.question_option_2', 
-                         'question_tbl.question_option_3', 
+                         'campaign_tbl.campaign_name' ,
+                         'campaign_tbl.campaign_category' ,
+                         'campaign_tbl.campaign_title' ,
+                         'campaign_tbl.campaign_requester_name' ,
+                         'campaign_tbl.campaign_start_date' ,
+                         'campaign_tbl.campaign_end_date' ,
+                         'campaign_tbl.campaign_cost_for_surveyer' ,
+                         'campaign_tbl.campaign_prize_amount' ,
+                         'campaign_tbl.campaign_physical_prize' ,
+                         'campaign_tbl.campaign_total_num_of_zone' ,
+                         'campaign_tbl.campaign_description' ,
+                         'campaign_tbl.campaign_for' ,
+                         'campaign_tbl.campaign_published_status' ,
+                         'campaign_tbl.campaign_payment_status' ,
+                         'campaign_tbl.campaign_status' ,
+                         'question_tbl.question_campaign_id',
+                         'question_tbl.question_type',
+                         'question_tbl.question_position',
+                         'question_tbl.question_title',
+                         'question_tbl.question_option_1',
+                         'question_tbl.question_option_2',
+                         'question_tbl.question_option_3',
                          'question_tbl.question_option_4',
                          'question_tbl.question_option_5',
                          'question_tbl.question_option_6',
@@ -2856,14 +2856,14 @@ class ApiControllerV2 extends Controller
                          'question_tbl.question_option_9',
                          'question_tbl.question_option_10',
                          'question_tbl.question_option_11',
-                         'question_tbl.question_option_new', 
-                         'question_tbl.question_image', 
-                         'question_tbl.question_special', 
-                         'question_tbl.question_points', 
-                         'question_tbl.question_published_date', 
-                         'question_tbl.question_published_status', 
-                         'question_tbl.question_status', 
-                         'surveyer_assign_tbl.assign_surveyer_mobile', 
+                         'question_tbl.question_option_new',
+                         'question_tbl.question_image',
+                         'question_tbl.question_special',
+                         'question_tbl.question_points',
+                         'question_tbl.question_published_date',
+                         'question_tbl.question_published_status',
+                         'question_tbl.question_status',
+                         'surveyer_assign_tbl.assign_surveyer_mobile',
                          'question_answer_tbl.*')
                         ->get();
 
@@ -3190,7 +3190,7 @@ class ApiControllerV2 extends Controller
                         ->first();
 
                     if(!empty($surveyer_info)){
-                        
+
                         $all_content=\DB::table('question_answer_tbl')
                                         ->where('question_answer_tbl.answer_surveyer_id',$surveyer_info->id)
                                         ->join('campaign_tbl', 'campaign_tbl.id', '=', 'question_answer_tbl.answer_campaign_id')
@@ -3284,7 +3284,7 @@ class ApiControllerV2 extends Controller
     *********************************************/
 
     public function getCampaignFirstQuestionInfo(){
-        
+
         $now=date('Y-m-d H:i:s');
 
         try{
@@ -3384,7 +3384,7 @@ class ApiControllerV2 extends Controller
 
             if(!empty($userinfo) && !empty($campaigninfo)  && !empty($answerinfo)){
 
- 
+
 
                 $question_position=$answerinfo['question_position'];
                 $campaign_id=$campaigninfo['campaign_id'];
@@ -3475,7 +3475,7 @@ class ApiControllerV2 extends Controller
 
 
 
-                        
+
                         $campaign_participate_info = \DB::table('campaign_participate_tbl')->where('participate_campaign_id',$campaign_id)->where('campaign_participate_mobile',$participate_mobile)->first();
 
                         if(empty($campaign_participate_info)){
@@ -3610,7 +3610,7 @@ class ApiControllerV2 extends Controller
                             \App\System::ApiEventLogWrite('insert,question_answer_tbl',json_encode($question_answer_data));
                             \DB::commit();
 
-                            
+
                         }else{
                             \DB::rollback();
                             throw new Exception("Error Processing Request", 1);
@@ -3865,7 +3865,7 @@ class ApiControllerV2 extends Controller
 
 
     }
-    
+
 
     /********************************************
     ## surveyerParticipateAddAndAssign
@@ -4073,7 +4073,7 @@ class ApiControllerV2 extends Controller
                                 if(!isset($error)){
                                     \DB::commit();
 
-                                    
+
                                 }else{
                                     \DB::rollback();
                                     throw new Exception("Error Processing Request", 1);
@@ -4174,7 +4174,7 @@ class ApiControllerV2 extends Controller
                 $participate_mobile=isset($campaigninfo['participate_mobile'])? $campaigninfo['participate_mobile'] : '';
                 $campaign_participate_anonymous=isset($campaigninfo['campaign_participate_anonymous'])? $campaigninfo['campaign_participate_anonymous'] : '';
                 $question_position = $answerinfo['answer_question_position'];
-            
+
 
                 $question_info = \DB::table('question_tbl')->where('question_campaign_id',$campaign_id)->where('question_position',$question_position)->where('question_status','1')->first();
                 $participate_info = \DB::table('participate_tbl')->where('participate_mobile',$participate_mobile)->first();
@@ -4242,7 +4242,7 @@ class ApiControllerV2 extends Controller
                                 $question_answer_data['updated_at']=$now;
 
                                 $question_answer_info = \DB::table('question_answer_tbl')->where('answer_question_id',$question_id)->where('answer_campaign_id',$campaign_id)->where('answer_participate_mobile',$participate_mobile)->first();
-                                
+
                                 if(!empty($question_answer_info)){
 
                                     $question_answer_insertOrUpdate=\DB::table('question_answer_tbl')->where('id',$question_answer_info->id)->update($question_answer_data);
@@ -4290,7 +4290,7 @@ class ApiControllerV2 extends Controller
                                 if(!isset($error)){
                                     \App\System::ApiEventLogWrite('insert,question_answer_tbl',json_encode($question_answer_data));
                                     \DB::commit();
-                                    
+
                                 }else{
                                     \DB::rollback();
                                     throw new Exception("Error Processing Request", 1);
@@ -4368,7 +4368,7 @@ class ApiControllerV2 extends Controller
                                 // $question_answer_info = \DB::table('question_answer_tbl')->where('answer_question_id',$question_id)->where('answer_campaign_id',$campaign_id)->where('answer_participate_anonymous',$imei_no.date('Y-m-d H'))->first();
 
                                 $question_answer_info = \DB::table('question_answer_tbl')->where('answer_question_id',$question_id)->where('answer_campaign_id',$campaign_id)->where('answer_participate_anonymous',$campaign_participate_anonymous)->first();
-                                
+
                                 if(!empty($question_answer_info)){
 
                                     $question_answer_insertOrUpdate=\DB::table('question_answer_tbl')->where('id',$question_answer_info->id)->update($question_answer_data);
@@ -4384,7 +4384,7 @@ class ApiControllerV2 extends Controller
 
                                 if(($last_question_info->id) == ($question_info->id)){
 
-                                    
+
                                     // $campaign_participation_complete = \DB::table('campaign_participate_tbl')->where('participate_campaign_id',$campaign_id)->where('campaign_participate_anonymous',$imei_no.date('Y-m-d H'))->update(array( 'complete_participation' => '1'));
                                     $campaign_participation_complete = \DB::table('campaign_participate_tbl')->where('participate_campaign_id',$campaign_id)->where('campaign_participate_anonymous',$campaign_participate_anonymous)->update(array( 'complete_participation' => '1'));
 
@@ -4399,7 +4399,7 @@ class ApiControllerV2 extends Controller
                                 if(!isset($error)){
                                     \App\System::ApiEventLogWrite('insert,question_answer_tbl',json_encode($question_answer_data));
                                     \DB::commit();
-                                    
+
                                 }else{
                                     \DB::rollback();
                                     throw new Exception("Error Processing Request", 1);
@@ -4626,10 +4626,10 @@ class ApiControllerV2 extends Controller
                                 \DB::rollback();
                                 throw new Exception("Error Processing Request", 1);
                             }
-                            
+
                         });
 
-                        
+
 
                         $response["success"]= [
                             "statusCode"=> 200,
@@ -4672,7 +4672,7 @@ class ApiControllerV2 extends Controller
                     \App\Api::ResponseLogWrite('Invalid Mobile Number.',json_encode($response));
 
                     return \Response::json($response);
-                } 
+                }
 
 
             }else{
@@ -4808,9 +4808,9 @@ class ApiControllerV2 extends Controller
                                 \App\System::ApiEventLogWrite('update,participate_tbl',json_encode($participate_registration_confirm));
                                 \App\System::ApiEventLogWrite('update,users',json_encode($login_data));
 
-                            
 
-                        
+
+
 
                         $response["success"]= [
                             "statusCode"=> 200,
@@ -4853,7 +4853,7 @@ class ApiControllerV2 extends Controller
                     \App\Api::ResponseLogWrite('Invalid Mobile Number.',json_encode($response));
 
                     return \Response::json($response);
-                } 
+                }
 
 
             }else{
@@ -5009,7 +5009,7 @@ class ApiControllerV2 extends Controller
                 $requester_id=$userinfo['requester_id'];
 
                 $get_requester_all_content_info = Cache::remember('requester_all_content_info_details_'. $campaign_id, 10, function () use($campaign_id, $requester_id, $now) {
-                
+
                     if(isset($campaign_id)){
 
                         $assign_surveyer_info =  \App\SurveyerAssign::where('assign_campaign_id', $campaign_id)->get();
@@ -5035,29 +5035,29 @@ class ApiControllerV2 extends Controller
                             ->orderBy('question_answer_tbl.id','DESC')
                             // ->select('question_answer_tbl.id AS question_answer_id', 'campaign_tbl.*' , 'question_tbl.*', 'question_answer_tbl.*')
                             ->select('question_answer_tbl.id AS question_answer_id',
-                             'campaign_tbl.campaign_name' , 
-                             'campaign_tbl.campaign_category' , 
-                             'campaign_tbl.campaign_title' , 
-                             'campaign_tbl.campaign_requester_name' , 
-                             'campaign_tbl.campaign_start_date' , 
-                             'campaign_tbl.campaign_end_date' , 
-                             'campaign_tbl.campaign_cost_for_surveyer' , 
-                             'campaign_tbl.campaign_prize_amount' , 
-                             'campaign_tbl.campaign_physical_prize' , 
-                             'campaign_tbl.campaign_total_num_of_zone' , 
-                             'campaign_tbl.campaign_description' , 
-                             'campaign_tbl.campaign_for' , 
-                             'campaign_tbl.campaign_published_status' , 
-                             'campaign_tbl.campaign_payment_status' , 
-                             'campaign_tbl.campaign_status' , 
-                             'question_tbl.question_campaign_id', 
-                             'question_tbl.question_type', 
-                             'question_tbl.question_position', 
-                             'question_tbl.question_title', 
-                             'question_tbl.question_option_1', 
-                             'question_tbl.question_option_2', 
-                             'question_tbl.question_option_3', 
-                             'question_tbl.question_option_4', 
+                             'campaign_tbl.campaign_name' ,
+                             'campaign_tbl.campaign_category' ,
+                             'campaign_tbl.campaign_title' ,
+                             'campaign_tbl.campaign_requester_name' ,
+                             'campaign_tbl.campaign_start_date' ,
+                             'campaign_tbl.campaign_end_date' ,
+                             'campaign_tbl.campaign_cost_for_surveyer' ,
+                             'campaign_tbl.campaign_prize_amount' ,
+                             'campaign_tbl.campaign_physical_prize' ,
+                             'campaign_tbl.campaign_total_num_of_zone' ,
+                             'campaign_tbl.campaign_description' ,
+                             'campaign_tbl.campaign_for' ,
+                             'campaign_tbl.campaign_published_status' ,
+                             'campaign_tbl.campaign_payment_status' ,
+                             'campaign_tbl.campaign_status' ,
+                             'question_tbl.question_campaign_id',
+                             'question_tbl.question_type',
+                             'question_tbl.question_position',
+                             'question_tbl.question_title',
+                             'question_tbl.question_option_1',
+                             'question_tbl.question_option_2',
+                             'question_tbl.question_option_3',
+                             'question_tbl.question_option_4',
                              'question_tbl.question_option_5',
                              'question_tbl.question_option_6',
                              'question_tbl.question_option_7',
@@ -5065,13 +5065,13 @@ class ApiControllerV2 extends Controller
                              'question_tbl.question_option_9',
                              'question_tbl.question_option_10',
                              'question_tbl.question_option_11',
-                             'question_tbl.question_option_new', 
-                             'question_tbl.question_image', 
-                             'question_tbl.question_special', 
-                             'question_tbl.question_points', 
-                             'question_tbl.question_published_date', 
-                             'question_tbl.question_published_status', 
-                             'question_tbl.question_status', 
+                             'question_tbl.question_option_new',
+                             'question_tbl.question_image',
+                             'question_tbl.question_special',
+                             'question_tbl.question_points',
+                             'question_tbl.question_published_date',
+                             'question_tbl.question_published_status',
+                             'question_tbl.question_status',
                              'question_answer_tbl.*')
                             ->get();
 
@@ -5397,7 +5397,7 @@ class ApiControllerV2 extends Controller
                         }else{
 
                             $campaign_participate_data['created_at']=$now;
-                            
+
                             $campaign_participate_insertOrUpdate = \App\CampaignParticipate::updateOrCreate(
                                 [
                                     'campaign_participate_anonymous' => $campaign_participate_anonymous,
@@ -5472,7 +5472,7 @@ class ApiControllerV2 extends Controller
                             \App\System::ApiEventLogWrite('insert,question_answer_tbl',json_encode($question_answer_data));
                             \DB::commit();
 
-                            
+
                         }else{
                             \DB::rollback();
                             throw new Exception("Error Processing Request", 1);
@@ -5557,7 +5557,7 @@ class ApiControllerV2 extends Controller
 
 
             if(!empty($user_mobile) && !empty($user_info)){
-                
+
                 if(!empty($file_name)){
 
                     $date =date('Y_m_d_H_is');
@@ -5888,11 +5888,11 @@ class ApiControllerV2 extends Controller
 
 
                                 $point_details_info= array(
-                                    'campaign_id' => isset($campaign->id)? $campaign->id : '',  
-                                    'campaign_name' => isset($campaign->campaign_name)? $campaign->campaign_name : '', 
-                                    'total_campaign_question_point' => $total_campaign_question_point, 
-                                    'total_campaign_question_earn_point' => $total_campaign_question_earn_point, 
-                                    'point_percent' => ($total_campaign_question_earn_point*100)/$total_campaign_question_point, 
+                                    'campaign_id' => isset($campaign->id)? $campaign->id : '',
+                                    'campaign_name' => isset($campaign->campaign_name)? $campaign->campaign_name : '',
+                                    'total_campaign_question_point' => $total_campaign_question_point,
+                                    'total_campaign_question_earn_point' => $total_campaign_question_earn_point,
+                                    'point_percent' => ($total_campaign_question_earn_point*100)/$total_campaign_question_point,
                                 );
 
                                 $all_point_details_info[] = $point_details_info;
@@ -6503,11 +6503,11 @@ class ApiControllerV2 extends Controller
 
 
                             if(!isset($error)){
-              
+
                                 \App\System::EventLogWrite('update,participate_tbl',json_encode($participate_data));
                                 \App\System::EventLogWrite('update,earn_paid_tbl',json_encode($data));
                                 \DB::commit();
-                                
+
                             }else{
                                 \DB::rollback();
                                 throw new Exception("Error Processing Request", 1);
@@ -6517,7 +6517,7 @@ class ApiControllerV2 extends Controller
                         });
 
                             $success_message = "Congratulations!  You have successfully claimed ".(isset($gift_info->gift_name)? $gift_info->gift_name : '').". ".(isset($gift_info->gift_points)? $gift_info->gift_points : '') ." Points have been deducted from your account. Typically it requires " .(isset($gift_info->gift_get)? $gift_info->gift_get : '') . " days to get the gift. Keep in touch.";
-                            
+
                             $response["success"]= [
                                 "statusCode"=> 200,
                                 // "successMessage"=> "Earn Paid request Successfully.",
@@ -6528,7 +6528,7 @@ class ApiControllerV2 extends Controller
                             \App\Api::ResponseLogWrite($success_message, json_encode($response));
                             return \Response::json($response);
 
-                        
+
                     }else{
                         $response["errors"]= [
                             "statusCode"=> 403,
@@ -6941,7 +6941,7 @@ class ApiControllerV2 extends Controller
                     $user_info=\App\User::where('user_mobile',$user_mobile)->first();
 
                     if(!empty($password) && !empty($confirm_password) && ($password == $confirm_password)){
-                        
+
                         if(!empty($user_info)){
 
                             $update_data['password']=bcrypt($userinfo['password']);
@@ -6955,12 +6955,12 @@ class ApiControllerV2 extends Controller
                                 "successMessage"=> "Password change successful.",
                                 "serverReferenceCode"=>$now
                             ];
-                            
+
                             // $response["user_info"]=\App\User::where('user_mobile',$user_mobile)->first();
 
                             \App\Api::ResponseLogWrite('Password change successful.',json_encode($response));
                             return \Response::json($response);
-                            
+
                         }else{
 
                             $response["errors"]= [
@@ -6986,7 +6986,7 @@ class ApiControllerV2 extends Controller
 
                         return \Response::json($response);
                     }
-                    
+
                 }else{
 
                     $response["errors"]= [
@@ -6998,7 +6998,7 @@ class ApiControllerV2 extends Controller
                     \App\Api::ResponseLogWrite('Invalid Mobile Number.',json_encode($response));
 
                     return \Response::json($response);
-                } 
+                }
 
 
             }else{
@@ -7604,7 +7604,7 @@ class ApiControllerV2 extends Controller
                         "successMessage"=> "Email already subscribed.",
                         "serverReferenceCode"=>$now
                     ];
-                }                
+                }
 
                 \App\Api::ResponseLogWrite('Email subscribed successfully.',json_encode($response));
                 return \Response::json($response);
@@ -7620,7 +7620,7 @@ class ApiControllerV2 extends Controller
                 \App\Api::ResponseLogWrite('Invalid Email.',json_encode($response));
 
                 return \Response::json($response);
-            } 
+            }
 
         }catch(\Exception $e){
 
@@ -7901,6 +7901,88 @@ class ApiControllerV2 extends Controller
 
     }
 
+
+    /**
+     * Get Survey Question Url
+     * @param token
+     * @param campaigninfo
+     * @return Json
+     */
+
+    public function getSurveyQuestionUrl(){
+        try{
+
+
+            $now=date('Y-m-d H:i:s');
+            $userinfo = auth()->user();
+            $campaigninfo = \Request::input('campaigninfo');
+
+            if( !empty(auth()->user()) &&  !empty($campaigninfo) ){
+
+                $campaign_id=$campaigninfo['campaign_id'];
+
+
+                $campaign_check = DB::table('campaign_participate_tbl')->where('participate_campaign_id', $campaign_id)->where('campaign_participate_mobile', auth()->user()->user_mobile)->first();
+
+                if (isset($campaign_check->id)){
+
+                    $response["errors"]= [
+                        "statusCode"=> 403,
+                        "successMessage"=> "You have already completed the survey",
+                        "serverReferenceCode"=>$now
+                    ];
+
+                    \App\System::APILogWrite('You have already completed the survey',$response);
+                    return \Response::json($response);
+                }
+
+
+                $survey_question_site_url = Config('app.survey_question_site_url');
+                $question_url = $survey_question_site_url.'user-'.base64_encode('maz_'.auth()->user()->id).'/campaign-'.base64_encode('maz_'.$campaign_id);
+
+                $response["success"]= [
+                    "statusCode"=> 200,
+                    "question_url" => $question_url,
+                    "successMessage"=> "Question URL generated Successfully.",
+                    "serverReferenceCode"=>$now
+                ];
+
+
+                \App\System::APILogWrite("Question URl generated Successfully.",$response);
+                \App\Api::ResponseLogWrite("Question URl generated Successfully.",json_encode($response));
+                return \Response::json($response);
+
+            }else{
+
+                $response["errors"]= [
+                        "statusCode"=> 403,
+                        "errorMessage"=> "Invalid parameter info",
+                        "serverReferenceCode"=> $now
+                    ];
+
+                \App\Api::ResponseLogWrite('Invalid parameter info',json_encode($response));
+                \App\System::APILogWrite("Question URl generated Successfully.",$response);
+
+                return \Response::json($response);
+            }
+
+
+        }catch(\Exception $e){
+
+            $response["errors"]= [
+                    "statusCode"=> 501,
+                    "errorMessage"=> "Missing or incorrect data, Sorry the requested resource does not exist",
+                    "serverReferenceCode"=> $now,
+                ];
+
+
+            $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
+
+            \App\System::ApiErrorLogWrite($message);
+            \App\Api::ResponseLogWrite($message,json_encode($response));
+            return \Response::json($response);
+        }
+    }
 
 
 

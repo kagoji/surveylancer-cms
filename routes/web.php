@@ -11,10 +11,12 @@
 |
 */
 
-/*Route::get('/', function () {
-    return view('welcome');
-});*/
-      
+Route::get('/york', function () {
+    //return view('welcome');
+
+    echo env('DB_DATABASE','');
+});
+
       Route::get('all/logout',function (){
         \Auth::logout();
       });
@@ -38,7 +40,7 @@
 	Route::get('/error/request',array('as'=>'Error 404', 'desc'=>'internal & data error', 'uses'=>'SystemController@ErrorRequestPage'));
 	#Errors Page
 	Route::get('/errors/page',array('as'=>'Errors Page', 'desc'=>'view & detail', 'uses'=>'SystemController@Page404'));
-      
+
       Route::get('/',array('as'=>'LogIn' , 'uses' =>'SystemAuthController@authLogin'));
 
 	Route::get('/auth',array('as'=>'Sign in', 'uses' =>'SystemAuthController@authLogin'));
@@ -147,7 +149,7 @@
       // Route::get('/campaign/question/answer/{campaign_id}/{question_position}',array('as'=>'Question Answer Create' , 'desc'=>'entry & Edit', 'uses' =>'PortalController@FirstQuestionAnswer'));
 
       // Route::get('/campaign/all/question/answer/{participate_mobile}/{campaign_id}/{question_position}',array('as'=>'All Question Answer Create' , 'desc'=>'entry & Edit', 'uses' =>'PortalController@QuestionAnswer'));
-      
+
       #Store
       // Route::post('/campaign/question/answer/save/{campaign_id}/{question_position}',array('as'=>'Question Answer Save' , 'desc'=>'entry & edit', 'uses' =>'PortalController@Store'));
 
@@ -156,7 +158,7 @@
 
       #ParticipateQuestionAnswer
       // Route::get('/participate/answer/{participate_mobile}/{campaign_id}/{question_position}',array('as'=>'Participate Answer' , 'desc'=>'entry & Edit', 'uses' =>'PortalController@ParticipateQuestionAnswer'));
-      
+
       #ParticipateQuestionAnswerStore
       // Route::post('/participate/answer/save/{participate_mobile}/{campaign_id}',array('as'=>'Participate Answer Store' , 'desc'=>'entry & edit', 'uses' =>'PortalController@ParticipateQuestionAnswerStore'));
 
@@ -189,7 +191,7 @@ Route::group(['middleware' => ['admin_auth']], function () {
       Route::post('admin/profile/update',array('as'=>'Profile Update' , 'uses' =>'AdminController@ProfileUpdate'));
 
       Route::post('admin/profile/image/update',array('as'=>'Profile Image Update' , 'uses' =>'AdminController@ProfileImageUpdate'));
-      
+
       Route::post('admin/change/password',array('as'=>'User  Password' , 'uses' =>'AdminController@UserChangePassword'));
 
       Route::get('change/password/by/admin',array('as'=>'User Password Change By admin' , 'uses' =>'AdminController@PasswordChangePage'));
@@ -565,7 +567,7 @@ Route::group(['middleware' => ['admin_auth']], function () {
       Route::get('/text/question',array('as'=>'Text Question Create' , 'desc'=>'entry & edit', 'uses' =>'QuestionController@TextQuestionCreate'));
       #Store
       Route::post('/text/question/save',array('as'=>'Text Question Save' , 'desc'=>'entry & edit', 'uses' =>'QuestionController@TextQuestionStore'));
- 
+
 
       /*#######################
       ## Question Answer Settings
@@ -583,7 +585,7 @@ Route::group(['middleware' => ['admin_auth']], function () {
       Route::get('/question/answer/{surveyer_id}/{campaign_id}/{question_position}',array('as'=>'Question Answer Create' , 'desc'=>'entry & Edit', 'uses' =>'QuestionAnswerController@FirstQuestionAnswer'));
 
       Route::get('/all/question/answer/{participate_mobile}/{surveyer_id}/{campaign_id}/{question_position}',array('as'=>'All Question Answer Create' , 'desc'=>'entry & Edit', 'uses' =>'QuestionAnswerController@QuestionAnswer'));
-      
+
       #Store
       Route::post('/question/answer/save/{surveyer_id}/{campaign_id}/{question_position}',array('as'=>'Question Answer Save' , 'desc'=>'entry & edit', 'uses' =>'QuestionAnswerController@Store'));
 
@@ -635,7 +637,7 @@ Route::group(['middleware' => ['admin_auth']], function () {
 
       #ParticipateQuestionAnswer
       Route::get('/participate/question/answer/{participate_mobile}/{campaign_id}/{question_position}',array('as'=>'Participate Question Answer' , 'desc'=>'entry & Edit', 'uses' =>'QuestionAnswerController@ParticipateQuestionAnswer'));
-      
+
       #ParticipateQuestionAnswerStore
       Route::post('/participate/question/answer/save/{participate_mobile}/{campaign_id}',array('as'=>'Participate Question Answer Store' , 'desc'=>'entry & edit', 'uses' =>'QuestionAnswerController@ParticipateQuestionAnswerStore'));
 
@@ -787,7 +789,7 @@ Route::group(['middleware' => ['admin_auth']], function () {
       Route::get('/conditional/question/create/{campaign_id}/{question_id}',array('as'=>'Conditional Question Create' , 'desc'=>'entry & edit', 'uses' =>'ConditionalQuestionDetailsController@Create'));
       #Store
       Route::post('/conditional/question/save',array('as'=>'Conditional Question Save' , 'desc'=>'entry & edit', 'uses' =>'ConditionalQuestionDetailsController@Store'));
-      
+
       #ChangeStatus
       Route::get('/conditional/question/change/status/{id}/{status}',array('as'=>'Conditional Question Status Change' , 'desc'=>'entry & edit', 'uses' =>'ConditionalQuestionDetailsController@ChangePublishStatus'));
       #Edit
@@ -810,9 +812,9 @@ Route::group(['middleware' => ['admin_auth']], function () {
       Route::post('/target/user/save',array('as'=>'Target User Save' , 'desc'=>'entry & edit', 'uses' =>'TagetUserListController@CSVTargetUserAdd'));
 
       Route::get('/target/user/info',array('as'=>'Select Target User Info' , 'desc'=>'entry & edit', 'uses' =>'TagetUserListController@userTargetCustomerList'));
-      
 
-      
+
+
 });
 
       #DemoTraficAdd
@@ -924,7 +926,7 @@ Route::group(['middleware' => ['requester_auth']], function () {
       Route::get('/requester/text/question',array('as'=>'Requester Text Question Create' , 'desc'=>'entry & edit', 'uses' =>'AdminRequesterController@TextQuestionCreate'));
       #Store
       Route::post('/requester/text/question/save',array('as'=>'Requester Text Question Save' , 'desc'=>'entry & edit', 'uses' =>'AdminRequesterController@TextQuestionStore'));
- 
+
 
 
       #SurveyCountSummery
@@ -952,7 +954,7 @@ Route::group(['middleware' => ['requester_auth']], function () {
       Route::get('/requester/campaign/final/report',array('as'=>'Campaign Status' , 'desc'=>'entry & edit', 'uses' =>'RequesterAllReportController@getCampaignFinalReport'));
 
       Route::get('/requester/campaign/report/genarate',array('as'=>'Campaign Report Generate' , 'desc'=>'entry & edit', 'uses' =>'RequesterAllReportController@generateAllReport'));
-      
+
       Route::get('/requester/final/nps/report',array('as'=>'NPS Report' , 'desc'=>'entry & edit', 'uses' =>'RequesterAllReportController@getNPSFinalReport'));
 
       Route::get('/requester/final/ces/report',array('as'=>'CES Report' , 'desc'=>'entry & edit', 'uses' =>'RequesterAllReportController@getCESFinalReport'));
@@ -960,7 +962,7 @@ Route::group(['middleware' => ['requester_auth']], function () {
       Route::get('/requester/final/csat/report',array('as'=>'CSAT Report' , 'desc'=>'entry & edit', 'uses' =>'RequesterAllReportController@getCSATFinalReport'));
 
 });
- 
+
 
 /*
 #####################
@@ -1011,7 +1013,7 @@ Route::group(['middleware' => ['surveyer_auth']], function () {
       Route::get('/ajax/get/zone/by/district-{district}',array('as'=>'Ajax Get Zone' , 'desc'=>'entry & Edit', 'uses' =>'AdminSurveyerController@AjaxGetZone'));
 
       Route::get('/surveyer/all/question/answer/{participate_mobile}/{surveyer_id}/{campaign_id}/{question_position}',array('as'=>'All Question Answer Create' , 'desc'=>'entry & Edit', 'uses' =>'AdminSurveyerController@QuestionAnswer'));
-      
+
       #Store
       Route::post('/surveyer/question/answer/save/{surveyer_id}/{campaign_id}/{question_position}',array('as'=>'Question Answer Save' , 'desc'=>'entry & edit', 'uses' =>'AdminSurveyerController@Store'));
 
@@ -1019,7 +1021,7 @@ Route::group(['middleware' => ['surveyer_auth']], function () {
 
       #ChangeStatus
       Route::get('/surveyer/question/answer/change/status/{id}/{status}',array('as'=>'Question Answer Status Change' , 'desc'=>'entry & edit', 'uses' =>'AdminSurveyerController@ChangePublishStatus'));
- 
+
 
 
 });

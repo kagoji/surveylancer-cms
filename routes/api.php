@@ -31,7 +31,7 @@ Route::group(['prefix' => '/v1','middleware' => ['api']], function() {
 
 
 	Route::group(['middleware' => 'jwt-auth'], function () {
-        
+
 
 	   	Route::post('hello',function (){
 	        echo "Hello All";
@@ -78,7 +78,7 @@ Route::group(['prefix' => '/v1','middleware' => ['api']], function() {
         Route::post('/getSurveyerInfo', array('as'=>'Get Surveyer Info', 'uses'=>'ApiController@getSurveyerInfo'));
 
         Route::post('/getSurveyerCampaignInfo', array('as'=>'Get Surveyer Campaign Info', 'uses'=>'ApiController@getSurveyerCampaignInfo'));
-        
+
         Route::post('/surveyerParticipateAddAndAssign', array('as'=>'Surveyer Participate Add And Assign', 'uses'=>'ApiController@surveyerParticipateAddAndAssign'));
 
         Route::post('/QuestionAnswerStore', array('as'=>'Question Answer Store', 'uses'=>'ApiController@QuestionAnswerStore'));
@@ -125,7 +125,7 @@ Route::group(['prefix' => '/v1','middleware' => ['api']], function() {
 
         Route::post('/getParticipateLevel', array('as'=>'Participate Level', 'uses'=>'ApiController@getParticipateLevel'));
 
-    	
+
 
 	});
 
@@ -147,7 +147,7 @@ Route::group(['prefix' => '/v2','middleware' => ['api']], function() {
 
 
     Route::group(['middleware' => 'jwt-auth'], function () {
-        
+
 
         Route::post('hello',function (){
             echo "Hello All";
@@ -178,7 +178,7 @@ Route::group(['prefix' => '/v2','middleware' => ['api']], function() {
 
 
         Route::post('/getCampaignQuestionInfo', array('as'=>'Get Campaign Question Info', 'uses'=>'ApiControllerV2@getCampaignQuestionInfo'));
-        
+
         Route::post('/matrixQuestionInfo', array('as'=>'Get Matrix Question Info', 'uses'=>'ApiControllerV2@matrixQuestionInfo'));
 
         Route::post('/participateQuestionAnswerStore', array('as'=>'Participate Question Answer Store', 'uses'=>'ApiControllerV2@participateQuestionAnswerStore'));
@@ -198,7 +198,7 @@ Route::group(['prefix' => '/v2','middleware' => ['api']], function() {
         Route::post('/getSurveyerInfo', array('as'=>'Get Surveyer Info', 'uses'=>'ApiControllerV2@getSurveyerInfo'));
 
         Route::post('/getSurveyerCampaignInfo', array('as'=>'Get Surveyer Campaign Info', 'uses'=>'ApiControllerV2@getSurveyerCampaignInfo'));
-        
+
         Route::post('/surveyerParticipateAddAndAssign', array('as'=>'Surveyer Participate Add And Assign', 'uses'=>'ApiControllerV2@surveyerParticipateAddAndAssign'));
 
         Route::post('/QuestionAnswerStore', array('as'=>'Question Answer Store', 'uses'=>'ApiControllerV2@QuestionAnswerStore'));
@@ -258,11 +258,11 @@ Route::group(['prefix' => '/v2','middleware' => ['api']], function() {
         Route::post('/getGiftInfo', array('as'=>'Get Gift Info', 'uses'=>'ApiControllerV2@getGiftInfo'));
 
         Route::post('/getParticipateGiftClaim', array('as'=>'Get Gift Claim Info', 'uses'=>'ApiControllerV2@getParticipateGiftClaim'));
-        
+
         Route::post('/getParticipateGiftHistory', array('as'=>'Get Gift History Info', 'uses'=>'ApiControllerV2@getParticipateGiftHistory'));
 
         Route::post('/getPushHistory', array('as'=>'Get Push History Info', 'uses'=>'ApiControllerV2@getPushHistory'));
-        
+
 
         Route::post('/getInGeneralCampaignInfo', array('as'=>'Get In General Campaign Info', 'uses'=>'ApiControllerV2@getInGeneralCampaignInfo'));
 
@@ -278,6 +278,9 @@ Route::group(['prefix' => '/v2','middleware' => ['api']], function() {
         Route::post('/kioskPerticipateAdd', array('as'=>'kiosk Perticipate Add', 'uses'=>'RequesterApiController@kioskPerticipateAdd'));
         Route::post('/kioskQuestionAnswerStore', array('as'=>'Kiosk Question Answer Store', 'uses'=>'RequesterApiController@kioskQuestionAnswerStore'));
 
+        #SurveyQuestionURLGenerate
+        Route::post('/get-survey-question-url',array('as'=>'Get Survey Question Url', 'uses'=>'ApiControllerV2@getSurveyQuestionUrl'));
+
     });
 
 
@@ -286,7 +289,7 @@ Route::group(['prefix' => '/v2','middleware' => ['api']], function() {
         Route::post('/getSliderInfo', array('as'=>'Slider Info', 'uses'=>'ApiControllerV2@getSliderInfo'));
 
         Route::post('/getHomeDetailsInfo', array('as'=>'Home Details Info', 'uses'=>'ApiControllerV2@getHomeDetailsInfo'));
-        
+
         #TraficSummeryAdd
         Route::get('/trafic/summery', array('as'=>'Trafic Summery', 'uses'=>'AdminPartnerController@traficAddSummery'));
 
@@ -300,7 +303,7 @@ Route::group(['prefix' => '/v2','middleware' => ['api']], function() {
 
 
         Route::get('/test', array('as'=>'Kiosk Question Answer Store', 'uses'=>'RequesterApiController@test'));
-        
+
 
         // Route::post('/kioskParticipateAddInCampaign', array('as'=>'Participate Assign In Campaign', 'uses'=>'RequesterApiController@kioskParticipateAddInCampaign'));
 
@@ -323,7 +326,7 @@ Route::group(['prefix' => '/v3','middleware' => ['api']], function() {
         Route::get('/getSliderInfo', array('as'=>'Slider Info', 'uses'=>'ApiControllerV2@getSliderInfo'));
 
         Route::get('/getHomeDetailsInfo', array('as'=>'Home Details Info', 'uses'=>'ApiControllerV2@getHomeDetailsInfo'));
-        
+
         Route::get('/requirementInfo', array('as'=>'Requirement Info', 'uses'=>'ApiControllerV2@requirementInfo'));
 
         Route::get('/getCampaignDetails', array('as'=>'Get Campaign Details', 'uses'=>'ApiControllerV2@getCampaignDetails'));
