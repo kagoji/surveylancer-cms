@@ -7938,7 +7938,7 @@ class ApiControllerV2 extends Controller
 
 
                 $survey_question_site_url = Config('app.survey_question_site_url');
-                $question_url = $survey_question_site_url.'user-'.base64_encode('maz_'.auth()->user()->id).'/campaign-'.base64_encode('maz_'.$campaign_id);
+                $question_url = $survey_question_site_url.'app-campaign-question/user-'.base64_encode('maz_'.auth()->user()->id).'/campaign-'.base64_encode('maz_'.$campaign_id);
 
                 $response["success"]= [
                     "statusCode"=> 200,
