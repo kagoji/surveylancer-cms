@@ -7917,6 +7917,20 @@ class ApiControllerV2 extends Controller
             $userinfo = auth()->user();
             $campaigninfo = \Request::input('campaigninfo');
 
+            if(empty(auth()->user()->user_mobile)){
+
+                $response["errors"]= [
+                    "statusCode"=> 403,
+                    "errorMessage"=> "Participate Mobile number is not added.",
+                    "serverReferenceCode"=> $now
+                ];
+
+                \App\Api::ResponseLogWrite('Participate Mobile number is not added.',json_encode($response));
+                \App\System::APILogWrite("Participate Mobile number is not added.",$response);
+
+                return \Response::json($response);
+            }
+
             if( !empty(auth()->user()) &&  !empty($campaigninfo) ){
 
                 $campaign_id=$campaigninfo['campaign_id'];
@@ -7961,7 +7975,7 @@ class ApiControllerV2 extends Controller
                     ];
 
                 \App\Api::ResponseLogWrite('Invalid parameter info',json_encode($response));
-                \App\System::APILogWrite("Question URl generated Successfully.",$response);
+                \App\System::APILogWrite("Invalid parameter info",$response);
 
                 return \Response::json($response);
             }
