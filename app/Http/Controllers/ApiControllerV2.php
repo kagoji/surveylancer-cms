@@ -7946,12 +7946,36 @@ class ApiControllerV2 extends Controller
 
                     $response["errors"]= [
                         "statusCode"=> 403,
+                        "campaign_id" => $campaign_id,
                         "successMessage"=> "You have already completed the survey",
                         "serverReferenceCode"=>$now
                     ];
 
                     \App\System::APILogWrite('You have already completed the survey',$response);
                     return \Response::json($response);
+                }
+
+                $campaign_info = \DB::table('campaign_tbl')
+                    ->where('campaign_tbl.id', $campaign_id)
+                    ->where('campaign_tbl.campaign_status', 1)
+                    ->where('campaign_tbl.is_hidden_campaign','!=', 1)
+                    ->where('campaign_tbl.is_conditional_question','!=', 1)
+                    ->join('category_tbl', 'campaign_tbl.campaign_category', '=', 'category_tbl.id')
+                    ->select('campaign_tbl.*', 'category_tbl.category_name', 'category_tbl.id AS category_id')
+                    ->first();
+
+                if(!isset($campaign_info->id)){
+
+                    $response["errors"]= [
+                        "statusCode"=> 403,
+                        "successMessage"=> "Invalid Campaign ",
+                        "campaign_id" => $campaign_id,
+                        "serverReferenceCode"=>$now
+                    ];
+
+                    \App\System::APILogWrite('You have already completed the survey',$response);
+                    return \Response::json($response);
+
                 }
 
 
@@ -7961,6 +7985,7 @@ class ApiControllerV2 extends Controller
                 $response["success"]= [
                     "statusCode"=> 200,
                     "question_url" => $question_url,
+                    "campaign_id" => $campaign_id,
                     "successMessage"=> "Question URL generated Successfully.",
                     "serverReferenceCode"=>$now
                 ];
