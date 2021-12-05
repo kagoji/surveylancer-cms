@@ -61,7 +61,7 @@ class CpvBankController extends Controller
         $validate = Validator::make($request->all(), [
             'bank_name' => 'required|unique:cpv_banks',
             'bank_prefix_code' => 'required',
-            'bank_logo' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:1024'
+            'bank_logo' => 'nullable|mimes:jpeg,png,jpg,gif,svg|max:1024'
         ]);
 
         if($validate->passes()){

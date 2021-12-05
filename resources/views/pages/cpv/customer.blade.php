@@ -3,91 +3,95 @@
 @section('content')
     <div class="row">
         <div class="col-md-5">
-            <h1>Cpv Customer Register</h1>
-            @if($errors->count() > 0 )
-                <div class="alert alert-danger btn-squared">
-                    <a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
-                    <h6>The following errors have occurred:</h6>
-                    <ul>
-                        @foreach( $errors->all() as $message )
-                            <li>{{ $message }}</li>
-                        @endforeach
-                    </ul>
-                </div>
-            @endif
-            @if(Session::has('message'))
-                <div class="alert alert-success btn-squared" role="alert">
-                    <a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
-                    {{ Session::get('message') }}
-                </div>
-            @endif
-            @if(Session::has('errormessage'))
-                <div class="alert alert-danger btn-squared" role="alert">
-                    <a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
-                    {{ Session::get('errormessage') }}
-                </div>
-            @endif
-    
-    
-            <form role="form" class="form-horizontal" action="{{ url('/cpv/customer/save') }}" id="cpvCustomer" method="post" role="form" enctype="multipart/form-data">
-                <input type="hidden" name="_token" value="{{csrf_token()}}">
-    
-                <div class="form-group">
-                    <label class="col-sm-3 control-label">
-                        <strong>Customer Name</strong>
-                        <span class="symbol required" aria-required="true"></span>
-                    </label>
-                    <div class="col-sm-6">
-                        <input type="text" class="form-control" name="cpvCustomerName">
-                    </div>
-                </div>
-    
-                <div class="form-group">
-                    <label class="col-sm-3 control-label">
-                        <strong>Customer Email</strong>
-                        <span class="symbol required" aria-required="true"></span>
-                    </label>
-                    <div class="col-sm-6">
-                        <input type="email" class="form-control" name="email">
-                    </div>
-                </div>
+            <div class="panel panel-default">
+                <div class="panel-heading">Cpv Customer Register</div>
+                <div class="panel-body">
+                    @if($errors->count() > 0 )
+                        <div class="alert alert-danger btn-squared">
+                            <a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
+                            <h6>The following errors have occurred:</h6>
+                            <ul>
+                                @foreach( $errors->all() as $message )
+                                    <li>{{ $message }}</li>
+                                @endforeach
+                            </ul>
+                        </div>
+                    @endif
+                    @if(Session::has('message'))
+                        <div class="alert alert-success btn-squared" role="alert">
+                            <a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
+                            {{ Session::get('message') }}
+                        </div>
+                    @endif
+                    @if(Session::has('errormessage'))
+                        <div class="alert alert-danger btn-squared" role="alert">
+                            <a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
+                            {{ Session::get('errormessage') }}
+                        </div>
+                    @endif
+            
+            
+                    <form role="form" class="form-horizontal" action="{{ url('/cpv/customer/save') }}" id="cpvCustomer" method="post" role="form" enctype="multipart/form-data">
+                        <input type="hidden" name="_token" value="{{csrf_token()}}">
+            
+                        <div class="form-group">
+                            <label class="col-sm-3 control-label">
+                                <strong>Customer Name</strong>
+                                <span class="symbol required" aria-required="true"></span>
+                            </label>
+                            <div class="col-sm-6">
+                                <input type="text" class="form-control" name="cpvCustomerName">
+                            </div>
+                        </div>
+            
+                        <div class="form-group">
+                            <label class="col-sm-3 control-label">
+                                <strong>Customer Email</strong>
+                                <span class="symbol required" aria-required="true"></span>
+                            </label>
+                            <div class="col-sm-6">
+                                <input type="email" class="form-control" name="email">
+                            </div>
+                        </div>
 
-                <div class="form-group">
-                    <label class="col-sm-3 control-label">
-                        <strong>Customer Mobile</strong>
-                        <span class="symbol required" aria-required="true"></span>
-                    </label>
-                    <div class="col-sm-6">
-                        <input type="tel" class="form-control" name="cpvCustomerContactNumber">
-                    </div>
-                </div>
+                        <div class="form-group">
+                            <label class="col-sm-3 control-label">
+                                <strong>Customer Mobile</strong>
+                                <span class="symbol required" aria-required="true"></span>
+                            </label>
+                            <div class="col-sm-6">
+                                <input type="tel" class="form-control" name="cpvCustomerContactNumber">
+                            </div>
+                        </div>
 
-                <div class="form-group">
-                    <label class="col-sm-3 control-label">
-                        <strong>Cpv Banks</strong>
-                        <span class="symbol required" aria-required="true"></span>
-                    </label>
-                    <div class="col-sm-6">
-                        <select name="cpvBankName" id="" class="form-control">
-                            <option selected="">Select Bank</option>
-                            @foreach ($banks as $bank)
-                                <option value="{{ $bank->id }}">{{ $bank->bank_name }}</option>
-                            @endforeach
-                        </select>
-                    </div>
+                        <div class="form-group">
+                            <label class="col-sm-3 control-label">
+                                <strong>Cpv Banks</strong>
+                                <span class="symbol required" aria-required="true"></span>
+                            </label>
+                            <div class="col-sm-6">
+                                <select name="cpvBankName" id="" class="form-control">
+                                    <option selected="">Select Bank</option>
+                                    @foreach ($banks as $bank)
+                                        <option value="{{ $bank->id }}">{{ $bank->bank_name }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+                        </div>
+            
+                        <div class="form-group">
+                            <div class="col-sm-4">
+                            </div>
+                            <div class="col-sm-4">
+                                <input class="btn btn-danger btn-squared" name="reset" value="Reset" type="reset">
+                                <input class="btn btn-success btn-squared" name="submit" value="Save" type="submit">
+                            </div>
+                            <div class="col-sm-4">
+                            </div>
+                        </div>
+                    </form>
                 </div>
-    
-                <div class="form-group">
-                    <div class="col-sm-4">
-                    </div>
-                    <div class="col-sm-4">
-                        <input class="btn btn-danger btn-squared" name="reset" value="Reset" type="reset">
-                        <input class="btn btn-success btn-squared" name="submit" value="Save" type="submit">
-                    </div>
-                    <div class="col-sm-4">
-                    </div>
-                </div>
-            </form>
+            </div>
         </div>
         <div class="col-md-7">
             <div class="table-responsive">
