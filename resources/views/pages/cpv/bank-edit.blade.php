@@ -1,0 +1,108 @@
+@extends('layout.master')
+
+@section('content')
+<div class="row">
+    <div class="col-md-12">
+        @if($errors->count() > 0 )
+            <div class="alert alert-danger btn-squared">
+                <a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
+                <h6>The following errors have occurred:</h6>
+                <ul>
+                    @foreach( $errors->all() as $message )
+                        <li>{{ $message }}</li>
+                    @endforeach
+                </ul>
+            </div>
+        @endif
+        @if(Session::has('message'))
+            <div class="alert alert-success btn-squared" role="alert">
+                <a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
+                {{ Session::get('message') }}
+            </div>
+        @endif
+        @if(Session::has('errormessage'))
+            <div class="alert alert-danger btn-squared" role="alert">
+                <a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
+                {{ Session::get('errormessage') }}
+            </div>
+        @endif
+
+
+        <form role="form" class="form-horizontal" action="{{ url('/cpv/bank/update',$bank->id) }}" id="bank" method="post" role="form" enctype="multipart/form-data">
+            <input type="hidden" name="_token" value="{{csrf_token()}}">
+
+            <div class="form-group">
+                <label class="col-sm-3 control-label">
+                    <strong>Bank Name</strong>
+                    <span class="symbol required" aria-required="true"></span>
+                </label>
+                <div class="col-sm-6">
+                    <input type="text" class="form-control" name="bank_name" value="{{ $bank->bank_name }}">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="col-sm-3 control-label">
+                    <strong>Bank Prefix</strong>
+                    <span class="symbol required" aria-required="true"></span>
+                </label>
+                <div class="col-sm-6">
+                    <input type="text" class="form-control" name="bank_prefix_code" value="{{ $bank->bank_prefix_code }}">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="col-sm-3 control-label">
+                    <strong>Bank Status</strong>
+                    <span class="symbol required" aria-required="true"></span>
+                </label>
+                <div class="col-sm-6">
+                    <input type="text" class="form-control" name="bank_status" value="{{ $bank->bank_status }}">
+                </div>
+            </div>
+
+
+            <div class="form-group">
+                <label class="col-sm-3 control-label">
+                    <strong>Bank Logo </strong>(Ratio: 150x150)
+                </label>
+                <div class="col-sm-9">
+                    <div class="fileupload fileupload-new" data-provides="fileupload">
+                        <div class="fileupload-new thumbnail" style="width: 150px; height: 150px;">
+                            <img src="{{asset($bank->bank_logo)}}" alt="">
+                        </div>
+                        <div class="fileupload-preview fileupload-exists"
+                             style="max-width: 150px; max-height: 150px; line-height: 20px;">
+                        </div>
+                        <div class="user-edit-image-buttons">
+                            <span class="btn btn-light-grey btn-file">
+                                <span class="fileupload-new"><i class="fa fa-picture"></i>
+                                    Select image
+                                </span>
+                                <span class="fileupload-exists"><i class="fa fa-picture"></i>
+                                    Change
+                                </span>
+                                <input type="file" name="bank_logo">
+                            </span>
+                            <a href="#" class="btn fileupload-exists btn-light-grey" data-dismiss="fileupload">
+                                <i class="fa fa-times"></i> Remove
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <div class="col-sm-4">
+                </div>
+                <div class="col-sm-4">
+                    <input class="btn btn-danger btn-squared" name="reset" value="Reset" type="reset">
+                    <input class="btn btn-success btn-squared" name="submit" value="Update" type="submit">
+                </div>
+                <div class="col-sm-4">
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+@endsection

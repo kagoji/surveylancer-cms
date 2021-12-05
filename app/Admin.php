@@ -338,4 +338,22 @@ class Admin extends Model
     }
 
 
+
+    /**
+     * Upload bank logo.
+     *
+     * @param string $img_location, $slug, $img_ext
+     * @return bank logo image.
+     */
+    public static function CpvBankLogoUpload($img_location, $img_ext_wide, $image_type, $name)
+    {
+        $filename  = $name.'-'.time().'-'.rand(1111111,9999999).'.'.$img_ext_wide;
+        if (!file_exists('images/cpv/'.$image_type)) {
+            mkdir('images/cpv/'.$image_type, 0777, true);
+        }
+        $path2 = 'images/cpv/'.$image_type.'/'.$filename;
+        Image::make($img_location)->resize(150, 150)->save($path2);
+
+        return $path2;
+    }
 }

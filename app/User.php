@@ -17,7 +17,7 @@ class User extends Authenticatable implements JWTSubject
      */
     protected $fillable = [
         'name',
-        'name_slug ',
+        'name_slug',
         'user_type',
         'user_role',
         'user_mobile',

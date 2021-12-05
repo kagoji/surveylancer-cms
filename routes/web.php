@@ -11,6 +11,8 @@
 |
 */
 
+use Illuminate\Support\Arr;
+
 Route::get('/york', function () {
     //return view('welcome');
 
@@ -814,7 +816,45 @@ Route::group(['middleware' => ['admin_auth']], function () {
       Route::get('/target/user/info',array('as'=>'Select Target User Info' , 'desc'=>'entry & edit', 'uses' =>'TagetUserListController@userTargetCustomerList'));
 
 
+      /*################
+      ## Cpv Banks
+      #################*/
 
+      #getAllContent
+      Route::get('/cpv/bank/list', array( 'as' => 'Mange Cpv Bank','desc' => 'Entry & Edit','uses' => 'CpvBankController@cpvBankList'));
+      #Store
+      Route::post('/cpv/bank/save', array( 'as' => 'Cpv Bank Save','desc' => 'Entry & Edit','uses' => 'CpvBankController@Store'));
+      #Edit
+      Route::get('/cpv/bank/edit/{id}', array( 'as' => 'Cpv Bank Edit','desc' => 'Entry & Edit','uses' => 'CpvBankController@Edit'));
+      #Update
+      Route::post('/cpv/bank/update/{id}', array( 'as' => 'Cpv Bank Update','desc' => 'Entry & Edit','uses' => 'CpvBankController@Update'));
+      #Delete
+      Route::get('/cpv/bank/delete/{id}', array( 'as' => 'Cpv Bank Delete','desc' => 'Entry & Edit','uses' => 'CpvBankController@Delete'));
+      #ChangeStatus
+      Route::get('/cpv/bank/change/status/{id}/{status}', array( 'as' => 'Cpv Bank Status','desc' => 'Entry & Edit','uses' => 'CpvBankController@ChangeStatus'));
+
+
+      /*################
+      ## Customer Settings
+      #################*/
+
+      #Manage customers
+      Route::get('/cpv/customer/list', array('as' => 'Cpv Customer Setings', 'desc' => 'Cpv Customer', 'uses' => 'CpvCustomerController@mangeCustomers'));
+      #Create Cpv Customer
+
+      Route::post('/cpv/customer/save', array('as' => 'Cpv Customer Setings', 'desc' => 'Cpv Customer', 'uses' => 'CpvCustomerController@Create'));
+
+      #Edit Customer
+      Route::get('/cpv/customer/edit/{id}',array('as' => 'Cpv Customer Update', 'desc' => 'Cpv Customer Update', 'uses' => 'CpvCustomerController@Edit'));
+
+      #Update customer
+      Route::post('/cpv/customer/update/{id}', array('as' => 'Cpv Customer Update', 'desc' => 'Cpv Customer Update', 'uses' => 'CpvCustomerController@Update'));
+
+      #Delete Cpv Customer
+      Route::get('/cpv/customer/delete/{id}', array('as' => 'Cpv Customer Settings', 'desc' => 'Cpv Customer', 'uses' => 'CpvCustomerController@Delete'));
+
+      #Change Status
+      Route::get('/cpv/customer/change/status/{id}/{status}', array('as' => 'Cpv Customer Status', 'dec' => 'Cpv Customer', 'uses' => 'CpvCustomerController@changeStatus'));
 });
 
       #DemoTraficAdd
