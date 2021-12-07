@@ -38,6 +38,7 @@ class CpvQuestionController extends Controller
             'cpv_question_type' => 'required',
             'cpv_question_for' => 'required',
         ]);
+        
         if($validator->passes()){
 
             DB::beginTransaction();
@@ -101,6 +102,8 @@ class CpvQuestionController extends Controller
                 return redirect()->back()->with('errormessage',"Question did not crated!");
             }
            
+        }else{
+            return redirect()->back()->with('errormessage',"Requestion invalid!");
         }
     }
 
@@ -216,8 +219,12 @@ class CpvQuestionController extends Controller
 
     public function Delete($id)
     {
-        $delete = CpvQuestion::where('id', $id)->delete();
-        if($delete){
+        $delete = CpvQuestion::where('id', $id)->first();
+        // $cpvQuestionOption = CpvQuestionOption::where('cpv_question_id', $delete->id)->delete();
+        dd($cpvQuestionOption = CpvQuestionOption::where('cpv_question_id', $delete->id)->delete(), $delete->delete());
+        $delete->delete();
+        $cpvQuestionOption->delete();
+        if($delete && $cpvQuestionOption){
             echo 'Content deleted successfully.';
             \App\System::EventLogWrite('delete,cpv_questions|Content deleted successfully!.',$id);
         }else{

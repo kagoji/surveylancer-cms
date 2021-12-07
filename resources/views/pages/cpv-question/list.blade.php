@@ -73,6 +73,7 @@
                                                 <i class="fa fa-pencil"></i> Edit
                                             </a>
                                         </li>
+                                        <li>
                                             @if($question->cpv_question_status == 1)
                                                 <a class="status-change"
                                                    data-publish-status="0" data-cpv-question-id="{{ $question->id}}" title="Click for unpublish">

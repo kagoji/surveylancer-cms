@@ -42,7 +42,7 @@
                             {{ Session::get('errormessage') }}
                         </div>
                     @endif
-                    <form action="{{ url('/cpv/question/store') }}" method="POST" class="form-horizontal">
+                    <form action="{{ url('/cpv/question/store') }}" method="POST" id="cpvQuestion" class="form-horizontal">
                         @csrf
                         <div class="form-group">
                             <label class="col-sm-3 control-label">
@@ -176,6 +176,44 @@
 
 @section('JScript')
     <script>
+        $(function(){
+            var site_url = $('.site_url').val();
+            $('#cpvQuestion').validate({
+                rules: {
+                    cpv_question_title:{
+                        required: true,
+                    },
+                    qstn_bank_id: {
+                        required: true
+                    },
+                    cpv_question_option_type:{
+                        required: true
+                    },
+                    cpv_question_type: {
+                        required: true
+                    },
+                    cpv_question_for: {
+                        required: true
+                    }
+                },
+                highlight: function (element) {
+                    $(element).closest('.form-group').removeClass('has-success').addClass('has-error');
+                },
+                unhighlight: function (element) {
+                    $(element).closest('.form-group').removeClass('has-error').addClass('has-success');
+                },
+                errorElement: 'span',
+                errorClass: 'help-block',
+                errorPlacement: function (error, element) {
+                    if (element.parent('.input-group').length) {
+                        error.insertAfter(element.parent());
+                    } else {
+                        error.insertAfter(element);
+                        element.attr("placeholder",error.text());
+                    }
+                }
+            });
+        });
         $(document).ready(function(){
             $("#question_type").change(function(){
                 $(this).find("option:selected").each(function(){
