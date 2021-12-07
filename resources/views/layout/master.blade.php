@@ -71,6 +71,8 @@
         }
 
     </style>
+
+    @stack('style')
 </head>
 <!-- end: HEAD -->
 <!-- start: BODY -->

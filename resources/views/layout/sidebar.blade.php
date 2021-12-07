@@ -740,6 +740,30 @@
                     </li>
                 </ul>
             </li>
+
+            <li class="{{(isset($page_title) && (strpos($page_title,'Cpv')!== false )) ? 'active' : ''}}">
+                <a href="javascript:void (0)">
+                    <i class="fa fa-file-text" aria-hidden="true"></i>
+                    <span class="title"> Cpv Question</span><i class="icon-arrow"></i>
+                    <span class="selected"></span>
+                </a>
+                <ul class="sub-menu" style="display: {{( isset($page_title) && (strpos($page_title,'Cpv Bank') !== false) ) ? 'block':'active'}};">
+                    <li class="{{isset($page_title) && ($page_title=='Cpv Question Create') ? 'active' : ''}}">
+                        <a href="{{url('/cpv/question/create')}}">
+                            <i class="clip-plus-circle"></i>
+                            <span class="title">Cpv Question Create</span>
+                            <span class="selected"></span>
+                        </a>
+                    </li>
+                    <li class="{{isset($page_title) && ($page_title=='Cpv Question List') ? 'active' : ''}}">
+                        <a href="{{url('/cpv/question/list')}}">
+                            <i class="clip-plus-circle"></i>
+                            <span class="title">Cpv Question List</span>
+                            <span class="selected"></span>
+                        </a>
+                    </li>
+                </ul>
+            </li>
             
         @elseif(\Auth::user()->user_role == "requester")
 

@@ -41,8 +41,6 @@
                     @endif
 
                     <div class="tabbable">
-
-
                         <ul id="myTab" class="nav nav-tabs tab-bricky">
                             <li class="active">
                                 <a href="{{url('/question/create')}}">
