@@ -717,7 +717,7 @@
                 </ul>
             </li>
 
-            <li class="{{(isset($page_title) && (strpos($page_title,'Cpv')!== false )) ? 'active' : ''}}">
+            <li class="{{(isset($page_title) && (strpos($page_title,'Cpv')!== false )) ? 'block' : 'active'}}">
                 <a href="javascript:void (0)">
                     <i class="fa fa-file-text" aria-hidden="true"></i>
                     <span class="title"> Cpv</span><i class="icon-arrow"></i>
@@ -741,7 +741,7 @@
                 </ul>
             </li>
 
-            <li class="{{(isset($page_title) && (strpos($page_title,'Cpv')!== false )) ? 'active' : ''}}">
+            <li class="{{(isset($page_title) && (strpos($page_title,'Cpv')!== false )) ? 'block':'active'}}">
                 <a href="javascript:void (0)">
                     <i class="fa fa-file-text" aria-hidden="true"></i>
                     <span class="title"> Cpv Question</span><i class="icon-arrow"></i>

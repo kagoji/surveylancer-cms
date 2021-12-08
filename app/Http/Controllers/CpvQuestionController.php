@@ -132,7 +132,7 @@ class CpvQuestionController extends Controller
         if($validator->passes()){
             DB::beginTransaction();
             try {
-                #CPVQuestionInsert
+                #CPVQuestionUpdate
                 $cpvBank = CpvBank::where('id', $request->qstn_bank_id)->first();
 
                 $cpvQuestion['qstn_bank_id'] = $request->qstn_bank_id;
@@ -147,7 +147,7 @@ class CpvQuestionController extends Controller
                 $cpvQuestionUpdate->update($cpvQuestion);
                 System::CustomLogWritter('temp','temp',json_encode($cpvQuestionUpdate));
 
-                #CPVQuetionOptionInsert
+                #CPVQuetionOptionUpdate
                 if($request->cpv_question_option_type=='plain'){
                     $cpvQuestionOption = CpvQuestionOption::where('cpv_question_id', $cpvQuestionUpdate->id)->first();
                     $cpvQuestionOption->cpv_question_id = $cpvQuestionUpdate->id;
@@ -192,6 +192,7 @@ class CpvQuestionController extends Controller
 
     public function GetAllQuestion()
     {
+        $data['banks'] = CpvBank::orderBy('id', 'asc')->get();
         $data['all_content'] = CpvQuestion::orderBy('id', 'desc')->paginate(20);
         $data['all_content']->setPath(url('/cpv/question/list'));
         $pagination = $data['all_content']->render();
@@ -220,10 +221,8 @@ class CpvQuestionController extends Controller
     public function Delete($id)
     {
         $delete = CpvQuestion::where('id', $id)->first();
-        // $cpvQuestionOption = CpvQuestionOption::where('cpv_question_id', $delete->id)->delete();
-        dd($cpvQuestionOption = CpvQuestionOption::where('cpv_question_id', $delete->id)->delete(), $delete->delete());
+        $cpvQuestionOption = CpvQuestionOption::where('cpv_question_id', $delete->id)->delete();
         $delete->delete();
-        $cpvQuestionOption->delete();
         if($delete && $cpvQuestionOption){
             echo 'Content deleted successfully.';
             \App\System::EventLogWrite('delete,cpv_questions|Content deleted successfully!.',$id);
