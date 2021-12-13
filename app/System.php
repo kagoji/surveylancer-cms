@@ -915,6 +915,20 @@ class System extends Model
             return 'desktop';
     }
 
+    /**********************************************************
+    ## MultiArraySerach
+     *************************************************************/
+
+    public static function MultiArraySerach($search,$search_key,$array){
+
+        foreach ($array as $key => $value) {
+            if ($value[$search_key] == $search) {
+                return $key;
+            }
+        }
+        return -1;
+    }
+
 
 ####################### End #####################################
 }

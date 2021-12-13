@@ -11,6 +11,7 @@
 |
 */
 
+use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Arr;
 
 Route::get('/york', function () {
@@ -881,6 +882,14 @@ Route::group(['middleware' => ['admin_auth']], function () {
 
       #ChangeStatus
       Route::get('/cpv/question/change/status/{id}/{status}', array('as' => 'Cpv Question Update Status', 'desc' => 'Delete', 'uses' => 'CpvQuestionController@ChangeStatus'));
+
+
+      /*################
+      ## Cpv Requests
+      #################*/
+      Route::get('/cpv/requests/list', array('as' => 'Cpv Requests List', 'desc' => 'Request List', 'uses' => 'CpvRequestController@getAllRequest'));
+      Route::get('/cpv/request/provider/ans/{id}', array('as' => 'Cpv Provider Ans', 'desc' => 'Delete', 'uses' => 'CpvRequestController@getProviderAns'));
+      Route::get('/cpv/request/consumer/ans/{id}', array('as' => 'Cpv Consumer Ans', 'desc' => 'Delete', 'uses' => 'CpvRequestController@getConsumerAns'));
 });
 
       #DemoTraficAdd

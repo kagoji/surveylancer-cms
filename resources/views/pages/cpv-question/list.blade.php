@@ -29,7 +29,7 @@
         <div class="panel panel-default">
             <div class="panel-heading">
                 <i class="fa fa-reorder"></i>
-                Cpv Banls Questions
+                Cpv Banks Questions
             </div>
             <div class="panel-body">
                 <div class="panel-group accordion-custom accordion-teal" id="accordion">
@@ -49,7 +49,7 @@
                                     <table class="table table-hover table-bordered table-striped nopadding">
                                         <thead>
                                         <tr>
-                                            <th>#</th>
+                                            {{-- <th>#</th> --}}
                                             <th>Question Title</th>
                                             <th>Question Option Type</th>
                                             <th>Question Type</th>
@@ -61,22 +61,26 @@
                                         </thead>
                                         <tbody>
                                         @php
-                                            $cpvQuestion = \App\CpvQuestion::where('qstn_bank_id', $bank->id)->get();
+                                            $cpvQuestion = \App\CpvQuestion::where('qstn_bank_id', $bank->id)
+                                                ->join('cpv_question_options','cpv_questions.id','=','cpv_question_options.cpv_question_id')
+                                                ->select('cpv_questions.*','cpv_questions.id as question_id ','cpv_question_options.*','cpv_question_options.id as question_option_id')
+                                                ->get();
+                                            $unique = $cpvQuestion->unique('question_id ');
                                         @endphp
-                                        @if(!empty($cpvQuestion) && count($cpvQuestion) > 0)
+                                        @if(!empty($unique) && count($unique) > 0)
                                             <?php 
                                                 $page=isset($_GET['page'])? ($_GET['page']-1):0;
                                             ?>
-                                            @foreach($cpvQuestion as $key => $question)
+                                            @foreach($unique as $key => $question)
                                                 <tr>
-                                                    <td>{{($key+1+($perPage*$page))}}</td>
+                                                    {{-- <td>{{($key+1+($perPage*$page))}}</td> --}}
                                                     <td>{{ $question->cpv_question_title }}</td>
-                                                    <td>{{$question->cpv_question_option_type}}</td>
-                                                    <td>{{$question->cpv_question_type}}</td>
-                                                    <td>{{$question->cpv_question_for}}</td>
+                                                    <td>{{ $question->cpv_option_value_type }}</td>
+                                                    <td>{{ $question->cpv_question_type }}</td>
+                                                    <td>{{ $question->cpv_question_for }}</td>
                                                     <td>
                                                         @php
-                                                             $questionOptions = \App\CpvQuestionOption::where('cpv_question_id', $question->id)->get();
+                                                             $questionOptions = \App\CpvQuestionOption::where('cpv_question_id', $question->cpv_question_id)->get();
                                                         @endphp
                                                         @foreach ($questionOptions as $item)
                                                             <ul>
@@ -141,7 +145,6 @@
                         </div>
                     </div>
                     @endforeach
-                    {{isset($pagination)? $pagination:""}}
                 </div>
             </div>
         </div>

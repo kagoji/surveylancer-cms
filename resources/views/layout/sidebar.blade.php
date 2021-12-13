@@ -717,54 +717,55 @@
                 </ul>
             </li>
 
-            <li class="{{(isset($page_title) && (strpos($page_title,'Cpv')!== false )) ? 'block' : 'active'}}">
+            <li class="{{(isset($page_title) && (strpos($page_title,'Cpv')!== false )) ? 'active' : ''}}">
+                
                 <a href="javascript:void (0)">
                     <i class="fa fa-file-text" aria-hidden="true"></i>
                     <span class="title"> Cpv</span><i class="icon-arrow"></i>
                     <span class="selected"></span>
                 </a>
-                <ul class="sub-menu" style="display: {{( isset($page_title) && (strpos($page_title,'Cpv Bank') !== false) ) ? 'block':'active'}};">
-                    <li class="{{isset($page_title) && ($page_title=='Cpv Bank List') ? 'active' : ''}}">
+
+                <ul class="sub-menu" style="display: {{( isset($page_title) && (strpos($page_title,'Cpv') !== false) ) ? 'block':'active'}};">
+                    <li class="{{isset($page_title) && ($page_title=='Cpv Bank List') ? 'active':''}}">
                         <a href="{{url('/cpv/bank/list')}}">
                             <i class="clip-plus-circle"></i>
                             <span class="title"> Manage Cpv Bank</span>
                             <span class="selected"></span>
                         </a>
                     </li>
-                    <li class="{{isset($page_title) && ($page_title=='Cpv Customer') ? 'active' : ''}}">
+                    <li class="{{isset($page_title) && ($page_title=='Cpv Customer') ? 'active':''}}">
                         <a href="{{url('/cpv/customer/list')}}">
                             <i class="fa fa-tasks" aria-hidden="true"></i> 
                             <span class="title">Cpv Customer</span>
                             <span class="selected"></span>
                         </a>
                     </li>
-                </ul>
-            </li>
 
-            <li class="{{(isset($page_title) && (strpos($page_title,'Cpv')!== false )) ? 'block':'active'}}">
-                <a href="javascript:void (0)">
-                    <i class="fa fa-file-text" aria-hidden="true"></i>
-                    <span class="title"> Cpv Question</span><i class="icon-arrow"></i>
-                    <span class="selected"></span>
-                </a>
-                <ul class="sub-menu" style="display: {{( isset($page_title) && (strpos($page_title,'Cpv Bank') !== false) ) ? 'block':'active'}};">
-                    <li class="{{isset($page_title) && ($page_title=='Cpv Question Create') ? 'active' : ''}}">
+                    <li class="{{isset($page_title) && ($page_title=='Cpv Question Create') ? 'active':''}}">
                         <a href="{{url('/cpv/question/create')}}">
                             <i class="clip-plus-circle"></i>
                             <span class="title">Cpv Question Create</span>
                             <span class="selected"></span>
                         </a>
                     </li>
-                    <li class="{{isset($page_title) && ($page_title=='Cpv Question List') ? 'active' : ''}}">
+                    <li class="{{isset($page_title) && ($page_title=='Cpv Question List') ? 'active':''}}">
                         <a href="{{url('/cpv/question/list')}}">
                             <i class="clip-plus-circle"></i>
                             <span class="title">Cpv Question List</span>
                             <span class="selected"></span>
                         </a>
                     </li>
+
+                    <li class="{{isset($page_title) && ($page_title=='Cpv Requests') ? 'active':''}}">
+                        <a href="{{url('/cpv/requests/list')}}">
+                            <i class="clip-plus-circle"></i>
+                            <span class="title">Cpv Requests List</span>
+                            <span class="selected"></span>
+                        </a>
+                    </li>
                 </ul>
             </li>
-            
+        
         @elseif(\Auth::user()->user_role == "requester")
 
             <li class="{{isset($page_title) && ($page_title=='Requester Dashboard') ? 'active' : ''}} ">

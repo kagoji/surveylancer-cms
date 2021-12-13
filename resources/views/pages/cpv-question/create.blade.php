@@ -76,7 +76,6 @@
                                     <option value="residence_address">Residence Address</option>
                                     <option value="residence_photo">Residence Photo</option>
                                     <option value="residence_contact">Residence Contact</option>
-                                    <option value="residence_photo">Residence Photo</option>
                                     <option value="office_general">Office General</option>
                                     <option value="office_address">Office Address</option>
                                     <option value="office_photo">Office Photo</option>

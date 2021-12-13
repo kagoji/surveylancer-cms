@@ -192,12 +192,15 @@ class CpvQuestionController extends Controller
 
     public function GetAllQuestion()
     {
-        $data['banks'] = CpvBank::orderBy('id', 'asc')->get();
-        $data['all_content'] = CpvQuestion::orderBy('id', 'desc')->paginate(20);
-        $data['all_content']->setPath(url('/cpv/question/list'));
-        $pagination = $data['all_content']->render();
-        $data['pagination'] = $pagination;
-        $data['perPage'] = $data['all_content']->perPage();
+        $data['banks'] = CpvBank::orderBy('id', 'asc')->paginate(20);
+        // $data['all_content'] = CpvQuestion::where('cpv_question_status',1)
+        //     ->join('cpv_question_options','cpv_questions.id','=','cpv_question_options.cpv_question_id')
+        //     ->select('cpv_questions.*','cpv_questions.id as question_id ','cpv_question_options.*','cpv_question_options.id as question_option_id')
+        //     ->paginate(10);
+        // $data['all_content']->setPath(url('/cpv/question/list'));
+        // $pagination = $data['all_content']->render();
+        // $data['pagination'] = $pagination;
+        // $data['perPage'] = $data['all_content']->perPage();
         $data['page_title'] = $this->page_title;
         $data['page_desc'] = $this->page_desc;
         return view('pages.cpv-question.list', $data);
