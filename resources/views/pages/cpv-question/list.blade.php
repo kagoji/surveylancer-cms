@@ -63,9 +63,9 @@
                                         @php
                                             $cpvQuestion = \App\CpvQuestion::where('qstn_bank_id', $bank->id)
                                                 ->join('cpv_question_options','cpv_questions.id','=','cpv_question_options.cpv_question_id')
-                                                ->select('cpv_questions.*','cpv_questions.id as question_id ','cpv_question_options.*','cpv_question_options.id as question_option_id')
+                                                ->select('cpv_questions.*','cpv_questions.id as question_id','cpv_question_options.*','cpv_question_options.id as question_option_id')
                                                 ->get();
-                                            $unique = $cpvQuestion->unique('question_id ');
+                                            $unique = $cpvQuestion->unique('question_id');
                                         @endphp
                                         @if(!empty($unique) && count($unique) > 0)
                                             <?php 
@@ -106,7 +106,7 @@
                                                             </button>
                                                             <ul class="dropdown-menu" role="menu">
                                                                 <li>
-                                                                    <a href="{{url('/cpv/question/edit/'.$question->id)}}">
+                                                                    <a href="{{url('/cpv/question/edit/'.$question->question_id)}}">
                                                                         <i class="fa fa-pencil"></i> Edit
                                                                     </a>
                                                                 </li>

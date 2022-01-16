@@ -6,8 +6,16 @@ use App\CpvQuestion;
 use App\CpvQuestionAnswerConsumer;
 use App\CpvQuestionAnswerProvider;
 use App\CpvRequest;
+use App\Jobs\OldRquestProcessJob;
+use App\Jobs\RequestAssignJob;
+use App\Notifications\RequestNotify;
+use App\RequestProcess;
+use App\RequestProcessInfo;
+use App\Surveyer;
 use App\System;
 use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\Session;
 
 class CpvRequestController extends Controller
@@ -23,13 +31,38 @@ class CpvRequestController extends Controller
 
     public function getAllRequest()
     {
-        $data['all_requests'] = CpvRequest::orderBy('id', 'asc')->paginate(20);
+        $data['all_requests'] = CpvRequest::orderBy('id', 'asc')->whereIn('cpv_request_status', ['requested', 'accepted'])->paginate(20);
+        $data['all_alligend_rquests'] = CpvRequest::orderBy('id', 'asc')->whereIn('cpv_request_status', ['processed', 'completed'])->paginate(20);
         $data['all_requests']->setPath(url('/cpv/request/list'));
         $pagination = $data['all_requests']->render();
         $data['pagination'] = $pagination;
         $data['perPage'] = $pagination = $data['all_requests']->perPage();
         $data['page_title'] = $this->page_title;
         $data['page_desc'] = $this->page_desc;
+
+        #Request tried surveyers list
+        if(isset($_REQUEST['request_id'])){
+            $request_id = $_REQUEST['request_id'];
+
+           $district = CpvQuestionAnswerConsumer::where('con_answers_request_id', $request_id)
+                ->whereIn('con_answer_question_type',['residence_address','office_address'])
+                ->where('con_answer_option_type','text')
+                ->where('con_answer_question_title', 'District')
+                ->first();
+            $postal_code = CpvQuestionAnswerConsumer::where('con_answers_request_id', $request_id)
+                ->whereIn('con_answer_question_type',['residence_address','office_address'])
+                ->where('con_answer_option_type','text')
+                ->where('con_answer_question_title', 'Postal Code')
+                ->first();
+
+            $data['triedSurveyers'] =  Surveyer::where('surveyer_district', $district->con_question_answer ?? '')
+                ->where('surveyer_post_code', $postal_code->con_question_answer ?? '')
+                ->paginate(10);
+
+            $data['triedSurveyers']->setPath(url('/cpv/requests/list/?request_id='.$request_id));
+            $surveyersPagination = $data['triedSurveyers']->render();
+            $data['surveyersPagination'] = $surveyersPagination;
+        }
 
         return view('pages.cpv-request.list', $data);
     }
@@ -47,7 +80,7 @@ class CpvRequestController extends Controller
                             ->get();
             $question_collection = collect($all_question)->groupBy('cpv_question_type');
 
-           
+            $data['all_question'] = $all_question;
 
             if(isset($question_collection['residence_address'])){
                 $data['residence_address_collection'] = collect($question_collection['residence_address'])->groupBy('cpv_question_id');
@@ -166,7 +199,6 @@ class CpvRequestController extends Controller
             return view('pages.cpv-request.ans', $data);
 
         } catch (\Exception $e) {
-            dd($e);
             $message = "Message : " . $e->getMessage() . ", File : " . $e->getFile() . ", Line : " . $e->getLine();
             System::ErrorLogWrite($message);
             return redirect()->back()->with('errormessage', $e->getMessage());
@@ -184,8 +216,9 @@ class CpvRequestController extends Controller
                             ->select('cpv_questions.*','cpv_questions.id as question_id ','cpv_question_options.*','cpv_question_options.id as question_option_id')
                             ->get();
 
-            $question_collection = collect($all_question)->groupBy('cpv_question_type');
+            $data['all_question'] = $all_question;
 
+            $question_collection = collect($all_question)->groupBy('cpv_question_type');
 
             if(isset($question_collection['residence_address'])){
                 $data['residence_address_collection'] = collect($question_collection['residence_address'])->groupBy('cpv_question_id');
@@ -243,20 +276,6 @@ class CpvRequestController extends Controller
 
             }
 
-            if(isset($question_collection['general_address'])){
-                $data['general_address_collection'] = collect($question_collection['general_address'])->groupBy('cpv_question_id');
-                
-                $data['general_address_answer_list'] = CpvQuestionAnswerProvider::where('cpv_answers_request_id', $cpv_request->id)
-                ->where('cpv_answer_question_type', 'general_address')
-                ->get()->toArray();
-
-                $collect = collect($data['general_address_answer_list']);
-                $collect->map(function($item){
-                    Session::put('general_address_type', $item['cpv_answer_question_type']);
-                });
-
-            }
-
             if(isset($question_collection['office_general'])){
                 $data['office_general_collection'] = collect($question_collection['office_general'])->groupBy('cpv_question_id');
                 
@@ -268,6 +287,20 @@ class CpvRequestController extends Controller
                 $collect = collect($data['office_general_answer_list']);
                 $collect->map(function($item){
                     Session::put('office_general_type', $item['cpv_answer_question_type']);
+                });
+
+            }
+
+            if(isset($question_collection['office_address'])){
+                $data['ofiice_address_collection'] = collect($question_collection['office_address'])->groupBy('cpv_question_id');
+                
+                $data['office_address_answer_list'] = CpvQuestionAnswerProvider::where('cpv_answers_request_id', $cpv_request->id)
+                ->where('cpv_answer_question_type', 'office_address')
+                ->get()->toArray();
+
+                $collect = collect($data['office_address_answer_list']);
+                $collect->map(function($item){
+                    Session::put('office_address_type', $item['cpv_answer_question_type']);
                 });
 
             }
@@ -306,10 +339,94 @@ class CpvRequestController extends Controller
             return view('pages.cpv-request.provider-ans', $data);
 
         } catch (\Exception $e) {
-            dd($e);
             $message = "Message : " . $e->getMessage() . ", File : " . $e->getFile() . ", Line : " . $e->getLine();
             System::ErrorLogWrite($message);
             return redirect()->back()->with('errormessage', $e->getMessage());
+        }
+    }
+
+    #Assign request to surveyer
+    public function assignRequest($request_id)
+    {
+        $district = CpvQuestionAnswerConsumer::where('con_answers_request_id', $request_id)
+                ->whereIn('con_answer_question_type',['residence_address','office_address'])
+                ->where('con_answer_option_type','text')
+                ->where('con_answer_question_title', 'District')
+                ->first();
+        $postal_code = CpvQuestionAnswerConsumer::where('con_answers_request_id', $request_id)
+                ->whereIn('con_answer_question_type',['residence_address','office_address'])
+                ->where('con_answer_option_type','text')
+                ->where('con_answer_question_title', 'Postal Code')
+                ->first();
+        $surveyers = Surveyer::where('surveyer_district', $district->con_question_answer ?? '')
+                ->where('surveyer_post_code', $postal_code->con_question_answer ?? '')
+                ->get()->pluck('id')->toArray();
+
+        if(isset($surveyers) && !empty($surveyers)){
+            $oldJobRquest = RequestProcess::where('cpv_request_id', $request_id)->where('status', 2)->latest()->first();
+            if(isset($oldJobRquest)){
+                $oldSurveyers = RequestProcessInfo::where('request_processes_id', $oldJobRquest->id)->whereIn('process_status', [1,3])->get()->pluck('cpv_suveyer_id')->toArray() ?? [];
+                info('Old survyers', [$oldSurveyers]);
+                OldRquestProcessJob::dispatch($request_id, $oldSurveyers, $oldSurveyers[0])->delay(Carbon::now()->addSeconds(5));
+                $requestProcess = new RequestProcess();
+                $requestProcess->cpv_request_id = $request_id;
+                $requestProcess->status = 1;
+                $requestProcess->save();
+            }else{
+                RequestAssignJob::dispatch($request_id, $surveyers, $surveyers[0])->delay(Carbon::now()->addSeconds(5));
+                $requestProcess = new RequestProcess();
+                $requestProcess->cpv_request_id = $request_id;
+                $requestProcess->status = 1;
+                $requestProcess->save();
+            }
+        }else{
+            info('No surveyer available for this request');
+        }
+        return redirect()->back();
+    }
+
+
+    #Accept request
+    public function requestAccept($request_id){
+        $request = RequestProcessInfo::find($request_id);
+        if(isset($request)){
+            $request->process_status = 1;
+            $request->save();
+        }
+    }
+
+    #Reject request
+    public function requestReject($request_id){
+        $request = RequestProcessInfo::find($request_id);
+        if(isset($request)){
+            $request->process_status = 2;
+            $request->save();
+        }
+    }
+    
+    #Reject request
+    public function requestExpired($request_id){
+        $request = RequestProcessInfo::find($request_id);
+        if(isset($request)){
+            $request->process_status = 3;
+            $request->save();
+        }
+    }
+
+    #Accept request
+    public function acceptRequest($request_id){
+        $request = CpvRequest::find($request_id);
+        if(isset($request)){
+            $request->cpv_request_status = 'accepted';
+            $request->save();
+        }
+    }
+    #Complete request
+    public function completeRequest($request_id){
+        $request = CpvRequest::find($request_id);
+        if(isset($request)){
+            $request->cpv_request_status = 'completed';
+            $request->save();
         }
     }
 }
