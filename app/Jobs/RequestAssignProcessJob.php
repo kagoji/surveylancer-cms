@@ -3,6 +3,7 @@
 namespace App\Jobs;
 
 use App\CpvRequest;
+use App\CpvSurveyerAssign;
 use App\RequestProcess;
 use App\RequestProcessInfo;
 use finfo;
@@ -40,18 +41,24 @@ class RequestAssignProcessJob implements ShouldQueue
     {
         $currentRequest = CpvRequest::where('id', $this->request_id)->first();
         $oldJobRquest = RequestProcess::where('cpv_request_id', $this->request_id)->where('status', 2)->latest()->first();
+        $cpvAssign = CpvSurveyerAssign::where('cpv_assign_request_id', $this->request_id)->latest()->first();
         info('Old job request',[$oldJobRquest]);
         
         $currentRequestJob = RequestProcess::where('cpv_request_id', $this->request_id)->where('status', 1)->latest()->first();
         info('Current job request',[$currentRequestJob]);
 
-        if($currentRequest->cpv_request_status == 'completed'){
+        if($cpvAssign->cpv_assign_status == 'completed'){
             info('Task completed');
             $currentRequestJob->status = 0;
             $currentRequestJob->save();
+
+            $currentRequest->cpv_request_status = 'completed';
+            $currentRequest->save();
             return;
         }else{
             info('Task not completed',[now()]);
+
+            $cpvAssign->delete();
 
             if (isset($currentRequestJob)) {
                 $triedUsers = RequestProcessInfo::where('cpv_request_id', $this->request_id)
@@ -74,7 +81,7 @@ class RequestAssignProcessJob implements ShouldQueue
                     RequestAssignJob::dispatch($this->request_id, $this->suverys, $nextUserId)->delay(now());
                 }
             }else{
-                if (isset($currentRequest) && $currentRequest->cpv_request_status != 'completed') {
+                if (isset($cpvAssign) && $cpvAssign->cpv_assign_status != 'completed') {
                     $currentRequestJob->status = 2;
                     $currentRequestJob->save();
                 }

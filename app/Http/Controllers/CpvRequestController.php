@@ -44,19 +44,19 @@ class CpvRequestController extends Controller
         if(isset($_REQUEST['request_id'])){
             $request_id = $_REQUEST['request_id'];
 
-           $district = CpvQuestionAnswerConsumer::where('con_answers_request_id', $request_id)
-                ->whereIn('con_answer_question_type',['residence_address','office_address'])
-                ->where('con_answer_option_type','text')
-                ->where('con_answer_question_title', 'District')
+
+            $district = CpvQuestionAnswerProvider::where('cpv_answers_request_id', $request_id)
+                ->whereIn('cpv_answer_question_type',['residence_address','office_address'])
+                ->where('cpv_answer_option_type','text')
+                ->where('cpv_answer_question_title', 'District')
                 ->first();
-            $postal_code = CpvQuestionAnswerConsumer::where('con_answers_request_id', $request_id)
-                ->whereIn('con_answer_question_type',['residence_address','office_address'])
-                ->where('con_answer_option_type','text')
-                ->where('con_answer_question_title', 'Postal Code')
+            $postal_code = CpvQuestionAnswerProvider::where('cpv_answers_request_id', $request_id)
+                ->whereIn('cpv_answer_question_type',['residence_address','office_address'])
+                ->where('cpv_answer_option_type','text')
+                ->where('cpv_answer_question_title', 'Postal Code')
                 ->first();
 
-            $data['triedSurveyers'] =  Surveyer::where('surveyer_district', $district->con_question_answer ?? '')
-                ->where('surveyer_post_code', $postal_code->con_question_answer ?? '')
+            $data['triedSurveyers'] =  Surveyer::where('surveyer_district', $district->cpv_question_answer ?? '')
                 ->paginate(10);
 
             $data['triedSurveyers']->setPath(url('/cpv/requests/list/?request_id='.$request_id));
@@ -348,18 +348,18 @@ class CpvRequestController extends Controller
     #Assign request to surveyer
     public function assignRequest($request_id)
     {
-        $district = CpvQuestionAnswerConsumer::where('con_answers_request_id', $request_id)
-                ->whereIn('con_answer_question_type',['residence_address','office_address'])
-                ->where('con_answer_option_type','text')
-                ->where('con_answer_question_title', 'District')
+        $district = CpvQuestionAnswerProvider::where('cpv_answers_request_id', $request_id)
+                ->whereIn('cpv_answer_question_type',['residence_address'])
+                ->where('cpv_answer_option_type','text')
+                ->where('cpv_answer_question_title', 'District')
                 ->first();
-        $postal_code = CpvQuestionAnswerConsumer::where('con_answers_request_id', $request_id)
-                ->whereIn('con_answer_question_type',['residence_address','office_address'])
-                ->where('con_answer_option_type','text')
-                ->where('con_answer_question_title', 'Postal Code')
+        $postal_code = CpvQuestionAnswerProvider::where('cpv_answers_request_id', $request_id)
+                ->whereIn('cpv_answer_question_type',['residence_address'])
+                ->where('cpv_answer_option_type','text')
+                ->where('cpv_answer_question_title', 'Postal Code')
                 ->first();
-        $surveyers = Surveyer::where('surveyer_district', $district->con_question_answer ?? '')
-                ->where('surveyer_post_code', $postal_code->con_question_answer ?? '')
+        
+        $surveyers = Surveyer::where('surveyer_district', $district->cpv_question_answer ?? '')
                 ->get()->pluck('id')->toArray();
 
         if(isset($surveyers) && !empty($surveyers)){
@@ -367,13 +367,13 @@ class CpvRequestController extends Controller
             if(isset($oldJobRquest)){
                 $oldSurveyers = RequestProcessInfo::where('request_processes_id', $oldJobRquest->id)->whereIn('process_status', [1,3])->get()->pluck('cpv_suveyer_id')->toArray() ?? [];
                 info('Old survyers', [$oldSurveyers]);
-                OldRquestProcessJob::dispatch($request_id, $oldSurveyers, $oldSurveyers[0])->delay(Carbon::now()->addSeconds(5));
+                OldRquestProcessJob::dispatch($request_id, $oldSurveyers, $oldSurveyers[0])->delay(Carbon::now());
                 $requestProcess = new RequestProcess();
                 $requestProcess->cpv_request_id = $request_id;
                 $requestProcess->status = 1;
                 $requestProcess->save();
             }else{
-                RequestAssignJob::dispatch($request_id, $surveyers, $surveyers[0])->delay(Carbon::now()->addSeconds(5));
+                RequestAssignJob::dispatch($request_id, $surveyers, $surveyers[0])->delay(Carbon::now());
                 $requestProcess = new RequestProcess();
                 $requestProcess->cpv_request_id = $request_id;
                 $requestProcess->status = 1;
