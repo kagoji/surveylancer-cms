@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
+use Illuminate\Support\Facades\DB;
 
 class CreateOfficeRequestProcessesTable extends Migration
 {
@@ -15,9 +16,11 @@ class CreateOfficeRequestProcessesTable extends Migration
     {
         Schema::create('office_request_processes', function (Blueprint $table) {
             $table->bigIncrements('id');
-            $table->unsignedBigInteger('cpv_request_id')->nullable();
+            $table->bigInteger('cpv_request_id')->nullable();
             $table->boolean('status')->comment('0 complete 1 processing 2 incomplete')->default(1);
-            $table->timestamps();
+            $table->softDeletes();
+            $table->timestamp('created_at')->default(DB::raw('CURRENT_TIMESTAMP'));
+            $table->timestamp('updated_at')->default(DB::raw('CURRENT_TIMESTAMP on update CURRENT_TIMESTAMP'));
         });
     }
 
