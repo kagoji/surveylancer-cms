@@ -2,14 +2,11 @@
 
 namespace App\Jobs;
 
-use App\CpvQuestionAnswerConsumer;
-use App\CpvQuestionAnswerProvider;
 use App\CpvRequest;
 use App\CpvSurveyerAssign;
 use App\RequestProcess;
 use App\RequestProcessInfo;
 use App\Surveyer;
-use App\System;
 use Illuminate\Bus\Queueable;
 use Illuminate\Queue\SerializesModels;
 use Illuminate\Queue\InteractsWithQueue;
@@ -82,10 +79,6 @@ class RequestAssignJob implements ShouldQueue
         if(isset($currentUserJob) && $currentUserJob->process_status == 1){
             $request = CpvRequest::where('id', $this->request_id)->first();
             $surveryer = Surveyer::where('id', $this->currentSurveyer)->first();
-            $cpvPovQuestionAns = CpvQuestionAnswerProvider::where('cpv_answers_request_id', $this->request_id)->first();
-
-            $type = System::AssignQuesttionType($cpvPovQuestionAns);
-            info('Type',[$type]);
 
             $cpvAssign = new CpvSurveyerAssign();
             $cpvAssign->cpv_assign_request_id = $this->request_id;
@@ -96,15 +89,16 @@ class RequestAssignJob implements ShouldQueue
             $cpvAssign->cpv_assign_applicant_photo = $request->cpv_applicant_photo;
             $cpvAssign->cpv_assign_surveyer_name = $surveryer->surveyer_name;
             $cpvAssign->cpv_assign_purpose_type = $request->cpv_purpose_type;
-            $cpvAssign->cpv_assign_task_type = $type;
+            $cpvAssign->cpv_assign_task_type = 'residence';
             $cpvAssign->cpv_assign_applicant_name = $request->cpv_applicant_name;
             $cpvAssign->cpv_assign_applicant_mobile = $request->cpv_applicant_mobile;
             $cpvAssign->cpv_assign_complete_deadline = $request->cpv_complete_deadline;
             $cpvAssign->cpv_assign_status = 'accepted';
             $cpvAssign->save();
 
+
             if($cpvAssign->cpv_assign_status == 'accepted'){
-                RequestAssignProcessJob::dispatch($this->request_id, $this->suverys, $this->currentSurveyer)->delay(now()->addMinutes(2));
+                RequestAssignProcessJob::dispatch($this->request_id, $this->suverys, $this->currentSurveyer)->delay(now()->addSeconds(60));
                 info('Job dispatched for accepted task', [now()]);
                 return;
             }
@@ -112,6 +106,8 @@ class RequestAssignJob implements ShouldQueue
         }
 
         if(isset($currentUserJob) && $currentUserJob->process_status == 2){
+
+            $cpvAssign = CpvSurveyerAssign::where('cpv_assign_request_id', $this->request_id)->latest()->first();
             $triedUsers = RequestProcessInfo::where('cpv_request_id', $this->request_id)->get()->pluck('cpv_suveyer_id')->toArray() ?? [];
             info('Reject tried users',[$triedUsers]);
 
@@ -124,7 +120,7 @@ class RequestAssignJob implements ShouldQueue
                 RequestAssignJob::dispatch($this->request_id, $this->suverys, $nextUserId)->delay(Carbon::now());
                 info('Job dispatched for rejected task',[now()]);
             }else{
-                if (isset($currentRequest) && $currentRequest->cpv_request_status != 'completed') {
+                if (isset($cpvAssign) && $cpvAssign->cpv_assign_status != 'completed') {
                     $currentRequestJob->status = 2;
                     $currentRequestJob->save();
                 }

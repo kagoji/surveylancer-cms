@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Route;
 
 /*
 |--------------------------------------------------------------------------
@@ -33,9 +34,11 @@ Route::group(['prefix' => '/v1','middleware' => ['api']], function() {
 	Route::group(['middleware' => 'jwt-auth'], function () {
 
 
-	   	Route::post('hello',function (){
+	   	Route::get('hello',function (){
 	        echo "Hello All";
 	    });
+
+        
 
         Route::post('/surveyLogin', array('as'=>'Surveyer Or Requester Login', 'uses'=>'ApiController@surveyLogin'));
 
@@ -152,6 +155,8 @@ Route::group(['prefix' => '/v2','middleware' => ['api']], function() {
         Route::post('hello',function (){
             echo "Hello All";
         });
+
+        
 
         Route::post('/surveyLogin', array('as'=>'Surveyer Or Requester Login', 'uses'=>'ApiControllerV2@surveyLogin'));
 
@@ -314,6 +319,9 @@ Route::group(['prefix' => '/v2','middleware' => ['api']], function() {
         Route::post('/getConditionalSingleQuestionInfo', array('as'=>'Get Conditional Single Question Info', 'uses'=>'ConditionalQuestionDetailsController@getConditionalSingleQuestionInfo'));
 
         Route::post('/multipleQuestionAnswerInfo', array('as'=>'Multiple Question Answer Info', 'uses'=>'ApiControllerV2@multipleQuestionAnswerInfo'));
+
+
+        
 
 
 });

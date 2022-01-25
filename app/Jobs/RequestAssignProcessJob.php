@@ -41,13 +41,14 @@ class RequestAssignProcessJob implements ShouldQueue
     {
         $currentRequest = CpvRequest::where('id', $this->request_id)->first();
         $oldJobRquest = RequestProcess::where('cpv_request_id', $this->request_id)->where('status', 2)->latest()->first();
-        $cpvAssign = CpvSurveyerAssign::where('cpv_assign_request_id', $this->request_id)->latest()->first();
-        info('Old job request',[$oldJobRquest]);
+        $cpvAssign = CpvSurveyerAssign::where('cpv_assign_request_id', $this->request_id)
+            ->where('cpv_assign_surveyer_id', $this->currentSurveyer)
+            ->where('cpv_assign_task_type', 'residence')
+            ->latest()->first();
         
         $currentRequestJob = RequestProcess::where('cpv_request_id', $this->request_id)->where('status', 1)->latest()->first();
-        info('Current job request',[$currentRequestJob]);
 
-        if($cpvAssign->cpv_assign_status == 'completed'){
+        if(isset($cpvAssign) && $cpvAssign->cpv_assign_status == 'completed'){
             info('Task completed');
             $currentRequestJob->status = 0;
             $currentRequestJob->save();
@@ -57,20 +58,16 @@ class RequestAssignProcessJob implements ShouldQueue
             return;
         }else{
             info('Task not completed',[now()]);
-
             $cpvAssign->delete();
 
             if (isset($currentRequestJob)) {
                 $triedUsers = RequestProcessInfo::where('cpv_request_id', $this->request_id)
                     ->where('request_processes_id', $currentRequestJob->id)
                     ->get()->pluck('cpv_suveyer_id')->toArray() ?? [];
-                info('Current job tried users',[$triedUsers]);
                 $users = array_values(array_diff($this->suverys, $triedUsers));
-                info('Current users',[$users]);
             }
 
             $nextUserId = $users[0] ?? false;
-            info('Next users', [$nextUserId]);
 
             if($nextUserId){
                 if(isset($oldJobRquest)){
@@ -81,7 +78,7 @@ class RequestAssignProcessJob implements ShouldQueue
                     RequestAssignJob::dispatch($this->request_id, $this->suverys, $nextUserId)->delay(now());
                 }
             }else{
-                if (isset($cpvAssign) && $cpvAssign->cpv_assign_status != 'completed') {
+                if (isset($cpvAssign) && $cpvAssign->cpv_request_status != 'completed') {
                     $currentRequestJob->status = 2;
                     $currentRequestJob->save();
                 }

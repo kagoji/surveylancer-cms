@@ -140,6 +140,7 @@
                                                             name="surveyer_district">
                                                         <option value="">&nbsp;Please Select a Type</option>
 
+                                                       
                                                         @if(!empty($all_district))
                                                         @foreach($all_district as $key =>$list)
                                                             <option value="{{$list}}">{{$list}}</option>
@@ -295,11 +296,13 @@
 
                     var request_url = site_url+'/surveyer/ajax/get/zone/by/district-'+district;
 
+                   console.log(request_url);
+
                     jQuery.ajax({
                         url: request_url,
                         type: "get",
                         success:function(data){
-
+                            console.log(data);
                             jQuery('.district_zone').html(data);
                         }
                     });

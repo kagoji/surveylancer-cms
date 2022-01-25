@@ -2,12 +2,15 @@
 
 namespace App\Http\Controllers;
 
+use App\OfficeRequestProcessInfo;
+use App\RequestProcessInfo;
 use Illuminate\Http\Request;
 
 use App\User;
 use App\System;
 use Exception;
 use DB;
+use Illuminate\Support\Facades\Response;
 
 class ApiController extends Controller
 {
@@ -646,6 +649,7 @@ class ApiController extends Controller
 
             $accessinfo = \Request::input('accessinfo');
             $logininfo = \Request::input('userinfo');
+            // return response()->json($logininfo);
             $imei_no= isset($accessinfo['imei_no']) ? trim($accessinfo['imei_no']):'';
             $access_token= isset($accessinfo['token']) ? trim($accessinfo['token']):'';
 
@@ -746,7 +750,7 @@ class ApiController extends Controller
             }
 
         }catch(\Exception $e){
-
+            return response()->json($e);
             $response["errors"]= [
                     "statusCode"=> 501,
                     "errorMessage"=> "Missing or incorrect data, Sorry the requested resource does not exist",
@@ -5377,8 +5381,7 @@ class ApiController extends Controller
     }
 
 
-
-
+    
 
 
 

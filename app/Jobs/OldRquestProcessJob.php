@@ -77,8 +77,22 @@ class OldRquestProcessJob implements ShouldQueue
         if(isset($currentUserJob) && $currentUserJob->process_status == 1){
             $request = CpvRequest::where('id', $this->request_id)->first();
             $surveryer = Surveyer::where('id', $this->currentSurveyer)->first();
-            $cpvPovQuestionAns = CpvQuestionAnswerProvider::where('cpv_answers_request_id', $this->request_id)->first();
-            $type = System::AssignQuesttionType($cpvPovQuestionAns);
+            
+            $cpvAssign = new CpvSurveyerAssign();
+            $cpvAssign->cpv_assign_request_id = $this->request_id;
+            $cpvAssign->cpv_assign_bank_id = $request->cpv_customer_bank_id;
+            $cpvAssign->cpv_assign_bank_name = $request->cpv_customer_bank_name;
+            $cpvAssign->cpv_assign_surveyer_id = $surveryer->id;
+            $cpvAssign->cpv_assign_surveyer_mobile = $surveryer->surveyer_mobile;
+            $cpvAssign->cpv_assign_applicant_photo = $request->cpv_applicant_photo;
+            $cpvAssign->cpv_assign_surveyer_name = $surveryer->surveyer_name;
+            $cpvAssign->cpv_assign_purpose_type = $request->cpv_purpose_type;
+            $cpvAssign->cpv_assign_task_type = 'residence';
+            $cpvAssign->cpv_assign_applicant_name = $request->cpv_applicant_name;
+            $cpvAssign->cpv_assign_applicant_mobile = $request->cpv_applicant_mobile;
+            $cpvAssign->cpv_assign_complete_deadline = $request->cpv_complete_deadline;
+            $cpvAssign->cpv_assign_status = 'accepted';
+            $cpvAssign->save();
 
             $cpvAssign = new CpvSurveyerAssign();
             $cpvAssign->cpv_assign_request_id = $this->request_id;
@@ -89,7 +103,7 @@ class OldRquestProcessJob implements ShouldQueue
             $cpvAssign->cpv_assign_applicant_photo = $request->cpv_applicant_photo;
             $cpvAssign->cpv_assign_surveyer_name = $surveryer->surveyer_name;
             $cpvAssign->cpv_assign_purpose_type = $request->cpv_purpose_type;
-            $cpvAssign->cpv_assign_task_type = $type;
+            $cpvAssign->cpv_assign_task_type = 'office';
             $cpvAssign->cpv_assign_applicant_name = $request->cpv_applicant_name;
             $cpvAssign->cpv_assign_applicant_mobile = $request->cpv_applicant_mobile;
             $cpvAssign->cpv_assign_complete_deadline = $request->cpv_complete_deadline;
@@ -97,7 +111,7 @@ class OldRquestProcessJob implements ShouldQueue
             $cpvAssign->save();
 
             if($request->cpv_request_status == 'accepted'){
-                RequestAssignProcessJob::dispatch($this->request_id, $this->suverys, $this->currentSurveyer)->delay(now()->addMinutes(2));
+                RequestAssignProcessJob::dispatch($this->request_id, $this->suverys, $this->currentSurveyer)->delay(now()->addMinutes(30));
                 info('Job dispatched for accepted task', [now()]);
                 return;
             }
@@ -136,7 +150,7 @@ class OldRquestProcessJob implements ShouldQueue
             $userJob->process_status = 0;
             $userJob->request_processes_id = $currentRequestJob->id;
             $userJob->save();
-            OldRquestProcessJob::dispatch($this->request_id, $this->suverys, $this->currentSurveyer)->delay(Carbon::now()->addSeconds(30));
+            OldRquestProcessJob::dispatch($this->request_id, $this->suverys, $this->currentSurveyer)->delay(Carbon::now()->addMinutes(2));
             info('Job dispatched for new user', [now()]);
             info('<================>'.PHP_EOL);
             return;

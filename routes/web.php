@@ -892,12 +892,6 @@ Route::group(['middleware' => ['admin_auth']], function () {
       Route::get('/cpv/request/consumer/ans/{id}', array('as' => 'Cpv Consumer Ans', 'desc' => 'Delete', 'uses' => 'CpvRequestController@getConsumerAns'));
       Route::post('/cpv/request/assign/{id}', array('as' => 'Cpv Requests', 'desc' => 'Assign request', 'uses' => 'CpvRequestController@assignRequest'));
 
-      #Request status change
-      Route::get('/cpv/request/assign/accept/{id}', array('as' => 'Cpv Requests', 'desc' => 'Assign request', 'uses' => 'CpvRequestController@requestAccept'));
-      Route::get('/cpv/request/assign/reject/{id}', array('as' => 'Cpv Requests', 'desc' => 'Assign request', 'uses' => 'CpvRequestController@requestReject'));
-      Route::get('/cpv/request/assign/expired/{id}', array('as' => 'Cpv Requests', 'desc' => 'Assign request', 'uses' => 'CpvRequestController@requestExpired'));
-      Route::get('/cpv/request/accept/{id}', array('as' => 'Cpv Requests', 'desc' => 'Assign request', 'uses' => 'CpvRequestController@acceptRequest'));
-      Route::get('/cpv/request/complete/{id}', array('as' => 'Cpv Requests', 'desc' => 'Assign request', 'uses' => 'CpvRequestController@completeRequest'));
     
 });
 
