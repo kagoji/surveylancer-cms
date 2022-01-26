@@ -98,7 +98,7 @@ class OldRquestProcessJob implements ShouldQueue
                 $cpvAssign->cpv_assign_complete_deadline = $request->cpv_complete_deadline;
                 $cpvAssign->cpv_assign_status = 'accepted';
                 $cpvAssign->save();
-                DB::commit();
+                
                 \App\System::EventLogWrite('insert,cpv_surveyer_assigns',json_encode($cpvAssign));
     
                 if($request->cpv_request_status == 'accepted'){
@@ -106,6 +106,7 @@ class OldRquestProcessJob implements ShouldQueue
                     \App\System::EventLogWrite('Request accept and job dispatched for accepted request,jobs',now());
                     return;
                 }
+                DB::commit();
             } catch (\Exception $e) {
                 DB::rollBack();
                 $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
@@ -144,20 +145,18 @@ class OldRquestProcessJob implements ShouldQueue
         if(!isset($currentUserJob) && isset($currentRequestJob)){
 
             try {
-                DB::beginTransaction();
+  
                 $userJob = new RequestProcessInfo();
                 $userJob->cpv_suveyer_id = $this->currentSurveyer;
                 $userJob->cpv_request_id = $this->request_id;
                 $userJob->process_status = 0;
                 $userJob->request_processes_id = $currentRequestJob->id;
                 $userJob->save();
-                DB::commit();
                 
                 OldRquestProcessJob::dispatch($this->request_id, $this->suverys, $this->currentSurveyer)->delay(Carbon::now()->addMinutes(2));
                 \App\System::EventLogWrite('Insert request process and job dispatched,request_process_infos',json_encode($userJob));
                 return;
             } catch (\Exception $e) {
-                DB::rollBack();
                 $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
                 \App\System::ErrorLogWrite($message);
                 return redirect()->back()->with('errormessage','Something wrong happend in dispatching job');

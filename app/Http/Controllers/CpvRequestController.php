@@ -432,14 +432,18 @@ class CpvRequestController extends Controller
             $oldOfficeJobRquest = OfficeRequestProcess::where('cpv_request_id', $request_id)->where('status', 2)->latest()->first();
             if(isset($oldOfficeJobRquest)){
                 try {
+
                     #Old office request assign
                     $oldOfficeSurveyers = OfficeRequestProcessInfo::where('request_processes_id', $oldOfficeJobRquest->id)->whereIn('process_status', [1,3])->get()->pluck('cpv_suveyer_id')->toArray() ?? [];
                     $requestProcess = new OfficeRequestProcess();
                     $requestProcess->cpv_request_id = $request_id;
                     $requestProcess->status = 1;
                     $requestProcess->save();
+
                     OldOfficeRequestAssignJob::dispatch($request_id, $oldOfficeSurveyers, $oldOfficeSurveyers[0])->delay(Carbon::now());
+
                     \App\System::EventLogWrite('Insert and dispatched job,office_request_process',json_encode($requestProcess));
+
                 } catch (\Exception $e) {
                     $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
                     \App\System::ErrorLogWrite($message);
@@ -453,8 +457,11 @@ class CpvRequestController extends Controller
                     $requestProcess->cpv_request_id = $request_id;
                     $requestProcess->status = 1;
                     $requestProcess->save();
+
                     OfficeRequestAssignJob::dispatch($request_id,$officeSurveyers,$officeSurveyers[0])->delay(Carbon::now());
+
                     \App\System::EventLogWrite('Insert and dispatched job,office_request_process',json_encode($requestProcess));
+                    
                 } catch (\Exception $e) {
                     $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
                     \App\System::ErrorLogWrite($message);

@@ -102,7 +102,7 @@ class OfficeRequestAssignJob implements ShouldQueue
                 $cpvAssign->cpv_assign_complete_deadline = $request->cpv_complete_deadline;
                 $cpvAssign->cpv_assign_status = 'accepted';
                 $cpvAssign->save();
-                DB::commit();
+                
                 \App\System::EventLogWrite('insert,cpv_surveyer_assigns',json_encode($cpvAssign));
 
                 if($cpvAssign->cpv_assign_status == 'accepted'){
@@ -110,6 +110,7 @@ class OfficeRequestAssignJob implements ShouldQueue
                     \App\System::EventLogWrite('Request accept and job dispatched for accepted request process,jobs',now());
                     return;
                 }
+                DB::commit();
 
             } catch (\Exception $e) {
                 DB::rollBack();
@@ -145,7 +146,6 @@ class OfficeRequestAssignJob implements ShouldQueue
         if(!isset($currentUserJob) && isset($currentRequestJob)){
 
             try {
-                DB::beginTransaction();
 
                 $userJob = new OfficeRequestProcessInfo();
                 $userJob->cpv_suveyer_id = $this->currentSurveyer;
@@ -153,8 +153,7 @@ class OfficeRequestAssignJob implements ShouldQueue
                 $userJob->process_status = 0;
                 $userJob->request_processes_id = $currentRequestJob->id;
                 $userJob->save();
-                
-                DB::commit();
+   
 
                 OfficeRequestAssignJob::dispatch($this->request_id, $this->suverys, $this->currentSurveyer)->delay(Carbon::now()->addSeconds(30));
                 \App\System::EventLogWrite('Insert request process info and job dispatched,office_request_process_infos',json_encode($userJob));

@@ -100,7 +100,7 @@ class OldOfficeRequestAssignJob implements ShouldQueue
                 $cpvAssign->cpv_assign_status = 'accepted';
                 $cpvAssign->save();
 
-                DB::commit();
+                
 
                 \App\System::EventLogWrite('insert,cpv_surveyer_assigns',json_encode($cpvAssign));
     
@@ -109,7 +109,7 @@ class OldOfficeRequestAssignJob implements ShouldQueue
                     \App\System::EventLogWrite('Request accept and job dispatched for accepted request,jobs',now());
                     return;
                 }
-
+                DB::commit();
             } catch (\Exception $e) {
                 DB::rollBack();
                 $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
@@ -147,7 +147,6 @@ class OldOfficeRequestAssignJob implements ShouldQueue
         #If no process found insert new process
         if(!isset($currentUserJob) && isset($currentRequestJob)){
             try {
-                DB::beginTransaction();
 
                 $userJob = new OfficeRequestProcessInfo();
                 $userJob->cpv_suveyer_id = $this->currentSurveyer;
@@ -156,13 +155,10 @@ class OldOfficeRequestAssignJob implements ShouldQueue
                 $userJob->request_processes_id = $currentRequestJob->id;
                 $userJob->save();
 
-                DB::commit();
-
                 OldOfficeRequestAssignJob::dispatch($this->request_id, $this->suverys, $this->currentSurveyer)->delay(Carbon::now()->addSeconds(30));
                 \App\System::EventLogWrite('Insert request process info and job dispatched,office_request_process_infos',json_encode($userJob));
                 return;
             } catch (\Exception $e) {
-                DB::rollBack();
                 $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
                 \App\System::ErrorLogWrite($message);
                 return redirect()->back()->with('errormessage','Something wrong happend in dispatching job');

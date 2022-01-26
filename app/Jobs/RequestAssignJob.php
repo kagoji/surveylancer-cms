@@ -90,8 +90,8 @@ class RequestAssignJob implements ShouldQueue
             $request = CpvRequest::where('id', $this->request_id)->first();
             $surveryer = Surveyer::where('id', $this->currentSurveyer)->first();
 
-            DB::beginTransaction();
             #Insert cvp assign
+            DB::beginTransaction();
             try {
                 $cpvAssign = new CpvSurveyerAssign();
                 $cpvAssign->cpv_assign_request_id = $this->request_id;
@@ -109,7 +109,7 @@ class RequestAssignJob implements ShouldQueue
                 $cpvAssign->cpv_assign_status = 'accepted';
                 $cpvAssign->save();
 
-                DB::commit();
+                
                 \App\System::EventLogWrite('insert,cpv_surveyer_assigns',json_encode($cpvAssign));
 
                 if($cpvAssign->cpv_assign_status == 'accepted'){
@@ -117,6 +117,7 @@ class RequestAssignJob implements ShouldQueue
                     \App\System::EventLogWrite('Request accept job distapced for processed complete request,jobs',$surveryer->id);
                     return;
                 }
+                DB::commit();
             } catch (\Exception $e) {
                 DB::rollBack();
                 $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
@@ -154,19 +155,17 @@ class RequestAssignJob implements ShouldQueue
         #If no process found insert new process
         if(!isset($currentUserJob) && isset($currentRequestJob)){
             try {
-                DB::beginTransaction();
                 $userJob = new RequestProcessInfo();
                 $userJob->cpv_suveyer_id = $this->currentSurveyer;
                 $userJob->cpv_request_id = $this->request_id;
                 $userJob->process_status = 0;
                 $userJob->request_processes_id = $currentRequestJob->id;
                 $userJob->save();
-                DB::commit();
+                
                 RequestAssignJob::dispatch($this->request_id, $this->suverys, $this->currentSurveyer)->delay(Carbon::now()->addSeconds(30));
                 \App\System::EventLogWrite('Insert process info and job dispatched,request_process_info, jobs',json_encode($cpvAssign));
                 return;
             } catch (\Exception $e) {
-                DB::rollBack();
                 $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
                 \App\System::ErrorLogWrite($message);
                 return redirect()->back()->with('errormessage','Something wrong happend in dispatching job');
