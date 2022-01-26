@@ -120,7 +120,6 @@ class CpvQuestionController extends Controller
     }
 
     public function Update(Request $request, $id){
-        dd($request->all());
         $validator = Validator::make($request->all(),[
             'qstn_bank_id' => 'required',
             'cpv_question_title' => 'required|max:255',
@@ -130,7 +129,6 @@ class CpvQuestionController extends Controller
         ]);
 
         if($validator->passes()){
-            dd($request->cpv_question_option);
             DB::beginTransaction();
             try {
                 #CPVQuestionUpdate
@@ -180,7 +178,6 @@ class CpvQuestionController extends Controller
                 DB::commit();
                 return redirect()->back()->with('message',"Question updated successfully !");
             } catch (\Exception $e) {
-                dd($e);
                 DB::rollback();
                 $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
                 \App\System::ErrorLogWrite($message);

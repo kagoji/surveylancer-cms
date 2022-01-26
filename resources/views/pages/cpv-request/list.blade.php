@@ -34,7 +34,8 @@
                         <thead>
                             <tr>
                                 <th class="center">#</th>
-                                <th>Full Name</th>
+                                <th>Customer Name</th>
+                                <th class="hidden-xs">Bank Name</th>
                                 <th class="hidden-xs">Deadline</th>
                                 <th class="hidden-xs">Request Status</th>
                                 <th class="hidden-xs">Action</th>
@@ -49,6 +50,7 @@
                                     <tr>
                                         <td onclick="window.location='{{url('/cpv/requests/list?request_id='.$item->id)}}'" class="center">{{($key+1+($perPage*$page))}}</td>
                                         <td onclick="window.location='{{url('/cpv/requests/list?request_id='.$item->id)}}'" class="hidden-xs">{{ $item->cpv_customer_name }}</td>
+                                        <td onclick="window.location='{{url('/cpv/requests/list?request_id='.$item->id)}}'" class="hidden-xs">{{ $item->cpv_customer_bank_name }}</td>
                                         <td onclick="window.location='{{url('/cpv/requests/list?request_id='.$item->id)}}'" class="hidden-xs">{{ $item->cpv_complete_deadline }}</td>
                                         <td onclick="window.location='{{url('/cpv/requests/list?request_id='.$item->id)}}'" class="hidden-xs">{{ $item->cpv_request_status }}</td>
                                         <td class="editBtn">
@@ -171,7 +173,7 @@
                 <div class="panel panel-default">
                     <div class="panel-heading">
                         <i class="fa fa-external-link-square"></i>
-                        Cpv Requests
+                        Cpv Surveyers
                     </div>
                     <div class="panel-body">
                         <table class="table table-striped table-bordered table-hover" id="sample-table-2">
@@ -192,6 +194,7 @@
                                 @forelse ($triedSurveyers as $surveyer)
                                     @php
                                         $process = \App\RequestProcessInfo::where('cpv_suveyer_id', $surveyer->id)->first();
+                                        $officeProcess = \App\OfficeRequestProcessInfo::where('cpv_suveyer_id', $surveyer->id)->first();
                                     @endphp
                                     <tr>
                                         <td class="center">{{ $surveyer->id }}</td>

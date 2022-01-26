@@ -49,7 +49,7 @@ class RequestAssignProcessJob implements ShouldQueue
         $currentRequestJob = RequestProcess::where('cpv_request_id', $this->request_id)->where('status', 1)->latest()->first();
 
         if(isset($cpvAssign) && $cpvAssign->cpv_assign_status == 'completed'){
-            info('Task completed');
+            \App\System::EventLogWrite('Request completed,jobs',now());
             $currentRequestJob->status = 0;
             $currentRequestJob->save();
 
@@ -57,7 +57,7 @@ class RequestAssignProcessJob implements ShouldQueue
             $currentRequest->save();
             return;
         }else{
-            info('Task not completed',[now()]);
+            \App\System::EventLogWrite('Request not completed,jobs',now());
             $cpvAssign->delete();
 
             if (isset($currentRequestJob)) {
@@ -71,11 +71,11 @@ class RequestAssignProcessJob implements ShouldQueue
 
             if($nextUserId){
                 if(isset($oldJobRquest)){
-                    info('task not completed job for old request');
                     OldRquestProcessJob::dispatch($this->request_id, $this->suverys, $nextUserId)->delay(now());
+                    \App\System::EventLogWrite('Request not completed job dispatch for old request,jobs',now());
                 }else{
-                    info('task not completed job for new request');
                     RequestAssignJob::dispatch($this->request_id, $this->suverys, $nextUserId)->delay(now());
+                    \App\System::EventLogWrite('Request not completed job dispatch for new request,jobs',now());
                 }
             }else{
                 if (isset($cpvAssign) && $cpvAssign->cpv_request_status != 'completed') {

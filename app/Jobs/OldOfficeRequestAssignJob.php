@@ -13,6 +13,7 @@ use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\DB;
 
 class OldOfficeRequestAssignJob implements ShouldQueue
 {
@@ -49,6 +50,7 @@ class OldOfficeRequestAssignJob implements ShouldQueue
             ->where('request_processes_id', $currentRequestJob->id)
             ->latest()->first();
 
+        #If find current job and it's status pendig set status timeout and send notification to next user
         if(isset($currentUserJob) && $currentUserJob->process_status == 0){
             $currentUserJob->process_status = 3;
             $currentUserJob->save();
@@ -59,6 +61,7 @@ class OldOfficeRequestAssignJob implements ShouldQueue
 
             if(isset($nextUserId) && !empty($users)){
                 OldOfficeRequestAssignJob::dispatch($this->request_id, $this->suverys, $nextUserId)->delay(Carbon::now());
+                \App\System::EventLogWrite('Job dispatched for next user,jobs',$nextUserId);
             }else{
                 if (isset($currentRequest) && $currentRequest->cpv_request_status != 'completed') {
                     $currentRequestJob->status = 2;
@@ -72,35 +75,52 @@ class OldOfficeRequestAssignJob implements ShouldQueue
             return;
         }
 
+        #If find current job and status accept assign request to surveyer
         if(isset($currentUserJob) && $currentUserJob->process_status == 1){
             $request = CpvRequest::where('id', $this->request_id)->first();
             $surveryer = Surveyer::where('id', $this->currentSurveyer)->first();
 
 
-            $cpvAssign = new CpvSurveyerAssign();
-            $cpvAssign->cpv_assign_request_id = $this->request_id;
-            $cpvAssign->cpv_assign_bank_id = $request->cpv_customer_bank_id;
-            $cpvAssign->cpv_assign_bank_name = $request->cpv_customer_bank_name;
-            $cpvAssign->cpv_assign_surveyer_id = $surveryer->id;
-            $cpvAssign->cpv_assign_surveyer_mobile = $surveryer->surveyer_mobile;
-            $cpvAssign->cpv_assign_applicant_photo = $request->cpv_applicant_photo;
-            $cpvAssign->cpv_assign_surveyer_name = $surveryer->surveyer_name;
-            $cpvAssign->cpv_assign_purpose_type = $request->cpv_purpose_type;
-            $cpvAssign->cpv_assign_task_type = 'office';
-            $cpvAssign->cpv_assign_applicant_name = $request->cpv_applicant_name;
-            $cpvAssign->cpv_assign_applicant_mobile = $request->cpv_applicant_mobile;
-            $cpvAssign->cpv_assign_complete_deadline = $request->cpv_complete_deadline;
-            $cpvAssign->cpv_assign_status = 'accepted';
-            $cpvAssign->save();
+            try {
+                DB::beginTransaction();
 
-            if($request->cpv_request_status == 'accepted'){
-                OldOfficeRequestAssignProcessJob::dispatch($this->request_id, $this->suverys, $this->currentSurveyer)->delay(now()->addMinutes(1));
-                info('Job dispatched for accepted task', [now()]);
-                return;
+                $cpvAssign = new CpvSurveyerAssign();
+                $cpvAssign->cpv_assign_request_id = $this->request_id;
+                $cpvAssign->cpv_assign_bank_id = $request->cpv_customer_bank_id;
+                $cpvAssign->cpv_assign_bank_name = $request->cpv_customer_bank_name;
+                $cpvAssign->cpv_assign_surveyer_id = $surveryer->id;
+                $cpvAssign->cpv_assign_surveyer_mobile = $surveryer->surveyer_mobile;
+                $cpvAssign->cpv_assign_applicant_photo = $request->cpv_applicant_photo;
+                $cpvAssign->cpv_assign_surveyer_name = $surveryer->surveyer_name;
+                $cpvAssign->cpv_assign_purpose_type = $request->cpv_purpose_type;
+                $cpvAssign->cpv_assign_task_type = 'office';
+                $cpvAssign->cpv_assign_applicant_name = $request->cpv_applicant_name;
+                $cpvAssign->cpv_assign_applicant_mobile = $request->cpv_applicant_mobile;
+                $cpvAssign->cpv_assign_complete_deadline = $request->cpv_complete_deadline;
+                $cpvAssign->cpv_assign_status = 'accepted';
+                $cpvAssign->save();
+
+                DB::commit();
+
+                \App\System::EventLogWrite('insert,cpv_surveyer_assigns',json_encode($cpvAssign));
+    
+                if($request->cpv_request_status == 'accepted'){
+                    OldOfficeRequestAssignProcessJob::dispatch($this->request_id, $this->suverys, $this->currentSurveyer)->delay(now()->addMinutes(1));
+                    \App\System::EventLogWrite('Request accept and job dispatched for accepted request,jobs',now());
+                    return;
+                }
+
+            } catch (\Exception $e) {
+                DB::rollBack();
+                $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
+                \App\System::ErrorLogWrite($message);
+                return redirect()->back()->with('errormessage','Something wrong happend in dispatching job');
             }
+           
             
         }
 
+        #If find current job and status reject assign request to next surveyer
         if(isset($currentUserJob) && $currentUserJob->process_status == 2){
             $triedUsers = OfficeRequestProcessInfo::where('cpv_request_id', $this->request_id)
                 ->where('request_processes_id', $currentRequestJob->id)
@@ -108,13 +128,11 @@ class OldOfficeRequestAssignJob implements ShouldQueue
             info('Old reject tried users',[$triedUsers]);
 
             $users = array_values(array_diff($this->suverys, $triedUsers));
-            info('Old reject tried users',[$users]);
             $nextUserId = $users[0] ?? false;
-            info('Old reject next user',[$nextUserId]);
 
             if(isset($nextUserId) && !empty($users)){
                 OldOfficeRequestAssignJob::dispatch($this->request_id, $this->suverys, $nextUserId)->delay(Carbon::now());
-                info('Job dispatched for rejected task',[now()]);
+                \App\System::EventLogWrite('Request reject and job dispatched for next user,jobs',now());
             }else{
                 if (isset($currentRequest) && $currentRequest->cpv_request_status != 'completed') {
                     $currentRequestJob->status = 2;
@@ -126,17 +144,30 @@ class OldOfficeRequestAssignJob implements ShouldQueue
         }
 
 
-        if(!isset($currentUserJob)){
-            $userJob = new OfficeRequestProcessInfo();
-            $userJob->cpv_suveyer_id = $this->currentSurveyer;
-            $userJob->cpv_request_id = $this->request_id;
-            $userJob->process_status = 0;
-            $userJob->request_processes_id = $currentRequestJob->id;
-            $userJob->save();
-            OldOfficeRequestAssignJob::dispatch($this->request_id, $this->suverys, $this->currentSurveyer)->delay(Carbon::now()->addSeconds(30));
-            info('Job dispatched for new user', [now()]);
-            info('<================>'.PHP_EOL);
-            return;
+        #If no process found insert new process
+        if(!isset($currentUserJob) && isset($currentRequestJob)){
+            try {
+                DB::beginTransaction();
+
+                $userJob = new OfficeRequestProcessInfo();
+                $userJob->cpv_suveyer_id = $this->currentSurveyer;
+                $userJob->cpv_request_id = $this->request_id;
+                $userJob->process_status = 0;
+                $userJob->request_processes_id = $currentRequestJob->id;
+                $userJob->save();
+
+                DB::commit();
+
+                OldOfficeRequestAssignJob::dispatch($this->request_id, $this->suverys, $this->currentSurveyer)->delay(Carbon::now()->addSeconds(30));
+                \App\System::EventLogWrite('Insert request process info and job dispatched,office_request_process_infos',json_encode($userJob));
+                return;
+            } catch (\Exception $e) {
+                DB::rollBack();
+                $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
+                \App\System::ErrorLogWrite($message);
+                return redirect()->back()->with('errormessage','Something wrong happend in dispatching job');
+            }
+            
         }
 
     }
