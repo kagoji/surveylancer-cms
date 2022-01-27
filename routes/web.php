@@ -11,6 +11,7 @@
 |
 */
 
+use App\Jobs\TestRouteJob;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Arr;
 
@@ -180,6 +181,11 @@ Route::get('/york', function () {
 ######################
 */
 Route::group(['middleware' => ['admin_auth']], function () {
+
+      Route::get('/test/job', function () {
+          TestRouteJob::dispatchNow();
+          return 'Done';
+      });
 
       Route::get('/dashboard',array('as'=>'Dashboard' , 'uses' =>'SystemAuthController@Dashboard'));
 
