@@ -82,7 +82,7 @@ class OldRquestProcessJob implements ShouldQueue
             $surveryer = Surveyer::where('id', $this->currentSurveyer)->first();
 
             try {
-                DB::beginTransaction();
+
                 $cpvAssign = new CpvSurveyerAssign();
                 $cpvAssign->cpv_assign_request_id = $this->request_id;
                 $cpvAssign->cpv_assign_bank_id = $request->cpv_customer_bank_id;
@@ -106,9 +106,8 @@ class OldRquestProcessJob implements ShouldQueue
                     \App\System::EventLogWrite('Request accept and job dispatched for accepted request,jobs',now());
                     return;
                 }
-                DB::commit();
+
             } catch (\Exception $e) {
-                DB::rollBack();
                 $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
                 \App\System::ErrorLogWrite($message);
                 return redirect()->back()->with('errormessage','Something wrong happend in dispatching job');

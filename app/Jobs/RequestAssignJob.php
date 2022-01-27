@@ -91,7 +91,6 @@ class RequestAssignJob implements ShouldQueue
             $surveryer = Surveyer::where('id', $this->currentSurveyer)->first();
 
             #Insert cvp assign
-            DB::beginTransaction();
             try {
                 $cpvAssign = new CpvSurveyerAssign();
                 $cpvAssign->cpv_assign_request_id = $this->request_id;
@@ -115,11 +114,10 @@ class RequestAssignJob implements ShouldQueue
                 if($cpvAssign->cpv_assign_status == 'accepted'){
                     RequestAssignProcessJob::dispatch($this->request_id, $this->suverys, $this->currentSurveyer)->delay(now()->addSeconds(60));
                     \App\System::EventLogWrite('Request accept job distapced for processed complete request,jobs',$surveryer->id);
+                    info('Request accept and job dispatched', [now()]);
                     return;
                 }
-                DB::commit();
             } catch (\Exception $e) {
-                DB::rollBack();
                 $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
                 \App\System::ErrorLogWrite($message);
                 return redirect()->back()->with('errormessage','Something wrong happend in dispatching job');
@@ -141,6 +139,7 @@ class RequestAssignJob implements ShouldQueue
             if(isset($nextUserId) && !empty($users)){
                 RequestAssignJob::dispatch($this->request_id, $this->suverys, $nextUserId)->delay(Carbon::now());
                 \App\System::EventLogWrite('Request reject and job distapced for next user,jobs',$nextUserId);
+                info('Request reject and job dispatched for next user',[ now()]);
             }else{
                 if (isset($cpvAssign) && $cpvAssign->cpv_assign_status != 'completed') {
                     $currentRequestJob->status = 2;
@@ -164,6 +163,7 @@ class RequestAssignJob implements ShouldQueue
                 
                 RequestAssignJob::dispatch($this->request_id, $this->suverys, $this->currentSurveyer)->delay(Carbon::now()->addSeconds(30));
                 \App\System::EventLogWrite('Insert process info and job dispatched,request_process_info, jobs',json_encode($cpvAssign));
+                info('Job dispatch for new user', [now()]);
                 return;
             } catch (\Exception $e) {
                 $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();

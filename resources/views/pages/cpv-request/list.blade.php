@@ -214,6 +214,17 @@
                                                     <span class="btn btn-xs btn-bricky">Expired</span>
                                                 @endif
                                             @endisset
+                                            @isset($officeProcess)
+                                                @if ($officeProcess->process_status == 0)
+                                                    <span class="btn btn-xs btn-blue">Pending</span>
+                                                @elseif($officeProcess->process_status == 1)
+                                                    <span class="btn btn-xs btn-green">Accept</span>
+                                                @elseif($officeProcess->process_status == 2)
+                                                    <span class="btn btn-xs btn-dark-grey">Reject</span>
+                                                @elseif($officeProcess->process_status == 3)
+                                                    <span class="btn btn-xs btn-bricky">Expired</span>
+                                                @endif
+                                            @endisset
                                         </td>
                                     </tr>
                                 @empty

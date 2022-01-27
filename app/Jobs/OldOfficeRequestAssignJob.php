@@ -82,7 +82,6 @@ class OldOfficeRequestAssignJob implements ShouldQueue
 
 
             try {
-                DB::beginTransaction();
 
                 $cpvAssign = new CpvSurveyerAssign();
                 $cpvAssign->cpv_assign_request_id = $this->request_id;
@@ -100,8 +99,6 @@ class OldOfficeRequestAssignJob implements ShouldQueue
                 $cpvAssign->cpv_assign_status = 'accepted';
                 $cpvAssign->save();
 
-                
-
                 \App\System::EventLogWrite('insert,cpv_surveyer_assigns',json_encode($cpvAssign));
     
                 if($request->cpv_request_status == 'accepted'){
@@ -109,9 +106,7 @@ class OldOfficeRequestAssignJob implements ShouldQueue
                     \App\System::EventLogWrite('Request accept and job dispatched for accepted request,jobs',now());
                     return;
                 }
-                DB::commit();
             } catch (\Exception $e) {
-                DB::rollBack();
                 $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
                 \App\System::ErrorLogWrite($message);
                 return redirect()->back()->with('errormessage','Something wrong happend in dispatching job');
