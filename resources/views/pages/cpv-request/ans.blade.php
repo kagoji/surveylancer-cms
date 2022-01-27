@@ -60,563 +60,571 @@
 
     <div class="row">
         <div class="col-md-8 col-md-offset-2">
-            <div class="historyInfoContent">
-                <div id="pills-tabContent" class="tab-content">
-                    <form action="#">
-                        @if (\Session::get('residence_address_type') == 'residence_address')
-                            @if (isset($residence_address_collection) && count($residence_address_collection) > 0)
-                                <h4>
-                                    @php
-                                        $title = \Session::get('residence_address_type');
-                                        $titleArr = explode("_", $title);
-                                        $implode = ucfirst(implode(" ", $titleArr));
-                                        echo $implode;
-                                    @endphp
-                                </h4>
-                                <hr>
-                                <div class="form-group row">
-                                    @foreach ($residence_address_collection as $node => $all_question)
-                                        @foreach($all_question as $key => $question)
+            @if (isset($all_question) && count($all_question) > 0)
+                <div class="historyInfoContent">
+                    <div id="pills-tabContent" class="tab-content">
+                        <form action="#">
+                            @if (\Session::get('residence_address_type') == 'residence_address')
+                                @if (isset($residence_address_collection) && count($residence_address_collection) > 0)
+                                    <h4>
+                                        @php
+                                            $title = \Session::get('residence_address_type');
+                                            $titleArr = explode("_", $title);
+                                            $implode = ucfirst(implode(" ", $titleArr));
+                                            echo $implode;
+                                        @endphp
+                                    </h4>
+                                    <hr>
+                                    <div class="form-group row">
+                                        @foreach ($residence_address_collection as $node => $all_question)
+                                            @foreach($all_question as $key => $question)
 
-                                            @php
-                                                $answered_option_id = \App\System::MultiArraySerach($question->question_option_id,'con_answers_option_id',$residence_address_answer_list);
-                                                if($answered_option_id != -1){
-                                                    $ans_option_type = $residence_address_answer_list[$answered_option_id]['con_answer_option_type'];
-                                                }
-                                            @endphp
+                                                @php
+                                                    $answered_option_id = \App\System::MultiArraySerach($question->question_option_id,'con_answers_option_id',$residence_address_answer_list);
+                                                    if($answered_option_id != -1){
+                                                        $ans_option_type = $residence_address_answer_list[$answered_option_id]['con_answer_option_type'];
+                                                    }
+                                                @endphp
 
-                                            @if($answered_option_id != -1)
-                                                @if($question->question_option_id == $residence_address_answer_list[$answered_option_id]['con_answers_option_id'])
-                                                <div class="col-sm-12 mb-1">
-                                                    <label class="form-label">{{$question->cpv_question_title}}</label>
-                                                </div>
-                                                @endif
-                                            @endif
-                
-                                            @if(isset($ans_option_type) && ($ans_option_type == 'text'))
-                                                <div class="col-sm-12 mb-1">
-                                                    <input type="text"
-                                                        class="form-control"
-                                                        name="cpv_question_answer_with_option_{{$question->cpv_question_id}}"
-                                                        value="{{($answered_option_id!=-1)&&isset($residence_address_answer_list[$answered_option_id]['con_question_answer'])?$residence_address_answer_list[$answered_option_id]['con_question_answer']:''}}" readonly>
-                                                </div>
-                                            @elseif(isset($ans_option_type) &&( $ans_option_type == 'image'))
-                                                <div class="col-sm-12 mb-1">
-                                                    <div class="imgBox">
-                                                        <img width="120" height="120" src="{{($answered_option_id!=-1)&&isset($residence_address_answer_list[$answered_option_id]['con_question_answer'])?$residence_address_answer_list[$answered_option_id]['con_question_answer']:''}}" alt="" >
-                                                    </div>
-                                                </div>
-                                            @elseif(isset($ans_option_type) && ($ans_option_type == 'radio'))
-                                                <div class="col-sm-12 mb-1">
-                                                    <input type="radio"
-                                                        name="cpv_question_answer_with_option_{{$question->cpv_question_id}}"
-                                                        value="{{isset($question->cpv_question_option)?$question->cpv_question_option:''}}_{{$question->question_option_id}}" id="{{$question->question_option_id}}" 
-                                                    {{($answered_option_id!=-1) 
-                                                    && isset($residence_address_answer_list[$answered_option_id]['con_answers_option_id'])
-                                                    &&($residence_address_answer_list[$answered_option_id]['con_answers_option_id']==$question->question_option_id)?'checked':''}}>
-                                                    <label for="{{$question->question_option_id}}">
-                                                        {{isset($question->cpv_question_option)?$question->cpv_question_option:''}}
-                                                    </label>
-                                                </div>
-                                            @elseif(isset($ans_option_type) && ($ans_option_type == 'checkbox'))
-                                                <div class="col-sm-12 mb-1">
-                                                    <input type="checkbox"
-                                                        name="cpv_question_answer[{{$question->cpv_question_id}}][{{$question->question_option_id}}]"
-                                                        value="{{isset($question->cpv_question_option)?$question->cpv_question_option:''}}" id="{{$question->question_option_id}}" {{($answered_option_id!=-1)&&isset($residence_address_answer_list[$answered_option_id]['con_answers_option_id'])&&($residence_address_answer_list[$answered_option_id]['con_answers_option_id']==$question->question_option_id)?'checked':''}} readonly>
-                                                    <label for="{{$question->question_option_id}}">{{isset($question->cpv_question_option)?$question->cpv_question_option:''}}</label>
-                                                </div>
-                                            @endif
-                                        @endforeach
-                                    @endforeach
-                                </div>
-                            @endif
-                        @endif
-
-                        @if (\Session::get('residence_general_type') == 'residence_general')
-                            @if (isset($residence_general_collection) && count($residence_general_collection) > 0)
-                                <h4>
-                                    @php
-                                        $title = \Session::get('residence_general_type');
-                                        $titleArr = explode("_", $title);
-                                        $implode = ucfirst(implode(" ", $titleArr));
-                                        echo $implode;
-                                    @endphp
-                                </h4>
-                                <hr>
-                                <div class="form-group row">
-                                    @foreach ($residence_general_collection as $node => $all_question)
-                                        @foreach($all_question as $key => $question)
-
-                                            @php
-                                                $answered_option_id = \App\System::MultiArraySerach($question->question_option_id,'con_answers_option_id',$residence_general_answer_list);
-                                                if($answered_option_id != -1){
-                                                    $ans_option_type = $residence_general_answer_list[$answered_option_id]['con_answer_option_type'];
-                                                }
-                                            @endphp
-
-                                            @if($answered_option_id != -1)
-                                                @if($question->question_option_id == $residence_general_answer_list[$answered_option_id]['con_answers_option_id'])
-                                                <div class="col-sm-12 mb-1">
-                                                    <label class="form-label">{{$question->cpv_question_title}}</label>
-                                                </div>
-                                                @endif
-                                            @endif
-                
-                                            @if(isset($ans_option_type) && ($ans_option_type == 'text'))
-                                                <div class="col-sm-12 mb-1">
-                                                    <input type="text"
-                                                        class="form-control"
-                                                        name="cpv_question_answer_with_option_{{$question->cpv_question_id}}"
-                                                        value="{{($answered_option_id!=-1)&&isset($residence_general_answer_list[$answered_option_id]['con_question_answer'])?$residence_general_answer_list[$answered_option_id]['con_question_answer']:''}}" readonly>
-                                                </div>
-                                            @elseif(isset($ans_option_type) &&( $ans_option_type == 'image'))
-                                                <div class="col-sm-12 mb-1">
-                                                    <div class="imgBox">
-                                                        <img width="120" height="120" src="{{($answered_option_id!=-1)&&isset($residence_general_answer_list[$answered_option_id]['con_question_answer'])?$residence_general_answer_list[$answered_option_id]['con_question_answer']:''}}" alt="" >
-                                                    </div>
-                                                </div>
-                                            @elseif(isset($ans_option_type) && ($ans_option_type == 'radio'))
-                                                <div class="col-sm-12 mb-1">
-                                                    <input type="radio"
-                                                        name="cpv_question_answer_with_option_{{$question->cpv_question_id}}"
-                                                        value="{{isset($question->cpv_question_option)?$question->cpv_question_option:''}}_{{$question->question_option_id}}" id="{{$question->question_option_id}}" 
-                                                    {{($answered_option_id!=-1) 
-                                                    && isset($residence_general_answer_list[$answered_option_id]['con_answers_option_id'])
-                                                    &&($residence_general_answer_list[$answered_option_id]['con_answers_option_id']==$question->question_option_id)?'checked':''}}>
-                                                    <label for="{{$question->question_option_id}}">
-                                                        {{isset($question->cpv_question_option)?$question->cpv_question_option:''}}
-                                                    </label>
-                                                </div>
-                                            @elseif(isset($ans_option_type) && ($ans_option_type == 'checkbox'))
-                                                <div class="col-sm-12 mb-1">
-                                                    <input type="checkbox"
-                                                        name="cpv_question_answer[{{$question->cpv_question_id}}][{{$question->question_option_id}}]"
-                                                        value="{{isset($question->cpv_question_option)?$question->cpv_question_option:''}}" id="{{$question->question_option_id}}" {{($answered_option_id!=-1)&&isset($residence_general_answer_list[$answered_option_id]['con_answers_option_id'])&&($residence_general_answer_list[$answered_option_id]['con_answers_option_id']==$question->question_option_id)?'checked':''}} readonly>
-                                                    <label for="{{$question->question_option_id}}">{{isset($question->cpv_question_option)?$question->cpv_question_option:''}}</label>
-                                                </div>
-                                            @endif
-                                        @endforeach
-                                    @endforeach
-                                </div>
-                            @endif
-                        @endif
-
-                        @if (\Session::get('residence_photo_type') == 'residence_photo')
-                            @if (isset($residence_photo_collection) && count($residence_photo_collection) > 0)
-                                <h4>
-                                    @php
-                                        $title = \Session::get('residence_photo_type');
-                                        $titleArr = explode("_", $title);
-                                        $implode = ucfirst(implode(" ", $titleArr));
-                                        echo $implode;
-                                    @endphp
-                                </h4>
-                                <hr>
-                                <div class="form-group row">
-                                    @foreach ($residence_photo_collection as $node => $all_question)
-                                        @foreach($all_question as $key => $question)
-
-                                            @php
-                                                $answered_option_id = \App\System::MultiArraySerach($question->question_option_id,'con_answers_option_id',$residence_photo_answer_list);
-                                                if($answered_option_id != -1){
-                                                    $ans_option_type = $residence_photo_answer_list[$answered_option_id]['con_answer_option_type'];
-                                                }
-                                            @endphp
-
-                                            @if($answered_option_id != -1)
-                                                @if($question->question_option_id == $residence_photo_answer_list[$answered_option_id]['con_answers_option_id'])
-                                                <div class="col-sm-12 mb-1">
-                                                    <label class="form-label">{{$question->cpv_question_title}}</label>
-                                                </div>
-                                                @endif
-                                            @endif
-                
-                                            @if(isset($ans_option_type) && ($ans_option_type == 'text'))
-                                                <div class="col-sm-12 mb-1">
-                                                    <input type="text"
-                                                        class="form-control"
-                                                        name="cpv_question_answer_with_option_{{$question->cpv_question_id}}"
-                                                        value="{{($answered_option_id!=-1)&&isset($residence_photo_answer_list[$answered_option_id]['con_question_answer'])?$residence_photo_answer_list[$answered_option_id]['con_question_answer']:''}}" readonly>
-                                                </div>
-                                            @elseif(isset($ans_option_type) &&( $ans_option_type == 'image'))
-                                                <div class="col-sm-12 mb-1">
-                                                    <div class="imgBox">
-                                                        <img width="120" height="120" src="{{($answered_option_id!=-1)&&isset($residence_photo_answer_list[$answered_option_id]['con_question_answer'])?$residence_photo_answer_list[$answered_option_id]['con_question_answer']:''}}" alt="" >
-                                                    </div>
-                                                </div>
-                                            @elseif(isset($ans_option_type) && ($ans_option_type == 'radio'))
-                                                <div class="col-sm-12 mb-1">
-                                                    <input type="radio"
-                                                        name="cpv_question_answer_with_option_{{$question->cpv_question_id}}"
-                                                        value="{{isset($question->cpv_question_option)?$question->cpv_question_option:''}}_{{$question->question_option_id}}" id="{{$question->question_option_id}}" 
-                                                    {{($answered_option_id!=-1) 
-                                                    && isset($residence_photo_answer_list[$answered_option_id]['con_answers_option_id'])
-                                                    &&($residence_photo_answer_list[$answered_option_id]['con_answers_option_id']==$question->question_option_id)?'checked':''}}>
-                                                    <label for="{{$question->question_option_id}}">
-                                                        {{isset($question->cpv_question_option)?$question->cpv_question_option:''}}
-                                                    </label>
-                                                </div>
-                                            @elseif(isset($ans_option_type) && ($ans_option_type == 'checkbox'))
-                                                <div class="col-sm-12 mb-1">
-                                                    <input type="checkbox"
-                                                        name="cpv_question_answer[{{$question->cpv_question_id}}][{{$question->question_option_id}}]"
-                                                        value="{{isset($question->cpv_question_option)?$question->cpv_question_option:''}}" id="{{$question->question_option_id}}" {{($answered_option_id!=-1)&&isset($residence_photo_answer_list[$answered_option_id]['con_answers_option_id'])&&($residence_photo_answer_list[$answered_option_id]['con_answers_option_id']==$question->question_option_id)?'checked':''}} readonly>
-                                                    <label for="{{$question->question_option_id}}">{{isset($question->cpv_question_option)?$question->cpv_question_option:''}}</label>
-                                                </div>
-                                            @endif
-                                        @endforeach
-                                    @endforeach
-                                </div>
-                            @endif
-                        @endif
-
-                        @if (\Session::get('residence_contact_type') == 'residence_contact')
-                            @if (isset($residence_contact_collection) && count($residence_contact_collection) > 0)
-                                <h4>
-                                    @php
-                                        $title = \Session::get('residence_contact_type');
-                                        $titleArr = explode("_", $title);
-                                        $implode = ucfirst(implode(" ", $titleArr));
-                                        echo $implode;
-                                    @endphp
-                                </h4>
-                                <hr>
-                                <div class="form-group row">
-                                    @foreach ($residence_contact_collection as $node => $all_question)
-                                        @foreach($all_question as $key => $question)
-
-                                            @php
-                                                $answered_option_id = \App\System::MultiArraySerach($question->question_option_id,'con_answers_option_id',$residence_contact_answer_list);
-                                                if($answered_option_id != -1){
-                                                    $ans_option_type = $residence_contact_answer_list[$answered_option_id]['con_answer_option_type'];
-                                                }
-                                            @endphp
-
-                                            @if($answered_option_id != -1)
-                                                @if($question->question_option_id == $residence_contact_answer_list[$answered_option_id]['con_answers_option_id'])
-                                                <div class="col-sm-12 mb-1">
-                                                    <label class="form-label">{{$question->cpv_question_title}}</label>
-                                                </div>
-                                                @endif
-                                            @endif
-                
-                                            @if(isset($ans_option_type) && ($ans_option_type == 'text'))
-                                                <div class="col-sm-12 mb-1">
-                                                    <input type="text"
-                                                        class="form-control"
-                                                        name="cpv_question_answer_with_option_{{$question->cpv_question_id}}"
-                                                        value="{{($answered_option_id!=-1)&&isset($residence_contact_answer_list[$answered_option_id]['con_question_answer'])?$residence_contact_answer_list[$answered_option_id]['con_question_answer']:''}}" readonly>
-                                                </div>
-                                            @elseif(isset($ans_option_type) &&( $ans_option_type == 'image'))
-                                                <div class="col-sm-12 mb-1">
-                                                    <div class="imgBox">
-                                                        <img width="120" height="120" src="{{($answered_option_id!=-1)&&isset($residence_contact_answer_list[$answered_option_id]['con_question_answer'])?$residence_contact_answer_list[$answered_option_id]['con_question_answer']:''}}" alt="" >
-                                                    </div>
-                                                </div>
-                                            @elseif(isset($ans_option_type) && ($ans_option_type == 'radio'))
-                                                <div class="col-sm-12 mb-1">
-                                                    <input type="radio"
-                                                        name="cpv_question_answer_with_option_{{$question->cpv_question_id}}"
-                                                        value="{{isset($question->cpv_question_option)?$question->cpv_question_option:''}}_{{$question->question_option_id}}" id="{{$question->question_option_id}}" 
-                                                    {{($answered_option_id!=-1) 
-                                                    && isset($residence_contact_answer_list[$answered_option_id]['con_answers_option_id'])
-                                                    &&($residence_contact_answer_list[$answered_option_id]['con_answers_option_id']==$question->question_option_id)?'checked':''}}>
-                                                    <label for="{{$question->question_option_id}}">
-                                                        {{isset($question->cpv_question_option)?$question->cpv_question_option:''}}
-                                                    </label>
-                                                </div>
-                                            @elseif(isset($ans_option_type) && ($ans_option_type == 'checkbox'))
-                                                <div class="col-sm-12 mb-1">
-                                                    <input type="checkbox"
-                                                        name="cpv_question_answer[{{$question->cpv_question_id}}][{{$question->question_option_id}}]"
-                                                        value="{{isset($question->cpv_question_option)?$question->cpv_question_option:''}}" id="{{$question->question_option_id}}" {{($answered_option_id!=-1)&&isset($residence_contact_answer_list[$answered_option_id]['con_answers_option_id'])&&($residence_contact_answer_list[$answered_option_id]['con_answers_option_id']==$question->question_option_id)?'checked':''}} readonly>
-                                                    <label for="{{$question->question_option_id}}">{{isset($question->cpv_question_option)?$question->cpv_question_option:''}}</label>
-                                                </div>
-                                            @endif
-                                        @endforeach
-                                    @endforeach
-                                </div>
-                            @endif
-                        @endif
-
-                        @if (\Session::get('general_address_type') == 'general_address')
-                            @if (isset($general_address_collection) && count($general_address_collection) > 0)
-                                <h4>
-                                    @php
-                                        $title = \Session::get('general_address_type');
-                                        $titleArr = explode("_", $title);
-                                        $implode = ucfirst(implode(" ", $titleArr));
-                                        echo $implode;
-                                    @endphp
-                                </h4>
-                                <hr>
-                                <div class="form-group row">
-                                    @foreach ($general_address_collection as $node => $all_question)
-                                        @foreach($all_question as $key => $question)
-
-                                            @php
-                                                $answered_option_id = \App\System::MultiArraySerach($question->question_option_id,'con_answers_option_id',$general_address_answer_list);
-                                                if($answered_option_id != -1){
-                                                    $ans_option_type = $general_address_answer_list[$answered_option_id]['con_answer_option_type'];
-                                                }
-                                            @endphp
-
-                                            @if($answered_option_id != -1)
-                                                @if($question->question_option_id == $general_address_answer_list[$answered_option_id]['con_answers_option_id'])
-                                                <div class="col-sm-12 mb-1">
-                                                    <label class="form-label">{{$question->cpv_question_title}}</label>
-                                                </div>
-                                                @endif
-                                            @endif
-                
-                                            @if(isset($ans_option_type) && ($ans_option_type == 'text'))
-                                                <div class="col-sm-12 mb-1">
-                                                    <input type="text"
-                                                        class="form-control"
-                                                        name="cpv_question_answer_with_option_{{$question->cpv_question_id}}"
-                                                        value="{{($answered_option_id!=-1)&&isset($general_address_answer_list[$answered_option_id]['con_question_answer'])?$general_address_answer_list[$answered_option_id]['con_question_answer']:''}}" readonly>
-                                                </div>
-                                            @elseif(isset($ans_option_type) &&( $ans_option_type == 'image'))
-                                                <div class="col-sm-12 mb-1">
-                                                    <div class="imgBox">
-                                                        <img width="120" height="120" src="{{($answered_option_id!=-1)&&isset($general_address_answer_list[$answered_option_id]['con_question_answer'])?$general_address_answer_list[$answered_option_id]['con_question_answer']:''}}" alt="" >
-                                                    </div>
-                                                </div>
-                                            @elseif(isset($ans_option_type) && ($ans_option_type == 'radio'))
-                                                <div class="col-sm-12 mb-1">
-                                                    <input type="radio"
-                                                        name="cpv_question_answer_with_option_{{$question->cpv_question_id}}"
-                                                        value="{{isset($question->cpv_question_option)?$question->cpv_question_option:''}}_{{$question->question_option_id}}" id="{{$question->question_option_id}}" 
-                                                    {{($answered_option_id!=-1) 
-                                                    && isset($general_address_answer_list[$answered_option_id]['con_answers_option_id'])
-                                                    &&($general_address_answer_list[$answered_option_id]['con_answers_option_id']==$question->question_option_id)?'checked':''}}>
-                                                    <label for="{{$question->question_option_id}}">
-                                                        {{isset($question->cpv_question_option)?$question->cpv_question_option:''}}
-                                                    </label>
-                                                </div>
-                                            @elseif(isset($ans_option_type) && ($ans_option_type == 'checkbox'))
-                                                <div class="col-sm-12 mb-1">
-                                                    <input type="checkbox"
-                                                        name="cpv_question_answer[{{$question->cpv_question_id}}][{{$question->question_option_id}}]"
-                                                        value="{{isset($question->cpv_question_option)?$question->cpv_question_option:''}}" id="{{$question->question_option_id}}" {{($answered_option_id!=-1)&&isset($general_address_answer_list[$answered_option_id]['con_answers_option_id'])&&($general_address_answer_list[$answered_option_id]['con_answers_option_id']==$question->question_option_id)?'checked':''}} readonly>
-                                                    <label for="{{$question->question_option_id}}">{{isset($question->cpv_question_option)?$question->cpv_question_option:''}}</label>
-                                                </div>
-                                            @endif
-                                        @endforeach
-                                    @endforeach
-                                </div>
-                            @endif
-                        @endif
-                        
-                        @if (\Session::get('office_general_type') == 'office_general')
-                            @if (isset($office_general_collection) && count($office_general_collection) > 0)
-                                <h3>
-                                    @php
-                                        $title = \Session::get('office_general_type');
-                                        $titleArr = explode("_", $title);
-                                        $implode = ucfirst(implode(" ", $titleArr));
-                                        echo $implode;
-                                    @endphp
-                                </h3>
-                                <hr>
-                                <div class="form-group row">
-                                    @foreach ($office_general_collection as $node => $all_question)
-                                        @foreach($all_question as $key => $question)
-
-                                            @php
-                                                $answered_option_id = \App\System::MultiArraySerach($question->question_option_id,'con_answers_option_id',$office_general_answer_list);
-                                                if($answered_option_id != -1){
-                                                    $ans_option_type = $office_general_answer_list[$answered_option_id]['con_answer_option_type'];
-                                                }
-                                            @endphp
-
-                                            @if($answered_option_id != -1)
-                                                @if($question->question_option_id == $office_general_answer_list[$answered_option_id]['con_answers_option_id'])
+                                                @if($answered_option_id != -1)
+                                                    @if($question->question_option_id == $residence_address_answer_list[$answered_option_id]['con_answers_option_id'])
                                                     <div class="col-sm-12 mb-1">
                                                         <label class="form-label">{{$question->cpv_question_title}}</label>
                                                     </div>
+                                                    @endif
                                                 @endif
-                                            @endif
-                
-                                            @if(isset($ans_option_type) && ($ans_option_type == 'text'))
-                                                <div class="col-sm-12 mb-1">
-                                                    <input type="text"
-                                                        class="form-control"
-                                                        name="cpv_question_answer_with_option_{{$question->cpv_question_id}}"
-                                                        value="{{($answered_option_id!=-1)&&isset($office_general_answer_list[$answered_option_id]['con_question_answer'])?$office_general_answer_list[$answered_option_id]['con_question_answer']:''}}" readonly>
-                                                </div>
-                                            @elseif(isset($ans_option_type) &&( $ans_option_type == 'image'))
-                                                <div class="col-sm-12 mb-1">
-                                                    <div class="imgBox">
-                                                        <img width="120" height="120" src="{{($answered_option_id!=-1)&&isset($office_general_answer_list[$answered_option_id]['con_question_answer'])?$office_general_answer_list[$answered_option_id]['con_question_answer']:''}}" alt="" >
+                    
+                                                @if(isset($ans_option_type) && ($ans_option_type == 'text'))
+                                                    <div class="col-sm-12 mb-1">
+                                                        <input type="text"
+                                                            class="form-control"
+                                                            name="cpv_question_answer_with_option_{{$question->cpv_question_id}}"
+                                                            value="{{($answered_option_id!=-1)&&isset($residence_address_answer_list[$answered_option_id]['con_question_answer'])?$residence_address_answer_list[$answered_option_id]['con_question_answer']:''}}" readonly>
                                                     </div>
-                                                </div>
-                                            @elseif(isset($ans_option_type) && ($ans_option_type == 'radio'))
-                                                <div class="col-sm-12 mb-1">
-                                                    <input type="radio"
-                                                        name="cpv_question_answer_with_option_{{$question->cpv_question_id}}"
-                                                        value="{{isset($question->cpv_question_option)?$question->cpv_question_option:''}}_{{$question->question_option_id}}" id="{{$question->question_option_id}}" 
-                                                    {{($answered_option_id!=-1) 
-                                                    && isset($office_general_answer_list[$answered_option_id]['con_answers_option_id'])
-                                                    &&($office_general_answer_list[$answered_option_id]['con_answers_option_id']==$question->question_option_id)?'checked':''}}>
-                                                    <label for="{{$question->question_option_id}}">
-                                                        {{isset($question->cpv_question_option)?$question->cpv_question_option:''}}
-                                                    </label>
-                                                </div>
-                                            @elseif(isset($ans_option_type) && ($ans_option_type == 'checkbox'))
-                                                <div class="col-sm-12 mb-1">
-                                                    <input type="checkbox"
-                                                        name="cpv_question_answer[{{$question->cpv_question_id}}][{{$question->question_option_id}}]"
-                                                        value="{{isset($question->cpv_question_option)?$question->cpv_question_option:''}}" id="{{$question->question_option_id}}" {{($answered_option_id!=-1)&&isset($office_general_answer_list[$answered_option_id]['con_answers_option_id'])&&($office_general_answer_list[$answered_option_id]['con_answers_option_id']==$question->question_option_id)?'checked':''}} readonly>
-                                                    <label for="{{$question->question_option_id}}">{{isset($question->cpv_question_option)?$question->cpv_question_option:''}}</label>
-                                                </div>
-                                            @endif
-                                        @endforeach
-                                    @endforeach
-                                </div>
-                            @endif
-                        @endif
-
-                        @if (\Session::get('general_photo_type') == 'office_photo')
-                            @if (isset($general_photo_collection) && count($general_photo_collection) > 0)
-                                <h4>
-                                    @php
-                                        $title = \Session::get('general_photo_type');
-                                        $titleArr = explode("_", $title);
-                                        $implode = ucfirst(implode(" ", $titleArr));
-                                        echo $implode;
-                                    @endphp
-                                </h4>
-                                <hr>
-                                <div class="form-group row">
-                                    @foreach ($general_photo_collection as $node => $all_question)
-                                        @foreach($all_question as $key => $question)
-
-                                            @php
-                                                $answered_option_id = \App\System::MultiArraySerach($question->question_option_id,'con_answers_option_id',$general_photo_answer_list);
-                                                if($answered_option_id != -1){
-                                                    $ans_option_type = $general_photo_answer_list[$answered_option_id]['con_answer_option_type'];
-                                                }
-                                            @endphp
-
-                                            @if($answered_option_id != -1)
-                                                @if($question->question_option_id == $general_photo_answer_list[$answered_option_id]['con_answers_option_id'])
-                                                <div class="col-sm-12 mb-1">
-                                                    <label class="form-label">{{$question->cpv_question_title}}</label>
-                                                </div>
+                                                @elseif(isset($ans_option_type) &&( $ans_option_type == 'image'))
+                                                    <div class="col-sm-12 mb-1">
+                                                        <div class="imgBox">
+                                                            <img width="120" height="120" src="{{($answered_option_id!=-1)&&isset($residence_address_answer_list[$answered_option_id]['con_question_answer'])?$residence_address_answer_list[$answered_option_id]['con_question_answer']:''}}" alt="" >
+                                                        </div>
+                                                    </div>
+                                                @elseif(isset($ans_option_type) && ($ans_option_type == 'radio'))
+                                                    <div class="col-sm-12 mb-1">
+                                                        <input type="radio"
+                                                            name="cpv_question_answer_with_option_{{$question->cpv_question_id}}"
+                                                            value="{{isset($question->cpv_question_option)?$question->cpv_question_option:''}}_{{$question->question_option_id}}" id="{{$question->question_option_id}}" 
+                                                        {{($answered_option_id!=-1) 
+                                                        && isset($residence_address_answer_list[$answered_option_id]['con_answers_option_id'])
+                                                        &&($residence_address_answer_list[$answered_option_id]['con_answers_option_id']==$question->question_option_id)?'checked':''}}>
+                                                        <label for="{{$question->question_option_id}}">
+                                                            {{isset($question->cpv_question_option)?$question->cpv_question_option:''}}
+                                                        </label>
+                                                    </div>
+                                                @elseif(isset($ans_option_type) && ($ans_option_type == 'checkbox'))
+                                                    <div class="col-sm-12 mb-1">
+                                                        <input type="checkbox"
+                                                            name="cpv_question_answer[{{$question->cpv_question_id}}][{{$question->question_option_id}}]"
+                                                            value="{{isset($question->cpv_question_option)?$question->cpv_question_option:''}}" id="{{$question->question_option_id}}" {{($answered_option_id!=-1)&&isset($residence_address_answer_list[$answered_option_id]['con_answers_option_id'])&&($residence_address_answer_list[$answered_option_id]['con_answers_option_id']==$question->question_option_id)?'checked':''}} readonly>
+                                                        <label for="{{$question->question_option_id}}">{{isset($question->cpv_question_option)?$question->cpv_question_option:''}}</label>
+                                                    </div>
                                                 @endif
-                                            @endif
-                
-                                            @if(isset($ans_option_type) && ($ans_option_type == 'text'))
-                                                <div class="col-sm-12 mb-1">
-                                                    <input type="text"
-                                                        class="form-control"
-                                                        name="cpv_question_answer_with_option_{{$question->cpv_question_id}}"
-                                                        value="{{($answered_option_id!=-1)&&isset($general_photo_answer_list[$answered_option_id]['con_question_answer'])?$general_photo_answer_list[$answered_option_id]['con_question_answer']:''}}" readonly>
-                                                </div>
-                                            @elseif(isset($ans_option_type) &&( $ans_option_type == 'image'))
-                                                <div class="col-sm-12 mb-1">
-                                                    <div class="imgBox">
-                                                        <img width="120" height="120" src="{{($answered_option_id!=-1)&&isset($general_photo_answer_list[$answered_option_id]['con_question_answer'])?$general_photo_answer_list[$answered_option_id]['con_question_answer']:''}}" alt="" >
-                                                    </div>
-                                                </div>
-                                            @elseif(isset($ans_option_type) && ($ans_option_type == 'radio'))
-                                                <div class="col-sm-12 mb-1">
-                                                    <input type="radio"
-                                                        name="cpv_question_answer_with_option_{{$question->cpv_question_id}}"
-                                                        value="{{isset($question->cpv_question_option)?$question->cpv_question_option:''}}_{{$question->question_option_id}}" id="{{$question->question_option_id}}" 
-                                                    {{($answered_option_id!=-1) 
-                                                    && isset($general_photo_answer_list[$answered_option_id]['con_answers_option_id'])
-                                                    &&($general_photo_answer_list[$answered_option_id]['con_answers_option_id']==$question->question_option_id)?'checked':''}}>
-                                                    <label for="{{$question->question_option_id}}">
-                                                        {{isset($question->cpv_question_option)?$question->cpv_question_option:''}}
-                                                    </label>
-                                                </div>
-                                            @elseif(isset($ans_option_type) && ($ans_option_type == 'checkbox'))
-                                                <div class="col-sm-12 mb-1">
-                                                    <input type="checkbox"
-                                                        name="cpv_question_answer[{{$question->cpv_question_id}}][{{$question->question_option_id}}]"
-                                                        value="{{isset($question->cpv_question_option)?$question->cpv_question_option:''}}" id="{{$question->question_option_id}}" {{($answered_option_id!=-1)&&isset($general_photo_answer_list[$answered_option_id]['con_answers_option_id'])&&($general_photo_answer_list[$answered_option_id]['con_answers_option_id']==$question->question_option_id)?'checked':''}} readonly>
-                                                    <label for="{{$question->question_option_id}}">{{isset($question->cpv_question_option)?$question->cpv_question_option:''}}</label>
-                                                </div>
-                                            @endif
+                                            @endforeach
                                         @endforeach
-                                    @endforeach
-                                </div>
+                                    </div>
+                                @endif
                             @endif
-                        @endif
 
-                        @if (\Session::get('general_contact_type') == 'office_contact')
-                            @if (isset($general_contact_collection) && count($general_contact_collection) > 0)
-                                <h4>
-                                    @php
-                                        $title = \Session::get('general_contact_type');
-                                        $titleArr = explode("_", $title);
-                                        $implode = ucfirst(implode(" ", $titleArr));
-                                        echo $implode;
-                                    @endphp
-                                </h4>
-                                <hr>
-                                <div class="form-group row">
-                                    @foreach ($general_contact_collection as $node => $all_question)
-                                        @foreach($all_question as $key => $question)
+                            @if (\Session::get('residence_general_type') == 'residence_general')
+                                @if (isset($residence_general_collection) && count($residence_general_collection) > 0)
+                                    <h4>
+                                        @php
+                                            $title = \Session::get('residence_general_type');
+                                            $titleArr = explode("_", $title);
+                                            $implode = ucfirst(implode(" ", $titleArr));
+                                            echo $implode;
+                                        @endphp
+                                    </h4>
+                                    <hr>
+                                    <div class="form-group row">
+                                        @foreach ($residence_general_collection as $node => $all_question)
+                                            @foreach($all_question as $key => $question)
 
-                                            @php
-                                                $answered_option_id = \App\System::MultiArraySerach($question->question_option_id,'con_answers_option_id',$general_contact_answer_list);
-                                                if($answered_option_id != -1){
-                                                    $ans_option_type = $general_contact_answer_list[$answered_option_id]['con_answer_option_type'];
-                                                }
-                                            @endphp
+                                                @php
+                                                    $answered_option_id = \App\System::MultiArraySerach($question->question_option_id,'con_answers_option_id',$residence_general_answer_list);
+                                                    if($answered_option_id != -1){
+                                                        $ans_option_type = $residence_general_answer_list[$answered_option_id]['con_answer_option_type'];
+                                                    }
+                                                @endphp
 
-                                            @if($answered_option_id != -1)
-                                                @if($question->question_option_id == $general_contact_answer_list[$answered_option_id]['con_answers_option_id'])
-                                                <div class="col-sm-12 mb-1">
-                                                    <label class="form-label">{{$question->cpv_question_title}}</label>
-                                                </div>
+                                                @if($answered_option_id != -1)
+                                                    @if($question->question_option_id == $residence_general_answer_list[$answered_option_id]['con_answers_option_id'])
+                                                    <div class="col-sm-12 mb-1">
+                                                        <label class="form-label">{{$question->cpv_question_title}}</label>
+                                                    </div>
+                                                    @endif
                                                 @endif
-                                            @endif
-                
-                                            @if(isset($ans_option_type) && ($ans_option_type == 'text'))
-                                                <div class="col-sm-12 mb-1">
-                                                    <input type="text"
-                                                        class="form-control"
-                                                        name="cpv_question_answer_with_option_{{$question->cpv_question_id}}"
-                                                        value="{{($answered_option_id!=-1)&&isset($general_contact_answer_list[$answered_option_id]['con_question_answer'])?$general_contact_answer_list[$answered_option_id]['con_question_answer']:''}}" readonly>
-                                                </div>
-                                            @elseif(isset($ans_option_type) &&( $ans_option_type == 'image'))
-                                                <div class="col-sm-12 mb-1">
-                                                    <div class="imgBox">
-                                                        <img width="120" height="120" src="{{($answered_option_id!=-1)&&isset($general_contact_answer_list[$answered_option_id]['con_question_answer'])?$general_contact_answer_list[$answered_option_id]['con_question_answer']:''}}" alt="" >
+                    
+                                                @if(isset($ans_option_type) && ($ans_option_type == 'text'))
+                                                    <div class="col-sm-12 mb-1">
+                                                        <input type="text"
+                                                            class="form-control"
+                                                            name="cpv_question_answer_with_option_{{$question->cpv_question_id}}"
+                                                            value="{{($answered_option_id!=-1)&&isset($residence_general_answer_list[$answered_option_id]['con_question_answer'])?$residence_general_answer_list[$answered_option_id]['con_question_answer']:''}}" readonly>
                                                     </div>
-                                                </div>
-                                            @elseif(isset($ans_option_type) && ($ans_option_type == 'radio'))
-                                                <div class="col-sm-12 mb-1">
-                                                    <input type="radio"
-                                                        name="cpv_question_answer_with_option_{{$question->cpv_question_id}}"
-                                                        value="{{isset($question->cpv_question_option)?$question->cpv_question_option:''}}_{{$question->question_option_id}}" id="{{$question->question_option_id}}" 
-                                                    {{($answered_option_id!=-1) 
-                                                    && isset($general_contact_answer_list[$answered_option_id]['con_answers_option_id'])
-                                                    &&($general_contact_answer_list[$answered_option_id]['con_answers_option_id']==$question->question_option_id)?'checked':''}}>
-                                                    <label for="{{$question->question_option_id}}">
-                                                        {{isset($question->cpv_question_option)?$question->cpv_question_option:''}}
-                                                    </label>
-                                                </div>
-                                            @elseif(isset($ans_option_type) && ($ans_option_type == 'checkbox'))
-                                                <div class="col-sm-12 mb-1">
-                                                    <input type="checkbox"
-                                                        name="cpv_question_answer[{{$question->cpv_question_id}}][{{$question->question_option_id}}]"
-                                                        value="{{isset($question->cpv_question_option)?$question->cpv_question_option:''}}" id="{{$question->question_option_id}}" {{($answered_option_id!=-1)&&isset($general_contact_answer_list[$answered_option_id]['con_answers_option_id'])&&($general_contact_answer_list[$answered_option_id]['con_answers_option_id']==$question->question_option_id)?'checked':''}} readonly>
-                                                    <label for="{{$question->question_option_id}}">{{isset($question->cpv_question_option)?$question->cpv_question_option:''}}</label>
-                                                </div>
-                                            @endif
+                                                @elseif(isset($ans_option_type) &&( $ans_option_type == 'image'))
+                                                    <div class="col-sm-12 mb-1">
+                                                        <div class="imgBox">
+                                                            <img width="120" height="120" src="{{($answered_option_id!=-1)&&isset($residence_general_answer_list[$answered_option_id]['con_question_answer'])?$residence_general_answer_list[$answered_option_id]['con_question_answer']:''}}" alt="" >
+                                                        </div>
+                                                    </div>
+                                                @elseif(isset($ans_option_type) && ($ans_option_type == 'radio'))
+                                                    <div class="col-sm-12 mb-1">
+                                                        <input type="radio"
+                                                            name="cpv_question_answer_with_option_{{$question->cpv_question_id}}"
+                                                            value="{{isset($question->cpv_question_option)?$question->cpv_question_option:''}}_{{$question->question_option_id}}" id="{{$question->question_option_id}}" 
+                                                        {{($answered_option_id!=-1) 
+                                                        && isset($residence_general_answer_list[$answered_option_id]['con_answers_option_id'])
+                                                        &&($residence_general_answer_list[$answered_option_id]['con_answers_option_id']==$question->question_option_id)?'checked':''}}>
+                                                        <label for="{{$question->question_option_id}}">
+                                                            {{isset($question->cpv_question_option)?$question->cpv_question_option:''}}
+                                                        </label>
+                                                    </div>
+                                                @elseif(isset($ans_option_type) && ($ans_option_type == 'checkbox'))
+                                                    <div class="col-sm-12 mb-1">
+                                                        <input type="checkbox"
+                                                            name="cpv_question_answer[{{$question->cpv_question_id}}][{{$question->question_option_id}}]"
+                                                            value="{{isset($question->cpv_question_option)?$question->cpv_question_option:''}}" id="{{$question->question_option_id}}" {{($answered_option_id!=-1)&&isset($residence_general_answer_list[$answered_option_id]['con_answers_option_id'])&&($residence_general_answer_list[$answered_option_id]['con_answers_option_id']==$question->question_option_id)?'checked':''}} readonly>
+                                                        <label for="{{$question->question_option_id}}">{{isset($question->cpv_question_option)?$question->cpv_question_option:''}}</label>
+                                                    </div>
+                                                @endif
+                                            @endforeach
                                         @endforeach
-                                    @endforeach
-                                </div>
+                                    </div>
+                                @endif
                             @endif
-                        @endif
-                    </form>
+
+                            @if (\Session::get('residence_photo_type') == 'residence_photo')
+                                @if (isset($residence_photo_collection) && count($residence_photo_collection) > 0)
+                                    <h4>
+                                        @php
+                                            $title = \Session::get('residence_photo_type');
+                                            $titleArr = explode("_", $title);
+                                            $implode = ucfirst(implode(" ", $titleArr));
+                                            echo $implode;
+                                        @endphp
+                                    </h4>
+                                    <hr>
+                                    <div class="form-group row">
+                                        @foreach ($residence_photo_collection as $node => $all_question)
+                                            @foreach($all_question as $key => $question)
+
+                                                @php
+                                                    $answered_option_id = \App\System::MultiArraySerach($question->question_option_id,'con_answers_option_id',$residence_photo_answer_list);
+                                                    if($answered_option_id != -1){
+                                                        $ans_option_type = $residence_photo_answer_list[$answered_option_id]['con_answer_option_type'];
+                                                    }
+                                                @endphp
+
+                                                @if($answered_option_id != -1)
+                                                    @if($question->question_option_id == $residence_photo_answer_list[$answered_option_id]['con_answers_option_id'])
+                                                    <div class="col-sm-12 mb-1">
+                                                        <label class="form-label">{{$question->cpv_question_title}}</label>
+                                                    </div>
+                                                    @endif
+                                                @endif
+                    
+                                                @if(isset($ans_option_type) && ($ans_option_type == 'text'))
+                                                    <div class="col-sm-12 mb-1">
+                                                        <input type="text"
+                                                            class="form-control"
+                                                            name="cpv_question_answer_with_option_{{$question->cpv_question_id}}"
+                                                            value="{{($answered_option_id!=-1)&&isset($residence_photo_answer_list[$answered_option_id]['con_question_answer'])?$residence_photo_answer_list[$answered_option_id]['con_question_answer']:''}}" readonly>
+                                                    </div>
+                                                @elseif(isset($ans_option_type) &&( $ans_option_type == 'image'))
+                                                    <div class="col-sm-12 mb-1">
+                                                        <div class="imgBox">
+                                                            <img width="120" height="120" src="{{($answered_option_id!=-1)&&isset($residence_photo_answer_list[$answered_option_id]['con_question_answer'])?$residence_photo_answer_list[$answered_option_id]['con_question_answer']:''}}" alt="" >
+                                                        </div>
+                                                    </div>
+                                                @elseif(isset($ans_option_type) && ($ans_option_type == 'radio'))
+                                                    <div class="col-sm-12 mb-1">
+                                                        <input type="radio"
+                                                            name="cpv_question_answer_with_option_{{$question->cpv_question_id}}"
+                                                            value="{{isset($question->cpv_question_option)?$question->cpv_question_option:''}}_{{$question->question_option_id}}" id="{{$question->question_option_id}}" 
+                                                        {{($answered_option_id!=-1) 
+                                                        && isset($residence_photo_answer_list[$answered_option_id]['con_answers_option_id'])
+                                                        &&($residence_photo_answer_list[$answered_option_id]['con_answers_option_id']==$question->question_option_id)?'checked':''}}>
+                                                        <label for="{{$question->question_option_id}}">
+                                                            {{isset($question->cpv_question_option)?$question->cpv_question_option:''}}
+                                                        </label>
+                                                    </div>
+                                                @elseif(isset($ans_option_type) && ($ans_option_type == 'checkbox'))
+                                                    <div class="col-sm-12 mb-1">
+                                                        <input type="checkbox"
+                                                            name="cpv_question_answer[{{$question->cpv_question_id}}][{{$question->question_option_id}}]"
+                                                            value="{{isset($question->cpv_question_option)?$question->cpv_question_option:''}}" id="{{$question->question_option_id}}" {{($answered_option_id!=-1)&&isset($residence_photo_answer_list[$answered_option_id]['con_answers_option_id'])&&($residence_photo_answer_list[$answered_option_id]['con_answers_option_id']==$question->question_option_id)?'checked':''}} readonly>
+                                                        <label for="{{$question->question_option_id}}">{{isset($question->cpv_question_option)?$question->cpv_question_option:''}}</label>
+                                                    </div>
+                                                @endif
+                                            @endforeach
+                                        @endforeach
+                                    </div>
+                                @endif
+                            @endif
+
+                            @if (\Session::get('residence_contact_type') == 'residence_contact')
+                                @if (isset($residence_contact_collection) && count($residence_contact_collection) > 0)
+                                    <h4>
+                                        @php
+                                            $title = \Session::get('residence_contact_type');
+                                            $titleArr = explode("_", $title);
+                                            $implode = ucfirst(implode(" ", $titleArr));
+                                            echo $implode;
+                                        @endphp
+                                    </h4>
+                                    <hr>
+                                    <div class="form-group row">
+                                        @foreach ($residence_contact_collection as $node => $all_question)
+                                            @foreach($all_question as $key => $question)
+
+                                                @php
+                                                    $answered_option_id = \App\System::MultiArraySerach($question->question_option_id,'con_answers_option_id',$residence_contact_answer_list);
+                                                    if($answered_option_id != -1){
+                                                        $ans_option_type = $residence_contact_answer_list[$answered_option_id]['con_answer_option_type'];
+                                                    }
+                                                @endphp
+
+                                                @if($answered_option_id != -1)
+                                                    @if($question->question_option_id == $residence_contact_answer_list[$answered_option_id]['con_answers_option_id'])
+                                                    <div class="col-sm-12 mb-1">
+                                                        <label class="form-label">{{$question->cpv_question_title}}</label>
+                                                    </div>
+                                                    @endif
+                                                @endif
+                    
+                                                @if(isset($ans_option_type) && ($ans_option_type == 'text'))
+                                                    <div class="col-sm-12 mb-1">
+                                                        <input type="text"
+                                                            class="form-control"
+                                                            name="cpv_question_answer_with_option_{{$question->cpv_question_id}}"
+                                                            value="{{($answered_option_id!=-1)&&isset($residence_contact_answer_list[$answered_option_id]['con_question_answer'])?$residence_contact_answer_list[$answered_option_id]['con_question_answer']:''}}" readonly>
+                                                    </div>
+                                                @elseif(isset($ans_option_type) &&( $ans_option_type == 'image'))
+                                                    <div class="col-sm-12 mb-1">
+                                                        <div class="imgBox">
+                                                            <img width="120" height="120" src="{{($answered_option_id!=-1)&&isset($residence_contact_answer_list[$answered_option_id]['con_question_answer'])?$residence_contact_answer_list[$answered_option_id]['con_question_answer']:''}}" alt="" >
+                                                        </div>
+                                                    </div>
+                                                @elseif(isset($ans_option_type) && ($ans_option_type == 'radio'))
+                                                    <div class="col-sm-12 mb-1">
+                                                        <input type="radio"
+                                                            name="cpv_question_answer_with_option_{{$question->cpv_question_id}}"
+                                                            value="{{isset($question->cpv_question_option)?$question->cpv_question_option:''}}_{{$question->question_option_id}}" id="{{$question->question_option_id}}" 
+                                                        {{($answered_option_id!=-1) 
+                                                        && isset($residence_contact_answer_list[$answered_option_id]['con_answers_option_id'])
+                                                        &&($residence_contact_answer_list[$answered_option_id]['con_answers_option_id']==$question->question_option_id)?'checked':''}}>
+                                                        <label for="{{$question->question_option_id}}">
+                                                            {{isset($question->cpv_question_option)?$question->cpv_question_option:''}}
+                                                        </label>
+                                                    </div>
+                                                @elseif(isset($ans_option_type) && ($ans_option_type == 'checkbox'))
+                                                    <div class="col-sm-12 mb-1">
+                                                        <input type="checkbox"
+                                                            name="cpv_question_answer[{{$question->cpv_question_id}}][{{$question->question_option_id}}]"
+                                                            value="{{isset($question->cpv_question_option)?$question->cpv_question_option:''}}" id="{{$question->question_option_id}}" {{($answered_option_id!=-1)&&isset($residence_contact_answer_list[$answered_option_id]['con_answers_option_id'])&&($residence_contact_answer_list[$answered_option_id]['con_answers_option_id']==$question->question_option_id)?'checked':''}} readonly>
+                                                        <label for="{{$question->question_option_id}}">{{isset($question->cpv_question_option)?$question->cpv_question_option:''}}</label>
+                                                    </div>
+                                                @endif
+                                            @endforeach
+                                        @endforeach
+                                    </div>
+                                @endif
+                            @endif
+
+                            @if (\Session::get('general_address_type') == 'general_address')
+                                @if (isset($general_address_collection) && count($general_address_collection) > 0)
+                                    <h4>
+                                        @php
+                                            $title = \Session::get('general_address_type');
+                                            $titleArr = explode("_", $title);
+                                            $implode = ucfirst(implode(" ", $titleArr));
+                                            echo $implode;
+                                        @endphp
+                                    </h4>
+                                    <hr>
+                                    <div class="form-group row">
+                                        @foreach ($general_address_collection as $node => $all_question)
+                                            @foreach($all_question as $key => $question)
+
+                                                @php
+                                                    $answered_option_id = \App\System::MultiArraySerach($question->question_option_id,'con_answers_option_id',$general_address_answer_list);
+                                                    if($answered_option_id != -1){
+                                                        $ans_option_type = $general_address_answer_list[$answered_option_id]['con_answer_option_type'];
+                                                    }
+                                                @endphp
+
+                                                @if($answered_option_id != -1)
+                                                    @if($question->question_option_id == $general_address_answer_list[$answered_option_id]['con_answers_option_id'])
+                                                    <div class="col-sm-12 mb-1">
+                                                        <label class="form-label">{{$question->cpv_question_title}}</label>
+                                                    </div>
+                                                    @endif
+                                                @endif
+                    
+                                                @if(isset($ans_option_type) && ($ans_option_type == 'text'))
+                                                    <div class="col-sm-12 mb-1">
+                                                        <input type="text"
+                                                            class="form-control"
+                                                            name="cpv_question_answer_with_option_{{$question->cpv_question_id}}"
+                                                            value="{{($answered_option_id!=-1)&&isset($general_address_answer_list[$answered_option_id]['con_question_answer'])?$general_address_answer_list[$answered_option_id]['con_question_answer']:''}}" readonly>
+                                                    </div>
+                                                @elseif(isset($ans_option_type) &&( $ans_option_type == 'image'))
+                                                    <div class="col-sm-12 mb-1">
+                                                        <div class="imgBox">
+                                                            <img width="120" height="120" src="{{($answered_option_id!=-1)&&isset($general_address_answer_list[$answered_option_id]['con_question_answer'])?$general_address_answer_list[$answered_option_id]['con_question_answer']:''}}" alt="" >
+                                                        </div>
+                                                    </div>
+                                                @elseif(isset($ans_option_type) && ($ans_option_type == 'radio'))
+                                                    <div class="col-sm-12 mb-1">
+                                                        <input type="radio"
+                                                            name="cpv_question_answer_with_option_{{$question->cpv_question_id}}"
+                                                            value="{{isset($question->cpv_question_option)?$question->cpv_question_option:''}}_{{$question->question_option_id}}" id="{{$question->question_option_id}}" 
+                                                        {{($answered_option_id!=-1) 
+                                                        && isset($general_address_answer_list[$answered_option_id]['con_answers_option_id'])
+                                                        &&($general_address_answer_list[$answered_option_id]['con_answers_option_id']==$question->question_option_id)?'checked':''}}>
+                                                        <label for="{{$question->question_option_id}}">
+                                                            {{isset($question->cpv_question_option)?$question->cpv_question_option:''}}
+                                                        </label>
+                                                    </div>
+                                                @elseif(isset($ans_option_type) && ($ans_option_type == 'checkbox'))
+                                                    <div class="col-sm-12 mb-1">
+                                                        <input type="checkbox"
+                                                            name="cpv_question_answer[{{$question->cpv_question_id}}][{{$question->question_option_id}}]"
+                                                            value="{{isset($question->cpv_question_option)?$question->cpv_question_option:''}}" id="{{$question->question_option_id}}" {{($answered_option_id!=-1)&&isset($general_address_answer_list[$answered_option_id]['con_answers_option_id'])&&($general_address_answer_list[$answered_option_id]['con_answers_option_id']==$question->question_option_id)?'checked':''}} readonly>
+                                                        <label for="{{$question->question_option_id}}">{{isset($question->cpv_question_option)?$question->cpv_question_option:''}}</label>
+                                                    </div>
+                                                @endif
+                                            @endforeach
+                                        @endforeach
+                                    </div>
+                                @endif
+                            @endif
+                            
+                            @if (\Session::get('office_general_type') == 'office_general')
+                                @if (isset($office_general_collection) && count($office_general_collection) > 0)
+                                    <h3>
+                                        @php
+                                            $title = \Session::get('office_general_type');
+                                            $titleArr = explode("_", $title);
+                                            $implode = ucfirst(implode(" ", $titleArr));
+                                            echo $implode;
+                                        @endphp
+                                    </h3>
+                                    <hr>
+                                    <div class="form-group row">
+                                        @foreach ($office_general_collection as $node => $all_question)
+                                            @foreach($all_question as $key => $question)
+
+                                                @php
+                                                    $answered_option_id = \App\System::MultiArraySerach($question->question_option_id,'con_answers_option_id',$office_general_answer_list);
+                                                    if($answered_option_id != -1){
+                                                        $ans_option_type = $office_general_answer_list[$answered_option_id]['con_answer_option_type'];
+                                                    }
+                                                @endphp
+
+                                                @if($answered_option_id != -1)
+                                                    @if($question->question_option_id == $office_general_answer_list[$answered_option_id]['con_answers_option_id'])
+                                                        <div class="col-sm-12 mb-1">
+                                                            <label class="form-label">{{$question->cpv_question_title}}</label>
+                                                        </div>
+                                                    @endif
+                                                @endif
+                    
+                                                @if(isset($ans_option_type) && ($ans_option_type == 'text'))
+                                                    <div class="col-sm-12 mb-1">
+                                                        <input type="text"
+                                                            class="form-control"
+                                                            name="cpv_question_answer_with_option_{{$question->cpv_question_id}}"
+                                                            value="{{($answered_option_id!=-1)&&isset($office_general_answer_list[$answered_option_id]['con_question_answer'])?$office_general_answer_list[$answered_option_id]['con_question_answer']:''}}" readonly>
+                                                    </div>
+                                                @elseif(isset($ans_option_type) &&( $ans_option_type == 'image'))
+                                                    <div class="col-sm-12 mb-1">
+                                                        <div class="imgBox">
+                                                            <img width="120" height="120" src="{{($answered_option_id!=-1)&&isset($office_general_answer_list[$answered_option_id]['con_question_answer'])?$office_general_answer_list[$answered_option_id]['con_question_answer']:''}}" alt="" >
+                                                        </div>
+                                                    </div>
+                                                @elseif(isset($ans_option_type) && ($ans_option_type == 'radio'))
+                                                    <div class="col-sm-12 mb-1">
+                                                        <input type="radio"
+                                                            name="cpv_question_answer_with_option_{{$question->cpv_question_id}}"
+                                                            value="{{isset($question->cpv_question_option)?$question->cpv_question_option:''}}_{{$question->question_option_id}}" id="{{$question->question_option_id}}" 
+                                                        {{($answered_option_id!=-1) 
+                                                        && isset($office_general_answer_list[$answered_option_id]['con_answers_option_id'])
+                                                        &&($office_general_answer_list[$answered_option_id]['con_answers_option_id']==$question->question_option_id)?'checked':''}}>
+                                                        <label for="{{$question->question_option_id}}">
+                                                            {{isset($question->cpv_question_option)?$question->cpv_question_option:''}}
+                                                        </label>
+                                                    </div>
+                                                @elseif(isset($ans_option_type) && ($ans_option_type == 'checkbox'))
+                                                    <div class="col-sm-12 mb-1">
+                                                        <input type="checkbox"
+                                                            name="cpv_question_answer[{{$question->cpv_question_id}}][{{$question->question_option_id}}]"
+                                                            value="{{isset($question->cpv_question_option)?$question->cpv_question_option:''}}" id="{{$question->question_option_id}}" {{($answered_option_id!=-1)&&isset($office_general_answer_list[$answered_option_id]['con_answers_option_id'])&&($office_general_answer_list[$answered_option_id]['con_answers_option_id']==$question->question_option_id)?'checked':''}} readonly>
+                                                        <label for="{{$question->question_option_id}}">{{isset($question->cpv_question_option)?$question->cpv_question_option:''}}</label>
+                                                    </div>
+                                                @endif
+                                            @endforeach
+                                        @endforeach
+                                    </div>
+                                @endif
+                            @endif
+
+                            @if (\Session::get('general_photo_type') == 'office_photo')
+                                @if (isset($general_photo_collection) && count($general_photo_collection) > 0)
+                                    <h4>
+                                        @php
+                                            $title = \Session::get('general_photo_type');
+                                            $titleArr = explode("_", $title);
+                                            $implode = ucfirst(implode(" ", $titleArr));
+                                            echo $implode;
+                                        @endphp
+                                    </h4>
+                                    <hr>
+                                    <div class="form-group row">
+                                        @foreach ($general_photo_collection as $node => $all_question)
+                                            @foreach($all_question as $key => $question)
+
+                                                @php
+                                                    $answered_option_id = \App\System::MultiArraySerach($question->question_option_id,'con_answers_option_id',$general_photo_answer_list);
+                                                    if($answered_option_id != -1){
+                                                        $ans_option_type = $general_photo_answer_list[$answered_option_id]['con_answer_option_type'];
+                                                    }
+                                                @endphp
+
+                                                @if($answered_option_id != -1)
+                                                    @if($question->question_option_id == $general_photo_answer_list[$answered_option_id]['con_answers_option_id'])
+                                                    <div class="col-sm-12 mb-1">
+                                                        <label class="form-label">{{$question->cpv_question_title}}</label>
+                                                    </div>
+                                                    @endif
+                                                @endif
+                    
+                                                @if(isset($ans_option_type) && ($ans_option_type == 'text'))
+                                                    <div class="col-sm-12 mb-1">
+                                                        <input type="text"
+                                                            class="form-control"
+                                                            name="cpv_question_answer_with_option_{{$question->cpv_question_id}}"
+                                                            value="{{($answered_option_id!=-1)&&isset($general_photo_answer_list[$answered_option_id]['con_question_answer'])?$general_photo_answer_list[$answered_option_id]['con_question_answer']:''}}" readonly>
+                                                    </div>
+                                                @elseif(isset($ans_option_type) &&( $ans_option_type == 'image'))
+                                                    <div class="col-sm-12 mb-1">
+                                                        <div class="imgBox">
+                                                            <img width="120" height="120" src="{{($answered_option_id!=-1)&&isset($general_photo_answer_list[$answered_option_id]['con_question_answer'])?$general_photo_answer_list[$answered_option_id]['con_question_answer']:''}}" alt="" >
+                                                        </div>
+                                                    </div>
+                                                @elseif(isset($ans_option_type) && ($ans_option_type == 'radio'))
+                                                    <div class="col-sm-12 mb-1">
+                                                        <input type="radio"
+                                                            name="cpv_question_answer_with_option_{{$question->cpv_question_id}}"
+                                                            value="{{isset($question->cpv_question_option)?$question->cpv_question_option:''}}_{{$question->question_option_id}}" id="{{$question->question_option_id}}" 
+                                                        {{($answered_option_id!=-1) 
+                                                        && isset($general_photo_answer_list[$answered_option_id]['con_answers_option_id'])
+                                                        &&($general_photo_answer_list[$answered_option_id]['con_answers_option_id']==$question->question_option_id)?'checked':''}}>
+                                                        <label for="{{$question->question_option_id}}">
+                                                            {{isset($question->cpv_question_option)?$question->cpv_question_option:''}}
+                                                        </label>
+                                                    </div>
+                                                @elseif(isset($ans_option_type) && ($ans_option_type == 'checkbox'))
+                                                    <div class="col-sm-12 mb-1">
+                                                        <input type="checkbox"
+                                                            name="cpv_question_answer[{{$question->cpv_question_id}}][{{$question->question_option_id}}]"
+                                                            value="{{isset($question->cpv_question_option)?$question->cpv_question_option:''}}" id="{{$question->question_option_id}}" {{($answered_option_id!=-1)&&isset($general_photo_answer_list[$answered_option_id]['con_answers_option_id'])&&($general_photo_answer_list[$answered_option_id]['con_answers_option_id']==$question->question_option_id)?'checked':''}} readonly>
+                                                        <label for="{{$question->question_option_id}}">{{isset($question->cpv_question_option)?$question->cpv_question_option:''}}</label>
+                                                    </div>
+                                                @endif
+                                            @endforeach
+                                        @endforeach
+                                    </div>
+                                @endif
+                            @endif
+
+                            @if (\Session::get('general_contact_type') == 'office_contact')
+                                @if (isset($general_contact_collection) && count($general_contact_collection) > 0)
+                                    <h4>
+                                        @php
+                                            $title = \Session::get('general_contact_type');
+                                            $titleArr = explode("_", $title);
+                                            $implode = ucfirst(implode(" ", $titleArr));
+                                            echo $implode;
+                                        @endphp
+                                    </h4>
+                                    <hr>
+                                    <div class="form-group row">
+                                        @foreach ($general_contact_collection as $node => $all_question)
+                                            @foreach($all_question as $key => $question)
+
+                                                @php
+                                                    $answered_option_id = \App\System::MultiArraySerach($question->question_option_id,'con_answers_option_id',$general_contact_answer_list);
+                                                    if($answered_option_id != -1){
+                                                        $ans_option_type = $general_contact_answer_list[$answered_option_id]['con_answer_option_type'];
+                                                    }
+                                                @endphp
+
+                                                @if($answered_option_id != -1)
+                                                    @if($question->question_option_id == $general_contact_answer_list[$answered_option_id]['con_answers_option_id'])
+                                                    <div class="col-sm-12 mb-1">
+                                                        <label class="form-label">{{$question->cpv_question_title}}</label>
+                                                    </div>
+                                                    @endif
+                                                @endif
+                    
+                                                @if(isset($ans_option_type) && ($ans_option_type == 'text'))
+                                                    <div class="col-sm-12 mb-1">
+                                                        <input type="text"
+                                                            class="form-control"
+                                                            name="cpv_question_answer_with_option_{{$question->cpv_question_id}}"
+                                                            value="{{($answered_option_id!=-1)&&isset($general_contact_answer_list[$answered_option_id]['con_question_answer'])?$general_contact_answer_list[$answered_option_id]['con_question_answer']:''}}" readonly>
+                                                    </div>
+                                                @elseif(isset($ans_option_type) &&( $ans_option_type == 'image'))
+                                                    <div class="col-sm-12 mb-1">
+                                                        <div class="imgBox">
+                                                            <img width="120" height="120" src="{{($answered_option_id!=-1)&&isset($general_contact_answer_list[$answered_option_id]['con_question_answer'])?$general_contact_answer_list[$answered_option_id]['con_question_answer']:''}}" alt="" >
+                                                        </div>
+                                                    </div>
+                                                @elseif(isset($ans_option_type) && ($ans_option_type == 'radio'))
+                                                    <div class="col-sm-12 mb-1">
+                                                        <input type="radio"
+                                                            name="cpv_question_answer_with_option_{{$question->cpv_question_id}}"
+                                                            value="{{isset($question->cpv_question_option)?$question->cpv_question_option:''}}_{{$question->question_option_id}}" id="{{$question->question_option_id}}" 
+                                                        {{($answered_option_id!=-1) 
+                                                        && isset($general_contact_answer_list[$answered_option_id]['con_answers_option_id'])
+                                                        &&($general_contact_answer_list[$answered_option_id]['con_answers_option_id']==$question->question_option_id)?'checked':''}}>
+                                                        <label for="{{$question->question_option_id}}">
+                                                            {{isset($question->cpv_question_option)?$question->cpv_question_option:''}}
+                                                        </label>
+                                                    </div>
+                                                @elseif(isset($ans_option_type) && ($ans_option_type == 'checkbox'))
+                                                    <div class="col-sm-12 mb-1">
+                                                        <input type="checkbox"
+                                                            name="cpv_question_answer[{{$question->cpv_question_id}}][{{$question->question_option_id}}]"
+                                                            value="{{isset($question->cpv_question_option)?$question->cpv_question_option:''}}" id="{{$question->question_option_id}}" {{($answered_option_id!=-1)&&isset($general_contact_answer_list[$answered_option_id]['con_answers_option_id'])&&($general_contact_answer_list[$answered_option_id]['con_answers_option_id']==$question->question_option_id)?'checked':''}} readonly>
+                                                        <label for="{{$question->question_option_id}}">{{isset($question->cpv_question_option)?$question->cpv_question_option:''}}</label>
+                                                    </div>
+                                                @endif
+                                            @endforeach
+                                        @endforeach
+                                    </div>
+                                @endif
+                            @endif
+                        </form>
+                    </div>
                 </div>
-            </div>
+            @else
+                <div class="historyInfoContent">
+                    <div id="pills-tabContent" class="tab-content">
+                        <h4>No data available!</h4>
+                    </div>
+                </div>
+            @endif
         </div>
     </div>
 @endsection

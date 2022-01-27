@@ -267,7 +267,7 @@
                         url: request_url,
                         type: "get",
                         success:function(data){
-
+                            console.log(data);
                             jQuery('.district_zone').html(data);
                         }
                     });

@@ -748,7 +748,7 @@
                             <span class="selected"></span>
                         </a>
                     </li>
-                    <li class="{{isset($page_title) && ($page_title=='Cpv Question List') ? 'active':''}}">
+                    <li class="{{isset($page_title) && ($page_title == 'Cpv Questions List') ? 'active' : ''}}">
                         <a href="{{url('/cpv/question/list')}}">
                             <i class="clip-plus-circle"></i>
                             <span class="title">Cpv Question List</span>
@@ -756,7 +756,7 @@
                         </a>
                     </li>
 
-                    <li class="{{isset($page_title) && ($page_title=='Cpv Requests') ? 'active':''}}">
+                    <li class="{{isset($page_title) && ($page_title=='Cpv Requests') ? 'active' : ''}}">
                         <a href="{{url('/cpv/requests/list')}}">
                             <i class="clip-plus-circle"></i>
                             <span class="title">Cpv Requests List</span>

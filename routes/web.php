@@ -840,22 +840,22 @@ Route::group(['middleware' => ['admin_auth']], function () {
       #################*/
 
       #Manage customers
-      Route::get('/cpv/customer/list', array('as' => 'Cpv Customer Setings', 'desc' => 'Entry & Edit', 'uses' => 'CpvCustomerController@mangeCustomers'));
+      Route::get('/cpv/customer/list', array('as' => 'Cpv Customer', 'desc' => 'Entry & Edit', 'uses' => 'CpvCustomerController@mangeCustomers'));
       #Create Cpv Customer
 
-      Route::post('/cpv/customer/save', array('as' => 'Cpv Customer Setings', 'desc' => 'Entry & Edit', 'uses' => 'CpvCustomerController@Create'));
+      Route::post('/cpv/customer/save', array('as' => 'Cpv Customer', 'desc' => 'Entry & Edit', 'uses' => 'CpvCustomerController@Create'));
 
       #Edit Customer
-      Route::get('/cpv/customer/edit/{id}',array('as' => 'Cpv Customer Update', 'desc' => 'Entry & Edit', 'uses' => 'CpvCustomerController@Edit'));
+      Route::get('/cpv/customer/edit/{id}',array('as' => 'Cpv Customer', 'desc' => 'Entry & Edit', 'uses' => 'CpvCustomerController@Edit'));
 
       #Update customer
-      Route::post('/cpv/customer/update/{id}', array('as' => 'Cpv Customer Update', 'desc' => 'Entry & Edit', 'uses' => 'CpvCustomerController@Update'));
+      Route::post('/cpv/customer/update/{id}', array('as' => 'Cpv Customer', 'desc' => 'Entry & Edit', 'uses' => 'CpvCustomerController@Update'));
 
       #Delete Cpv Customer
-      Route::get('/cpv/customer/delete/{id}', array('as' => 'Cpv Customer Settings', 'desc' => 'Entry & Edit', 'uses' => 'CpvCustomerController@Delete'));
+      Route::get('/cpv/customer/delete/{id}', array('as' => 'Cpv Customer', 'desc' => 'Entry & Edit', 'uses' => 'CpvCustomerController@Delete'));
 
       #Change Status
-      Route::get('/cpv/customer/change/status/{id}/{status}', array('as' => 'Cpv Customer Status', 'desc' => 'Entry & Edit', 'uses' => 'CpvCustomerController@changeStatus'));
+      Route::get('/cpv/customer/change/status/{id}/{status}', array('as' => 'Cpv Customer', 'desc' => 'Entry & Edit', 'uses' => 'CpvCustomerController@changeStatus'));
 
 
       /*################
@@ -869,7 +869,7 @@ Route::group(['middleware' => ['admin_auth']], function () {
       Route::post('/cpv/question/store', array('as' => 'Cpv Question Create', 'desc' => 'Entry & Edit', 'uses' => 'CpvQuestionController@Store'));
 
       #GetAllQuestion
-      Route::get('/cpv/question/list', array('as' => 'Cpv Question List', 'desc' => 'Entry & Edit', 'uses' => 'CpvQuestionController@GetAllQuestion'));
+      Route::get('/cpv/question/list', array('as' => 'Cpv Questions List', 'desc' => 'Entry & Edit', 'uses' => 'CpvQuestionController@GetAllQuestion'));
 
       #Edit
       Route::get('/cpv/question/edit/{id}', array('as' => 'Cpv Question Edit', 'desc' => 'Delete', 'uses' => 'CpvQuestionController@Edit'));
@@ -887,9 +887,12 @@ Route::group(['middleware' => ['admin_auth']], function () {
       /*################
       ## Cpv Requests
       #################*/
-      Route::get('/cpv/requests/list', array('as' => 'Cpv Requests List', 'desc' => 'Request List', 'uses' => 'CpvRequestController@getAllRequest'));
+      Route::get('/cpv/requests/list', array('as' => 'Cpv Requests', 'desc' => 'Request List', 'uses' => 'CpvRequestController@getAllRequest'));
       Route::get('/cpv/request/provider/ans/{id}', array('as' => 'Cpv Provider Ans', 'desc' => 'Delete', 'uses' => 'CpvRequestController@getProviderAns'));
       Route::get('/cpv/request/consumer/ans/{id}', array('as' => 'Cpv Consumer Ans', 'desc' => 'Delete', 'uses' => 'CpvRequestController@getConsumerAns'));
+      Route::post('/cpv/request/assign/{id}', array('as' => 'Cpv Requests', 'desc' => 'Assign request', 'uses' => 'CpvRequestController@assignRequest'));
+
+    
 });
 
       #DemoTraficAdd

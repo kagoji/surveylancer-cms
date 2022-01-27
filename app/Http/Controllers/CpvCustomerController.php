@@ -68,9 +68,9 @@ class CpvCustomerController extends Controller
             $name_slug = strtolower(implode("-",$slug));
 
             $user_data['name'] = $request->cpvCustomerName;
-            $user_data['user_role'] = "cpv-customer";
+            $user_data['user_role'] = "cpvcustomer";
             $user_data['name_slug'] = $name_slug;
-            $user_data['user_type'] = "cpv-customer";
+            $user_data['user_type'] = "cpvcustomer";
             $user_data['email'] = $request->email;
             $user_data['login_status'] = '0';
             $user_data['status'] = 'active';

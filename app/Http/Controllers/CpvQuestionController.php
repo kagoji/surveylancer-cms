@@ -95,7 +95,6 @@ class CpvQuestionController extends Controller
                 DB::commit();
                 return redirect()->back()->with('message',"Question added successfully !");
             } catch (\Exception $e) {
-                dd($e);
                 DB::rollback();
                 $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
                 \App\System::ErrorLogWrite($message);
@@ -179,7 +178,6 @@ class CpvQuestionController extends Controller
                 DB::commit();
                 return redirect()->back()->with('message',"Question updated successfully !");
             } catch (\Exception $e) {
-                dd($e);
                 DB::rollback();
                 $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
                 \App\System::ErrorLogWrite($message);
@@ -193,14 +191,6 @@ class CpvQuestionController extends Controller
     public function GetAllQuestion()
     {
         $data['banks'] = CpvBank::orderBy('id', 'asc')->paginate(20);
-        // $data['all_content'] = CpvQuestion::where('cpv_question_status',1)
-        //     ->join('cpv_question_options','cpv_questions.id','=','cpv_question_options.cpv_question_id')
-        //     ->select('cpv_questions.*','cpv_questions.id as question_id ','cpv_question_options.*','cpv_question_options.id as question_option_id')
-        //     ->paginate(10);
-        // $data['all_content']->setPath(url('/cpv/question/list'));
-        // $pagination = $data['all_content']->render();
-        // $data['pagination'] = $pagination;
-        // $data['perPage'] = $data['all_content']->perPage();
         $data['page_title'] = $this->page_title;
         $data['page_desc'] = $this->page_desc;
         return view('pages.cpv-question.list', $data);
@@ -214,9 +204,11 @@ class CpvQuestionController extends Controller
                 $cpvQuestion->save();
                 \App\System::EventLogWrite('change_status,cpv_questions|Status changed successfully.',$id);
                 echo 'Status changed successfully.';
+                return redirect()->back()->with('message', 'Status changed');
             } catch (\Exception $e) {
                 \App\System::EventLogWrite('change_status,cpv_questions|Status did not changed.',$id);
                 echo 'Status did not changed.';
+                return redirect()->back()->with('message', 'Status not changed');
             }
         }else return redirect()->back()->with('message', 'Question not found!');
     }

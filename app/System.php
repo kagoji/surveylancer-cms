@@ -930,5 +930,22 @@ class System extends Model
     }
 
 
+     /**********************************************************
+    ## Find assign question type
+     *************************************************************/
+
+    public static function AssignQuesttionType($cpvPovQuestionAns){
+        $val = $cpvPovQuestionAns->cpv_answer_question_type;
+        $type = '';
+        if($val == 'residence_general' || $val == 'residence_address' || $val == 'residence_photo' || $val == 'residence_contact'){
+            $type = 'residence';
+        }else{
+            $type = 'office';
+        }
+
+        return $type;
+    }
+
+
 ####################### End #####################################
 }
