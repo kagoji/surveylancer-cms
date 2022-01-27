@@ -183,7 +183,8 @@ Route::get('/york', function () {
 Route::group(['middleware' => ['admin_auth']], function () {
 
       Route::get('/test/job', function () {
-          TestRouteJob::dispatchNow();
+          //TestRouteJob::dispatchNow();
+          dispatch((new TestRouteJob())->onQueue('default'));
           return 'Done';
       });
 
@@ -898,7 +899,7 @@ Route::group(['middleware' => ['admin_auth']], function () {
       Route::get('/cpv/request/consumer/ans/{id}', array('as' => 'Cpv Consumer Ans', 'desc' => 'Delete', 'uses' => 'CpvRequestController@getConsumerAns'));
       Route::post('/cpv/request/assign/{id}', array('as' => 'Cpv Requests', 'desc' => 'Assign request', 'uses' => 'CpvRequestController@assignRequest'));
 
-    
+
 });
 
       #DemoTraficAdd
