@@ -399,7 +399,8 @@ class CpvRequestController extends Controller
                     $requestProcess->cpv_request_id = $request_id;
                     $requestProcess->status = 1;
                     $requestProcess->save();
-                    OldRquestProcessJob::dispatch($request_id, $oldSurveyers, $oldSurveyers[0])->delay(Carbon::now());
+                    dispatch(new OldRquestProcessJob($request_id, $oldSurveyers, $oldSurveyers[0]))->onQueue('default');
+                    // OldRquestProcessJob::dispatch($request_id, $oldSurveyers, $oldSurveyers[0])->onQueue('default');
                     \App\System::EventLogWrite('Insert and dispatched job,request_process',json_encode($requestProcess));
                 } catch (\Exception $e) {
                     $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
@@ -414,7 +415,8 @@ class CpvRequestController extends Controller
                     $requestProcess->cpv_request_id = $request_id;
                     $requestProcess->status = 1;
                     $requestProcess->save();
-                    RequestAssignJob::dispatch($request_id, $surveyers, $surveyers[0])->delay(Carbon::now());
+                    dispatch(new RequestAssignJob($request_id, $surveyers, $surveyers[0]))->onQueue('default');
+                    // RequestAssignJob::dispatch($request_id, $surveyers, $surveyers[0])->onQueue('default');
                     \App\System::EventLogWrite('Insert and dispatched job,request_process',json_encode($requestProcess));
                 } catch (\Exception $e) {
                     $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
@@ -440,7 +442,8 @@ class CpvRequestController extends Controller
                     $requestProcess->status = 1;
                     $requestProcess->save();
 
-                    OldOfficeRequestAssignJob::dispatch($request_id, $oldOfficeSurveyers, $oldOfficeSurveyers[0])->delay(Carbon::now());
+                    dispatch(new OldOfficeRequestAssignJob($request_id, $oldOfficeSurveyers, $oldOfficeSurveyers[0]))->onQueue('default');
+                    // OldOfficeRequestAssignJob::dispatch($request_id, $oldOfficeSurveyers, $oldOfficeSurveyers[0])->onQueue('default');
 
                     \App\System::EventLogWrite('Insert and dispatched job,office_request_process',json_encode($requestProcess));
 
@@ -458,7 +461,8 @@ class CpvRequestController extends Controller
                     $requestProcess->status = 1;
                     $requestProcess->save();
 
-                    OfficeRequestAssignJob::dispatch($request_id,$officeSurveyers,$officeSurveyers[0])->delay(Carbon::now());
+                    dispatch(new OfficeRequestAssignJob($request_id,$officeSurveyers,$officeSurveyers[0]))->onQueue('default');
+                    // OfficeRequestAssignJob::dispatch($request_id,$officeSurveyers,$officeSurveyers[0])->onQueue('default');
 
                     \App\System::EventLogWrite('Insert and dispatched job,office_request_process',json_encode($requestProcess));
                     

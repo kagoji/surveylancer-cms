@@ -183,9 +183,7 @@ Route::get('/york', function () {
 Route::group(['middleware' => ['admin_auth']], function () {
 
       Route::get('/test/job', function () {
-
           dispatch((new TestRouteJob())->onQueue('default'));
-
           return 'Done';
       });
 

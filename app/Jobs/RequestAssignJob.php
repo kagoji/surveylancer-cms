@@ -65,7 +65,8 @@ class RequestAssignJob implements ShouldQueue
 
             if($nextUserId){
                 try {
-                    RequestAssignJob::dispatch($this->request_id, $this->suverys, $nextUserId)->delay(Carbon::now());
+                    dispatch(new RequestAssignJob($this->request_id, $this->suverys, $nextUserId))->onQueue('default');
+                    // RequestAssignJob::dispatch($this->request_id, $this->suverys, $nextUserId)->onQueue('default');
                     \App\System::EventLogWrite('Surveyer timeout and job dispatched for next user,jobs',json_encode($nextUserId));
                 } catch (\Exception $e) {
                     $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
@@ -112,7 +113,8 @@ class RequestAssignJob implements ShouldQueue
                 \App\System::EventLogWrite('insert,cpv_surveyer_assigns',json_encode($cpvAssign));
 
                 if($cpvAssign->cpv_assign_status == 'accepted'){
-                    RequestAssignProcessJob::dispatch($this->request_id, $this->suverys, $this->currentSurveyer)->delay(now()->addSeconds(60));
+                    dispatch(new RequestAssignProcessJob($this->request_id, $this->suverys, $this->currentSurveyer))->delay(now()->addSeconds(60))->onQueue('default');
+                    // RequestAssignProcessJob::dispatch($this->request_id, $this->suverys, $this->currentSurveyer)->delay(now()->addSeconds(60))->onQueue('default');
                     \App\System::EventLogWrite('Request accept job distapced for processed complete request,jobs',$surveryer->id);
                     info('Request accept and job dispatched', [now()]);
                     return;
@@ -137,7 +139,8 @@ class RequestAssignJob implements ShouldQueue
             $nextUserId = $users[0] ?? false;
 
             if(isset($nextUserId) && !empty($users)){
-                RequestAssignJob::dispatch($this->request_id, $this->suverys, $nextUserId)->delay(Carbon::now());
+                dispatch(new  RequestAssignJob($this->request_id, $this->suverys, $nextUserId))->onQueue('default');
+                // RequestAssignJob::dispatch($this->request_id, $this->suverys, $nextUserId)->onQueue('default');
                 \App\System::EventLogWrite('Request reject and job distapced for next user,jobs',$nextUserId);
                 info('Request reject and job dispatched for next user',[ now()]);
             }else{
@@ -161,7 +164,8 @@ class RequestAssignJob implements ShouldQueue
                 $userJob->request_processes_id = $currentRequestJob->id;
                 $userJob->save();
                 
-                RequestAssignJob::dispatch($this->request_id, $this->suverys, $this->currentSurveyer)->delay(Carbon::now()->addSeconds(30));
+                dispatch(new RequestAssignJob($this->request_id, $this->suverys, $this->currentSurveyer))->delay(Carbon::now()->addSeconds(30))->onQueue('default');
+                // RequestAssignJob::dispatch($this->request_id, $this->suverys, $this->currentSurveyer)->delay(Carbon::now()->addSeconds(30))->onQueue('default');
                 \App\System::EventLogWrite('Insert process info and job dispatched,request_process_info, jobs',json_encode($cpvAssign));
                 info('Job dispatch for new user', [now()]);
                 return;
