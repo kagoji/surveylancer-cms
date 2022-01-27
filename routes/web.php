@@ -183,7 +183,7 @@ Route::get('/york', function () {
 Route::group(['middleware' => ['admin_auth']], function () {
 
       Route::get('/test/job', function () {
-          TestRouteJob::dispatchNow();
+          TestRouteJob::dispatch()->delay(now()->addSeconds(10));
           return 'Done';
       });
 
