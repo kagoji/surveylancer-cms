@@ -27,6 +27,10 @@ class OldOfficeRequestAssignJob implements ShouldQueue
     protected $request_id;
     protected $suverys = [];
     protected $currentSurveyer;
+    protected $cpvRequestAcceptTime;
+    protected $cpvRequestCompleteTime;
+
+
     public function __construct($request_id, $suverys = [], $currentSurveyer = 1)
     {
         $this->request_id = $request_id;
@@ -41,6 +45,10 @@ class OldOfficeRequestAssignJob implements ShouldQueue
      */
     public function handle()
     {
+
+        #Request accept time
+        $this->cpvRequestAcceptTime = env("CPV_RQUEST_ACCEPT_DURATION", "2");
+        $this->cpvRequestCompleteTime = env("CPV_RQUEST_COMPLETE_DURATION", "2");
 
         $currentRequest = CpvRequest::where('id', $this->request_id)->first();
         $currentRequestJob = OfficeRequestProcess::where('cpv_request_id', $this->request_id)->where('status', 1)->latest()->first();
@@ -61,7 +69,6 @@ class OldOfficeRequestAssignJob implements ShouldQueue
 
             if(isset($nextUserId) && !empty($users)){
                 dispatch(new OldOfficeRequestAssignJob($this->request_id, $this->suverys, $nextUserId))->onQueue('default');
-                // OldOfficeRequestAssignJob::dispatch($this->request_id, $this->suverys, $nextUserId)->onQueue('default');
                 \App\System::EventLogWrite('Job dispatched for next user,jobs',$nextUserId);
             }else{
                 if (isset($currentRequest) && $currentRequest->cpv_request_status != 'completed') {
@@ -103,8 +110,7 @@ class OldOfficeRequestAssignJob implements ShouldQueue
                 \App\System::EventLogWrite('insert,cpv_surveyer_assigns',json_encode($cpvAssign));
     
                 if($request->cpv_request_status == 'accepted'){
-                    dispatch(new OldOfficeRequestAssignProcessJob($this->request_id, $this->suverys, $this->currentSurveyer))->delay(now()->addMinutes(1))->onQueue('default');
-                    // OldOfficeRequestAssignProcessJob::dispatch($this->request_id, $this->suverys, $this->currentSurveyer)->delay(now()->addMinutes(1))->onQueue('default');
+                    dispatch(new OldOfficeRequestAssignProcessJob($this->request_id, $this->suverys, $this->currentSurveyer))->delay(now()->addHours($this->cpvRequestCompleteTime))->onQueue('default');
                     \App\System::EventLogWrite('Request accept and job dispatched for accepted request,jobs',now());
                     return;
                 }
@@ -129,7 +135,6 @@ class OldOfficeRequestAssignJob implements ShouldQueue
 
             if(isset($nextUserId) && !empty($users)){
                 dispatch(new OldOfficeRequestAssignJob($this->request_id, $this->suverys, $nextUserId))->onQueue('default');
-                // OldOfficeRequestAssignJob::dispatch($this->request_id, $this->suverys, $nextUserId)->onQueue('default');
                 \App\System::EventLogWrite('Request reject and job dispatched for next user,jobs',now());
             }else{
                 if (isset($currentRequest) && $currentRequest->cpv_request_status != 'completed') {
@@ -153,8 +158,7 @@ class OldOfficeRequestAssignJob implements ShouldQueue
                 $userJob->request_processes_id = $currentRequestJob->id;
                 $userJob->save();
 
-                dispatch(new OldOfficeRequestAssignJob($this->request_id, $this->suverys, $this->currentSurveyer))->delay(Carbon::now()->addSeconds(30))->onQueue('default');
-                // OldOfficeRequestAssignJob::dispatch($this->request_id, $this->suverys, $this->currentSurveyer)->delay(Carbon::now()->addSeconds(30))->onQueue('default');
+                dispatch(new OldOfficeRequestAssignJob($this->request_id, $this->suverys, $this->currentSurveyer))->delay(Carbon::now()->addMinutes($this->cpvRequestAcceptTime))->onQueue('default');
                 \App\System::EventLogWrite('Insert request process info and job dispatched,office_request_process_infos',json_encode($userJob));
                 return;
             } catch (\Exception $e) {

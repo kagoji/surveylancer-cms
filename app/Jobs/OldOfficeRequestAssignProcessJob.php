@@ -70,11 +70,9 @@ class OldOfficeRequestAssignProcessJob implements ShouldQueue
             if($nextUserId){
                 if(isset($oldJobRquest)){
                     dispatch(new OldOfficeRequestAssignJob($this->request_id, $this->suverys, $nextUserId))->onQueue('default');
-                    // OldOfficeRequestAssignJob::dispatch($this->request_id, $this->suverys, $nextUserId)->onQueue('default');
                     \App\System::EventLogWrite('Office request not completed job for old request,jobs',now());
                 }else{
                     dispatch(new OfficeRequestAssignJob($this->request_id, $this->suverys, $nextUserId))->onQueue('default');
-                    // OfficeRequestAssignJob::dispatch($this->request_id, $this->suverys, $nextUserId)->onQueue('default');
                     \App\System::EventLogWrite('Office request not completed job for new request,jobs',now());
                 }
             }else{

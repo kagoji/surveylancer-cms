@@ -72,11 +72,9 @@ class RequestAssignProcessJob implements ShouldQueue
             if($nextUserId){
                 if(isset($oldJobRquest)){
                     dispatch(new OldRquestProcessJob($this->request_id, $this->suverys, $nextUserId))->onQueue('default');
-                    // OldRquestProcessJob::dispatch($this->request_id, $this->suverys, $nextUserId)->onQueue('default');
                     \App\System::EventLogWrite('Request not completed job dispatch for old request,jobs',now());
                 }else{
                     dispatch(new RequestAssignJob($this->request_id, $this->suverys, $nextUserId))->onQueue('default');
-                    // RequestAssignJob::dispatch($this->request_id, $this->suverys, $nextUserId)->onQueue('default');
                     \App\System::EventLogWrite('Request not completed job dispatch for new request,jobs',now());
                     info('Request not completed and job dispatched for next user',[ now()]);
                 }

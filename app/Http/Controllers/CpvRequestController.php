@@ -35,6 +35,7 @@ class CpvRequestController extends Controller
 
     public function getAllRequest()
     {
+       
         $data['all_requests'] = CpvRequest::orderBy('id', 'asc')->whereIn('cpv_request_status', ['requested',])->paginate(20);
         $data['all_alligend_rquests'] = CpvRequest::orderBy('id', 'asc')->whereIn('cpv_request_status', ['processed', 'accepted', 'completed'])->paginate(20);
         $data['all_requests']->setPath(url('/cpv/request/list'));
@@ -372,6 +373,8 @@ class CpvRequestController extends Controller
     #Assign request to surveyer
     public function assignRequest($request_id)
     {
+        
+        
         #Residence address
         $district = CpvQuestionAnswerProvider::where('cpv_answers_request_id', $request_id)
                 ->whereIn('cpv_answer_question_type',['residence_address'])
@@ -420,7 +423,6 @@ class CpvRequestController extends Controller
                     $requestProcess->status = 1;
                     $requestProcess->save();
                     dispatch(new OldRquestProcessJob($request_id, $oldSurveyers, $oldSurveyers[0]))->onQueue('default');
-                    // OldRquestProcessJob::dispatch($request_id, $oldSurveyers, $oldSurveyers[0])->onQueue('default');
                     \App\System::EventLogWrite('Insert and dispatched job,request_process',json_encode($requestProcess));
                 } catch (\Exception $e) {
                     $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
@@ -436,7 +438,6 @@ class CpvRequestController extends Controller
                     $requestProcess->status = 1;
                     $requestProcess->save();
                     dispatch(new RequestAssignJob($request_id, $surveyers, $surveyers[0]))->onQueue('default');
-                    // RequestAssignJob::dispatch($request_id, $surveyers, $surveyers[0])->onQueue('default');
                     \App\System::EventLogWrite('Insert and dispatched job,request_process',json_encode($requestProcess));
                 } catch (\Exception $e) {
                     $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
@@ -449,52 +450,52 @@ class CpvRequestController extends Controller
             info('No surveyer available for this residence request');
         }
 
-        #if find office surveyer the job will dispatch
-        if(isset($officeSurveyers) && !empty($officeSurveyers)){
-            $oldOfficeJobRquest = OfficeRequestProcess::where('cpv_request_id', $request_id)->where('status', 2)->latest()->first();
-            if(isset($oldOfficeJobRquest)){
-                try {
+        // #if find office surveyer the job will dispatch
+        // if(isset($officeSurveyers) && !empty($officeSurveyers)){
+        //     $oldOfficeJobRquest = OfficeRequestProcess::where('cpv_request_id', $request_id)->where('status', 2)->latest()->first();
+        //     if(isset($oldOfficeJobRquest)){
+        //         try {
 
-                    #Old office request assign
-                    $oldOfficeSurveyers = OfficeRequestProcessInfo::where('request_processes_id', $oldOfficeJobRquest->id)->whereIn('process_status', [1,3])->get()->pluck('cpv_suveyer_id')->toArray() ?? [];
-                    $requestProcess = new OfficeRequestProcess();
-                    $requestProcess->cpv_request_id = $request_id;
-                    $requestProcess->status = 1;
-                    $requestProcess->save();
+        //             #Old office request assign
+        //             $oldOfficeSurveyers = OfficeRequestProcessInfo::where('request_processes_id', $oldOfficeJobRquest->id)->whereIn('process_status', [1,3])->get()->pluck('cpv_suveyer_id')->toArray() ?? [];
+        //             $requestProcess = new OfficeRequestProcess();
+        //             $requestProcess->cpv_request_id = $request_id;
+        //             $requestProcess->status = 1;
+        //             $requestProcess->save();
 
-                    dispatch(new OldOfficeRequestAssignJob($request_id, $oldOfficeSurveyers, $oldOfficeSurveyers[0]))->onQueue('default');
-                    // OldOfficeRequestAssignJob::dispatch($request_id, $oldOfficeSurveyers, $oldOfficeSurveyers[0])->onQueue('default');
+        //             dispatch(new OldOfficeRequestAssignJob($request_id, $oldOfficeSurveyers, $oldOfficeSurveyers[0]))->onQueue('default');
+        //             // OldOfficeRequestAssignJob::dispatch($request_id, $oldOfficeSurveyers, $oldOfficeSurveyers[0])->onQueue('default');
 
-                    \App\System::EventLogWrite('Insert and dispatched job,office_request_process',json_encode($requestProcess));
+        //             \App\System::EventLogWrite('Insert and dispatched job,office_request_process',json_encode($requestProcess));
 
-                } catch (\Exception $e) {
-                    $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
-                    \App\System::ErrorLogWrite($message);
-                    return redirect()->back()->with('errormessage','Something wrong happend in dispatching job');
-                }
+        //         } catch (\Exception $e) {
+        //             $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
+        //             \App\System::ErrorLogWrite($message);
+        //             return redirect()->back()->with('errormessage','Something wrong happend in dispatching job');
+        //         }
                 
-            }else{
-                try {
-                    #Office request assign
-                    $requestProcess = new OfficeRequestProcess();
-                    $requestProcess->cpv_request_id = $request_id;
-                    $requestProcess->status = 1;
-                    $requestProcess->save();
+        //     }else{
+        //         try {
+        //             #Office request assign
+        //             $requestProcess = new OfficeRequestProcess();
+        //             $requestProcess->cpv_request_id = $request_id;
+        //             $requestProcess->status = 1;
+        //             $requestProcess->save();
 
-                    dispatch(new OfficeRequestAssignJob($request_id,$officeSurveyers,$officeSurveyers[0]))->onQueue('default');
-                    // OfficeRequestAssignJob::dispatch($request_id,$officeSurveyers,$officeSurveyers[0])->onQueue('default');
+        //             dispatch(new OfficeRequestAssignJob($request_id,$officeSurveyers,$officeSurveyers[0]))->onQueue('default');
+        //             // OfficeRequestAssignJob::dispatch($request_id,$officeSurveyers,$officeSurveyers[0])->onQueue('default');
 
-                    \App\System::EventLogWrite('Insert and dispatched job,office_request_process',json_encode($requestProcess));
+        //             \App\System::EventLogWrite('Insert and dispatched job,office_request_process',json_encode($requestProcess));
                     
-                } catch (\Exception $e) {
-                    $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
-                    \App\System::ErrorLogWrite($message);
-                    return redirect()->back()->with('errormessage','Something wrong happend in dispatching job');
-                }
-            }
-        }else{
-            info('No surveyer available for this office request');
-        }
+        //         } catch (\Exception $e) {
+        //             $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
+        //             \App\System::ErrorLogWrite($message);
+        //             return redirect()->back()->with('errormessage','Something wrong happend in dispatching job');
+        //         }
+        //     }
+        // }else{
+        //     info('No surveyer available for this office request');
+        // }
         return redirect()->back();
     }
 
