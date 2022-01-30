@@ -47,22 +47,41 @@ class CpvRequestController extends Controller
         #Request surveyers list
         if(isset($_REQUEST['request_id'])){
             $request_id = $_REQUEST['request_id'];
+            
 
 
             $district = CpvQuestionAnswerProvider::where('cpv_answers_request_id', $request_id)
-                ->whereIn('cpv_answer_question_type',['residence_address','office_address'])
-                ->where('cpv_answer_option_type','text')
-                ->where('cpv_answer_question_title', 'District')
-                ->first();
-            $postal_code = CpvQuestionAnswerProvider::where('cpv_answers_request_id', $request_id)
-                ->whereIn('cpv_answer_question_type',['residence_address','office_address'])
-                ->where('cpv_answer_option_type','text')
-                ->where('cpv_answer_question_title', 'Postal Code')
-                ->take(2)->get()->pluck('cpv_question_answer')->toArray();
+                    ->whereIn('cpv_answer_question_type',['residence_address'])
+                    ->where('cpv_answer_option_type','text')
+                    ->where('cpv_answer_question_title', 'District')
+                    ->pluck('cpv_question_answer')->first();
 
-            $data['triedSurveyers'] =  Surveyer::where('surveyer_district', $district->cpv_question_answer ?? '')
-                ->whereIn('surveyer_post_code', $postal_code)
-                ->paginate(10);
+            $residence_postal_code = CpvQuestionAnswerProvider::where('cpv_answers_request_id', $request_id)
+                    ->where('cpv_answer_question_type',['residence_address'])
+                    ->where('cpv_answer_option_type','text')
+                    ->where('cpv_answer_question_title', 'Postal Code')
+                    ->pluck('cpv_question_answer')->first();
+            
+
+            #Office address
+            $officeAddress = CpvQuestionAnswerProvider::where('cpv_answers_request_id', $request_id)
+                    ->whereIn('cpv_answer_question_type',['office_address'])
+                    ->where('cpv_answer_option_type','text')
+                    ->where('cpv_answer_question_title', 'District')
+                    ->pluck('cpv_question_answer')->first();
+
+            $office_postal_code = CpvQuestionAnswerProvider::where('cpv_answers_request_id', $request_id)
+                    ->where('cpv_answer_question_type',['office_address'])
+                    ->where('cpv_answer_option_type','text')
+                    ->where('cpv_answer_question_title', 'Postal Code')
+                    ->pluck('cpv_question_answer')->first();
+            
+            #Residence surveyer
+            $surveyers = Surveyer::whereIn('surveyer_district', [$district, $officeAddress])
+                    ->whereIn('surveyer_post_code',[ $residence_postal_code, $office_postal_code])
+                    ->paginate(10);
+
+            $data['triedSurveyers'] = $surveyers;
 
             $data['triedSurveyers']->setPath(url('/cpv/requests/list/?request_id='.$request_id));
             $surveyersPagination = $data['triedSurveyers']->render();
@@ -359,6 +378,7 @@ class CpvRequestController extends Controller
                 ->where('cpv_answer_option_type','text')
                 ->where('cpv_answer_question_title', 'District')
                 ->first();
+
         $residence_postal_code = CpvQuestionAnswerProvider::where('cpv_answers_request_id', $request_id)
                 ->where('cpv_answer_question_type',['residence_address'])
                 ->where('cpv_answer_option_type','text')
