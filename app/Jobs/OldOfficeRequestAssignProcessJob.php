@@ -47,6 +47,7 @@ class OldOfficeRequestAssignProcessJob implements ShouldQueue
         $currentRequestJob = OfficeRequestProcess::where('cpv_request_id', $this->request_id)->where('status', 1)->latest()->first();
 
         if(isset($cpvAssign) && $cpvAssign->cpv_assign_status == 'completed'){
+            info('Request completed',[ now()]);
             \App\System::EventLogWrite('Request completed,jobs',now());
             $currentRequestJob->status = 0;
             $currentRequestJob->save();
@@ -55,6 +56,7 @@ class OldOfficeRequestAssignProcessJob implements ShouldQueue
             $currentRequest->save();
             return;
         }else{
+            info('Request not completed',[ now()]);
             \App\System::EventLogWrite('Request not completed,jobs',now());
             $cpvAssign->delete();
 

@@ -121,7 +121,7 @@ class RequestAssignJob implements ShouldQueue
                 \App\System::EventLogWrite('insert,cpv_surveyer_assigns',json_encode($cpvAssign));
 
                 if($cpvAssign->cpv_assign_status == 'accepted'){
-                    dispatch(new RequestAssignProcessJob($this->request_id, $this->suverys, $this->currentSurveyer))->delay(now()->addHours($this->cpvRequestCompleteTime))->onQueue('default');
+                    dispatch(new RequestAssignProcessJob($this->request_id, $this->suverys, $this->currentSurveyer))->delay(now()->addMinutes(3))->onQueue('default');
                     \App\System::EventLogWrite('Request accept job distapced for processed complete request,jobs',$surveryer->id);
                     info('Request accept and job dispatched', [now()]);
                     return;
@@ -170,7 +170,7 @@ class RequestAssignJob implements ShouldQueue
                 $userJob->request_processes_id = $currentRequestJob->id;
                 $userJob->save();
                 
-                dispatch(new RequestAssignJob($this->request_id, $this->suverys, $this->currentSurveyer))->delay(Carbon::now()->addMinutes($this->cpvRequestAcceptTime))->onQueue('default');
+                dispatch(new RequestAssignJob($this->request_id, $this->suverys, $this->currentSurveyer))->delay(Carbon::now()->addSeconds(60))->onQueue('default');
                 \App\System::EventLogWrite('Insert process info and job dispatched,request_process_info, jobs',json_encode($cpvAssign));
                 info('Job dispatch for new user', [now()]);
                 return;

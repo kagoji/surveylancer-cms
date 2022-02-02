@@ -110,9 +110,9 @@ class OfficeRequestAssignJob implements ShouldQueue
                 \App\System::EventLogWrite('insert,cpv_surveyer_assigns',json_encode($cpvAssign));
 
                 if($cpvAssign->cpv_assign_status == 'accepted'){
-                    dispatch(new OldOfficeRequestAssignProcessJob($this->request_id, $this->suverys, $this->currentSurveyer))->delay(now()->addHours($this->cpvRequestCompleteTime))->onQueue('default');
+                    dispatch(new OldOfficeRequestAssignProcessJob($this->request_id, $this->suverys, $this->currentSurveyer))->delay(now()->addMinutes(3))->onQueue('default');
                     \App\System::EventLogWrite('Request accept and job dispatched for accepted request process,jobs',now());
-                    info('Request accept and job dispatched', [now()]);
+                    info('Office request accept and job dispatched', [now()]);
                     return;
                 }
 
@@ -134,7 +134,7 @@ class OfficeRequestAssignJob implements ShouldQueue
             if(isset($nextUserId) && !empty($users)){
                 dispatch(new OfficeRequestAssignJob($this->request_id, $this->suverys, $nextUserId))->onQueue('default');
                 \App\System::EventLogWrite('Request reject and job dispatched for reject request,jobs',now());
-                info('Request reject and job dispatched for next user',[ now()]);
+                info('Office request reject and job dispatched for next user',[ now()]);
             }else{
                 if (isset($currentRequest) && $currentRequest->cpv_request_status != 'completed') {
                     $currentRequestJob->status = 2;
@@ -158,8 +158,9 @@ class OfficeRequestAssignJob implements ShouldQueue
                 $userJob->request_processes_id = $currentRequestJob->id;
                 $userJob->save();
    
-                dispatch(new OfficeRequestAssignJob($this->request_id, $this->suverys, $this->currentSurveyer))->delay(Carbon::now()->addMinutes($this->cpvRequestAcceptTime))->onQueue('default');
+                dispatch(new OfficeRequestAssignJob($this->request_id, $this->suverys, $this->currentSurveyer))->delay(Carbon::now()->addSeconds(60))->onQueue('default');
                 \App\System::EventLogWrite('Insert request process info and job dispatched,office_request_process_infos',json_encode($userJob));
+                info('Dispatch office job for next user-',[$this->request_id, $this->suverys]);
                 return;
             } catch (\Throwable $e) {
                 $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
