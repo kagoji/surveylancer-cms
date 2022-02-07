@@ -434,7 +434,6 @@ class CpvRequestController extends Controller
             }else{
 
                 try {
-
                     #Residence request assign
                     $requestProcess = new RequestProcess();
                     $requestProcess->cpv_request_id = $request_id;
