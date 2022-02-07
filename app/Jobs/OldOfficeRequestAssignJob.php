@@ -69,7 +69,7 @@ class OldOfficeRequestAssignJob implements ShouldQueue
             $nextUserId = $users[0] ?? false;
 
             if(isset($nextUserId) && !empty($users)){
-                dispatch(new OldOfficeRequestAssignJob($this->request_id, $this->suverys, $nextUserId))->onQueue('database');
+                dispatch(new OldOfficeRequestAssignJob($this->request_id, $this->suverys, $nextUserId));
                 \App\System::EventLogWrite('Job dispatched for next user,jobs',$nextUserId);
             }else{
                 if (isset($currentRequest) && $currentRequest->cpv_request_status != 'completed') {
@@ -111,7 +111,7 @@ class OldOfficeRequestAssignJob implements ShouldQueue
                 \App\System::EventLogWrite('insert,cpv_surveyer_assigns',json_encode($cpvAssign));
     
                 if($request->cpv_request_status == 'accepted'){
-                    dispatch(new OldOfficeRequestAssignProcessJob($this->request_id, $this->suverys, $this->currentSurveyer))->onQueue('database')->delay(now()->addMinutes(60));
+                    dispatch(new OldOfficeRequestAssignProcessJob($this->request_id, $this->suverys, $this->currentSurveyer))->delay(now()->addMinutes(60));
                     \App\System::EventLogWrite('Request accept and job dispatched for accepted request,jobs',now());
                     info('Old office request accept and job dispatched', [now()]);
                     return;
@@ -136,7 +136,7 @@ class OldOfficeRequestAssignJob implements ShouldQueue
             $nextUserId = $users[0] ?? false;
 
             if(isset($nextUserId) && !empty($users)){
-                dispatch(new OldOfficeRequestAssignJob($this->request_id, $this->suverys, $nextUserId))->onQueue('database');
+                dispatch(new OldOfficeRequestAssignJob($this->request_id, $this->suverys, $nextUserId));
                 \App\System::EventLogWrite('Request reject and job dispatched for next user,jobs',now());
                 info('Old office request reject and job dispatched for next user',[ now()]);
             }else{
@@ -161,7 +161,7 @@ class OldOfficeRequestAssignJob implements ShouldQueue
                 $userJob->request_processes_id = $currentRequestJob->id;
                 $userJob->save();
 
-                dispatch(new OldOfficeRequestAssignJob($this->request_id, $this->suverys, $this->currentSurveyer))->onQueue('database')->delay(Carbon::now()->addMinutes(5));
+                dispatch(new OldOfficeRequestAssignJob($this->request_id, $this->suverys, $this->currentSurveyer))->delay(Carbon::now()->addMinutes(5));
                 \App\System::EventLogWrite('Insert request process info and job dispatched,office_request_process_infos',json_encode($userJob));
                 info('Dispatch old office job for next user-',[$this->request_id, $this->suverys]);
                 return;
