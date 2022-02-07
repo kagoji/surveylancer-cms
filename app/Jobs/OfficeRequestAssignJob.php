@@ -110,7 +110,7 @@ class OfficeRequestAssignJob implements ShouldQueue
                 \App\System::EventLogWrite('insert,cpv_surveyer_assigns',json_encode($cpvAssign));
 
                 if($cpvAssign->cpv_assign_status == 'accepted'){
-                    dispatch(new OldOfficeRequestAssignProcessJob($this->request_id, $this->suverys, $this->currentSurveyer))->delay(now()->addHours(1))->onQueue('default');
+                    dispatch(new OldOfficeRequestAssignProcessJob($this->request_id, $this->suverys, $this->currentSurveyer))->delay(now()->addMinutes(60))->onQueue('default');
                     \App\System::EventLogWrite('Request accept and job dispatched for accepted request process,jobs',now());
                     info('Office request accept and job dispatched', [now()]);
                     return;
