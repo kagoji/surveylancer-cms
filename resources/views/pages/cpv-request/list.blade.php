@@ -22,7 +22,7 @@
 
 @section('content')
     <div class="row">
-        <div class="col-sm-6 col-md-6 col-12">
+        <div class="col-sm-8 col-md-8 col-12">
             <!-- start: TABLE WITH IMAGES PANEL -->
             <div class="panel panel-default">
                 <div class="panel-heading">
@@ -37,6 +37,8 @@
                                 <th>Customer Name</th>
                                 <th class="hidden-xs">Bank Name</th>
                                 <th class="hidden-xs">Deadline</th>
+                                <th class="hidden-xs">Residence Status</th>
+                                <th class="hidden-xs">Office Status</th>
                                 <th class="hidden-xs">Request Status</th>
                                 <th class="hidden-xs">Action</th>
                             </tr>
@@ -52,17 +54,22 @@
                                         <td onclick="window.location='{{url('/cpv/requests/list?request_id='.$item->id)}}'" class="hidden-xs">{{ $item->cpv_customer_name }}</td>
                                         <td onclick="window.location='{{url('/cpv/requests/list?request_id='.$item->id)}}'" class="hidden-xs">{{ $item->cpv_customer_bank_name }}</td>
                                         <td onclick="window.location='{{url('/cpv/requests/list?request_id='.$item->id)}}'" class="hidden-xs">{{ $item->cpv_complete_deadline }}</td>
+                                        <td onclick="window.location='{{url('/cpv/requests/list?request_id='.$item->id)}}'" class="hidden-xs">{{ $item->cpv_residence_complete_status }}</td>
+                                        <td onclick="window.location='{{url('/cpv/requests/list?request_id='.$item->id)}}'" class="hidden-xs">{{ $item->cpv_office_complete_status }}</td>
                                         <td onclick="window.location='{{url('/cpv/requests/list?request_id='.$item->id)}}'" class="hidden-xs">{{ $item->cpv_request_status }}</td>
                                         <td class="editBtn">
-                                            <button type="submit" class="btn-sm btn-teal" id="assign_request" data-item="{{ $item }}">
-                                                Assign
-                                            </button>
-                                            {{-- <a href="{{ url('/cpv/request/provider/ans',$item->id) }}" target="_blank" class="demo btn-sm btn-teal">
-                                                Provider
-                                            </a> --}}
-                                            {{-- <a href="{{ url('/cpv/request/consumer/ans',$item->id) }}" target="_blank" class="rightBtn btn-sm btn-teal">
-                                                Consumer
-                                            </a> --}}
+                                            @if ($item->cpv_residence_complete_status == 'completed' && $item->cpv_office_complete_status == 'completed')
+                                                <form action="{{ url('/cpv/request/complete',$item->id) }}" method="post">
+                                                    @csrf
+                                                    <button type="submit" class="btn-sm btn-success" id="assign_request" data-item="{{ $item }}">
+                                                        Complete
+                                                    </button>
+                                                </form>
+                                            @else
+                                                <button type="submit" class="btn-sm btn-teal" id="assign_request" data-item="{{ $item }}">
+                                                    Assign
+                                                </button>
+                                            @endif
                                         </td>
                                     </tr>
                                 @endforeach
@@ -124,7 +131,7 @@
             </div>
 
         </div>
-        <div class="col-sm-6 col-md-6 col-12">
+        <div class="col-sm-4 col-md-4 col-12">
             <!-- start: TABLE WITH IMAGES PANEL -->
             <div class="panel panel-default">
                 <div class="panel-heading">
@@ -138,8 +145,6 @@
                                 <th class="center">#</th>
                                 <th>Full Name</th>
                                 <th class="hidden-xs">Bank Name</th>
-                                <th class="hidden-xs">Purpose Type</th>
-                                <th class="hidden-xs">Applicant Name</th>
                                 <th class="hidden-xs">Request Status</th>
                             </tr>
                         </thead>
@@ -153,8 +158,6 @@
                                         <td class="center">{{($key+1+($perPage*$page))}}</td>
                                         <td class="hidden-xs">{{ $item->cpv_customer_name }}</td>
                                         <td>{{ $item->cpv_customer_bank_name }}</td>
-                                        <td class="hidden-xs">{{ $item->cpv_purpose_type }}</td>
-                                        <td class="hidden-xs">{{ $item->cpv_applicant_name }}</td>
                                         <td class="hidden-xs">{{ $item->cpv_request_status }}</td>
                                     </tr>
                                 @endforeach

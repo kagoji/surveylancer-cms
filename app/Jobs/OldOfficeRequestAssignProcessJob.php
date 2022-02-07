@@ -52,7 +52,7 @@ class OldOfficeRequestAssignProcessJob implements ShouldQueue
             $currentRequestJob->status = 0;
             $currentRequestJob->save();
 
-            $currentRequest->cpv_request_status = 'completed';
+            $currentRequest->cpv_office_complete_status = 'completed';
             $currentRequest->save();
             return;
         }else{

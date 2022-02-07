@@ -79,7 +79,7 @@ class CpvRequestController extends Controller
             
             #Residence surveyer
             $surveyers = Surveyer::whereIn('surveyer_district', [$district, $officeAddress])
-                    ->whereIn('surveyer_post_code',[ $residence_postal_code, $office_postal_code])
+                    ->orWhere('surveyer_post_code',[ $residence_postal_code ?? '', $office_postal_code ?? ''])
                     ->paginate(10);
 
             $data['triedSurveyers'] = $surveyers;
@@ -400,16 +400,12 @@ class CpvRequestController extends Controller
                 ->where('cpv_answer_option_type','text')
                 ->where('cpv_answer_question_title', 'Postal Code')
                 ->first();
-        
+                
         #Residence surveyer
-        $surveyers = Surveyer::where('surveyer_district', $district->cpv_question_answer ?? '')
-                ->where('surveyer_post_code', $residence_postal_code->cpv_question_answer)
-                ->get()->pluck('id')->toArray();
+        $surveyers = Surveyer::where('surveyer_district', $district->cpv_question_answer ?? '')->get()->pluck('id')->toArray();
 
         #Office surveyer
-        $officeSurveyers =  Surveyer::where('surveyer_district', $officeAddress->cpv_question_answer ?? '')
-                ->where('surveyer_post_code', $office_postal_code->cpv_question_answer)
-                ->get()->pluck('id')->toArray();
+        $officeSurveyers =  Surveyer::where('surveyer_district', $officeAddress->cpv_question_answer ?? '')->get()->pluck('id')->toArray();
 
         #if find residence surveyer the job will dispatch
         if(isset($surveyers) && !empty($surveyers)){
@@ -499,5 +495,18 @@ class CpvRequestController extends Controller
         return redirect()->back();
     }
 
-
+    public function completeRequest($request_id){
+        try {
+            $request = CpvRequest::where('id',$request_id)->first();
+            if(isset($request)){
+                $request->cpv_request_status = "completed";
+                $request->save();
+                return redirect()->back()->with('message','Request completed');
+            }
+        } catch (\Exception $e) {
+            $message = "Message : " . $e->getMessage() . ", File : " . $e->getFile() . ", Line : " . $e->getLine();
+            System::ErrorLogWrite($message);
+            return redirect()->back()->with('errormessage', $e->getMessage());
+        }
+    }
 }

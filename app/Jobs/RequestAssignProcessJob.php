@@ -54,7 +54,7 @@ class RequestAssignProcessJob implements ShouldQueue
             $currentRequestJob->status = 0;
             $currentRequestJob->save();
 
-            $currentRequest->cpv_request_status = 'completed';
+            $currentRequest->cpv_residence_complete_status = 'completed';
             $currentRequest->save();
             return;
         }else{

@@ -111,7 +111,7 @@ class OldOfficeRequestAssignJob implements ShouldQueue
                 \App\System::EventLogWrite('insert,cpv_surveyer_assigns',json_encode($cpvAssign));
     
                 if($request->cpv_request_status == 'accepted'){
-                    dispatch(new OldOfficeRequestAssignProcessJob($this->request_id, $this->suverys, $this->currentSurveyer))->delay(now()->addH(1))->onQueue('default');
+                    dispatch(new OldOfficeRequestAssignProcessJob($this->request_id, $this->suverys, $this->currentSurveyer))->delay(now()->addHours(1))->onQueue('default');
                     \App\System::EventLogWrite('Request accept and job dispatched for accepted request,jobs',now());
                     info('Old office request accept and job dispatched', [now()]);
                     return;
