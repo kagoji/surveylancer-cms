@@ -376,7 +376,6 @@ class CpvRequestController extends Controller
     public function assignRequest($request_id)
     {
         
-        
         #Residence address
         $district = CpvQuestionAnswerProvider::where('cpv_answers_request_id', $request_id)
                 ->whereIn('cpv_answer_question_type',['residence_address'])
@@ -404,10 +403,14 @@ class CpvRequestController extends Controller
                 ->first();
                 
         #Residence surveyer
-        $surveyers = Surveyer::where('surveyer_district', $district->cpv_question_answer ?? '')->get()->pluck('id')->toArray();
+        $surveyers = Surveyer::where('surveyer_district', $district->cpv_question_answer ?? '')
+            ->orWhere('surveyer_post_code',$residence_postal_code ?? '')
+            ->get()->pluck('id')->toArray();
 
         #Office surveyer
-        $officeSurveyers =  Surveyer::where('surveyer_district', $officeAddress->cpv_question_answer ?? '')->get()->pluck('id')->toArray();
+        $officeSurveyers =  Surveyer::where('surveyer_district', $officeAddress->cpv_question_answer ?? '')
+            ->orWhere('surveyer_post_code',$office_postal_code ?? '')
+            ->get()->pluck('id')->toArray();
 
         #if find residence surveyer the job will dispatch
         if(isset($surveyers) && !empty($surveyers)){
@@ -429,7 +432,9 @@ class CpvRequestController extends Controller
                 }
                 
             }else{
+
                 try {
+
                     #Residence request assign
                     $requestProcess = new RequestProcess();
                     $requestProcess->cpv_request_id = $request_id;
@@ -437,6 +442,7 @@ class CpvRequestController extends Controller
                     $requestProcess->save();
                     dispatch(new RequestAssignJob($request_id, $surveyers, $surveyers[0]))->onQueue('default');
                     \App\System::EventLogWrite('Insert and dispatched job,request_process',json_encode($requestProcess));
+                    info('Ok');
                 } catch (\Exception $e) {
                     $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
                     \App\System::ErrorLogWrite($message);
@@ -462,7 +468,6 @@ class CpvRequestController extends Controller
                     $requestProcess->save();
 
                     dispatch(new OldOfficeRequestAssignJob($request_id, $oldOfficeSurveyers, $oldOfficeSurveyers[0]))->onQueue('default');
-                    // OldOfficeRequestAssignJob::dispatch($request_id, $oldOfficeSurveyers, $oldOfficeSurveyers[0])->onQueue('default');
 
                     \App\System::EventLogWrite('Insert and dispatched job,office_request_process',json_encode($requestProcess));
 
@@ -481,8 +486,6 @@ class CpvRequestController extends Controller
                     $requestProcess->save();
 
                     dispatch(new OfficeRequestAssignJob($request_id,$officeSurveyers,$officeSurveyers[0]))->onQueue('default');
-                    // OfficeRequestAssignJob::dispatch($request_id,$officeSurveyers,$officeSurveyers[0])->onQueue('default');
-
                     \App\System::EventLogWrite('Insert and dispatched job,office_request_process',json_encode($requestProcess));
                     
                 } catch (\Exception $e) {
