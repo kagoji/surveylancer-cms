@@ -36,7 +36,9 @@ class CpvRequestController extends Controller
     public function getAllRequest()
     {
        
-        $data['all_requests'] = CpvRequest::orderBy('id', 'asc')->whereIn('cpv_request_status', ['requested',])->paginate(20);
+        $data['all_requests'] = CpvRequest::orderBy('id', 'asc')
+            ->where('cpv_request_live_status', '0')
+            ->whereIn('cpv_request_status', ['requested',])->paginate(20);
         $data['all_alligend_rquests'] = CpvRequest::orderBy('id', 'asc')->whereIn('cpv_request_status', ['processed', 'accepted', 'completed'])->paginate(20);
         $data['all_requests']->setPath(url('/cpv/request/list'));
         $pagination = $data['all_requests']->render();
@@ -495,18 +497,4 @@ class CpvRequestController extends Controller
         return redirect()->back();
     }
 
-    public function completeRequest($request_id){
-        try {
-            $request = CpvRequest::where('id',$request_id)->first();
-            if(isset($request)){
-                $request->cpv_request_status = "completed";
-                $request->save();
-                return redirect()->back()->with('message','Request completed');
-            }
-        } catch (\Exception $e) {
-            $message = "Message : " . $e->getMessage() . ", File : " . $e->getFile() . ", Line : " . $e->getLine();
-            System::ErrorLogWrite($message);
-            return redirect()->back()->with('errormessage', $e->getMessage());
-        }
-    }
 }
