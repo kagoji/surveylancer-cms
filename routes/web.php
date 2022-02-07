@@ -897,7 +897,6 @@ Route::group(['middleware' => ['admin_auth']], function () {
       Route::get('/cpv/request/provider/ans/{id}', array('as' => 'Cpv Provider Ans', 'desc' => 'Delete', 'uses' => 'CpvRequestController@getProviderAns'));
       Route::get('/cpv/request/consumer/ans/{id}', array('as' => 'Cpv Consumer Ans', 'desc' => 'Delete', 'uses' => 'CpvRequestController@getConsumerAns'));
       Route::post('/cpv/request/assign/{id}', array('as' => 'Cpv Requests', 'desc' => 'Assign request', 'uses' => 'CpvRequestController@assignRequest'));
-      Route::post('/cpv/request/complete/{id}', array('as' => 'Cpv Requests', 'desc' => 'Assign request', 'uses' => 'CpvRequestController@completeRequest'));
 });
 
       #DemoTraficAdd
