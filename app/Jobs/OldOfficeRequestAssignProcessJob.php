@@ -47,14 +47,16 @@ class OldOfficeRequestAssignProcessJob implements ShouldQueue
         $currentRequestJob = OfficeRequestProcess::where('cpv_request_id', $this->request_id)->where('status', 1)->latest()->first();
 
         if(isset($cpvAssign) && $cpvAssign->cpv_assign_status == 'completed'){
+            info('Request completed',[ now()]);
             \App\System::EventLogWrite('Request completed,jobs',now());
             $currentRequestJob->status = 0;
             $currentRequestJob->save();
 
-            $currentRequest->cpv_request_status = 'completed';
+            $currentRequest->cpv_office_complete_status = 'completed';
             $currentRequest->save();
             return;
         }else{
+            info('Request not completed',[ now()]);
             \App\System::EventLogWrite('Request not completed,jobs',now());
             $cpvAssign->delete();
 
@@ -69,10 +71,10 @@ class OldOfficeRequestAssignProcessJob implements ShouldQueue
 
             if($nextUserId){
                 if(isset($oldJobRquest)){
-                    OldOfficeRequestAssignJob::dispatch($this->request_id, $this->suverys, $nextUserId)->delay(now());
+                    dispatch(new OldOfficeRequestAssignJob($this->request_id, $this->suverys, $nextUserId))->onQueue('default');
                     \App\System::EventLogWrite('Office request not completed job for old request,jobs',now());
                 }else{
-                    OfficeRequestAssignJob::dispatch($this->request_id, $this->suverys, $nextUserId)->delay(now());
+                    dispatch(new OfficeRequestAssignJob($this->request_id, $this->suverys, $nextUserId))->onQueue('default');
                     \App\System::EventLogWrite('Office request not completed job for new request,jobs',now());
                 }
             }else{

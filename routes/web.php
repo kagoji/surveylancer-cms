@@ -11,6 +11,7 @@
 |
 */
 
+use App\Jobs\TestRouteJob;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Arr;
 
@@ -180,6 +181,11 @@ Route::get('/york', function () {
 ######################
 */
 Route::group(['middleware' => ['admin_auth']], function () {
+
+      Route::get('/test/job', function () {
+          dispatch((new TestRouteJob())->onQueue('default'));
+          return 'Done';
+      });
 
       Route::get('/dashboard',array('as'=>'Dashboard' , 'uses' =>'SystemAuthController@Dashboard'));
 
@@ -891,8 +897,6 @@ Route::group(['middleware' => ['admin_auth']], function () {
       Route::get('/cpv/request/provider/ans/{id}', array('as' => 'Cpv Provider Ans', 'desc' => 'Delete', 'uses' => 'CpvRequestController@getProviderAns'));
       Route::get('/cpv/request/consumer/ans/{id}', array('as' => 'Cpv Consumer Ans', 'desc' => 'Delete', 'uses' => 'CpvRequestController@getConsumerAns'));
       Route::post('/cpv/request/assign/{id}', array('as' => 'Cpv Requests', 'desc' => 'Assign request', 'uses' => 'CpvRequestController@assignRequest'));
-
-    
 });
 
       #DemoTraficAdd

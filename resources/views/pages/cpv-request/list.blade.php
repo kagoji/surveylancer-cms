@@ -57,12 +57,6 @@
                                             <button type="submit" class="btn-sm btn-teal" id="assign_request" data-item="{{ $item }}">
                                                 Assign
                                             </button>
-                                            {{-- <a href="{{ url('/cpv/request/provider/ans',$item->id) }}" target="_blank" class="demo btn-sm btn-teal">
-                                                Provider
-                                            </a> --}}
-                                            {{-- <a href="{{ url('/cpv/request/consumer/ans',$item->id) }}" target="_blank" class="rightBtn btn-sm btn-teal">
-                                                Consumer
-                                            </a> --}}
                                         </td>
                                     </tr>
                                 @endforeach
@@ -138,8 +132,6 @@
                                 <th class="center">#</th>
                                 <th>Full Name</th>
                                 <th class="hidden-xs">Bank Name</th>
-                                <th class="hidden-xs">Purpose Type</th>
-                                <th class="hidden-xs">Applicant Name</th>
                                 <th class="hidden-xs">Request Status</th>
                             </tr>
                         </thead>
@@ -153,8 +145,6 @@
                                         <td class="center">{{($key+1+($perPage*$page))}}</td>
                                         <td class="hidden-xs">{{ $item->cpv_customer_name }}</td>
                                         <td>{{ $item->cpv_customer_bank_name }}</td>
-                                        <td class="hidden-xs">{{ $item->cpv_purpose_type }}</td>
-                                        <td class="hidden-xs">{{ $item->cpv_applicant_name }}</td>
                                         <td class="hidden-xs">{{ $item->cpv_request_status }}</td>
                                     </tr>
                                 @endforeach
@@ -211,6 +201,17 @@
                                                 @elseif($process->process_status == 2)
                                                     <span class="btn btn-xs btn-dark-grey">Reject</span>
                                                 @elseif($process->process_status == 3)
+                                                    <span class="btn btn-xs btn-bricky">Expired</span>
+                                                @endif
+                                            @endisset
+                                            @isset($officeProcess)
+                                                @if ($officeProcess->process_status == 0)
+                                                    <span class="btn btn-xs btn-blue">Pending</span>
+                                                @elseif($officeProcess->process_status == 1)
+                                                    <span class="btn btn-xs btn-green">Accept</span>
+                                                @elseif($officeProcess->process_status == 2)
+                                                    <span class="btn btn-xs btn-dark-grey">Reject</span>
+                                                @elseif($officeProcess->process_status == 3)
                                                     <span class="btn btn-xs btn-bricky">Expired</span>
                                                 @endif
                                             @endisset

@@ -28,6 +28,10 @@ class OldRquestProcessJob implements ShouldQueue
     protected $request_id;
     protected $suverys = [];
     protected $currentSurveyer;
+    protected $cpvRequestAcceptTime;
+    protected $cpvRequestCompleteTime;
+
+
     public function __construct($request_id, $suverys = [], $currentSurveyer = 1)
     {
         $this->request_id = $request_id;
@@ -42,6 +46,12 @@ class OldRquestProcessJob implements ShouldQueue
      */
     public function handle()
     {
+
+        #Request accept time
+        $this->cpvRequestAcceptTime = env("CPV_RQUEST_ACCEPT_DURATION", "2");
+        $this->cpvRequestCompleteTime = env("CPV_RQUEST_COMPLETE_DURATION", "2");
+
+        info('Processing old residence job id-',[$this->request_id, $this->suverys]);
 
         $currentRequest = CpvRequest::where('id', $this->request_id)->first();
         $currentRequestJob = RequestProcess::where('cpv_request_id', $this->request_id)->where('status', 1)->latest()->first();
@@ -62,7 +72,7 @@ class OldRquestProcessJob implements ShouldQueue
             $nextUserId = $users[0] ?? false;
 
             if(isset($nextUserId) && !empty($users)){
-                OldRquestProcessJob::dispatch($this->request_id, $this->suverys, $nextUserId)->delay(Carbon::now());
+                dispatch(new OldRquestProcessJob($this->request_id, $this->suverys, $nextUserId));
                 \App\System::EventLogWrite('Surveyer request timeout and job dispatched for next user,jobs',$nextUserId);
             }else{
                 if (isset($currentRequest) && $currentRequest->cpv_request_status != 'completed') {
@@ -82,7 +92,7 @@ class OldRquestProcessJob implements ShouldQueue
             $surveryer = Surveyer::where('id', $this->currentSurveyer)->first();
 
             try {
-                DB::beginTransaction();
+
                 $cpvAssign = new CpvSurveyerAssign();
                 $cpvAssign->cpv_assign_request_id = $this->request_id;
                 $cpvAssign->cpv_assign_bank_id = $request->cpv_customer_bank_id;
@@ -102,13 +112,13 @@ class OldRquestProcessJob implements ShouldQueue
                 \App\System::EventLogWrite('insert,cpv_surveyer_assigns',json_encode($cpvAssign));
     
                 if($request->cpv_request_status == 'accepted'){
-                    RequestAssignProcessJob::dispatch($this->request_id, $this->suverys, $this->currentSurveyer)->delay(now()->addMinutes(30));
+                    dispatch(new RequestAssignProcessJob($this->request_id, $this->suverys, $this->currentSurveyer))->delay(now()->addMinutes(60));
                     \App\System::EventLogWrite('Request accept and job dispatched for accepted request,jobs',now());
+                    info('Request accept and job dispatched', [now()]);
                     return;
                 }
-                DB::commit();
+
             } catch (\Exception $e) {
-                DB::rollBack();
                 $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
                 \App\System::ErrorLogWrite($message);
                 return redirect()->back()->with('errormessage','Something wrong happend in dispatching job');
@@ -128,8 +138,9 @@ class OldRquestProcessJob implements ShouldQueue
             $nextUserId = $users[0] ?? false;
 
             if(isset($nextUserId) && !empty($users)){
-                OldRquestProcessJob::dispatch($this->request_id, $this->suverys, $nextUserId)->delay(Carbon::now());
+                dispatch(new OldRquestProcessJob($this->request_id, $this->suverys, $nextUserId));
                 \App\System::EventLogWrite('Request reject and job dispatched for rejected request,jobs',now());
+                info('Request reject and job dispatched for next user',[ now()]);
             }else{
                 if (isset($currentRequest) && $currentRequest->cpv_request_status != 'completed') {
                     $currentRequestJob->status = 2;
@@ -153,8 +164,9 @@ class OldRquestProcessJob implements ShouldQueue
                 $userJob->request_processes_id = $currentRequestJob->id;
                 $userJob->save();
                 
-                OldRquestProcessJob::dispatch($this->request_id, $this->suverys, $this->currentSurveyer)->delay(Carbon::now()->addMinutes(2));
+                dispatch(new OldRquestProcessJob($this->request_id, $this->suverys, $this->currentSurveyer))->delay(Carbon::now()->addMinutes(5));
                 \App\System::EventLogWrite('Insert request process and job dispatched,request_process_infos',json_encode($userJob));
+                info('Job dispatch for new user', [now()]);
                 return;
             } catch (\Exception $e) {
                 $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();

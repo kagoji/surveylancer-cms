@@ -35,7 +35,10 @@ class CpvRequestController extends Controller
 
     public function getAllRequest()
     {
-        $data['all_requests'] = CpvRequest::orderBy('id', 'asc')->whereIn('cpv_request_status', ['requested',])->paginate(20);
+       
+        $data['all_requests'] = CpvRequest::orderBy('id', 'asc')
+            ->where('cpv_request_live_status', '0')
+            ->whereIn('cpv_request_status', ['requested',])->paginate(20);
         $data['all_alligend_rquests'] = CpvRequest::orderBy('id', 'asc')->whereIn('cpv_request_status', ['processed', 'accepted', 'completed'])->paginate(20);
         $data['all_requests']->setPath(url('/cpv/request/list'));
         $pagination = $data['all_requests']->render();
@@ -47,22 +50,41 @@ class CpvRequestController extends Controller
         #Request surveyers list
         if(isset($_REQUEST['request_id'])){
             $request_id = $_REQUEST['request_id'];
+            
 
 
             $district = CpvQuestionAnswerProvider::where('cpv_answers_request_id', $request_id)
-                ->whereIn('cpv_answer_question_type',['residence_address','office_address'])
-                ->where('cpv_answer_option_type','text')
-                ->where('cpv_answer_question_title', 'District')
-                ->first();
-            $postal_code = CpvQuestionAnswerProvider::where('cpv_answers_request_id', $request_id)
-                ->whereIn('cpv_answer_question_type',['residence_address','office_address'])
-                ->where('cpv_answer_option_type','text')
-                ->where('cpv_answer_question_title', 'Postal Code')
-                ->take(2)->get()->pluck('cpv_question_answer')->toArray();
+                    ->whereIn('cpv_answer_question_type',['residence_address'])
+                    ->where('cpv_answer_option_type','text')
+                    ->where('cpv_answer_question_title', 'District')
+                    ->pluck('cpv_question_answer')->first();
 
-            $data['triedSurveyers'] =  Surveyer::where('surveyer_district', $district->cpv_question_answer ?? '')
-                ->whereIn('surveyer_post_code', $postal_code)
-                ->paginate(10);
+            $residence_postal_code = CpvQuestionAnswerProvider::where('cpv_answers_request_id', $request_id)
+                    ->where('cpv_answer_question_type',['residence_address'])
+                    ->where('cpv_answer_option_type','text')
+                    ->where('cpv_answer_question_title', 'Postal Code')
+                    ->pluck('cpv_question_answer')->first();
+            
+
+            #Office address
+            $officeAddress = CpvQuestionAnswerProvider::where('cpv_answers_request_id', $request_id)
+                    ->whereIn('cpv_answer_question_type',['office_address'])
+                    ->where('cpv_answer_option_type','text')
+                    ->where('cpv_answer_question_title', 'District')
+                    ->pluck('cpv_question_answer')->first();
+
+            $office_postal_code = CpvQuestionAnswerProvider::where('cpv_answers_request_id', $request_id)
+                    ->where('cpv_answer_question_type',['office_address'])
+                    ->where('cpv_answer_option_type','text')
+                    ->where('cpv_answer_question_title', 'Postal Code')
+                    ->pluck('cpv_question_answer')->first();
+            
+            #Residence surveyer
+            $surveyers = Surveyer::whereIn('surveyer_district', [$district, $officeAddress])
+                    ->orWhere('surveyer_post_code',[ $residence_postal_code ?? '', $office_postal_code ?? ''])
+                    ->paginate(10);
+
+            $data['triedSurveyers'] = $surveyers;
 
             $data['triedSurveyers']->setPath(url('/cpv/requests/list/?request_id='.$request_id));
             $surveyersPagination = $data['triedSurveyers']->render();
@@ -353,12 +375,14 @@ class CpvRequestController extends Controller
     #Assign request to surveyer
     public function assignRequest($request_id)
     {
+        
         #Residence address
         $district = CpvQuestionAnswerProvider::where('cpv_answers_request_id', $request_id)
                 ->whereIn('cpv_answer_question_type',['residence_address'])
                 ->where('cpv_answer_option_type','text')
                 ->where('cpv_answer_question_title', 'District')
                 ->first();
+
         $residence_postal_code = CpvQuestionAnswerProvider::where('cpv_answers_request_id', $request_id)
                 ->where('cpv_answer_question_type',['residence_address'])
                 ->where('cpv_answer_option_type','text')
@@ -377,16 +401,16 @@ class CpvRequestController extends Controller
                 ->where('cpv_answer_option_type','text')
                 ->where('cpv_answer_question_title', 'Postal Code')
                 ->first();
-        
+                
         #Residence surveyer
         $surveyers = Surveyer::where('surveyer_district', $district->cpv_question_answer ?? '')
-                ->where('surveyer_post_code', $residence_postal_code->cpv_question_answer)
-                ->get()->pluck('id')->toArray();
+            ->orWhere('surveyer_post_code',$residence_postal_code ?? '')
+            ->get()->pluck('id')->toArray();
 
         #Office surveyer
         $officeSurveyers =  Surveyer::where('surveyer_district', $officeAddress->cpv_question_answer ?? '')
-                ->where('surveyer_post_code', $office_postal_code->cpv_question_answer)
-                ->get()->pluck('id')->toArray();
+            ->orWhere('surveyer_post_code',$office_postal_code ?? '')
+            ->get()->pluck('id')->toArray();
 
         #if find residence surveyer the job will dispatch
         if(isset($surveyers) && !empty($surveyers)){
@@ -399,7 +423,7 @@ class CpvRequestController extends Controller
                     $requestProcess->cpv_request_id = $request_id;
                     $requestProcess->status = 1;
                     $requestProcess->save();
-                    OldRquestProcessJob::dispatch($request_id, $oldSurveyers, $oldSurveyers[0])->delay(Carbon::now());
+                    dispatch(new OldRquestProcessJob($request_id, $oldSurveyers, $oldSurveyers[0]))->onQueue('default');
                     \App\System::EventLogWrite('Insert and dispatched job,request_process',json_encode($requestProcess));
                 } catch (\Exception $e) {
                     $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
@@ -408,14 +432,16 @@ class CpvRequestController extends Controller
                 }
                 
             }else{
+
                 try {
                     #Residence request assign
                     $requestProcess = new RequestProcess();
                     $requestProcess->cpv_request_id = $request_id;
                     $requestProcess->status = 1;
                     $requestProcess->save();
-                    RequestAssignJob::dispatch($request_id, $surveyers, $surveyers[0])->delay(Carbon::now());
+                    dispatch(new RequestAssignJob($request_id, $surveyers, $surveyers[0]))->onQueue('default');
                     \App\System::EventLogWrite('Insert and dispatched job,request_process',json_encode($requestProcess));
+                    info('Ok');
                 } catch (\Exception $e) {
                     $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
                     \App\System::ErrorLogWrite($message);
@@ -440,7 +466,7 @@ class CpvRequestController extends Controller
                     $requestProcess->status = 1;
                     $requestProcess->save();
 
-                    OldOfficeRequestAssignJob::dispatch($request_id, $oldOfficeSurveyers, $oldOfficeSurveyers[0])->delay(Carbon::now());
+                    dispatch(new OldOfficeRequestAssignJob($request_id, $oldOfficeSurveyers, $oldOfficeSurveyers[0]))->onQueue('default');
 
                     \App\System::EventLogWrite('Insert and dispatched job,office_request_process',json_encode($requestProcess));
 
@@ -458,8 +484,7 @@ class CpvRequestController extends Controller
                     $requestProcess->status = 1;
                     $requestProcess->save();
 
-                    OfficeRequestAssignJob::dispatch($request_id,$officeSurveyers,$officeSurveyers[0])->delay(Carbon::now());
-
+                    dispatch(new OfficeRequestAssignJob($request_id,$officeSurveyers,$officeSurveyers[0]))->onQueue('default');
                     \App\System::EventLogWrite('Insert and dispatched job,office_request_process',json_encode($requestProcess));
                     
                 } catch (\Exception $e) {
@@ -473,6 +498,5 @@ class CpvRequestController extends Controller
         }
         return redirect()->back();
     }
-
 
 }
