@@ -5,6 +5,9 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use Exception;
 use Db;
+use App\Model\Campaign;
+use App\Exports\ExportReport;
+use Maatwebsite\Excel\Facades\Excel;
 
 
 class QuestionAnswerController extends Controller
@@ -1997,6 +2000,7 @@ class QuestionAnswerController extends Controller
      *********************************************/
     public function getAllQuestionContentCountdown()
     {
+
         try{
 
             if(isset($_GET['search_campaign_id'])){
@@ -2326,6 +2330,178 @@ class QuestionAnswerController extends Controller
         $data['page_title'] = $this->page_title;
         $data['page_desc'] = $this->page_desc;
         return view('pages.analytic-report.ajax-text-question',$data);
+    }
+
+    /********************************************
+    ## CampaignExcelReport
+     *********************************************/
+    public function CampaignExcelReportNew($campaign_id)
+    {
+
+        $data['report_date'] =  date('Y-m-d');
+
+        $data['campaign_info'] =  \App\Campaign::where('id',$campaign_id)->first();
+
+        $data['total_assign_surveyer'] = \App\SurveyerAssign::where('assign_campaign_id', $campaign_id)->count();
+
+        $total_participate =  \App\CampaignParticipate::where('participate_campaign_id', $campaign_id)
+            ->count();
+
+        $total_participate_check = ($total_participate != 0 )? $total_participate : 1;
+        $data['total_participate'] = $total_participate;
+
+
+        $total_valid_participate =  \App\CampaignParticipate::where('participate_campaign_id', $campaign_id)
+            ->where('complete_participation', "1")
+            // ->where('campaign_participate_tbl.campaign_participate_mobile','!=',Null)
+            ->count();
+
+        $data['total_valid_participate'] = $total_valid_participate;
+
+
+        $total_anonymous_participate =  \App\CampaignParticipate::where('participate_campaign_id', $campaign_id)
+            ->where('campaign_participate_tbl.campaign_participate_mobile',Null)
+            ->count();
+
+        $data['total_anonymous_participate'] = $total_anonymous_participate;
+
+
+        $total_hidden_participate =  \App\CampaignParticipate::where('participate_campaign_id', $campaign_id)
+            ->where('campaign_participate_tbl.disclose_name','1')
+            ->count();
+
+        $data['total_hidden_participate'] = $total_hidden_participate;
+
+        $numberOfQuestions = \DB::table('question_answer_tbl')
+            ->where(function($query){
+                if(isset($campaign_id)){
+                    $query->where(function ($q){
+                        $q->where('answer_campaign_id', $campaign_id);
+                    });
+                }
+            })
+            ->select('answer_question_id','question_answer_title',DB::raw('count(*) as num'))
+            ->groupBy('answer_question_id','question_answer_title')
+            ->get();
+
+        $data["numberOfQuestions"]=$numberOfQuestions;
+
+
+        $question_details_info =array();
+
+        $all_question_info= \DB::table('question_tbl')
+            ->where('question_campaign_id',$campaign_id)
+            ->whereNotIn('answer_type',array('audio','text'))
+            ->orderby('question_position', 'ASC')
+            ->get();
+
+        if(!empty($all_question_info)){
+            foreach ($all_question_info as $key => $value) {
+
+                $answer_question_id = $value->id;
+
+                $total_content= \DB::table('question_answer_tbl')
+                    ->where('answer_question_id',$answer_question_id)->count();
+                $total_content_check = ($total_content != 0 )? $total_content : 1;
+
+                $question_answer_option_1 = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_1','!=', '')->count();
+
+                $question_answer_option_2 = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_2','!=', '')->count();
+
+                $question_answer_option_3 = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_3','!=', '')->count();
+
+                $question_answer_option_4 = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_4','!=', '')->count();
+
+                $question_answer_option_5 = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_5','!=', '')->count();
+                $question_answer_option_6 = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_6','!=', '')->count();
+                $question_answer_option_7 = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_7','!=', '')->count();
+                $question_answer_option_8 = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_8','!=', '')->count();
+                $question_answer_option_9 = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_9','!=', '')->count();
+                $question_answer_option_10 = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_10','!=', '')->count();
+                $question_answer_option_11 = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_11','!=', '')->count();
+
+                $question_answer_text_value = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_text_value','!=', '')->count();
+
+                $option_1_percent = round((($question_answer_option_1 / $total_content_check)*100), 2);
+                $option_2_percent = round((($question_answer_option_2 / $total_content_check)*100), 2);
+                $option_3_percent = round((($question_answer_option_3 / $total_content_check)*100), 2);
+                $option_4_percent = round((($question_answer_option_4 / $total_content_check)*100), 2);
+                $option_5_percent = round((($question_answer_option_5 / $total_content_check)*100), 2);
+                $option_6_percent = round((($question_answer_option_6 / $total_content_check)*100), 2);
+                $option_7_percent = round((($question_answer_option_7 / $total_content_check)*100), 2);
+                $option_8_percent = round((($question_answer_option_8 / $total_content_check)*100), 2);
+                $option_9_percent = round((($question_answer_option_9 / $total_content_check)*100), 2);
+                $option_10_percent = round((($question_answer_option_10 / $total_content_check)*100), 2);
+                $option_11_percent = round((($question_answer_option_11 / $total_content_check)*100), 2);
+                $optional_percent = round((($question_answer_text_value / $total_content_check)*100), 2);
+
+                $question_details_info[]=array(
+                    'question_campaign_name' => $value->question_campaign_name,
+                    'question_title' => $value->question_title,
+                    'total_content' => $total_content,
+                    'total_content_check' => $total_content_check,
+                    'question_option_1' => $value->question_option_1,
+                    'question_option_2' => $value->question_option_2,
+                    'question_option_3' => $value->question_option_3,
+                    'question_option_4' => $value->question_option_4,
+                    'question_option_5' => $value->question_option_5,
+                    'question_option_6' => $value->question_option_6,
+                    'question_option_7' => $value->question_option_7,
+                    'question_option_8' => $value->question_option_8,
+                    'question_option_9' => $value->question_option_9,
+                    'question_option_10' => $value->question_option_10,
+                    'question_option_11' => $value->question_option_11,
+                    'question_text_value' => $value->question_option_new,
+                    'question_answer_option_1' => $question_answer_option_1,
+                    'question_answer_option_2' => $question_answer_option_2,
+                    'question_answer_option_3' => $question_answer_option_3,
+                    'question_answer_option_4' => $question_answer_option_4,
+                    'question_answer_option_5' => $question_answer_option_5,
+                    'question_answer_option_6' => $question_answer_option_6,
+                    'question_answer_option_7' => $question_answer_option_7,
+                    'question_answer_option_8' => $question_answer_option_8,
+                    'question_answer_option_9' => $question_answer_option_9,
+                    'question_answer_option_10' => $question_answer_option_10,
+                    'question_answer_option_11' => $question_answer_option_11,
+                    'question_answer_text_value' => $question_answer_text_value,
+                    'option_1_percent' => $option_1_percent,
+                    'option_2_percent' => $option_2_percent,
+                    'option_3_percent' => $option_3_percent,
+                    'option_4_percent' => $option_4_percent,
+                    'option_5_percent' => $option_5_percent,
+                    'option_6_percent' => $option_6_percent,
+                    'option_7_percent' => $option_7_percent,
+                    'option_8_percent' => $option_8_percent,
+                    'option_9_percent' => $option_9_percent,
+                    'option_10_percent' => $option_10_percent,
+                    'option_11_percent' => $option_11_percent,
+                    'optional_percent' => $optional_percent,
+                );
+
+            }
+        }
+
+        $data['question_details_info'] = $question_details_info;
+
+        $data['page_title'] = $this->page_title;
+        // return view('excelsheet.pages.admin-campaign-report',$data);
+        // return view('excelsheet.pages.admin-excel',$data);
+//        echo '<pre>';print_r($data);exit;
+//        return $data;
+
+        $sheet_name = time().'_campaign';
+
+        return Excel::download(new ExportReport($data), 'Report.xlsx');
+
+
+        /*return view('excelsheet.pages.admin-excel',compact('data'));
+        return \Excel::create($sheet_name, function($excel)  use($data) {
+          $excel->sheet('Sheet 1', function($sheet) use($data) {
+            // $sheet->loadView('excelsheet.pages.admin-campaign-report',$data);
+            $sheet->loadView('excelsheet.pages.admin-excel',$data);
+          });
+        })->export('xlsx');*/
+
     }
 
 
