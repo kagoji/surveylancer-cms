@@ -108,9 +108,15 @@
 					<div class="container">
 						<div class="row pc-40">
 							<div class="col-xs-12 pc-40">
-								<h2 class="Title">{{isset($target_info->campaign_title)? $target_info->campaign_title : ''}} </h1>
+								<h1 class="Title">{{isset($target_info->campaign_title)? $target_info->campaign_title : ''}} </h1>
+								<div class="col-xs-4 pc-40">
 									<h3 class="secTitle">Survey Results </h3>
+								</div>
+								<div class="col-xs-8 pc-40 float-right" >
+									<a style="margin-right: 1px; float: right" href="{{url('/campaign/excel/'.(isset($_GET['search_campaign_id']) ? $_GET['search_campaign_id'] : ''))}}"><button style="width:inherit !important;" class="btn btn-primary btn-squared btnSubmit"><i class="fa fa-file-excel"></i>   Export This Report To Excel</button></a>
+								</div>
 							</div>
+
 						</div>
 						<div class="row m-35 pc-40">
 							<div class="col-lg-6 col-md-12 col-sm-12 col-xs-12 p-35 pc-40">
