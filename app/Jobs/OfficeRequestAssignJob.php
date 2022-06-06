@@ -159,16 +159,19 @@ class OfficeRequestAssignJob implements ShouldQueue
                 $userJob->request_processes_id = $currentRequestJob->id;
                 $userJob->save();
 
-                $jsonData = array(
-                    "to"=>"dgrAb0UjSyy86fUCLZ64eP:APA91bEVbSZvLNiXZMnBfYlammIpDAnkNWPTAAlQ1WOY7QqPa7mE-nN8z1vnSyVOYNbCRVytoLitSjPoi5Hyvn18aHCzQPT0aKe5ckJKd6OzbXgdwL42qqRun2isAf30urJZbyRKpNz2",
-                    "notification"=> array(
-                        "body" => "Firebase Cloud Message Body",
-                        "title" => "Firebase Cloud Message Title",
-                        "subtitle" => "Firebase Cloud Message Subtitle"
-                    ),
-                );
 
-                PushNotification::AndroidFirbaseNotication($jsonData, 'push_notification');
+                $postdata['to'] = "dgrAb0UjSyy86fUCLZ64eP:APA91bEVbSZvLNiXZMnBfYlammIpDAnkNWPTAAlQ1WOY7QqPa7mE-nN8z1vnSyVOYNbCRVytoLitSjPoi5Hyvn18aHCzQPT0aKe5ckJKd6OzbXgdwL42qqRun2isAf30urJZbyRKpNz2";
+                $postdata['notification']['title'] ="Hi there your have a notification";
+                $postdata['notification']['click_action'] ="CALLINGACTIVITY";
+                $postdata['notification']['body'] ="Surveyer office request notification";
+                $postdata['data']['request_id'] =$this->request_id;
+                $postdata['data']['title'] ="Office Survey Request";
+                $postdata['data']['request_type'] ="office";
+                $postdata['data']['surveyer_id'] =$this->currentSurveyer;
+
+
+
+                PushNotification::AndroidFirbaseNotication($postdata, 'push_notification');
 
                 $pushNofication = new PushNotification();
                 $pushNofication->push_type = 'cpv-surveyer-notification';

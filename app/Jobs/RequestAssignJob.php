@@ -174,17 +174,16 @@ class RequestAssignJob implements ShouldQueue
 
                
 
-                $jsonData = array(
-                    "to"=>"dgrAb0UjSyy86fUCLZ64eP:APA91bEVbSZvLNiXZMnBfYlammIpDAnkNWPTAAlQ1WOY7QqPa7mE-nN8z1vnSyVOYNbCRVytoLitSjPoi5Hyvn18aHCzQPT0aKe5ckJKd6OzbXgdwL42qqRun2isAf30urJZbyRKpNz2",
-                    "notification"=> array(
-                        "title" => '',
-                        "request_id" => $this->request_id,
-                        "request_type" => "residence",
-                        "surveyer_id" => $this->currentSurveyer,
-                    ),
-                );
-
-                PushNotification::AndroidFirbaseNotication($jsonData, 'push_notification');
+                $postdata['to'] = "dgrAb0UjSyy86fUCLZ64eP:APA91bEVbSZvLNiXZMnBfYlammIpDAnkNWPTAAlQ1WOY7QqPa7mE-nN8z1vnSyVOYNbCRVytoLitSjPoi5Hyvn18aHCzQPT0aKe5ckJKd6OzbXgdwL42qqRun2isAf30urJZbyRKpNz2";
+                $postdata['notification']['title'] ="Hi there your have a notification";
+                $postdata['notification']['click_action'] ="CALLINGACTIVITY";
+                $postdata['data']['request_id'] =$this->request_id;
+                $postdata['data']['title'] ="Residence Survey Request";
+                $postdata['data']['request_type'] ="residence";
+                $postdata['data']['surveyer_id'] =$this->currentSurveyer;
+        
+                $response = PushNotification::AndroidFirbaseNotication($postdata, 'push_notification');
+            
                 $pushNofication = new PushNotification();
                 $pushNofication->push_type = 'cpv-surveyer-notification';
                 $pushNofication->push_content_detail = 'Cpv Surveyer Residence Request Notification';
