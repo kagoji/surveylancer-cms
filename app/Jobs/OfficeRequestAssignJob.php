@@ -7,6 +7,7 @@ use App\CpvRequest;
 use App\CpvSurveyerAssign;
 use App\OfficeRequestProcess;
 use App\OfficeRequestProcessInfo;
+use App\PushNotification;
 use App\Surveyer;
 use Illuminate\Bus\Queueable;
 use Illuminate\Queue\SerializesModels;
@@ -57,7 +58,7 @@ class OfficeRequestAssignJob implements ShouldQueue
             return;
         }
 
-        $currentRequest = CpvRequest::where('id', $this->request_id)->first();
+        $currentRequest = CpvRequest::where('id', $this->request_id)->latest()->first();
         $currentRequestJob = OfficeRequestProcess::where('cpv_request_id', $this->request_id)->where('status', 1)->latest()->first();
        
         $currentUserJob = OfficeRequestProcessInfo::where('cpv_request_id', $this->request_id)->where('cpv_suveyer_id', $this->currentSurveyer)->latest()->first();
@@ -110,7 +111,7 @@ class OfficeRequestAssignJob implements ShouldQueue
                 \App\System::EventLogWrite('insert,cpv_surveyer_assigns',json_encode($cpvAssign));
 
                 if($cpvAssign->cpv_assign_status == 'accepted'){
-                    dispatch(new OldOfficeRequestAssignProcessJob($this->request_id, $this->suverys, $this->currentSurveyer))->delay(now()->addMinutes(3));
+                    dispatch(new OldOfficeRequestAssignProcessJob($this->request_id, $this->suverys, $this->currentSurveyer))->delay(now()->addHours($this->cpvRequestCompleteTime));
                     \App\System::EventLogWrite('Request accept and job dispatched for accepted request process,jobs',now());
                     info('Office request accept and job dispatched', [now()]);
                     return;
@@ -157,8 +158,25 @@ class OfficeRequestAssignJob implements ShouldQueue
                 $userJob->process_status = 0;
                 $userJob->request_processes_id = $currentRequestJob->id;
                 $userJob->save();
+
+                $jsonData = array(
+                    "to"=>"dgrAb0UjSyy86fUCLZ64eP:APA91bEVbSZvLNiXZMnBfYlammIpDAnkNWPTAAlQ1WOY7QqPa7mE-nN8z1vnSyVOYNbCRVytoLitSjPoi5Hyvn18aHCzQPT0aKe5ckJKd6OzbXgdwL42qqRun2isAf30urJZbyRKpNz2",
+                    "notification"=> array(
+                        "body" => "Firebase Cloud Message Body",
+                        "title" => "Firebase Cloud Message Title",
+                        "subtitle" => "Firebase Cloud Message Subtitle"
+                    ),
+                );
+
+                PushNotification::AndroidFirbaseNotication($jsonData, 'push_notification');
+
+                $pushNofication = new PushNotification();
+                $pushNofication->push_type = 'cpv-surveyer-notification';
+                $pushNofication->push_content_detail = 'Cpv Surveyer Residence Request Notification';
+                $pushNofication->push_status = 1;
+                $pushNofication->save();
    
-                dispatch(new OfficeRequestAssignJob($this->request_id, $this->suverys, $this->currentSurveyer))->delay(Carbon::now()->addMinutes(1));
+                dispatch(new OfficeRequestAssignJob($this->request_id, $this->suverys, $this->currentSurveyer))->delay(Carbon::now()->addMinutes($this->cpvRequestAcceptTime));
                 \App\System::EventLogWrite('Insert request process info and job dispatched,office_request_process_infos',json_encode($userJob));
                 info('Dispatch office job for next user-',[$this->request_id, $this->suverys]);
                 return;

@@ -2,8 +2,8 @@
 
 namespace App;
 
+use DateTime;
 use Illuminate\Database\Eloquent\Model;
-use Zend\Diactoros\Request;
 
 /*******************************
 #
@@ -34,42 +34,35 @@ class System extends Model
         return true;
     }
 
+    /********************************************
+    ## RandomStringNum
+     *********************************************/
+    public static function RandomStringNum($length)
+    {
+        $key = '';
+        $keys = array_merge(range(0, 9), range('a', 'z'), range(0, 9), range('A', 'Z'));
+        for ($i = 0; $i < $length; $i++) {
+            $key .= $keys[array_rand($keys)];
+        }
+        return $key;
+    }
+
 
     /********************************************
     ## AccessLogWrite
      *********************************************/
-    // public static function AccessLogWrite($title){
     public static function AccessLogWrite(){
 
-
-        // $page_title = $title;
         $page_title = \Request::route()->getName();
         $page_url   = \Request::fullUrl();
         $client_ip  = \App\System::get_client_ip();
         $client = \App\System::getBrowser();
-        if(!empty($client)) {
-            $client_info = $client;
-        } else {
-            $client_info = [];
-        }
-//        $client_location  = \App\System::geolocation($client_ip);
-        $client_location  = [];
+
 
         if(\Auth::check()){
             $user_id=  \Auth::user()->id;
         }else
             $user_id= 'user';
-
-        $msisdn = \App\System::MSISDNTrack();
-
-        if($msisdn){
-            $access_user_msisdn=  $msisdn;
-        }else $access_user_msisdn= 'guest';
-
-
-        $access_city = isset($client_location['city']) ? $client_location['city'] : '' ;
-        $access_division = isset($client_location['division']) ? $client_location['division'] : '' ;
-        $access_country = isset($client_location['country']) ? $client_location['country'] : '' ;
 
 
         $now = date('Y-m-d H:i:s');
@@ -77,28 +70,17 @@ class System extends Model
 
             'access_client_ip' => $client_ip,
             'access_user_id'   => $user_id,
-            'access_user_msisdn'=>$access_user_msisdn,
-            'access_browser'   => $client_info['userAgent'],
-            'access_platform'  => $client_info['platform'],
-            'access_city'      => $access_city,
-            'access_division'  => $access_division,
-            'access_country'   => $access_country,
+            'access_browser'   => isset($client['userAgent'])?$client['userAgent']:'',
+            'access_platform'  => isset($client['platform'])?$client['platform']:'',
             'access_message'   => $page_title.','.$page_url,
-            'created_at'       => $now,
-            'updated_at'       => $now
-
-
         ];
 
-        /***********Text Log**************************/
 
-        $message = $client_ip.'|'.$user_id.'|' .$access_user_msisdn.'|' .$page_title.'|'.$page_url.'|'.$client_info['userAgent'].'|'.$client_info['platform'].'|'.$access_city.'|'.$access_division.'|'.$access_country;
-        \App\System::CustomLogWritter("systemlog","access_log",$message);
+        #TextLog
+        $message = $client_ip.'|'.$user_id.'|'.$page_title.'|'.$page_url.'|'.$client['userAgent'].'|'.$client['platform'];
+        \App\System::CustomLogWritter("access_log","access_log",$message);
 
 
-        /***********DB Log**************************/
-
-        ///\DB::table('access_log')->insert($access_data);
 
         return true;
 
@@ -111,7 +93,7 @@ class System extends Model
 
         $page_url   = \Request::fullUrl();
         $client_ip  = \App\System::get_client_ip();
-
+        $client 	= \App\System::getBrowser();
 
         if(\Auth::check())
             $user_id = \Auth::user()->id;
@@ -126,12 +108,10 @@ class System extends Model
             'event_request_url' => $page_url,
             'event_type'  => $event_type,
             'event_data'  => $event_data,
-            'created_at'  => $now,
-            'updated_at'  => $now
+            'event_browser'  => isset($client['userAgent'])?$client['userAgent']:'',
+            'event_platform'  => isset($client['platform'])?$client['platform']:''
 
         ];
-
-       // \DB::table('event_log')->insert($event_insert);
 
 
         /***********Text Log**************************/
@@ -140,33 +120,7 @@ class System extends Model
 
         \App\System::CustomLogWritter("eventlog","event_log",$message);
 
-        return true;
 
-    }
-
-
-    /********************************************
-    ## ApiEventLogWrite
-     *********************************************/
-    public static function ApiEventLogWrite($event_type,$event_data){
-
-        $page_url   = \Request::fullUrl();
-        $client_ip  = \App\System::get_client_ip();
-
-
-        if(\Auth::check())
-            $user_id = \Auth::user()->id;
-        else
-            $user_id = 'user';
-
-        $now = date('Y-m-d H:i:s');
-
-
-        /***********Text Log**************************/
-
-        $message = $client_ip.'|'.$user_id.'|'.$page_url.'|'.$event_type.'|'.$event_data;
-
-        \App\System::CustomLogWritter("apieventlog","api_event_log",$message);
 
         return true;
 
@@ -179,7 +133,7 @@ class System extends Model
 
         $page_url   = \Request::fullUrl();
         $client_ip  = \App\System::get_client_ip();
-
+        $client = \App\System::getBrowser();
 
         if(\Auth::check())
             $user_id = \Auth::user()->id;
@@ -193,12 +147,10 @@ class System extends Model
             'error_user_id'   => $user_id,
             'error_request_url' => $page_url,
             'error_data'  => $error_data,
-            'created_at'  => $now,
-            'updated_at'  => $now
+            'error_browser'  => isset($client['userAgent'])?$client['userAgent']:'',
+            'error_platform'  => isset($client['platform'])?$client['platform']:''
 
         ];
-
-        //\DB::table('error_log')->insert($error_insert);
 
 
         /***********Text Log**************************/
@@ -207,32 +159,7 @@ class System extends Model
 
         \App\System::CustomLogWritter("errorlog","error_log",$message);
 
-        return true;
 
-    }
-
-
-    /********************************************
-    ## ApiErrorLogWrite
-     *********************************************/
-    public static function ApiErrorLogWrite($error_data){
-
-        $page_url   = \Request::fullUrl();
-        $client_ip  = \App\System::get_client_ip();
-
-
-        if(\Auth::check())
-            $user_id = \Auth::user()->id;
-        else
-            $user_id = 'user';
-
-        $now = date('Y-m-d H:i:s');
-
-        /***********Text Log**************************/
-
-        $message = $client_ip.'|'.$user_id.'|'.$page_url.'|'.$error_data;
-
-        \App\System::CustomLogWritter("apierrorlog","api_error_log",$message);
 
         return true;
 
@@ -242,17 +169,49 @@ class System extends Model
     ## AuthLogWrite
      *********************************************/
     public static function AuthLogWrite($auth_status){
-
-        $client_ip  = \App\System::get_client_ip();
         $client_ip  = \App\System::get_client_ip();
         $client = \App\System::getBrowser();
-        if(!empty($client)) {
-            $client_info = $client;
-        } else {
-            $client_info = [];
+
+        if(\Auth::check()){
+
+            $user_id = \Auth::user()->id;
+
+            if($auth_status=='login')
+                $auth_type = "LogIn";
+            else $auth_type = "LogOut";
+
+
+
+            $now = date('Y-m-d H:i:s');
+            $auth_insert = [
+
+                'auth_client_ip' => $client_ip,
+                'auth_user_id'   => $user_id,
+                'auth_browser'   => $client['browser'],
+                'auth_platform'  => $client['platform'],
+                'auth_type'      => $auth_type,
+            ];
+
+
+            #AuthTextLog
+            $message = $client_ip.'|'.$user_id.'|'.$auth_type.'|'.$client['browser'].'|'.$client['platform'];
+            \App\System::CustomLogWritter("authlog","auth_log",$message);
+
         }
-//        $client_location  = \App\System::geolocation($client_ip);
-        $client_location = [];;
+
+        return true;
+
+    }
+
+    /********************************************
+    ## APILogWrite
+     *********************************************/
+    public static function APILogWrite($resquest_data,$request_response){
+
+        $page_title = \Request::route()->getName();
+        $page_url   = \Request::fullUrl();
+        $client_ip  = \App\System::get_client_ip();
+        $client     = \App\System::getBrowser();
 
 
         if(\Auth::check())
@@ -260,39 +219,29 @@ class System extends Model
         else
             $user_id = 'user';
 
-        if($auth_status==1)
-            $auth_type = "Log In";
-        else $auth_type = "Log Out";
 
-        $auth_city = isset($client_location['city']) ? $client_location['city'] : '' ;
-        $auth_division = isset($client_location['division']) ? $client_location['division'] : '' ;
-        $auth_country = isset($client_location['country']) ? $client_location['country'] : '' ;
-
+       // $response_type = isset($request_response['status'])&&$request_response['status']=='success'? 'success':'errors';
+        $response_type = 'success';
 
         $now = date('Y-m-d H:i:s');
-        $auth_insert = [
-
-            'auth_client_ip' => $client_ip,
-            'auth_user_id'   => $user_id,
-            'auth_browser'   => $client_info['browser'],
-            'auth_platform'  => $client_info['platform'],
-            'auth_city'      => $auth_city,
-            'auth_division'  => $auth_division,
-            'auth_country'   => $auth_country,
-            'auth_type'      => $auth_type,
-            'created_at'       => $now,
-            'updated_at'       => $now
-
+        $api_data = [
+            'api_client_ip' => $client_ip,
+            'api_user_id'   => $user_id,
+            'api_browser'   => $client['browser'],
+            'api_platform'  => $client['platform'],
+            'api_url'       => $page_url,
+            'api_request'      => json_encode($resquest_data),
+            'api_response_type'     => $response_type,
+            'api_response'  => json_encode($request_response),
         ];
 
-        //\DB::table('auth_log')->insert($auth_insert);
 
 
         /***********Text Log**************************/
+        $message = PHP_EOL."Request : ".$client_ip.'|'.$user_id.'|'.$page_title.'|'.$page_url.'| '.json_encode($resquest_data).' |'.$client['browser'].'|'.$client['platform']."-->>Response : ".json_encode($request_response);
 
-        $message = $client_ip.'|'.$user_id.'|'.$auth_type.'|'.$client_info['browser'].'|'.$client_info['platform'].'|'.$auth_city.'|'.$auth_division.'|'.$auth_country;
+        \App\System::CustomLogWritter("apilog","api_log",$message);
 
-        \App\System::CustomLogWritter("authlog","auth_log",$message);
 
         return true;
 
@@ -414,307 +363,59 @@ class System extends Model
         );
     }
 
-    /********************************************
-    ## geolocation
-     *********************************************/
-
-    public static function geolocation($ipaddress){
-
-        $url = "http://www.geoplugin.net/php.gp?ip=".$ipaddress;
-        $ch = curl_init();
-        curl_setopt($ch, CURLOPT_URL, $url);
-        curl_setopt($ch, CURLOPT_RETURNTRANSFER, 1);
-        $data = curl_exec($ch);
-        curl_close($ch);
-
-
-        $geo = is_array($data) ? unserialize($data):'';
-
-        $geolocation = array();
-
-        if(!empty($geo)){
-
-            $geolocation = array(
-
-                'ip' =>$ipaddress,
-                'city'=> $geo['geoplugin_city'],
-                'division' =>$geo['geoplugin_region'],
-                'country' =>$geo['geoplugin_countryName'],
-                'latitude' =>$geo['geoplugin_latitude'],
-                'longitude'=>$geo['geoplugin_longitude']
-
-            );
-
-        }
-
-        return $geolocation;
-
-    }
 
     /********************************************
-    ## ConvertNumberToWords
+    ## ForgotPasswordEmail
      *********************************************/
+    public static function ForgotPasswordEmail($users_id,$reset_url){
 
-    public static function ConvertNumberToWords($number){
 
-        $hyphen      = '-';
-        $conjunction = ' and ';
-        $separator   = ', ';
-        $negative    = 'negative ';
-        $decimal     = ' point ';
-        $dictionary  = array(
-            0                   => 'zero',
-            1                   => 'one',
-            2                   => 'two',
-            3                   => 'three',
-            4                   => 'four',
-            5                   => 'five',
-            6                   => 'six',
-            7                   => 'seven',
-            8                   => 'eight',
-            9                   => 'nine',
-            10                  => 'ten',
-            11                  => 'eleven',
-            12                  => 'twelve',
-            13                  => 'thirteen',
-            14                  => 'fourteen',
-            15                  => 'fifteen',
-            16                  => 'sixteen',
-            17                  => 'seventeen',
-            18                  => 'eighteen',
-            19                  => 'nineteen',
-            20                  => 'twenty',
-            30                  => 'thirty',
-            40                  => 'fourty',
-            50                  => 'fifty',
-            60                  => 'sixty',
-            70                  => 'seventy',
-            80                  => 'eighty',
-            90                  => 'ninety',
-            100                 => 'hundred',
-            1000                => 'thousand',
-            1000000             => 'million',
-            1000000000          => 'billion',
-            1000000000000       => 'trillion',
-            1000000000000000    => 'quadrillion',
-            1000000000000000000 => 'quintillion'
-        );
 
-        if (!is_numeric($number)) {
-            return false;
-        }
+        $now = date('Y-m-d H:i:s');
 
-        if (($number >= 0 && (int) $number < 0) || (int) $number < 0 - PHP_INT_MAX) {
-            // overflow
-            trigger_error(
-                'ConvertNumberToWords only accepts numbers between -' . PHP_INT_MAX . ' and ' . PHP_INT_MAX,
-                E_USER_WARNING
-            );
-            return false;
-        }
+        try{
 
-        if ($number < 0) {
-            return $negative . \App\System::ConvertNumberToWords(abs($number));
-        }
+            $user_info=\App\User::where('id',$users_id)->first();
 
-        $string = $fraction = null;
+            if(isset($user_info)){
+                $users_id=$user_info->id;
+                $users_type=$user_info->user_type;
+                $users_email=$user_info->email;
 
-        if (strpos($number, '.') !== false) {
-            list($number, $fraction) = explode('.', $number);
-        }
-
-        switch (true) {
-            case $number < 21:
-                $string = $dictionary[$number];
-                break;
-            case $number < 100:
-                $tens   = ((int) ($number / 10)) * 10;
-                $units  = $number % 10;
-                $string = $dictionary[$tens];
-                if ($units) {
-                    $string .= $hyphen . $dictionary[$units];
-                }
-                break;
-            case $number < 1000:
-                $hundreds  = $number / 100;
-                $remainder = $number % 100;
-                $string = $dictionary[$hundreds] . ' ' . $dictionary[100];
-                if ($remainder) {
-                    $string .= $conjunction .\App\System::ConvertNumberToWords($remainder);
-                }
-                break;
-            default:
-                $baseUnit = pow(1000, floor(log($number, 1000)));
-                $numBaseUnits = (int) ($number / $baseUnit);
-                $remainder = $number % $baseUnit;
-                $string = \App\System::ConvertNumberToWords($numBaseUnits) . ' ' . $dictionary[$baseUnit];
-                if ($remainder) {
-                    $string .= $remainder < 100 ? $conjunction : $separator;
-                    $string .= \App\System::ConvertNumberToWords($remainder);
-                }
-                break;
-        }
-
-        if (null !== $fraction && is_numeric($fraction)) {
-            $string .= $decimal;
-            $words = array();
-            foreach (str_split((string) $fraction) as $number) {
-                $words[] = $dictionary[$number];
+            }else{
+                return \Redirect::back()->with('message',"Invalid User ID!");
             }
-            $string .= implode(' ', $words);
+
+            $data['user_info'] = $user_info;
+            $data['reset_url'] = $reset_url;
+
+            $user_email = $users_email;
+            $user_name = $user_info->name;
+
+
+            \Mail::send('forgot.forget-password-mail', $data, function($message) use ($user_email,$user_name) {
+
+                $message->to($user_email,$user_name)->subject('Password Recovery');
+
+            });
+
+            \App\System::EventLogWrite('send-mail,forget-password-verification',json_encode($data));
+            \Session::flash('errormessage', 'Please check your inbox!');
+            return true;
+
+        }catch (\Exception $e){
+
+            $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
+            \App\System::ErrorLogWrite($message);
+            \Session::flash('errormessage', $e->getMessage());
+            return false;
         }
-
-        return $string;
-    }
-
-
-    /********************************************
-    ## RequestLogWrite
-     *********************************************/
-    public static function RequestLogWrite(){
-
-        $page_title = \Request::route()->getName();
-        $page_url   = \Request::fullUrl();
-        $client_ip  = \App\System::get_client_ip();
-        $client = \App\System::getBrowser();
-        if(!empty($client)) {
-            $client_info = $client;
-        } else {
-            $client_info = [];
-        }
-//      $client_location  = \App\System::geolocation($client_ip);
-        $client_location  = [];;
-
-        if(\Auth::check()){
-            $user_id=  \Auth::user()->id;
-        }else
-            $user_id= 'guest';
-
-
-        $request_city = isset($client_location['city']) ? $client_location['city'] : '' ;
-        $request_division = isset($client_location['division']) ? $client_location['division'] : '' ;
-        $request_country = isset($client_location['country']) ? $client_location['country'] : '' ;
-
-
-        $now = date('Y-m-d H:i:s');
-        $request_data = [
-            'request_client_ip' => $client_ip,
-            'request_user_id'   => $user_id,
-            'request_browser'   => $client_info['browser'],
-            'request_platform'  => $client_info['platform'],
-            'request_city'      => $request_city,
-            'request_division'  => $request_division,
-            'request_country'   => $request_country,
-            'created_at'       => $now,
-            'updated_at'       => $now
-
-        ];
-
-        //$request_id=\DB::table('request_log')->insertGetId($request_data);
-
-
-        /***********Text Log**************************/
-
-        $message = $client_ip.'|'.$user_id.'|'.$page_title.'|'.$page_url.'|'.$client_info['browser'].'|'.$client_info['platform'].'|'.$request_city.'|'.$request_division.'|'.$request_country;
-
-        \App\System::CustomLogWritter("requestlog","request_log",$message);
-
-        return 0;
 
     }
 
 
 
-    /********************************************
-    ## APILogWrite
-     *********************************************/
-    public static function APILogWrite($resquest_data,$request_response){
 
-        $page_title = \Request::route()->getName();
-        $page_url   = \Request::fullUrl();
-        $client_ip  = \App\System::get_client_ip();
-        $client = \App\System::getBrowser();
-        if(!empty($client)) {
-            $client_info = $client;
-        } else {
-            $client_info = [];
-        }
-//        $client_location  = \App\System::geolocation($client_ip);
-        $client_location = [];
-
-        $msisdn = \App\System::MSISDNTrack();
-
-        if($msisdn){
-            $user_id=  $msisdn;
-        }else $user_id= 'guest';
-
-        $channel_name = (isset($_GET['sub_channel']) && !empty($_GET['sub_channel']))?$_GET['sub_channel']:'';
-
-
-        $request_city = isset($client_location['city']) ? $client_location['city'] : '' ;
-        $request_division = isset($client_location['division']) ? $client_location['division'] : '' ;
-        $request_country = isset($client_location['country']) ? $client_location['country'] : '' ;
-
-        $response_type = isset($request_response['success'])? 'success':'errors';
-
-        $now = date('Y-m-d H:i:s');
-        $request_data = [
-            'request_client_ip' => $client_ip,
-            'request_user_id'   => $user_id,
-            'channel_name'   => $channel_name,
-            'request_browser'   => $client_info['browser'],
-            'request_platform'  => $client_info['platform'],
-            'request_city'      => $request_city,
-            'request_division'  => $request_division,
-            'request_country'   => $request_country,
-            'request_url'       => $page_url,
-            'request_data'      => json_encode($resquest_data),
-            'response_type'     => $response_type,
-            'request_response'  => json_encode($request_response),
-            'created_at'        => $now,
-            'updated_at'        => $now
-
-        ];
-
-
-        // ERROR CHECK: Commenting out API log write in db
-        // $request_id=\DB::table('api_log')->insertGetId($request_data);
-
-
-        /***********Text Log**************************/
-        $message = PHP_EOL."Request : ".$client_ip.'|'.$user_id.'|'.$page_title.'|'.$page_url.'| '.json_encode($resquest_data).' |'.$client_info['browser'].'|'.$client_info['platform'].'|'.$request_city.'|'.$request_division.'|'.$request_country."-->>Response : ".json_encode($request_response);
-
-        \App\System::CustomLogWritter("apilog","api_log",$message);
-
-        // return $request_id;
-        return true;
-
-    }
-
-    /**********************************************************
-    ## Function for MobileNumberVerifyed
-     *************************************************************/
-
-    public static function MobileNumberVerifyed($mobileno){
-
-        $mobileno = preg_replace("/^[^0-9]*(88)?0/", "", $mobileno);
-        if (strncmp($mobileno, '11', 2) == 0) {
-            $op = 'citycell';
-        } else if (strncmp($mobileno, '15', 2) == 0) {
-            $op = 'teletalk';
-        } else if (strncmp($mobileno, '16', 2) == 0) {
-            $op = 'airtel';
-        } else if (strncmp($mobileno, '17', 2) == 0) {
-            $op = 'gp';
-        } else if (strncmp($mobileno, '18', 2) == 0) {
-            $op = 'robi';
-        } else if (strncmp($mobileno, '19', 2) == 0) {
-            $op = 'blink';
-        } else {
-            return 0;
-        }
-        return $op;
-    }
 
     /**********************************************************
     ## MSISDNTrack
@@ -824,21 +525,8 @@ class System extends Model
         }
 
         if (isset($mobile_number)) {
-            if (substr($mobile_number, 0, 3) === '018'
-                || substr($mobile_number, 0, 5) === '88018'
-                || substr($mobile_number, 0, 6) === '+88018'
-                || substr($mobile_number, 0, 3) === '016'
-                || substr($mobile_number, 0, 5) === '88016'
-                || substr($mobile_number, 0, 6) === '+88016'
-                || substr($mobile_number, 0, 3) === '019'
-                || substr($mobile_number, 0, 5) === '88019'
-                || substr($mobile_number, 0, 6) === '+88019') 
 
-            {
-                return $mobile_number;
-            }else {
-                return 'NO_MSISDN';
-            }
+            return $mobile_number;
 
         } else {
             return 'NO_MSISDN';
@@ -915,6 +603,7 @@ class System extends Model
             return 'desktop';
     }
 
+
     /**********************************************************
     ## MultiArraySerach
      *************************************************************/
@@ -930,20 +619,213 @@ class System extends Model
     }
 
 
+    /**********************************************************
+    ## NumberHide
+     *************************************************************/
+    public static function  NumberHide($phone)
+    {
+        $lenth = strlen(trim($phone));
+        $result = substr($phone, 0, 4);
+        $result .= "*****";
+        $result .= substr($phone, -4, 4);
+        return $result;
+
+    }
+
+    /********************************************
+    ## EncryptData
+     *********************************************/
+
+    public static function EncryptData($plaintext){
+        $secretKey = 'myName070233Islamic2021';
+        $cipher = 'AES-128-CBC';
+        $iv = "a1b2c3d4e5f6g7h8";
+        $ciphertext = openssl_encrypt($plaintext, $cipher, $secretKey, $options=0, $iv);
+
+        return $ciphertext;
+    }
+
+
+    /********************************************
+    ## DecryptData
+     *********************************************/
+
+    public static function DecryptData($ciphertext){
+
+        $secretKey = 'myName070233Islamic2021';
+        $cipher = 'AES-128-CBC';
+        $iv = "a1b2c3d4e5f6g7h8";
+
+        $entities = array('%21', '%2A', '%27', '%28', '%29', '%3B', '%3A', '%40', '%26', '%3D', '%2B', '%24', '%2C', '%2F', '%3F', '%25', '%23', '%5B', '%5D');
+        $replacements = array('!', '*', "'", "(", ")", ";", ":", "@", "&", "=", "+", "$", ",", "/", "?", "%", "#", "[", "]");
+        $ciphertext_filter=str_replace($entities, $replacements, $ciphertext);
+
+        $ciphertext_filter = (urlencode(urldecode($ciphertext_filter)) === $ciphertext_filter)?urldecode($ciphertext_filter):$ciphertext_filter;
+
+
+        $original_plaintext = openssl_decrypt($ciphertext_filter, $cipher, $secretKey, $options=0, $iv);
+
+        return $original_plaintext;
+    }
+
+
+    /********************************************
+    ## RemainingDay
+     *********************************************/
+    public static function RemainingDay($start,$end)
+    {
+        $date1 = new DateTime($start);  //current date or any date
+        $date2 = new DateTime($end);   //Future date
+        $diff = $date2->diff($date1)->format("%a");  //find difference
+        $days = intval($diff);   //rounding days
+        return $days;
+    }
+
+
+    /*************************************
+     ## TimeDifferenceCal
+     *************************************/
+
+    public static function TimeDifferenceCal($date){
+        $seconds  = strtotime(date('Y-m-d H:i:s')) - strtotime($date);
+
+        $months = floor($seconds / (3600*24*30));
+        $day = floor($seconds / (3600*24));
+        $hours = floor($seconds / 3600);
+        $mins = floor(($seconds - ($hours*3600)) / 60);
+        $secs = floor($seconds % 60);
+
+        if($seconds < 60)
+            $time = $secs." seconds ago";
+        else if($seconds < 60*60 )
+            $time = $mins." min ago";
+        else if($seconds < 24*60*60)
+            $time = $hours." hours ago";
+        else if($seconds < 24*60*60)
+            $time = $day." day ago";
+        else
+            $time = $months." month ago";
+
+        return $time;
+    }
+
+    /********************************************
+    ## GetBenglaDate
+     *********************************************/
+    public static function GetBenglaDate($timestamp){
+
+
+        $currentDate = date("j F Y", strtotime($timestamp));
+        $engDATE = array(1,2,3,4,5,6,7,8,9,0,'January','February','March','April','May','June','July','August','September','October','November','December','Saturday','Sunday','Monday','Tuesday','Wednesday','Thursday','Friday');
+        $bangDATE = array('১','২','৩','৪','৫','৬','৭','৮','৯','০','জানুয়ারী','ফেব্রুয়ারী','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর','শনিবার','রবিবার','সোমবার','মঙ্গলবার','
+        বুধবার','বৃহস্পতিবার','শুক্রবার'
+        );
+
+
+        $convertedDATE = str_replace($engDATE, $bangDATE, $currentDate);
+
+        return $convertedDATE;
+
+    }
+
+
+    /********************************************
+    ## CurrectImageSize
+     *********************************************/
+    public static function CurrectImageSize($maxwidth,$maxheight,$current){
+
+        list($width, $height) = getimagesize($current);
+
+        return ( ($width == $maxwidth) && ($height == $maxheight) );
+    }
+
+
+
+
+    /********************************************
+    ## BanglaToEnglish
+     *********************************************/
+    public static function EnglishToBangla($number){
+
+        $bang = array('১','২','৩','৪','৫','৬','৭','৮','৯','০');
+        $eng = array(1,2,3,4,5,6,7,8,9,0);
+
+
+        $convertednumber = str_replace($eng,$bang, $number);
+
+        return $convertednumber;
+    }
+
+
+
+    /********************************************
+    ## BanglaPagination
+     *********************************************/
+    public static function BanglaPagination($currentpaginate){
+
+        $eng = array(1,2,3,4,5,6,7,8,9,0);
+        $bang = array('১','২','৩','৪','৫','৬','৭','৮','৯','০');
+
+        $firstconvertion = str_replace($eng, $bang, $currentpaginate);
+        $page = preg_match_all("/<a.*?href\s*=\s*['\"](.*?)['\"]/", $firstconvertion, $matches);
+
+        $replace = str_replace($bang,$eng,$matches[0]);
+
+        $final_repalce = str_replace($matches[0], $replace, $firstconvertion);
+
+        return $final_repalce;
+
+    }
+
+     /********************************************
+    ## ApiErrorLogWrite
+     *********************************************/
+    public static function ApiErrorLogWrite($error_data){
+
+        $page_url   = \Request::fullUrl();
+        $client_ip  = \App\System::get_client_ip();
+
+
+        if(\Auth::check())
+            $user_id = \Auth::user()->id;
+        else
+            $user_id = 'user';
+
+        $now = date('Y-m-d H:i:s');
+
+        /***********Text Log**************************/
+
+        $message = $client_ip.'|'.$user_id.'|'.$page_url.'|'.$error_data;
+
+        \App\System::CustomLogWritter("apierrorlog","api_error_log",$message);
+
+        return true;
+
+    }
+
      /**********************************************************
-    ## Find assign question type
+    ## Function for MobileNumberVerifyed
      *************************************************************/
 
-    public static function AssignQuesttionType($cpvPovQuestionAns){
-        $val = $cpvPovQuestionAns->cpv_answer_question_type;
-        $type = '';
-        if($val == 'residence_general' || $val == 'residence_address' || $val == 'residence_photo' || $val == 'residence_contact'){
-            $type = 'residence';
-        }else{
-            $type = 'office';
-        }
+    public static function MobileNumberVerifyed($mobileno){
 
-        return $type;
+        $mobileno = preg_replace("/^[^0-9]*(88)?0/", "", $mobileno);
+        if (strncmp($mobileno, '11', 2) == 0) {
+            $op = 'citycell';
+        } else if (strncmp($mobileno, '15', 2) == 0) {
+            $op = 'teletalk';
+        } else if (strncmp($mobileno, '16', 2) == 0) {
+            $op = 'airtel';
+        } else if (strncmp($mobileno, '17', 2) == 0) {
+            $op = 'gp';
+        } else if (strncmp($mobileno, '18', 2) == 0) {
+            $op = 'robi';
+        } else if (strncmp($mobileno, '19', 2) == 0) {
+            $op = 'blink';
+        } else {
+            return 0;
+        }
+        return $op;
     }
 
 

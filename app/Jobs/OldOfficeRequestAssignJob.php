@@ -6,6 +6,7 @@ use App\CpvRequest;
 use App\CpvSurveyerAssign;
 use App\OfficeRequestProcess;
 use App\OfficeRequestProcessInfo;
+use App\PushNotification;
 use App\Surveyer;
 use Illuminate\Bus\Queueable;
 use Illuminate\Queue\SerializesModels;
@@ -51,7 +52,7 @@ class OldOfficeRequestAssignJob implements ShouldQueue
         $this->cpvRequestCompleteTime = env("CPV_RQUEST_COMPLETE_DURATION", "2");
         info('Old office job processing id-',[$this->request_id, $this->suverys]);
 
-        $currentRequest = CpvRequest::where('id', $this->request_id)->first();
+        $currentRequest = CpvRequest::where('id', $this->request_id)->latest()->first();
         $currentRequestJob = OfficeRequestProcess::where('cpv_request_id', $this->request_id)->where('status', 1)->latest()->first();
 
         $currentUserJob = OfficeRequestProcessInfo::where('cpv_request_id', $this->request_id)
@@ -111,7 +112,7 @@ class OldOfficeRequestAssignJob implements ShouldQueue
                 \App\System::EventLogWrite('insert,cpv_surveyer_assigns',json_encode($cpvAssign));
     
                 if($request->cpv_request_status == 'accepted'){
-                    dispatch(new OldOfficeRequestAssignProcessJob($this->request_id, $this->suverys, $this->currentSurveyer))->delay(now()->addMinutes(60));
+                    dispatch(new OldOfficeRequestAssignProcessJob($this->request_id, $this->suverys, $this->currentSurveyer))->delay(now()->addHours($this->cpvRequestCompleteTime));
                     \App\System::EventLogWrite('Request accept and job dispatched for accepted request,jobs',now());
                     info('Old office request accept and job dispatched', [now()]);
                     return;
@@ -161,7 +162,25 @@ class OldOfficeRequestAssignJob implements ShouldQueue
                 $userJob->request_processes_id = $currentRequestJob->id;
                 $userJob->save();
 
-                dispatch(new OldOfficeRequestAssignJob($this->request_id, $this->suverys, $this->currentSurveyer))->delay(Carbon::now()->addMinutes(5));
+                $jsonData = array(
+                    "to"=>"dgrAb0UjSyy86fUCLZ64eP:APA91bEVbSZvLNiXZMnBfYlammIpDAnkNWPTAAlQ1WOY7QqPa7mE-nN8z1vnSyVOYNbCRVytoLitSjPoi5Hyvn18aHCzQPT0aKe5ckJKd6OzbXgdwL42qqRun2isAf30urJZbyRKpNz2",
+                    "notification"=> array(
+                        "title" => '',
+                        "request_id" => $this->request_id,
+                        "request_type" => "residence",
+                        "surveyer_id" => $this->currentSurveyer,
+                    ),
+                );
+
+                PushNotification::AndroidFirbaseNotication($jsonData, 'push_notification');
+                $pushNofication = new PushNotification();
+                $pushNofication->push_type = 'cpv-surveyer-notification';
+                $pushNofication->push_content_detail = 'Cpv Surveyer Residence Request Notification';
+                $pushNofication->push_status = 1;
+                $pushNofication->save();
+
+                
+                dispatch(new OldOfficeRequestAssignJob($this->request_id, $this->suverys, $this->currentSurveyer))->delay(Carbon::now()->addMinutes($this->cpvRequestAcceptTime));
                 \App\System::EventLogWrite('Insert request process info and job dispatched,office_request_process_infos',json_encode($userJob));
                 info('Dispatch old office job for next user-',[$this->request_id, $this->suverys]);
                 return;
