@@ -203,7 +203,7 @@ class RequestAssignJob implements ShouldQueue
                 $pushNofication->save();
                 
                 dispatch(new RequestAssignJob($this->request_id, $this->suverys, $this->currentSurveyer))->delay(Carbon::now()->addMinutes($this->cpvRequestAcceptTime));
-                \App\System::EventLogWrite('Insert process info and job dispatched,request_process_info, jobs',json_encode($cpvAssign));
+                \App\System::EventLogWrite('Insert process info and job dispatched,request_process_info, jobs',json_encode($userJob));
                 info('Job dispatch for new user', [now()]);
                 return;
             } catch (\Exception $e) {
