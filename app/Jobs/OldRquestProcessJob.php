@@ -2,8 +2,10 @@
 
 namespace App\Jobs;
 
+use App\CpvAppToken;
 use App\CpvRequest;
 use App\CpvSurveyerAssign;
+use App\OfficeRequestProcessInfo;
 use App\PushNotification;
 use App\RequestProcess;
 use App\RequestProcessInfo;
@@ -113,7 +115,7 @@ class OldRquestProcessJob implements ShouldQueue
                 \App\System::EventLogWrite('insert,cpv_surveyer_assigns',json_encode($cpvAssign));
     
                 if($request->cpv_request_status == 'accepted'){
-                    dispatch(new RequestAssignProcessJob($this->request_id, $this->suverys, $this->currentSurveyer))->delay(now()->addHours($this->cpvRequestCompleteTime));
+                    dispatch(new RequestAssignProcessJob($this->request_id, $this->suverys, $this->currentSurveyer))->delay(now()->addMinutes($this->cpvRequestCompleteTime));
                     \App\System::EventLogWrite('Request accept and job dispatched for accepted request,jobs',now());
                     info('Request accept and job dispatched', [now()]);
                     return;
@@ -157,6 +159,13 @@ class OldRquestProcessJob implements ShouldQueue
         if(!isset($currentUserJob) && isset($currentRequestJob)){
 
             try {
+
+                $sameSurveyer = OfficeRequestProcessInfo::where('cpv_suveyer_id', $this->currentSurveyer)->latest()->first();
+
+                if($sameSurveyer && $sameSurveyer->process_status === 0){
+                    dispatch(new OldRquestProcessJob($this->request_id, $this->suverys, $this->currentSurveyer))->delay(Carbon::now()->addMinutes($this->cpvRequestAcceptTime));
+                    return;
+                }
   
                 $userJob = new RequestProcessInfo();
                 $userJob->cpv_suveyer_id = $this->currentSurveyer;
@@ -165,10 +174,14 @@ class OldRquestProcessJob implements ShouldQueue
                 $userJob->request_processes_id = $currentRequestJob->id;
                 $userJob->save();
 
-                $postdata['to'] = "dgrAb0UjSyy86fUCLZ64eP:APA91bEVbSZvLNiXZMnBfYlammIpDAnkNWPTAAlQ1WOY7QqPa7mE-nN8z1vnSyVOYNbCRVytoLitSjPoi5Hyvn18aHCzQPT0aKe5ckJKd6OzbXgdwL42qqRun2isAf30urJZbyRKpNz2";
+                $token = CpvAppToken::where('surveyer_id', $this->currentSurveyer)->first();
+
+
+                $postdata['to'] = $token->app_key;
                 $postdata['notification']['title'] ="Hi there your have a notification";
                 $postdata['notification']['click_action'] ="CALLINGACTIVITY";
                 $postdata['notification']['body'] ="Surveyer office request notification";
+                $postdata['notification']['sound'] ="default";
                 $postdata['data']['request_id'] =$this->request_id;
                 $postdata['data']['title'] ="Residence Survey Request";
                 $postdata['data']['request_type'] ="residence";
