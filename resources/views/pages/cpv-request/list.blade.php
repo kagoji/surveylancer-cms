@@ -183,8 +183,8 @@
                                 ?>
                                 @forelse ($triedSurveyers as $surveyer)
                                     @php
-                                        $process = \App\RequestProcessInfo::where('cpv_request_id', $_REQUEST['request_id'])->where('cpv_suveyer_id', $surveyer->id)->first();
-                                        $officeProcess = \App\OfficeRequestProcessInfo::where('cpv_request_id', $_REQUEST['request_id'])->where('cpv_suveyer_id', $surveyer->id)->first();
+                                        $process = \App\RequestProcessInfo::where('cpv_request_id', $_REQUEST['request_id'])->where('cpv_suveyer_id', $surveyer->id)->latest()->first();
+                                        $officeProcess = \App\OfficeRequestProcessInfo::where('cpv_request_id', $_REQUEST['request_id'])->where('cpv_suveyer_id', $surveyer->id)->latest()->first();
                                     @endphp
                                     <tr>
                                         <td class="center">{{ $surveyer->id }}</td>
