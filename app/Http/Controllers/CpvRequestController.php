@@ -427,9 +427,9 @@ class CpvRequestController extends Controller
             if(isset($oldJobRquest)){
                 try {
                     #Old residence request assign
-                    $rejectedSurveyer = RequestProcessInfo::where('request_processes_id', $oldJobRquest->id)->whereIn('process_status', [2])->get()->pluck('cpv_suveyer_id')->toArray() ?? [];
+                    $acceptedSurveyer = RequestProcessInfo::where('request_processes_id', $oldJobRquest->id)->whereIn('process_status', [1,3])->get()->pluck('cpv_suveyer_id')->toArray() ?? [];
 
-                    $oldServeyers = Surveyer::whereIn('id', array_merge($authorizedSurveyer, $surveyers, $rejectedSurveyer))
+                    $oldServeyers = Surveyer::whereIn('id', array_merge($authorizedSurveyer, $acceptedSurveyer))
                         ->where('surveyer_district', $district->cpv_question_answer ?? '')
                         ->where('surveyer_post_code',$residence_postal_code->cpv_question_answer ?? '')
                         ->get()->pluck('id')->toArray();
@@ -483,13 +483,13 @@ class CpvRequestController extends Controller
                 try {
 
                     #Old office request assign
-                    $rejectedOfficeSurveyers = OfficeRequestProcessInfo::where('request_processes_id', $oldOfficeJobRquest->id)
+                    $accecptedSurveyers = OfficeRequestProcessInfo::where('request_processes_id', $oldOfficeJobRquest->id)
                         ->whereIn('process_status', [1,3])
                         ->get()
                         ->pluck('cpv_suveyer_id')
                         ->toArray() ?? [];
 
-                    $oldOfficeSurveyers = Surveyer::whereIn('id', array_merge($authorizedSurveyer, $officeSurveyers, $rejectedOfficeSurveyers))
+                    $oldOfficeSurveyers = Surveyer::whereIn('id', array_merge($authorizedSurveyer, $accecptedSurveyers))
                         ->where('surveyer_district', $officeAddress->cpv_question_answer ?? '')
                         ->where('surveyer_post_code',$office_postal_code->cpv_question_answer ?? '')
                         ->get()->pluck('id')->toArray();
