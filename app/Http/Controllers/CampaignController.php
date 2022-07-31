@@ -39,10 +39,10 @@ class CampaignController extends Controller
                     });
                 }
             })
-                // ->join('report_tbl', 'report_tbl.report_campaign_id', '=', 'campaign_tbl.id')
-                // ->select('campaign_tbl.*','report_tbl.report_campaign_id','report_tbl.number_of_participant')
-                ->orderBy('campaign_tbl.id','DESC')
-                ->paginate(20);
+            ->leftJoin('category_tbl', 'campaign_tbl.campaign_category', '=', 'category_tbl.id')
+            ->select('campaign_tbl.*','category_tbl.category_name')
+            ->orderBy('campaign_tbl.id','DESC')
+            ->paginate(20);
 
             $campaign_status = isset($_GET['campaign_status'])? $_GET['campaign_status']:0;
 
@@ -53,7 +53,10 @@ class CampaignController extends Controller
             $data['all_content'] = $all_content;
 
         } else{
-            $all_content= \App\Campaign::orderBy('campaign_tbl.id','DESC')->paginate(20);
+            $all_content= \App\Campaign::orderBy('campaign_tbl.id','DESC')
+            ->leftJoin('category_tbl', 'campaign_tbl.campaign_category', '=', 'category_tbl.id')
+            ->select('campaign_tbl.*','category_tbl.category_name')
+            ->paginate(20);
             $all_content->setPath(url('/campaign/list'));
             $pagination = $all_content->render();
             $data['perPage'] = $all_content->perPage();
