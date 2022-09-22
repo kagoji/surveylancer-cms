@@ -14,7 +14,7 @@ class AddColumnInDemoQuestionTable extends Migration
     public function up()
     {
         Schema::table('demo_question_tbl', function (Blueprint $table) {
-            $table->string('question_answer_type')->after('question_type')->nullable()->default('mcq');
+            $table->string('answer_type')->after('question_type')->nullable()->default('mcq');
         });
     }
 
