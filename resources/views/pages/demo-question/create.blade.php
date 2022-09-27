@@ -76,7 +76,7 @@
 
                                                         @if(!empty($category_info))
                                                         @foreach($category_info as $key =>$list)
-                                                            <option value="{{$list->id}}">{{$list->template_category_name}}</option>
+                                                            <option value="{{$list->id}}">{{$list->category_name}}</option>
                                                         @endforeach
                                                         @endif
 
@@ -94,6 +94,24 @@
                                                         <!-- <option value="">&nbsp;Please Select a Type</option> -->
                                                         <option value="single">Single</option>
                                                         <option value="multi">Multi</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                            <div class="form-group">
+                                                <label class="col-sm-3 control-label">
+                                                    <strong>Question Answer Type</strong>
+                                                    <span class="symbol required" aria-required="true"></span>
+                                                </label>
+                                                <div class="col-sm-6">
+                                                    <select id="option_image" class="form-control search-select" name="answer_type">
+                                                        <option value="">&nbsp;Please Select a Type</option>
+                                                        <option value="mcq">MCQ</option>
+                                                        <option value="rating">Rating</option>
+                                                        <option value="matrix">Matrix</option>
+                                                        <option value="dropdown">Dropdown</option>
+                                                        <option value="image">Image</option>
+                                                        <option value="slider">Slider</option>
+                                                        <option value="text">Text</option>
                                                     </select>
                                                 </div>
                                             </div>

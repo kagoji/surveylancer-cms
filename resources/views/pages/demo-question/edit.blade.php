@@ -69,7 +69,7 @@
 
                                     @if(!empty($category_info))
                                     @foreach($category_info as $key =>$list)
-                                        <option {{($edit->question_category == $list->id) ? "selected" :''}} value="{{$list->id}}">{{$list->template_category_name}}</option>
+                                        <option {{($edit->question_category == $list->id) ? "selected" :''}} value="{{$list->id}}">{{$list->category_name}}</option>
                                     @endforeach
                                     @endif
 
@@ -87,6 +87,26 @@
                                     <option value="">&nbsp;Please Select a Type</option>
                                     <option {{($edit->question_type == 'multi') ? "selected" :''}} value="multi">Multi</option>
                                     <option {{($edit->question_type == 'single') ? "selected" :''}} value="single">Single</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="col-sm-3 control-label">
+                                <strong>Question Answer Type</strong>
+                                <span class="symbol required" aria-required="true"></span>
+                            </label>
+                            <div class="col-sm-6">
+                                <select id="option_image" class="form-control search-select" name="answer_type">
+                                    <option {{($edit->answer_type == 'mcq') ? "selected" :''}}  value="mcq">MCQ</option>
+                                    <option {{($edit->answer_type == 'rating') ? "selected" :''}}  value="rating">Rating</option>
+                                    <option {{($edit->answer_type == 'matrix') ? "selected" :''}}  value="matrix">Matrix</option>
+                                    <option {{($edit->answer_type == 'dropdown') ? "selected" :''}}  value="dropdown">Dropdown</option>
+                                    <option {{($edit->answer_type == 'image') ? "selected" :''}}  value="image">Image</option>
+                                    <option {{($edit->answer_type == 'flash_image') ? "selected" :''}}  value="flash_image">Flash Image</option>
+                                    <option {{($edit->answer_type == 'slider') ? "selected" :''}}  value="slider">Slider</option>
+                                    <option {{($edit->answer_type == 'text') ? "selected" :''}}  value="text">Text</option>
+                                    <option {{($edit->answer_type == 'audio') ? "selected" :''}}  value="audio">Audio</option>
                                 </select>
                             </div>
                         </div>

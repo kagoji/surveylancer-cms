@@ -124,7 +124,7 @@
                                 @foreach($all_content as $key => $question)
                                     <tr>
                                         <td>{{($key+1+($perPage*$page))}}</td>
-                                        <td>{{$question->template_category_name}}</td>
+                                        <td>{{$question->category_name}}</td>
                                         <td>{{$question->question_title}}</td>
                                         <td>{{$question->question_option_1}}</td>
                                         <td>{{$question->question_option_2}}</td>

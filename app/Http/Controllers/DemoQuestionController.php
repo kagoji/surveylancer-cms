@@ -42,9 +42,9 @@ class DemoQuestionController extends Controller
                     });
                 }
             })
-            	->join('template_category_tbl', 'template_category_tbl.id', '=', 'demo_question_tbl.question_category')
+            	->join('category_tbl', 'category_tbl.id', '=', 'demo_question_tbl.question_category')
                 ->orderBy('demo_question_tbl.id','DESC')
-            	->select('demo_question_tbl.*','template_category_tbl.template_category_name')
+            	->select('demo_question_tbl.*','category_tbl.category_name')
                 ->paginate(20);
 
             $question_status = isset($_GET['question_status'])? $_GET['question_status']:0;
@@ -58,9 +58,9 @@ class DemoQuestionController extends Controller
 
         } else{
             $all_content=\DB::table('demo_question_tbl')
-            	->join('template_category_tbl', 'template_category_tbl.id', '=', 'demo_question_tbl.question_category')
+            	->join('category_tbl', 'category_tbl.id', '=', 'demo_question_tbl.question_category')
             	->orderBy('demo_question_tbl.id','DESC')
-            	->select('demo_question_tbl.*','template_category_tbl.template_category_name')
+            	->select('demo_question_tbl.*','category_tbl.category_name')
             	->paginate(20);
             $all_content->setPath(url('/demo/question/list'));
             $pagination = $all_content->render();
@@ -70,7 +70,11 @@ class DemoQuestionController extends Controller
 
         }
 
-        $data['category_info'] = \App\TemplateCategory::getAllActiveContent();
+
+//                echo '<pre>';
+//        print_r($data);exit;
+
+        $data['category_info'] = \App\Category::getAllActiveContent();
         $data['page_title'] = $this->page_title;
         $data['page_desc'] = $this->page_desc;
         return view('pages.demo-question.index',$data);
@@ -81,7 +85,8 @@ class DemoQuestionController extends Controller
      *********************************************/
     public function Create()
     {
-        $data['category_info'] = \App\TemplateCategory::getAllActiveContent();
+//        $data['category_info'] = \App\Category::getAllActiveContent();
+        $data['category_info'] = \App\Category::getAllActiveContent();
         $data['page_title'] = $this->page_title;
         $data['page_desc'] = $this->page_desc;
         return view('pages.demo-question.create',$data);
@@ -92,6 +97,7 @@ class DemoQuestionController extends Controller
      *********************************************/
     public function Store(Request $request)
     {
+
         $v = \Validator::make($request->all(), [
             'question_title' => 'required',
             'question_type' => 'required',
@@ -135,6 +141,7 @@ class DemoQuestionController extends Controller
                 $data['question_category_name']=$question_category_name;
                 $data['question_title']=$request->input('question_title');
                 $data['question_type']=$request->input('question_type');
+                $data['answer_type']=$request->input('answer_type');
                 $data['question_option_1']=$request->input('question_option_1');
                 $data['question_option_2']=$request->input('question_option_2');
                 $data['question_option_3']=$request->input('question_option_3');
@@ -211,7 +218,7 @@ class DemoQuestionController extends Controller
     public function Edit($id)
     {
         $data['edit'] = \DB::table('demo_question_tbl')->where('id', $id)->first();
-        $data['category_info'] = \App\TemplateCategory::getAllActiveContent();
+        $data['category_info'] = \App\Category::getAllActiveContent();
         $data['page_title'] = $this->page_title;
         $data['page_desc'] = $this->page_desc;
         return view('pages.demo-question.edit',$data);
@@ -222,6 +229,8 @@ class DemoQuestionController extends Controller
      *********************************************/
     public function Update(Request $request, $id)
     {
+//        echo '<pre>';
+//        print_r($request->all());exit;
         $v = \Validator::make($request->all(), [
             'question_title' => 'required',
             'question_type' => 'required',
@@ -239,9 +248,9 @@ class DemoQuestionController extends Controller
 
                 $question_category=$request->input('question_category');
 
-                $category_info = \DB::table('template_category_tbl')->where('id',$question_category)->first();
+                $category_info = \DB::table('category_tbl')->where('id',$question_category)->first();
                 if(!empty($category_info)){
-                    $question_category_name=$category_info->template_category_name;
+                    $question_category_name=$category_info->category_name;
                 }else{
                     return redirect()->back()->with('errormessage','Invalid Category');
                 }
@@ -270,6 +279,7 @@ class DemoQuestionController extends Controller
                 $data['question_category_name']=$question_category_name;
                 $data['question_title']=$request->input('question_title');
                 $data['question_type']=$request->input('question_type');
+                $data['answer_type']=$request->input('answer_type');
                 $data['question_option_1']=$request->input('question_option_1');
                 $data['question_option_2']=$request->input('question_option_2');
                 $data['question_option_3']=$request->input('question_option_3');
