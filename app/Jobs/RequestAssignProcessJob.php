@@ -39,7 +39,7 @@ class RequestAssignProcessJob implements ShouldQueue
      */
     public function handle()
     {
-        $currentRequest = CpvRequest::where('id', $this->request_id)->first();
+        $currentRequest = CpvRequest::where('id', $this->request_id)->latest()->first();
         $oldJobRquest = RequestProcess::where('cpv_request_id', $this->request_id)->where('status', 2)->latest()->first();
         $cpvAssign = CpvSurveyerAssign::where('cpv_assign_request_id', $this->request_id)
             ->where('cpv_assign_surveyer_id', $this->currentSurveyer)

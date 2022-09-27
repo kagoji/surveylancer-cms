@@ -82,6 +82,7 @@
                                             <th>#</th>
                                             <th>Campaign Name</th>
                                             <th>Campaign Title</th>
+                                            
                                             <th>Requester Number</th>
                                             <th>Start Date</th>
                                             <th>End Date</th>
@@ -89,9 +90,11 @@
                                             <th>Total Cost</th>
                                             <th>Cost Paid</th>
                                             <th>Target User</th>
-                                            <th>Total Zone</th>
+                                            {{-- <th>Total Zone</th> --}}
+                                            <th>Category</th>
                                             <th>Campaign For</th>
-                                            <th>Description</th>
+                                            {{-- <th>Description</th> --}}
+                                            <th>Create Date</th>
                                             <th>Paid Campaign</th>
                                             <th>Is Conditional?</th>
                                             <th>Campaign Status</th>
@@ -115,9 +118,11 @@
                                                     <td>{{ $list->campaign_total_cost }}</td>
                                                     <td>{{ $list->campaign_total_cost_paid }}</td>
                                                     <td>{{ $list->campaign_target_user }}</td>
-                                                    <td>{{ $list->campaign_total_num_of_zone }}</td>
+                                                    {{-- <td>{{ $list->campaign_total_num_of_zone }}</td> --}}
+                                                    <td>{{ $list->category_name }}</td>
                                                     <td>{{ strtoupper($list->campaign_for) }}</td>
-                                                    <td>{{ str_limit($list->campaign_description, 15)  }}</td>
+                                                    {{-- <td>{{ str_limit($list->campaign_description, 15)  }}</td> --}}
+                                                    <td>{{ date('Y-m-d',strtotime($list->created_at)) }}</td>
 
                                                     <td>
                                                         @if($list->is_paid_campaign == 1)

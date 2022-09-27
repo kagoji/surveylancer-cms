@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\CpvAppToken;
 use App\CpvQuestion;
 use App\CpvQuestionAnswerConsumer;
 use App\CpvQuestionAnswerProvider;
@@ -17,6 +18,7 @@ use App\RequestProcess;
 use App\RequestProcessInfo;
 use App\Surveyer;
 use App\System;
+use App\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Notification;
@@ -79,9 +81,12 @@ class CpvRequestController extends Controller
                     ->where('cpv_answer_question_title', 'Postal Code')
                     ->pluck('cpv_question_answer')->first();
             
+            $authorizedSurveyer = CpvAppToken::get()->pluck('surveyer_id')->toArray();
+            
             #Residence surveyer
-            $surveyers = Surveyer::whereIn('surveyer_district', [$district, $officeAddress])
-                    ->orWhere('surveyer_post_code',[ $residence_postal_code ?? '', $office_postal_code ?? ''])
+            $surveyers = Surveyer::whereIn('id', $authorizedSurveyer)
+                    ->whereIn('surveyer_district', [$district, $officeAddress])
+                    ->whereIn('surveyer_post_code',[ $residence_postal_code ?? '', $office_postal_code ?? ''])
                     ->paginate(10);
 
             $data['triedSurveyers'] = $surveyers;
@@ -401,15 +406,19 @@ class CpvRequestController extends Controller
                 ->where('cpv_answer_option_type','text')
                 ->where('cpv_answer_question_title', 'Postal Code')
                 ->first();
+
+        $authorizedSurveyer = CpvAppToken::get()->pluck('surveyer_id')->toArray();
                 
         #Residence surveyer
-        $surveyers = Surveyer::where('surveyer_district', $district->cpv_question_answer ?? '')
-            ->orWhere('surveyer_post_code',$residence_postal_code ?? '')
+        $surveyers = Surveyer::whereIn('id', $authorizedSurveyer)
+            ->where('surveyer_district', $district->cpv_question_answer ?? '')
+            ->where('surveyer_post_code',$residence_postal_code->cpv_question_answer ?? '')
             ->get()->pluck('id')->toArray();
 
         #Office surveyer
-        $officeSurveyers =  Surveyer::where('surveyer_district', $officeAddress->cpv_question_answer ?? '')
-            ->orWhere('surveyer_post_code',$office_postal_code ?? '')
+        $officeSurveyers = Surveyer::whereIn('id', $authorizedSurveyer)
+            ->where('surveyer_district', $officeAddress->cpv_question_answer ?? '')
+            ->where('surveyer_post_code',$office_postal_code->cpv_question_answer ?? '')
             ->get()->pluck('id')->toArray();
 
         #if find residence surveyer the job will dispatch
@@ -418,34 +427,48 @@ class CpvRequestController extends Controller
             if(isset($oldJobRquest)){
                 try {
                     #Old residence request assign
-                    $oldSurveyers = RequestProcessInfo::where('request_processes_id', $oldJobRquest->id)->whereIn('process_status', [1,3])->get()->pluck('cpv_suveyer_id')->toArray() ?? [];
+                    $acceptedSurveyer = RequestProcessInfo::where('request_processes_id', $oldJobRquest->id)->whereIn('process_status', [1,3])->get()->pluck('cpv_suveyer_id')->toArray() ?? [];
+
+                    $oldServeyers = Surveyer::whereIn('id', array_merge($authorizedSurveyer, $acceptedSurveyer))
+                        ->where('surveyer_district', $district->cpv_question_answer ?? '')
+                        ->where('surveyer_post_code',$residence_postal_code->cpv_question_answer ?? '')
+                        ->get()->pluck('id')->toArray();
+                    
                     $requestProcess = new RequestProcess();
                     $requestProcess->cpv_request_id = $request_id;
                     $requestProcess->status = 1;
                     $requestProcess->save();
-                    dispatch(new OldRquestProcessJob($request_id, $oldSurveyers, $oldSurveyers[0]))->onQueue('default');
+
+                    dispatch(new OldRquestProcessJob($request_id, $oldServeyers, $oldServeyers[0]))->onQueue('default');
                     \App\System::EventLogWrite('Insert and dispatched job,request_process',json_encode($requestProcess));
+
                 } catch (\Exception $e) {
+
                     $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
                     \App\System::ErrorLogWrite($message);
                     return redirect()->back()->with('errormessage','Something wrong happend in dispatching job');
+
                 }
                 
             }else{
 
                 try {
+
                     #Residence request assign
                     $requestProcess = new RequestProcess();
                     $requestProcess->cpv_request_id = $request_id;
                     $requestProcess->status = 1;
                     $requestProcess->save();
+
                     dispatch(new RequestAssignJob($request_id, $surveyers, $surveyers[0]))->onQueue('default');
                     \App\System::EventLogWrite('Insert and dispatched job,request_process',json_encode($requestProcess));
-                    info('Ok');
+
                 } catch (\Exception $e) {
+
                     $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
                     \App\System::ErrorLogWrite($message);
                     return redirect()->back()->with('errormessage','Something wrong happend in dispatching job');
+
                 }
                 
             }
@@ -460,20 +483,32 @@ class CpvRequestController extends Controller
                 try {
 
                     #Old office request assign
-                    $oldOfficeSurveyers = OfficeRequestProcessInfo::where('request_processes_id', $oldOfficeJobRquest->id)->whereIn('process_status', [1,3])->get()->pluck('cpv_suveyer_id')->toArray() ?? [];
+                    $accecptedSurveyers = OfficeRequestProcessInfo::where('request_processes_id', $oldOfficeJobRquest->id)
+                        ->whereIn('process_status', [1,3])
+                        ->get()
+                        ->pluck('cpv_suveyer_id')
+                        ->toArray() ?? [];
+
+                    $oldOfficeSurveyers = Surveyer::whereIn('id', array_merge($authorizedSurveyer, $accecptedSurveyers))
+                        ->where('surveyer_district', $officeAddress->cpv_question_answer ?? '')
+                        ->where('surveyer_post_code',$office_postal_code->cpv_question_answer ?? '')
+                        ->get()->pluck('id')->toArray();
+
+                        
                     $requestProcess = new OfficeRequestProcess();
                     $requestProcess->cpv_request_id = $request_id;
                     $requestProcess->status = 1;
                     $requestProcess->save();
 
                     dispatch(new OldOfficeRequestAssignJob($request_id, $oldOfficeSurveyers, $oldOfficeSurveyers[0]))->onQueue('default');
-
                     \App\System::EventLogWrite('Insert and dispatched job,office_request_process',json_encode($requestProcess));
 
                 } catch (\Exception $e) {
-                    $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
+                    $message = "Message : ".$e->
+                    getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
                     \App\System::ErrorLogWrite($message);
                     return redirect()->back()->with('errormessage','Something wrong happend in dispatching job');
+
                 }
                 
             }else{
@@ -488,9 +523,11 @@ class CpvRequestController extends Controller
                     \App\System::EventLogWrite('Insert and dispatched job,office_request_process',json_encode($requestProcess));
                     
                 } catch (\Exception $e) {
+
                     $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
                     \App\System::ErrorLogWrite($message);
                     return redirect()->back()->with('errormessage','Something wrong happend in dispatching job');
+                    
                 }
             }
         }else{
@@ -499,4 +536,5 @@ class CpvRequestController extends Controller
         return redirect()->back();
     }
 
+   
 }

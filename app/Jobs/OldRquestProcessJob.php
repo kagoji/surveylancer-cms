@@ -2,8 +2,11 @@
 
 namespace App\Jobs;
 
+use App\CpvAppToken;
 use App\CpvRequest;
 use App\CpvSurveyerAssign;
+use App\OfficeRequestProcessInfo;
+use App\PushNotification;
 use App\RequestProcess;
 use App\RequestProcessInfo;
 use App\Surveyer;
@@ -53,7 +56,7 @@ class OldRquestProcessJob implements ShouldQueue
 
         info('Processing old residence job id-',[$this->request_id, $this->suverys]);
 
-        $currentRequest = CpvRequest::where('id', $this->request_id)->first();
+        $currentRequest = CpvRequest::where('id', $this->request_id)->latest()->first();
         $currentRequestJob = RequestProcess::where('cpv_request_id', $this->request_id)->where('status', 1)->latest()->first();
 
         $currentUserJob = RequestProcessInfo::where('cpv_request_id', $this->request_id)
@@ -112,7 +115,7 @@ class OldRquestProcessJob implements ShouldQueue
                 \App\System::EventLogWrite('insert,cpv_surveyer_assigns',json_encode($cpvAssign));
     
                 if($request->cpv_request_status == 'accepted'){
-                    dispatch(new RequestAssignProcessJob($this->request_id, $this->suverys, $this->currentSurveyer))->delay(now()->addMinutes(60));
+                    dispatch(new RequestAssignProcessJob($this->request_id, $this->suverys, $this->currentSurveyer))->delay(now()->addMinutes($this->cpvRequestCompleteTime));
                     \App\System::EventLogWrite('Request accept and job dispatched for accepted request,jobs',now());
                     info('Request accept and job dispatched', [now()]);
                     return;
@@ -156,6 +159,13 @@ class OldRquestProcessJob implements ShouldQueue
         if(!isset($currentUserJob) && isset($currentRequestJob)){
 
             try {
+
+                $sameSurveyer = OfficeRequestProcessInfo::where('cpv_suveyer_id', $this->currentSurveyer)->latest()->first();
+
+                if($sameSurveyer && $sameSurveyer->process_status === 0){
+                    dispatch(new OldRquestProcessJob($this->request_id, $this->suverys, $this->currentSurveyer))->delay(Carbon::now()->addMinutes($this->cpvRequestAcceptTime));
+                    return;
+                }
   
                 $userJob = new RequestProcessInfo();
                 $userJob->cpv_suveyer_id = $this->currentSurveyer;
@@ -163,8 +173,28 @@ class OldRquestProcessJob implements ShouldQueue
                 $userJob->process_status = 0;
                 $userJob->request_processes_id = $currentRequestJob->id;
                 $userJob->save();
+
+                $token = CpvAppToken::where('surveyer_id', $this->currentSurveyer)->first();
+
+
+                $postdata['to'] = $token->app_key;
+                $postdata['notification']['title'] ="Hi there your have a notification";
+                $postdata['notification']['click_action'] ="CALLINGACTIVITY";
+                $postdata['notification']['body'] ="Surveyer office request notification";
+                $postdata['notification']['sound'] ="default";
+                $postdata['data']['request_id'] =$this->request_id;
+                $postdata['data']['title'] ="Residence Survey Request";
+                $postdata['data']['request_type'] ="residence";
+                $postdata['data']['surveyer_id'] =$this->currentSurveyer;
+
+                PushNotification::AndroidFirbaseNotication($postdata, 'push_notification');
+                $pushNofication = new PushNotification();
+                $pushNofication->push_type = 'cpv-surveyer-notification';
+                $pushNofication->push_content_detail = 'Cpv Surveyer Residence Request Notification';
+                $pushNofication->push_status = 1;
+                $pushNofication->save();
                 
-                dispatch(new OldRquestProcessJob($this->request_id, $this->suverys, $this->currentSurveyer))->delay(Carbon::now()->addMinutes(5));
+                dispatch(new OldRquestProcessJob($this->request_id, $this->suverys, $this->currentSurveyer))->delay(Carbon::now()->addMinutes($this->cpvRequestAcceptTime));
                 \App\System::EventLogWrite('Insert request process and job dispatched,request_process_infos',json_encode($userJob));
                 info('Job dispatch for new user', [now()]);
                 return;
