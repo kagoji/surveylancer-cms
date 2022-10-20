@@ -218,7 +218,7 @@
                                                                 <span class="fileupload-exists"><i class="fa fa-picture"></i>
                                                                     Change
                                                                 </span>
-                                                                <input type="file" name="question_image">
+                                                                <input accept="image/*" type="file" name="question_image">
                                                             </span>
                                                             <a href="#" class="btn fileupload-exists btn-light-grey" data-dismiss="fileupload">
                                                                 <i class="fa fa-times"></i> Remove
@@ -278,7 +278,7 @@
                                                                 <span class="fileupload-exists"><i class="fa fa-picture"></i>
                                                                     Change
                                                                 </span>
-                                                                <input type="file" name="question_option_1_image">
+                                                                <input accept="image/*" type="file" name="question_option_1_image">
                                                             </span>
                                                             <a href="#" class="btn fileupload-exists btn-light-grey" data-dismiss="fileupload">
                                                                 <i class="fa fa-times"></i> Remove
@@ -318,7 +318,7 @@
                                                                 <span class="fileupload-exists"><i class="fa fa-picture"></i>
                                                                     Change
                                                                 </span>
-                                                                <input type="file" name="question_option_2_image">
+                                                                <input accept="image/*" type="file" name="question_option_2_image">
                                                             </span>
                                                             <a href="#" class="btn fileupload-exists btn-light-grey" data-dismiss="fileupload">
                                                                 <i class="fa fa-times"></i> Remove
@@ -358,7 +358,7 @@
                                                                 <span class="fileupload-exists"><i class="fa fa-picture"></i>
                                                                     Change
                                                                 </span>
-                                                                <input type="file" name="question_option_3_image">
+                                                                <input accept="image/*" type="file" name="question_option_3_image">
                                                             </span>
                                                             <a href="#" class="btn fileupload-exists btn-light-grey" data-dismiss="fileupload">
                                                                 <i class="fa fa-times"></i> Remove
@@ -397,7 +397,7 @@
                                                                 <span class="fileupload-exists"><i class="fa fa-picture"></i>
                                                                     Change
                                                                 </span>
-                                                                <input type="file" name="question_option_4_image">
+                                                                <input accept="image/*" type="file" name="question_option_4_image">
                                                             </span>
                                                             <a href="#" class="btn fileupload-exists btn-light-grey" data-dismiss="fileupload">
                                                                 <i class="fa fa-times"></i> Remove
@@ -436,7 +436,7 @@
                                                                 <span class="fileupload-exists"><i class="fa fa-picture"></i>
                                                                     Change
                                                                 </span>
-                                                                <input type="file" name="question_option_5_image">
+                                                                <input accept="image/*" type="file" name="question_option_5_image">
                                                             </span>
                                                             <a href="#" class="btn fileupload-exists btn-light-grey" data-dismiss="fileupload">
                                                                 <i class="fa fa-times"></i> Remove
