@@ -943,9 +943,11 @@ class QuestionAnswerController extends Controller
      *********************************************/
     public function getCampaignParticipateList()
     {
-        if(isset($_GET['answer_campaign_id']) && isset($_GET['answer_surveyer_mobile'])){
+        if((isset($_GET['answer_campaign_id']) && !empty($_GET['answer_campaign_id']))  || (isset($_GET['answer_surveyer_mobile']) && !empty($_GET['answer_campaign_id']))){
+            
             $all_content =  \DB::table('campaign_participate_tbl')->where(function($query){
                 if(isset($_GET['answer_campaign_id']) && $_GET['answer_campaign_id'] != 0){
+                    
                     $query->where(function ($q){
                         $q->where('participate_campaign_id', $_GET['answer_campaign_id']);
                     });
@@ -958,7 +960,7 @@ class QuestionAnswerController extends Controller
                 }
             })
                 ->join('campaign_tbl', 'campaign_tbl.id', '=', 'campaign_participate_tbl.participate_campaign_id')
-                ->join('surveyer_tbl', 'surveyer_tbl.surveyer_mobile', '=', 'campaign_participate_tbl.campaign_participate_surveyer_mobile')
+                ->leftjoin('surveyer_tbl', 'surveyer_tbl.surveyer_mobile', '=', 'campaign_participate_tbl.campaign_participate_surveyer_mobile')
                 ->orderBy('campaign_participate_tbl.id','DESC')
                 ->select('campaign_participate_tbl.id AS campaign_participate_id', 'campaign_tbl.*', 'surveyer_tbl.*', 'campaign_participate_tbl.*')
                 ->paginate(20);
@@ -973,9 +975,10 @@ class QuestionAnswerController extends Controller
             $data['all_content'] = $all_content;
 
         } else{
+           
             $all_content=\DB::table('campaign_participate_tbl')
                             ->join('campaign_tbl', 'campaign_tbl.id', '=', 'campaign_participate_tbl.participate_campaign_id')
-                            ->join('surveyer_tbl', 'surveyer_tbl.surveyer_mobile', '=', 'campaign_participate_tbl.campaign_participate_surveyer_mobile')
+                            ->leftjoin('surveyer_tbl', 'surveyer_tbl.surveyer_mobile', '=', 'campaign_participate_tbl.campaign_participate_surveyer_mobile')
                             ->orderBy('campaign_participate_tbl.id','DESC')
                             ->select('campaign_participate_tbl.id AS campaign_participate_id', 'campaign_tbl.*', 'surveyer_tbl.*', 'campaign_participate_tbl.*')
                             ->paginate(20);
