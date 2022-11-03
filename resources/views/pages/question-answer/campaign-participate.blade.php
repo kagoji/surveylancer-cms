@@ -33,7 +33,7 @@
                         <div class="tab-content">
                             <div id="create_question_answer" class="tab-pane active">
                                 <div class="row">
-                                    <div class="col-md-12">
+                                    <div class="col-md-8">
 
                                         <form method="get"  action="{{url('/campaign/participate/list')}}">
 
@@ -81,6 +81,9 @@
 
                                         </form>
                                         
+                                    </div>
+                                    <div class="col-md-4 float-right" style="margin-top:20px; ">
+                                        <a style="margin-right: 1px; float: right" href="{{url('/campaign/participate/export?answer_campaign_id='.(isset($_GET['answer_campaign_id']) ? $_GET['answer_campaign_id'] : '').'&answer_surveyer_mobile='.(isset($_GET['answer_surveyer_mobile']) ? $_GET['answer_surveyer_mobile'] : ''))}}"><button style="width:inherit !important;" class="btn btn-primary btn-squared btnSubmit"><i class="fa fa-file-excel"></i>   Export This Report To Excel</button></a>
                                     </div>
                                 </div>
                             </div>

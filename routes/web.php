@@ -444,6 +444,7 @@ Route::group(['middleware' => ['admin_auth']], function () {
 
 
       Route::get('/campaign/participate/list',array('as'=>'Campaign Participate List' , 'desc'=>'entry & Edit', 'uses' =>'QuestionAnswerController@getCampaignParticipateList'));
+      Route::get('/campaign/participate/export',array('as'=>'Campaign Participate List' , 'desc'=>'entry & Edit', 'uses' =>'QuestionAnswerController@exportCampaignParticipateList'));
 
       #CreateFromDemo
       Route::get('/demo/campaign/create',array('as'=>'Demo Campaign Create' , 'desc'=>'entry & edit', 'uses' =>'CampaignController@CreateFromDemo'));

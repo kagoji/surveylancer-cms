@@ -7,6 +7,7 @@ use Exception;
 use Db;
 use App\Model\Campaign;
 use App\Exports\ExportReport;
+use App\Exports\PerticipateUserReport;
 use Maatwebsite\Excel\Facades\Excel;
 
 
@@ -975,7 +976,6 @@ class QuestionAnswerController extends Controller
             $data['all_content'] = $all_content;
 
         } else{
-           
             $all_content=\DB::table('campaign_participate_tbl')
                             ->join('campaign_tbl', 'campaign_tbl.id', '=', 'campaign_participate_tbl.participate_campaign_id')
                             ->leftjoin('surveyer_tbl', 'surveyer_tbl.surveyer_mobile', '=', 'campaign_participate_tbl.campaign_participate_surveyer_mobile')
@@ -996,6 +996,47 @@ class QuestionAnswerController extends Controller
         $data['page_title'] = $this->page_title;
         $data['page_desc'] = $this->page_desc;
         return view('pages.question-answer.campaign-participate',$data);
+    }
+
+
+    public function exportCampaignParticipateList()
+    {
+        if((isset($_GET['answer_campaign_id']) && !empty($_GET['answer_campaign_id']))  || (isset($_GET['answer_surveyer_mobile']) && !empty($_GET['answer_campaign_id']))){
+
+            $all_content =  \DB::table('campaign_participate_tbl')->where(function($query){
+                if(isset($_GET['answer_campaign_id']) && $_GET['answer_campaign_id'] != 0){
+
+                    $query->where(function ($q){
+                        $q->where('participate_campaign_id', $_GET['answer_campaign_id']);
+                    });
+                }
+
+                if(isset($_GET['answer_surveyer_mobile']) && $_GET['answer_surveyer_mobile'] != 0){
+                    $query->where(function ($q){
+                        $q->where('campaign_participate_surveyer_mobile', $_GET['answer_surveyer_mobile']);
+                    });
+                }
+            })
+                ->join('campaign_tbl', 'campaign_tbl.id', '=', 'campaign_participate_tbl.participate_campaign_id')
+                ->leftjoin('surveyer_tbl', 'surveyer_tbl.surveyer_mobile', '=', 'campaign_participate_tbl.campaign_participate_surveyer_mobile')
+                ->orderBy('campaign_participate_tbl.id','DESC')
+                ->select('campaign_participate_tbl.id AS campaign_participate_id', 'campaign_tbl.*', 'surveyer_tbl.*', 'campaign_participate_tbl.*')
+                ->get();
+
+            $data['all_content'] = $all_content;
+
+        } else{
+            $all_content=\DB::table('campaign_participate_tbl')
+                ->join('campaign_tbl', 'campaign_tbl.id', '=', 'campaign_participate_tbl.participate_campaign_id')
+                ->leftjoin('surveyer_tbl', 'surveyer_tbl.surveyer_mobile', '=', 'campaign_participate_tbl.campaign_participate_surveyer_mobile')
+                ->orderBy('campaign_participate_tbl.id','DESC')
+                ->select('campaign_participate_tbl.id AS campaign_participate_id', 'campaign_tbl.*', 'surveyer_tbl.*', 'campaign_participate_tbl.*')
+                ->get();
+
+            $data['all_content'] = $all_content;
+
+        }
+        return Excel::download(new PerticipateUserReport($data), 'Report.xlsx');
     }
 
 
