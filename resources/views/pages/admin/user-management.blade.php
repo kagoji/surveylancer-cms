@@ -33,9 +33,9 @@
         <div class="col-sm-12">
             <div class="tabbable">
                 <ul class="nav nav-tabs tab-padding tab-space-3 tab-blue" id="myTab4">
-                    <li class="{{($tab=='create_user') ? 'active' : ''}}">
-                        <a data-toggle="tab" href="#create_user">
-                            Create User
+                    <li class="{{$tab=='admins' ? 'active':''}}">
+                        <a data-toggle="tab" href="#admins">
+                            All Users
                         </a>
                     </li>
                     <li class="{{($tab=='blocked_user') ? 'active' : ''}}">
@@ -43,19 +43,145 @@
                             Blocked Users
                         </a>
                     </li>
-                    <li class="{{$tab=='admins' ? 'active':''}}">
-                        <a data-toggle="tab" href="#admins">
-                            All Users
+                    <li class="{{($tab=='create_user') ? 'active' : ''}}">
+                        <a data-toggle="tab" href="#create_user">
+                            Create User
                         </a>
                     </li>
+
                 </ul>
                 <div class="tab-content">
+                    <!-- PANEL FOR ADMINS -->
+                    <div id="admins" class="tab-pane {{$tab=='admins' ? 'active':''}}">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="table-responsive">
+                                    <table class="table table-bordered table-hover" id="sample-table-1">
+                                        <thead>
+                                        <tr>
+                                            <th>SL</th>
+                                            <th>Name</th>
+                                            <th>Name Slug</th>
+                                            <th>Email</th>
+                                            <th>Mobile</th>
+                                            <th>Password</th>
+                                            <th>User Role</th>
+                                            <th>Status</th>
+                                            <th>Action</th>
+                                        </tr>
+                                        </thead>
+                                        <tbody>
+                                        @if (!empty($admins))
+                                            @foreach ($admins as $key => $admin_user_list)
+                                                <tr>
+                                                    <td>{{ $key+1 }}</td>
+                                                    <td>{{ $admin_user_list->name }}</td>
+                                                    <td>{{ $admin_user_list->name_slug }}</td>
+                                                    <td>{{ $admin_user_list->email }}</td>
+                                                    <td>{{ $admin_user_list->user_mobile }}</td>
+                                                    <td>{{ $admin_user_list->plain_password }}</td>
+                                                    <td>{{ $admin_user_list->user_role }}</td>
+                                                    <td>
+                                                        @if($admin_user_list->status == "active")
+                                                            <span class="label label-success btn-squared">{{ $admin_user_list->status }}</span>
+                                                        @else
+                                                            <span class="label label-danger btn-squared">{{ $admin_user_list->status }}</span>
+                                                        @endif
+                                                    </td>
+                                                    <td>
+                                                        @if ($admin_user_list->status=="active")
+                                                            <button class="btn btn-danger btn-xs user_status btn-squared"
+                                                                    data-user-id="{{$admin_user_list->id}}" data-status="deactivate">
+                                                                Deactivate
+                                                            </button>
+                                                        @else
+                                                            <button class="btn btn-success btn-xs user_status btn-squared"
+                                                                    data-user-id="{{$admin_user_list->id}}" data-status="active">
+                                                                Active
+                                                            </button>
+                                                        @endif
+                                                    </td>
+                                                </tr>
+                                            @endforeach
+                                        @else
+                                            <tr>
+                                                <td colspan="9">
+                                                    <div class="alert alert-success" role="alert">
+                                                        <center><h4>No Data Available !</h4></center>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        @endif
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <div class="card-footer clearfix">
+                                    {{ $admins->links() }}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- END PANEL FOR ADMINS -->
+                    <!-- PANEL FOR BLOCK USER -->
+                    <div id="blocked_user" class="tab-pane {{$tab=='blocked_user' ? 'active':''}}">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="table-responsive">
+                                    <table class="table table-bordered table-hover" id="sample-table-1">
+                                        <thead>
+                                        <tr>
+                                            <th>SL</th>
+                                            <th>Name</th>
+                                            <th>Name Slug</th>
+                                            <th>Email</th>
+                                            <th>Mobile</th>
+                                            <th>Status</th>
+                                            <th>Action</th>
+                                        </tr>
+                                        </thead>
+                                        <tbody>
+                                        @if (!empty($block_users))
+                                            @foreach ($block_users as $key => $blocked_user_list)
+                                                <tr>
+                                                    <td>{{ $key+1 }}</td>
+                                                    <td>{{ $blocked_user_list->name }}</td>
+                                                    <td>{{ $blocked_user_list->name_slug }}</td>
+                                                    <td>{{ $blocked_user_list->email }}</td>
+                                                    <td>{{ $blocked_user_list->user_mobile }}</td>
+                                                    <th><span class="label label-danger btn-squared">{{ $blocked_user_list->status }}</span></th>
+                                                    <td>
+                                                        <button class="btn btn-success btn-xs user_status btn-squared"
+                                                                data-user-id="{{$blocked_user_list->id}}" data-status="active">
+                                                            Activate
+                                                        </button>
+                                                    </td>
+                                                </tr>
+                                            @endforeach
+                                        @else
+                                            <tr>
+                                                <td colspan="9">
+                                                    <div class="alert alert-success" role="alert">
+                                                        <center><h4>No Data Available !</h4></center>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        @endif
+                                        </tbody>
+                                    </table>
+                                </div>
+                                {{--<div class="card-footer clearfix">
+                                    {{ $campaigns->links() }}
+                                </div>--}}
+                            </div>
+                        </div>
+                    </div>
+                    <!-- END PANEL FOR BLOCK USER -->
                     <!-- PANEL FOR CREATE USER -->
                     <div id="create_user" class="tab-pane {{$tab=='create_user' ? 'active':''}}">
                         <div class="row">
                             <div class="col-md-12">
                                 <form id="user-form"  action="{{url('admin/user/create')}}" method="post"
-                                       enctype="multipart/form-data" class="user-form">
+                                      enctype="multipart/form-data" class="user-form">
                                     <div class="row">
                                         <div class="col-md-12">
                                             <h3>Account Info</h3>
@@ -67,7 +193,7 @@
                                                     Name
                                                     <span class="symbol" aria-required="true"></span>
                                                 </label>
-                                                <input id="first_name" type="text" placeholder="Name"
+                                                <input value="{{ old('name') }}" id="first_name" type="text" placeholder="Name"
                                                        class="form-control" name="name"/>
                                             </div>
                                             <div class="form-group">
@@ -75,14 +201,14 @@
                                                     Email Address
                                                     <span class="symbol" aria-required="true"></span>
                                                 </label>
-                                                <input type="email" placeholder="email@example.com" class="form-control" name="email">
+                                                <input value="{{ old('email') }}" type="email" placeholder="email@example.com" class="form-control" name="email">
                                             </div>
                                             <div class="form-group">
                                                 <label class="control-label">
                                                     Mobile
                                                     <span class="symbol " aria-required="true"></span>
                                                 </label>
-                                                <input type="text" placeholder="User Mobile" class="form-control"
+                                                <input type="text" value="{{ old('user_mobile') }}" placeholder="User Mobile" class="form-control"
                                                        id="user_mobile" name="user_mobile"  >
                                             </div>
                                             <div class="form-group">
@@ -90,11 +216,12 @@
                                                     User Type
                                                     <span class="symbol" aria-required="true"></span>
                                                 </label>
+
                                                 <select class="form-control search-select" name="user_type">
                                                     <option value="" selected="selected"> Please select user type</option>
-                                                    <option value="admin"> Administrator </option>
-                                                    <option value="requester"> Requester </option>
-                                                    <option value="surveyer"> Surveyor </option>
+                                                    <option <?php echo old('user_type')=='admin'?'selected':''; ?> value="admin"> Administrator </option>
+                                                    <option <?php echo old('user_type')=='requester'?'selected':''; ?> value="requester"> Requester </option>
+                                                    <option <?php echo old('user_type')=='surveyer'?'selected':''; ?> value="surveyer"> Surveyor </option>
                                                     <!-- <option value="participate"> Participate </option> -->
                                                     <!-- <option value="partner"> Partner </option> -->
                                                 </select>
@@ -106,9 +233,9 @@
                                                 </label>
                                                 <select class="form-control search-select" name="user_role" >
                                                     <option value="" selected="selected">Please select user role</option>
-                                                    <option value="admin"> Admin </option>
-                                                    <option value="requester"> Requester </option>
-                                                    <option value="surveyer"> Surveyor </option>
+                                                    <option <?php echo old('user_role')=='admin'?'selected':''; ?> value="admin"> Admin </option>
+                                                    <option <?php echo old('user_role')=='requester'?'selected':''; ?> value="requester"> Requester </option>
+                                                    <option <?php echo old('user_role')=='surveyer'?'selected':''; ?> value="surveyer"> Surveyor </option>
                                                     <!-- <option value="participate"> Participate </option> -->
                                                     <!-- <option value="partner"> Partner </option> -->
                                                 </select>
@@ -149,7 +276,7 @@
 														<span class="fileupload-exists image-filechange">
                                                             <i class="fa fa-picture"></i> Change
                                                         </span>
-														<input type="file" name="image_url" value="" />
+														<input accept="image/*" type="file" name="image_url" value="" />
 													</span>
                                                         <a href="#" class="btn fileupload-exists btn-light-grey"
                                                            data-dismiss="fileupload">
@@ -162,9 +289,9 @@
                                     </div>
                                     <div class="row">
                                         <div class="col-md-6">
-                                            <p>
+                                            {{--<p>
                                                 By clicking Register, you are agreeing to the Policy and Terms &amp; Conditions.
-                                            </p>
+                                            </p>--}}
                                         </div>
                                         <div class="col-md-6">
                                             <input type="hidden" name="_token" value="{{csrf_token()}}">
@@ -178,124 +305,7 @@
                         </div>
                     </div>
                     <!-- END PANEL FOR CREATE USER -->
-                    <!-- PANEL FOR BLOCK USER -->
-                    <div id="blocked_user" class="tab-pane {{$tab=='blocked_user' ? 'active':''}}">
-                        <div class="row">
-                            <div class="col-md-12">
-                                <div class="table-responsive">
-                                    <table class="table table-bordered table-hover" id="sample-table-1">
-                                        <thead>
-                                        <tr>
-                                            <th>SL</th>
-                                            <th>Name</th>
-                                            <th>Name Slug</th>
-                                            <th>Email</th>
-                                            <th>Mobile</th>
-                                            <th>Status</th>
-                                            <th>Action</th>
-                                        </tr>
-                                        </thead>
-                                        <tbody>
-                                        @if (!empty($block_users))
-                                            @foreach ($block_users as $key => $blocked_user_list)
-                                                <tr>
-                                                    <td>{{ $key+1 }}</td>
-                                                    <td>{{ $blocked_user_list->name }}</td>
-                                                    <td>{{ $blocked_user_list->name_slug }}</td>
-                                                    <td>{{ $blocked_user_list->email }}</td>
-                                                    <td>{{ $blocked_user_list->user_mobile }}</td>
-                                                    <th><span class="label label-danger btn-squared">{{ $blocked_user_list->status }}</span></th>
-                                                    <td>
-                                                        <button class="btn btn-danger btn-xs user_status btn-squared"
-                                                                data-user-id="{{$blocked_user_list->id}}" data-status="active">
-                                                            Deactivate
-                                                        </button>
-                                                    </td>
-                                                </tr>
-                                            @endforeach
-                                        @else
-                                            <tr>
-                                                <td colspan="9">
-                                                    <div class="alert alert-success" role="alert">
-                                                        <center><h4>No Data Available !</h4></center>
-                                                    </div>
-                                                </td>
-                                            </tr>
-                                        @endif
-                                        </tbody>
-                                    </table>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <!-- END PANEL FOR BLOCK USER -->
-                    <!-- PANEL FOR ADMINS -->
-                    <div id="admins" class="tab-pane {{$tab=='admins' ? 'active':''}}">
-                        <div class="row">
-                            <div class="col-md-12">
-                                <div class="table-responsive">
-                                    <table class="table table-bordered table-hover" id="sample-table-1">
-                                        <thead>
-                                        <tr>
-                                            <th>SL</th>
-                                            <th>Name</th>
-                                            <th>Name Slug</th>
-                                            <th>Email</th>
-                                            <th>Mobile</th>
-                                            <th>Password</th>
-                                            <th>User Role</th>
-                                            <th>Status</th>
-                                            <th>Action</th>
-                                        </tr>
-                                        </thead>
-                                        <tbody>
-                                        @if (!empty($admins))
-                                            @foreach ($admins as $key => $admin_user_list)
-                                                <tr>
-                                                    <td>{{ $key+1 }}</td>
-                                                    <td>{{ $admin_user_list->name }}</td>
-                                                    <td>{{ $admin_user_list->name_slug }}</td>
-                                                    <td>{{ $admin_user_list->email }}</td>
-                                                    <td>{{ $admin_user_list->user_mobile }}</td>
-                                                    <td>{{ $admin_user_list->plain_password }}</td>
-                                                    <td>{{ $admin_user_list->user_role }}</td>
-                                                    <td>
-                                                        @if($admin_user_list->status == "active")
-                                                            <span class="label label-success btn-squared">{{ $admin_user_list->status }}</span>
-                                                        @else
-                                                            <span class="label label-danger btn-squared">{{ $admin_user_list->status }}</span>
-                                                        @endif
-                                                    </td>
-                                                    <td>
-                                                        @if ($admin_user_list->status=="active")
-                                                            <button class="btn btn-success btn-xs user_status btn-squared"
-                                                                    data-user-id="{{$admin_user_list->id}}" data-status="deactivate">
-                                                                Active
-                                                            </button>
-                                                        @else
-                                                            <button class="btn btn-danger btn-xs user_status btn-squared"
-                                                                    data-user-id="{{$admin_user_list->id}}" data-status="active">
-                                                                Deactivate
-                                                            </button>
-                                                        @endif
-                                                    </td>
-                                                </tr>
-                                            @endforeach
-                                        @else
-                                            <tr>
-                                                <td colspan="9">
-                                                    <div class="alert alert-success" role="alert">
-                                                        <center><h4>No Data Available !</h4></center>
-                                                    </div>
-                                                </td>
-                                            </tr>
-                                        @endif
-                                        </tbody>
-                                    </table>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+
                 </div>
             </div>
         </div>

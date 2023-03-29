@@ -235,7 +235,7 @@ class AdminController extends Controller
         $v = \Validator::make(\Request::all(), $rules);
 
         if ($v->fails()) {
-            return redirect('admin//profile?tab=change_password')
+            return redirect('admin/profile?tab=change_password')
                 ->withErrors($v)
                 ->withInput();
         }
@@ -261,7 +261,7 @@ class AdminController extends Controller
                     return redirect('admin/profile')->with('errormessage',"Password update failed !");
                 }
             } else {
-                return redirect('admin/profile?tab=change_password')->with('errormessage',"Current Password Doesn't Match !");
+                return redirect('admin/profile?tab=change_password')->with('errormessage',"Current password doesn't match!");
             }
         } else {
             return redirect('admin/profile?tab=change_password')->with('errormessage',"Password Combination Doesn't Match !");
@@ -360,14 +360,17 @@ class AdminController extends Controller
             if (isset($_REQUEST['tab']) && !empty($_REQUEST['tab'])) {
                 $tab = $_REQUEST['tab'];
             } else {
-                $tab = 'create_user';
+                $tab = 'admins';
             }
             $data['tab'] = $tab;
             $data['user_info'] = \DB::table('users')->get();
             $data['block_users'] = \DB::table('users')->where('status','deactivate')->get();
             $data['admins'] = \DB::table('users')
                 ->whereNotIn('user_role',array('app','participate',''))
-                ->get();
+                ->orderBy('id','desc')
+                ->paginate(20);
+
+//            return $data['user_info'];
             return view('pages.admin.user-management',$data);
         } else {
             return redirect('admin/dashboard')->with('errormessage',"Request Wrong Url");
@@ -393,7 +396,8 @@ class AdminController extends Controller
                 'confirm_password' => 'required',
             ]);
             if ($v->fails()) {
-                return redirect()->back()->withErrors($v)->withInput();
+//                return redirect()->back()->withErrors($v)->withInput();
+                return redirect('admin/user/management?tab=create_user')->withErrors($v)->withInput();
             }
             if ($request->input('password') == $request->input('confirm_password')) {
                 $now=date('Y-m-d H:i:s');

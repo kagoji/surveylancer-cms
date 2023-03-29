@@ -62,7 +62,7 @@ class ZoneController extends Controller
         }
 
         $data['all_data'] = \DB::table('zone_tbl')->orderby('id','desc')->get();
-        $data['all_district']=\App\Common::AllDistrict();
+        $data['all_district']=  \App\Common::AllDistrict();
         $data['page_title'] = $this->page_title;
         $data['page_desc'] = $this->page_desc;
         return view('pages.zone.index',$data);

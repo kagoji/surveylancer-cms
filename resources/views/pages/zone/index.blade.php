@@ -71,6 +71,10 @@
                                                     <label for="search_from">
                                                         <strong>Search by District : </strong>
                                                     </label>
+                                                    <?php
+//                                                    $district_sort = rsort($all_district);
+
+                                                    ?>
                                                     <select class="form-control search-select" name="zone_district">
                                                         <option {{(isset($_GET['zone_district']) && ($_GET['zone_district'] == 0)) ? 'selected' : ''}} value="0">All</option>
                                                         @if(!empty($all_district) && count($all_district) > 0)

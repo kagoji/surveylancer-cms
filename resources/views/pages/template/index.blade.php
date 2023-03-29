@@ -58,7 +58,7 @@
                                                     <label for="search_from">
                                                         <strong>Search by status : </strong>
                                                     </label>
-                                                    <select class="form-control search-select" name="category_status">
+                                                    <select class="form-control search-select" name="template_category_status">
                                                         <option {{(isset($_GET['template_category_status']) && ($_GET['template_category_status']==1)) ? 'selected' : ''}} value="1">Publish</option>
                                                         <option {{(isset($_GET['template_category_status']) && ($_GET['template_category_status']==0)) ? 'selected' : ''}} value="0">Unpublish</option>
                                                     </select>
