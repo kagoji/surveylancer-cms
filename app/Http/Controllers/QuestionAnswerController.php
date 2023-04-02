@@ -1048,9 +1048,14 @@ class QuestionAnswerController extends Controller
     public function getAllCampaign()
     {
 
-        $all_content= \App\Campaign::where('campaign_status',1)->orderBy('id','DESC')->get();
+        $all_content= \App\Campaign::where('campaign_status',1)->orderBy('id','DESC')->paginate(10);
+
+        $all_content->setPath(url('/getAllCampaign'));
+        $pagination = $all_content->render();
 
         $data['all_content'] = $all_content;
+        $data['perPage'] = $all_content->perPage();
+        $data['pagination'] = $pagination;
         $data['page_title'] = $this->page_title;
         $data['page_desc'] = $this->page_desc;
         return view('pages.question-answer.campaign-list',$data);
@@ -2367,12 +2372,14 @@ class QuestionAnswerController extends Controller
      *********************************************/
     public function AjaxGetTextQuestion($campaign)
     {
+//        return $campaign;
 
         $data['question_info'] =  \App\Question::where('question_campaign_id',$campaign)
                                                 ->where('answer_type','text')
                                                 ->get();
         $data['page_title'] = $this->page_title;
         $data['page_desc'] = $this->page_desc;
+//        return $data;
         return view('pages.analytic-report.ajax-text-question',$data);
     }
 

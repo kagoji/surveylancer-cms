@@ -1,5 +1,20 @@
 @extends('layout.master')
 @section('content')
+
+    <style>
+        .table>thead>tr>th,
+        .table>tbody>tr>th,
+        .table>tfoot>tr>th,
+        .table>thead>tr>td,
+        .table>tbody>tr>td,
+        .table>tfoot>tr>td {
+            padding: 8px;
+            line-height: 1.42857143;
+            vertical-align: top;
+            border-top: 1px solid #ddd;
+            font-size: 11px;
+        }
+    </style>
     <div class="row">
         <div class="col-md-12">
             @if(Session::has('message'))

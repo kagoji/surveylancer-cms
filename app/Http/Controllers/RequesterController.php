@@ -202,7 +202,7 @@ class RequesterController extends Controller
                         if(!isset($error)){
                             \App\System::EventLogWrite('insert,requester_tbl',json_encode($data));
                             \App\System::EventLogWrite('insert,users',json_encode($login_data));
-                            \App\System::ApiEventLogWrite('insert,participate_tbl',json_encode($participate_registration_confirm));
+//                            \App\System::ApiEventLogWrite('insert,participate_tbl',json_encode($participate_registration_confirm));
 
                             \DB::commit();
                         }else{
