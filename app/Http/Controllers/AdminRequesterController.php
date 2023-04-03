@@ -170,7 +170,7 @@ class AdminRequesterController extends Controller
         $v = \Validator::make(\Request::all(), $rules);
 
         if ($v->fails()) {
-            return redirect('requester//profile?tab=change_password')
+            return redirect('requester/profile?tab=change_password')
                 ->withErrors($v)
                 ->withInput();
         }
