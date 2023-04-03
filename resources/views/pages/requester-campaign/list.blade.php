@@ -341,6 +341,9 @@
             $('.campaign-report').on('click', function (e) {
                 e.preventDefault();
                 var campaign_id = $(this).data('campaign-id');
+
+                // alert(campaign_id);
+
                 bootbox.dialog({
                     message: "Are you sure to complete & genarate report of this campaign?",
                     title: "<i class='glyphicon glyphicon-eye-open'></i> Report Genarate !",
