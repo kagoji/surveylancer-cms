@@ -286,6 +286,8 @@ class DemoQuestionController extends Controller
         $data['category_info'] = \App\Category::getAllActiveContent();
         $data['page_title'] = $this->page_title;
         $data['page_desc'] = $this->page_desc;
+
+
         return view('pages.demo-question.edit',$data);
     }
 

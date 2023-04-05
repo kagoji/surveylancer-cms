@@ -169,14 +169,14 @@
                                             Email Address
                                             <span class="symbol required" aria-required="true"></span>
                                         </label>
-                                        <input type="email" required placeholder="email@example.com" class="form-control" id="email" name="email" value="{{isset($user_info->email) ? $user_info->email : ''}}">
+                                        <input readonly type="email" required placeholder="email@example.com" class="form-control" id="email" name="email" value="{{isset($user_info->email) ? $user_info->email : ''}}">
                                     </div>
                                     <div class="form-group">
                                         <label class="control-label">
                                             Mobile
                                             <span class="symbol required" aria-required="true"></span>
                                         </label>
-                                        <input type="text" required placeholder="User Mobile" class="form-control" id="phone" name="user_mobile" value="{{isset($user_info->user_mobile) ? $user_info->user_mobile : ''}}">
+                                        <input readonly type="text" required placeholder="User Mobile" class="form-control" id="phone" name="user_mobile" value="{{isset($user_info->user_mobile) ? $user_info->user_mobile : ''}}">
                                     </div>
                                 </div>
                                 <div class="col-md-6">
