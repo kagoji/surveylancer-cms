@@ -125,6 +125,7 @@
                             <tr>
                                 <th>#</th>
                                 <th>Surveyor Name</th>
+                                <th>Image</th>
                                 <th>Email</th>
                                 <th>Mobile</th>
                                 <th>Join date</th>
@@ -145,6 +146,7 @@
                                     <tr>
                                         <td>{{($key+1+($perPage*$page))}}</td>
                                         <td>{{$surveyer->surveyer_name}}</td>
+                                        <td><img width="35px" height="35px" src="{{$surveyer->surveyer_profile_image !='' ? $surveyer->surveyer_profile_image : 'http://cms.surveylancer.com/assets/images/default_image.jpg'}}"></td>
                                         <td>{{$surveyer->surveyer_email}}</td>
                                         <td>{{$surveyer->surveyer_mobile}}</td>
                                         <td>{{$surveyer->surveyer_join_date}}</td>
