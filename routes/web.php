@@ -363,6 +363,8 @@ Route::group(['middleware' => ['admin_auth']], function () {
 
       #getAllContent
       Route::get('/surveyer/list',array('as'=>'Get All Surveyor Content' , 'desc'=>'entry & Edit', 'uses' =>'SurveyerController@getAllContent'));
+      #getAllPendingContent
+      Route::get('/surveyer/pending/list',array('as'=>'Get All Pending Surveyor Content' , 'desc'=>'entry & Edit', 'uses' =>'SurveyerController@getAllPendingContent'));
       #Create
       Route::get('/surveyer/create',array('as'=>'Surveyor Create' , 'desc'=>'entry & edit', 'uses' =>'SurveyerController@Create'));
       #AjaxGetZone
