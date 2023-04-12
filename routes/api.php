@@ -18,6 +18,14 @@ use Illuminate\Support\Facades\Route;
 //     return $request->user();
 // });
 
+Route::group(['prefix' => 'app/v1','middleware' => ['api']], function() {
+
+    #ParticipateAccess Token
+    Route::get('/participate/getAccessToken', array('as'=>'ParticipateGetToken', 'uses'=>'Api\SurveyAppApiController@particiapteGetAccessToken'));
+
+});
+
+
 Route::group(['prefix' => '/v1','middleware' => ['api']], function() {
 
 

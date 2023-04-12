@@ -21,6 +21,7 @@ Route::get('/york', function () {
     echo env('DB_DATABASE','');
 });
 
+
       Route::get('all/logout',function (){
         \Auth::logout();
       });

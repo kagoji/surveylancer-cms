@@ -58,6 +58,9 @@ return [
 
     'survey_question_site_url' => env('SURVEY_QUESTION_SITE_URL', 'https://surveylancer.com'),
 
+    'appToken' => env('APP_TOKEN'),
+    'tokenExpire' => env('TOKEN_EXPIRE'),
+
     /*
     |--------------------------------------------------------------------------
     | Application Timezone

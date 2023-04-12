@@ -3,6 +3,7 @@
 namespace App;
 
 use DateTime;
+use Illuminate\Support\Facades\Crypt;
 use Illuminate\Database\Eloquent\Model;
 
 /*******************************
@@ -637,10 +638,12 @@ class System extends Model
      *********************************************/
 
     public static function EncryptData($plaintext){
-        $secretKey = 'myName070233Islamic2021';
-        $cipher = 'AES-128-CBC';
-        $iv = "a1b2c3d4e5f6g7h8";
-        $ciphertext = openssl_encrypt($plaintext, $cipher, $secretKey, $options=0, $iv);
+        $secretKey = 'myName070233SurvyeLtech';
+        // $cipher = 'AES-128-CBC';
+        // $iv = "a1b2c3d4e5f6g7h8";
+        // $ciphertext = openssl_encrypt($plaintext, $cipher, $secretKey, $options=0, $iv);
+
+        $ciphertext = Crypt::encryptString($plaintext, $secretKey);
 
         return $ciphertext;
     }
@@ -652,18 +655,20 @@ class System extends Model
 
     public static function DecryptData($ciphertext){
 
-        $secretKey = 'myName070233Islamic2021';
-        $cipher = 'AES-128-CBC';
-        $iv = "a1b2c3d4e5f6g7h8";
+        $secretKey = 'myName070233SurvyeLtech';
+        // $cipher = 'AES-128-CBC';
+        // $iv = "a1b2c3d4e5f6g7h8";
 
-        $entities = array('%21', '%2A', '%27', '%28', '%29', '%3B', '%3A', '%40', '%26', '%3D', '%2B', '%24', '%2C', '%2F', '%3F', '%25', '%23', '%5B', '%5D');
-        $replacements = array('!', '*', "'", "(", ")", ";", ":", "@", "&", "=", "+", "$", ",", "/", "?", "%", "#", "[", "]");
-        $ciphertext_filter=str_replace($entities, $replacements, $ciphertext);
+        // $entities = array('%21', '%2A', '%27', '%28', '%29', '%3B', '%3A', '%40', '%26', '%3D', '%2B', '%24', '%2C', '%2F', '%3F', '%25', '%23', '%5B', '%5D');
+        // $replacements = array('!', '*', "'", "(", ")", ";", ":", "@", "&", "=", "+", "$", ",", "/", "?", "%", "#", "[", "]");
+        // $ciphertext_filter=str_replace($entities, $replacements, $ciphertext);
 
-        $ciphertext_filter = (urlencode(urldecode($ciphertext_filter)) === $ciphertext_filter)?urldecode($ciphertext_filter):$ciphertext_filter;
+        // $ciphertext_filter = (urlencode(urldecode($ciphertext_filter)) === $ciphertext_filter)?urldecode($ciphertext_filter):$ciphertext_filter;
 
 
-        $original_plaintext = openssl_decrypt($ciphertext_filter, $cipher, $secretKey, $options=0, $iv);
+        // $original_plaintext = openssl_decrypt($ciphertext_filter, $cipher, $secretKey, $options=0, $iv);
+
+        $original_plaintext = Crypt::decryptString($ciphertext, $secretKey);
 
         return $original_plaintext;
     }
@@ -827,6 +832,24 @@ class System extends Model
         }
         return $op;
     }
+
+    /**********************************************************
+    ## Function for Device Serial Check
+     *************************************************************/
+    public static function SerialNumberCheck($serial_number) {
+        // Serial number must be between 5 and 20 characters long
+        if (strlen($serial_number) < 5 || strlen($serial_number) > 20) {
+          return false;
+        }
+        
+        // Serial number must only contain letters, digits, and hyphens
+        if (!preg_match('/^[a-zA-Z0-9-]+$/', $serial_number)) {
+          return false;
+        }
+        
+        return true;
+      }
+
 
 
 ####################### End #####################################
