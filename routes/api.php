@@ -18,11 +18,19 @@ use Illuminate\Support\Facades\Route;
 //     return $request->user();
 // });
 
-Route::group(['prefix' => 'app/v1','middleware' => ['api']], function() {
+Route::group(['prefix' => 'app/v1','middleware' => ['api','appToken']], function() {
 
     #ParticipateAccess Token
     Route::get('/participate/getAccessToken', array('as'=>'ParticipateGetToken', 'uses'=>'Api\SurveyAppApiController@particiapteGetAccessToken'));
+    Route::get('/refreshToken', array('as'=>'RefreshToken', 'uses'=>'Api\SurveyAppApiController@getRefreshToken'));
 
+    #AccessTOken
+    Route::group(['middleware' => 'accessToken'], function () {
+
+        #ParticipateProfile
+        Route::get('/profile', array('as'=>'Profile', 'uses'=>'Api\SurveyAppApiController@appUserProfile'));
+
+    });
 });
 
 

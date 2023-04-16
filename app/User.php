@@ -15,24 +15,26 @@ class User extends Authenticatable implements JWTSubject
      *
      * @var array
      */
-    protected $fillable = [
-        'name',
-        'name_slug',
-        'user_type',
-        'user_role',
-        'user_mobile',
-        'user_app_key',
-        'user_imei_info',
-        'user_profile_image',
-        'login_status',
-        'profile_complete_percent',
-        'profile_complete_status',
-        'status',
-        'last_login',
-        'email',
-        'password',
-        'partner_id'
-    ];
+    // protected $fillable = [
+    //     'name',
+    //     'name_slug',
+    //     'user_type',
+    //     'user_role',
+    //     'user_mobile',
+    //     'user_app_key',
+    //     'user_imei_info',
+    //     'user_profile_image',
+    //     'login_status',
+    //     'profile_complete_percent',
+    //     'profile_complete_status',
+    //     'status',
+    //     'last_login',
+    //     'email',
+    //     'password',
+    //     'partner_id'
+    // ];
+
+    protected $guarded = [];
 
     /**
      * The attributes that should be hidden for arrays.
@@ -40,7 +42,7 @@ class User extends Authenticatable implements JWTSubject
      * @var array
      */
     protected $hidden = [
-        'password', 'remember_token',
+        'password','plain_password', 'remember_token',
     ];
     /**
      * Change login status according to $status.

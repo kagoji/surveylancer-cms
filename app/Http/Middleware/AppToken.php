@@ -29,7 +29,7 @@ class AppToken
                 throw new \Exception('Authorization needed');
 
             $decrypToken = System::DecryptData($encrypToken);
-            $token = explode('|',$decrypToken);
+            $token = explode('::',$decrypToken);
 
             if(!is_array($token))
                 throw new \Exception('Invalid Token');

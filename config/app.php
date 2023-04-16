@@ -60,6 +60,7 @@ return [
 
     'appToken' => env('APP_TOKEN'),
     'tokenExpire' => env('TOKEN_EXPIRE'),
+    'refrshTokenExpire' => env('REFRESH_TOKEN_EXPIRE'),
 
     /*
     |--------------------------------------------------------------------------

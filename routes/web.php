@@ -1144,6 +1144,18 @@ Route::group(['middleware' => ['partner_auth']], function () {
       Route::get('/test/table',array('as'=>'table' , 'uses' =>'AdminController@table'));
       Route::get('/user/point',array('as'=>'User Point' , 'uses' =>'AdminController@userPointCount'));
 
+
+Route::get('/app-tokenDD', function () {
+      $secretKey = Config('app.appToken');
+      $format = \App\System::RandomStringNum(18)."::$secretKey::".date('YmdHis');
+      $encrypToken = \App\System::EncryptData($format);
+      $decrypToken = \App\System::DecryptData($encrypToken);
+      
+      echo "$encrypToken";
+      // echo "<br>";
+      // echo "$decrypToken";
+});
+
 ##################### END OF Common Auth #######################################
 
 

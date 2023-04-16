@@ -70,6 +70,7 @@ class Kernel extends HttpKernel
         'jwt-auth' => \App\Http\Middleware\authJWT::class,
         'jwt.refresh' => \Tymon\JWTAuth\Http\Middleware\RefreshToken::class,
         'appToken'=> \App\Http\Middleware\AppToken::class,
+        'accessToken'=> \App\Http\Middleware\AccessToken::class,
     ];
 
     /**
