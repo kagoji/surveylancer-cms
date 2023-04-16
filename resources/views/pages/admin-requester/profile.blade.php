@@ -169,14 +169,14 @@
                                             Email Address
                                             <span class="symbol required" aria-required="true"></span>
                                         </label>
-                                        <input type="email" required placeholder="email@example.com" class="form-control" id="email" name="email" value="{{isset($user_info->email) ? $user_info->email : ''}}">
+                                        <input readonly type="email" required placeholder="email@example.com" class="form-control" id="email" name="email" value="{{isset($user_info->email) ? $user_info->email : ''}}">
                                     </div>
                                     <div class="form-group">
                                         <label class="control-label">
                                             Mobile
                                             <span class="symbol required" aria-required="true"></span>
                                         </label>
-                                        <input type="text" required placeholder="User Mobile" class="form-control" id="phone" name="user_mobile" value="{{isset($user_info->user_mobile) ? $user_info->user_mobile : ''}}">
+                                        <input readonly type="text" required placeholder="User Mobile" class="form-control" id="phone" name="user_mobile" value="{{isset($user_info->user_mobile) ? $user_info->user_mobile : ''}}">
                                     </div>
                                 </div>
                                 <div class="col-md-6">
@@ -239,15 +239,15 @@
                                         <div class="row">
                                             <div class="col-md-6" style="padding-right:0">
                                                 <span><i>New Password</i></span>
-                                                <input type="password" name="new_password" placeholder="New Password" class="form-control" value="">
+                                                <input type="password" required name="new_password" placeholder="New Password" class="form-control" value="">
                                             </div>
                                             <div class="col-md-6">
                                                 <span><i>Confirm Password</i></span>
-                                                <input type="password" name="confirm_password" placeholder="Confirm Password" class="form-control" value="">
+                                                <input type="password" required name="confirm_password" placeholder="Confirm Password" class="form-control" value="">
                                             </div>
                                         </div>
                                         <div class="input-group" style="margin-top:7px">
-                                            <input type="password" name="current_password" placeholder="Current Password" class="form-control" value="">
+                                            <input type="password" required name="current_password" placeholder="Current Password" class="form-control" value="">
                                             <span class="input-group-btn">
 												<button class="btn btn-blue" type="submit">
 													<i class="fa fa-chevron-right"></i>

@@ -83,6 +83,25 @@
                                                 </div>
                                             </div>
 
+                                            <div class="col-md-3">
+                                                <div class="form-group has-feedback ">
+                                                    <label for="search_from">
+                                                        <strong>Search By Name : </strong>
+                                                    </label>
+                                                    <input value="{{ (isset($_GET['surveyer_district']))?$_GET['surveyer_name']:'' }}" type="text" class="form-control" name="surveyer_name">
+                                                </div>
+                                            </div>
+
+
+                                            <div class="col-md-3">
+                                                <div class="form-group has-feedback ">
+                                                    <label for="search_from">
+                                                        <strong>Search by Mobile : </strong>
+                                                    </label>
+                                                    <input value="{{ (isset($_GET['surveyer_district']))?$_GET['surveyer_mobile']:'' }}" type="text" class="form-control" name="surveyer_mobile">
+                                                </div>
+                                            </div>
+
 
                                             <div class="col-md-1" style="margin-top:22px;">
                                                 <div class="form-group">

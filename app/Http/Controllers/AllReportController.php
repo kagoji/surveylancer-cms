@@ -381,6 +381,7 @@ class AllReportController extends Controller
      *********************************************/
     public function getCampaignFinalReport()
     {
+//        return $_GET['search_campaign_id'];
         try{
 
             if(isset($_GET['search_campaign_id'])){

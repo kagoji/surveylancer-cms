@@ -175,6 +175,13 @@
                             <span class="selected"></span>
                         </a>
                     </li>
+                    <li class="{{isset($page_title) && ($page_title=='Get All Pending Surveyor Content') ? 'active' : ''}}">
+                        <a href="{{url('/surveyer/pending/list')}}">
+                            <i class="fa fa-tasks" aria-hidden="true"></i>
+                            <span class="title">Pending Surveyor List</span>
+                            <span class="selected"></span>
+                        </a>
+                    </li>
                     <li class="{{isset($page_title) && ($page_title=='Get All Surveyor Content') ? 'active' : ''}}">
                         <a href="{{url('/surveyer/list')}}">
                             <i class="fa fa-tasks" aria-hidden="true"></i>
@@ -182,6 +189,7 @@
                             <span class="selected"></span>
                         </a>
                     </li>
+
 
                     <li class="{{isset($page_title) && ($page_title=='Surveyor Assign') ? 'active' : ''}}">
                         <a href="{{url('/surveyer/assign')}}">

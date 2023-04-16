@@ -80,7 +80,7 @@
                                                     <span class="symbol required" aria-required="true"></span>
                                                 </label>
                                                 <div class="col-sm-6">
-                                                    <input type="text" class="form-control" name="surveyer_name">
+                                                    <input value="{{ old('surveyer_name') }}" type="text" class="form-control" name="surveyer_name">
                                                 </div>
                                             </div>
                                             <div class="form-group">
@@ -89,7 +89,7 @@
                                                     <span class="symbol required" aria-required="true"></span>
                                                 </label>
                                                 <div class="col-sm-6">
-                                                    <input type="email" class="form-control" name="surveyer_email">
+                                                    <input value="{{ old('surveyer_email') }}" type="email" class="form-control" name="surveyer_email">
                                                 </div>
                                             </div>
                                             <div class="form-group">
@@ -117,7 +117,7 @@
                                                     <span class="symbol required" aria-required="true"></span>
                                                 </label>
                                                 <div class="col-sm-6">
-                                                    <input type="text" class="form-control" name="surveyer_mobile">
+                                                    <input value="{{ old('surveyer_mobile') }}" type="text" class="form-control" name="surveyer_mobile">
                                                 </div>
                                             </div>
                                             <div class="form-group">
@@ -126,7 +126,7 @@
                                                     <span class="symbol required" aria-required="true"></span>
                                                 </label>
                                                 <div class="col-sm-4">
-                                                    <input type="date" class="form-control" name="surveyer_join_date">
+                                                    <input type="date" value="{{ old('surveyer_join_date') }}" max="<?php echo date("Y-m-d"); ?>" class="form-control" name="surveyer_join_date">
                                                 </div>
                                             </div>
 
@@ -143,7 +143,7 @@
                                                        
                                                         @if(!empty($all_district))
                                                         @foreach($all_district as $key =>$list)
-                                                            <option value="{{$list}}">{{$list}}</option>
+                                                            <option <?php echo old('surveyer_district')==$list?'selected':'' ?> value="{{$list}}">{{$list}}</option>
                                                         @endforeach
                                                         @endif
 
@@ -163,7 +163,7 @@
                                                     <span class="symbol required" aria-required="true"></span>
                                                 </label>
                                                 <div class="col-sm-4">
-                                                    <input type="text" class="form-control" name="surveyer_post_code">
+                                                    <input value="{{ old('surveyer_post_code') }}" type="text" class="form-control" name="surveyer_post_code">
                                                 </div>
                                             </div>
 
@@ -173,7 +173,7 @@
                                                     <span class="symbol required" aria-required="true"></span>
                                                 </label>
                                                 <div class="col-sm-4">
-                                                    <input type="text" class="form-control" name="surveyer_nid">
+                                                    <input value="{{ old('surveyer_nid') }}" type="text" class="form-control" name="surveyer_nid">
                                                 </div>
                                             </div>
 
@@ -234,6 +234,26 @@
 @endsection
 @section('JScript')
     <script>
+
+       /* $(function(){
+
+            var dtToday = new Date();
+            alert (dtToday);
+
+            var month = dtToday.getMonth() + 1;
+            var day = dtToday.getDate();
+            var year = dtToday.getFullYear();
+
+            if(month < 10)
+                month = '0' + month.toString();
+            if(day < 10)
+                day = '0' + day.toString();
+
+            var maxDate = year + '-' + month + '-' + day;
+            $('#surveyer_join_date').attr('max', maxDate);
+        });*/
+
+
         $(function () {
             $('#surveyer').validate({
                 rules: {

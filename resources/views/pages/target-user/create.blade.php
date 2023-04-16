@@ -70,7 +70,10 @@
                                                     <span class="symbol required" aria-required="true"></span>
                                                 </label>
                                                 <div class="col-sm-6">
-                                                    <input type="file" class="form-control" name="csv_file">
+                                                    <input type="file" accept=".csv" class="form-control" name="csv_file">
+                                                    <a href="{{asset('csv/demo_user.csv')}}" download rel="noopener noreferrer" target="_blank">
+                                                        Download demo File
+                                                    </a>
                                                 </div>
                                             </div>
 

@@ -29,7 +29,8 @@ class SurveyerController extends Controller
      *********************************************/
     public function getAllContent()
     {
-        if(isset($_GET['surveyer_status'])){
+//        echo $_GET['surveyer_mobile'];exit;
+        if(isset($_GET['surveyer_status']) || isset($_GET['surveyer_district']) || isset($_GET['surveyer_name']) || isset($_GET['surveyer_mobile'])){
             $all_content =  \App\Surveyer::where(function($query){
                 if(isset($_GET['surveyer_status']) && ($_GET['surveyer_status'] != '5')){
                     $query->where(function ($q){
@@ -39,10 +40,22 @@ class SurveyerController extends Controller
                 if(isset($_GET['surveyer_district']) && ($_GET['surveyer_district'] != '0')){
                     $query->where(function ($q){
                         $q->where('surveyer_district', $_GET['surveyer_district']);
-                    });  
+                    });
+                }
+                if(isset($_GET['surveyer_name']) && ($_GET['surveyer_name'] != '')){
+                    $query->where(function ($q){
+                        $q->where('surveyer_name','like', "%{$_GET['surveyer_name']}%");
+                    });
+                }
+                if(isset($_GET['surveyer_mobile']) && ($_GET['surveyer_mobile'] != '')){
+                    $query->where(function ($q){
+                        $q->where('surveyer_mobile','like', "%{$_GET['surveyer_mobile']}%");
+                    });
                 }
             })
+                ->where('surveyer_status','<>', -1)
                 ->orderBy('id','DESC')
+//                ->toSql();
                 ->paginate(20);
 
             $surveyer_status = isset($_GET['surveyer_status'])? $_GET['surveyer_status']:0;
@@ -56,7 +69,7 @@ class SurveyerController extends Controller
 
         } else{
             
-            $all_content=\App\Surveyer::orderBy('id','DESC')->paginate(20);
+            $all_content=\App\Surveyer::where('surveyer_status','<>', -1)->orderBy('id','DESC')->paginate(20);
             $all_content->setPath(url('/surveyer/list'));
             $pagination = $all_content->render();
             $data['perPage'] = $all_content->perPage();
@@ -65,11 +78,78 @@ class SurveyerController extends Controller
 
         }
 
+//        return $all_content;
+
         $data['all_data'] = \App\Surveyer::orderby('id','desc')->get();
         $data['all_district']=\App\Common::AllDistrict();
         $data['page_title'] = $this->page_title;
         $data['page_desc'] = $this->page_desc;
         return view('pages.surveyer.index',$data);
+    }
+
+
+    /********************************************
+    ## Show the list of all Pending Content
+     *********************************************/
+
+    public function getAllPendingContent()
+    {
+//        echo $_GET['surveyer_mobile'];exit;
+        if(isset($_GET['surveyer_status']) || isset($_GET['surveyer_district']) || isset($_GET['surveyer_name']) || isset($_GET['surveyer_mobile'])){
+            $all_content =  \App\Surveyer::where(function($query){
+                /*if(isset($_GET['surveyer_status']) && ($_GET['surveyer_status'] != '5')){
+                    $query->where(function ($q){
+                        $q->where('surveyer_status', $_GET['surveyer_status']);
+                    });
+                }*/
+                if(isset($_GET['surveyer_district']) && ($_GET['surveyer_district'] != '0')){
+                    $query->where(function ($q){
+                        $q->where('surveyer_district', $_GET['surveyer_district']);
+                    });
+                }
+                if(isset($_GET['surveyer_name']) && ($_GET['surveyer_name'] != '')){
+                    $query->where(function ($q){
+                        $q->where('surveyer_name','like', "%{$_GET['surveyer_name']}%");
+                    });
+                }
+                if(isset($_GET['surveyer_mobile']) && ($_GET['surveyer_mobile'] != '')){
+                    $query->where(function ($q){
+                        $q->where('surveyer_mobile','like', "%{$_GET['surveyer_mobile']}%");
+                    });
+                }
+            })
+                ->where('surveyer_status', -1)
+                ->orderBy('id','DESC')
+//                ->toSql();
+                ->paginate(20);
+
+            $surveyer_status = isset($_GET['surveyer_status'])? $_GET['surveyer_status']:0;
+            $surveyer_district = isset($_GET['surveyer_district'])? $_GET['surveyer_district']:0;
+
+            $all_content->setPath(url('/surveyer/list'));
+            $pagination = $all_content->appends(['surveyer_status' => $surveyer_status, 'surveyer_district' => $surveyer_district])->render();
+            $data['pagination'] = $pagination;
+            $data['perPage'] = $all_content->perPage();
+            $data['all_content'] = $all_content;
+
+        } else{
+
+            $all_content=\App\Surveyer::where('surveyer_status', -1)->orderBy('id','DESC')->paginate(20);
+            $all_content->setPath(url('/surveyer/list'));
+            $pagination = $all_content->render();
+            $data['perPage'] = $all_content->perPage();
+            $data['pagination'] = $pagination;
+            $data['all_content'] = $all_content;
+
+        }
+
+//        return $all_content;
+
+        $data['all_data'] = \App\Surveyer::orderby('id','desc')->get();
+        $data['all_district']=\App\Common::AllDistrict();
+        $data['page_title'] = $this->page_title;
+        $data['page_desc'] = $this->page_desc;
+        return view('pages.surveyer.pending_surveyer',$data);
     }
 
     /********************************************

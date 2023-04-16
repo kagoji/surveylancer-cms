@@ -151,6 +151,8 @@
             var campaign = jQuery(this).val();
             var site_url = jQuery('.site_url').val();
 
+
+
             if (campaign.length != 0) {
 
                 var request_url = site_url + '/ajax/get/text/question/by/campaign-' + campaign;
@@ -159,6 +161,7 @@
                     url: request_url,
                     type: "get",
                     success: function(data) {
+                        console.log(data);
 
                         jQuery('.select_question').html(data);
                     }

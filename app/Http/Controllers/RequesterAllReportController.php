@@ -427,6 +427,7 @@ class RequesterAllReportController extends Controller
      *********************************************/
     public function getNPSFinalReport()
     {
+//        return \Auth::user()->requester_id;
         try{
 
             if(!empty($_GET['search_campaign_id']) && !empty($_GET['search_question_id'])){

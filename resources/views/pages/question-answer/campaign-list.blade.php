@@ -98,6 +98,7 @@
                                     @endif
                                     </tbody>
                                 </table>
+                                {{isset($pagination)? $pagination:""}}
                             </div>
                         </div>
                     </div>

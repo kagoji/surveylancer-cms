@@ -104,7 +104,7 @@
                                                         <span class="fileupload-exists"><i class="fa fa-picture"></i>
                                                             Change
                                                         </span>
-                                                        <input type="file" name="news_image">
+                                                        <input accept="image/png, image/gif, image/jpeg" type="file" name="news_image">
                                                     </span>
                                                     <a href="#" class="btn fileupload-exists btn-light-grey" data-dismiss="fileupload">
                                                         <i class="fa fa-times"></i> Remove

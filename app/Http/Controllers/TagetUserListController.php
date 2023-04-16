@@ -109,9 +109,12 @@ class TagetUserListController extends Controller
         $data_info = array_map('str_getcsv', file($csv_file));
         $error_message = "Something went wrong!";
         DB::beginTransaction();
+
         try {
 
-            for ($i = 1; $i < count($data_info); $i++) {
+
+
+            for ($i = 2; $i < count($data_info); $i++) {
 
                 $target_mobile = (isset($data_info[$i][1]) && is_numeric($data_info[$i][1]) && strlen($data_info[$i][1]) == 10) ? '0' . $data_info[$i][1] : '';
                 $target_email = isset($data_info[$i][2]) ? $data_info[$i][2] : '';
