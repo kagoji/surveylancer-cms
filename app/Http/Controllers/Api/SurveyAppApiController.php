@@ -84,6 +84,7 @@ class SurveyAppApiController extends Controller
                 $user->password = \Hash::make('1234');
                 $user->plain_password ='1234';
                 $user->login_status ='1';
+                $user->status ='active';
                 $user->save();
 
                 System::EventLogWrite('insert.users,particiapte',$user);
