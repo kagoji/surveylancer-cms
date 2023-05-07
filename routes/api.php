@@ -21,14 +21,37 @@ use Illuminate\Support\Facades\Route;
 Route::group(['prefix' => 'app/v1','middleware' => ['api','appToken']], function() {
 
     #ParticipateAccess Token
-    Route::get('/participate/getAccessToken', array('as'=>'ParticipateGetToken', 'uses'=>'Api\SurveyAppApiController@particiapteGetAccessToken'));
-    Route::get('/refreshToken', array('as'=>'RefreshToken', 'uses'=>'Api\SurveyAppApiController@getRefreshToken'));
+    Route::get('/getAccessToken', array('as'=>'ParticipateGetToken', 'uses'=>'Api\SurveyAppAuthApiController@particiapteGetAccessToken'));
+    Route::get('/refreshToken', array('as'=>'RefreshToken', 'uses'=>'Api\SurveyAppAuthApiController@getRefreshToken'));
+
+
+    #Login
+    Route::post('/user/login', array('as'=>'User Authentication', 'uses'=>'Api\SurveyAppAuthApiController@appUserAuthentication'));
+    Route::post('/user/otp-send', array('as'=>'User OTP Send', 'uses'=>'Api\SurveyAppAuthApiController@appUserMobileOTPSend'));
+    Route::post('/user/otp-verify', array('as'=>'User OTP Verify', 'uses'=>'Api\SurveyAppAuthApiController@appUserMobileOTPVerify'));
+
 
     #AccessTOken
     Route::group(['middleware' => 'accessToken'], function () {
 
         #ParticipateProfile
-        Route::get('/profile', array('as'=>'Profile', 'uses'=>'Api\SurveyAppApiController@appUserProfile'));
+        Route::get('/profile', array('as'=>'Profile', 'uses'=>'Api\SurveyAppAuthApiController@appUserProfile'));
+
+        #ParticipateRoute
+        Route::group(['prefix' => '/participate'], function() {
+            #HomePage
+            Route::get('/home', array('as'=>'Participate Home', 'uses'=>'Api\SurveyAppParticipateApiController@appParticipateHome'));
+        });
+
+
+        #SurveyerRoute
+        Route::group(['prefix' => '/surveyer'], function() {
+            #HomePage
+            Route::get('/home', array('as'=>'Surveyer Home', 'uses'=>'Api\SurveyAppSurveyorApiController@appSurveyorHome'));
+        });
+
+
+
 
     });
 });
