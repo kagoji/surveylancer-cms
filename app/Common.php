@@ -348,6 +348,56 @@ class Common extends Model
 
     }
 
+    
+    /**
+     * signUpRewardPoint
+     *
+     * @param
+     * @return integer
+     */
+    public static function signUpRewardPoint()
+    {
+        $rewards_points =20;
+        return $rewards_points;
+    }
+
+     /**
+     * profileCompleteRewardPoint
+     *
+     * @param
+     * @return integer
+     */
+    public static function profileCompleteRewardPoint()
+    {
+        $rewards_points =50;
+        return $rewards_points;
+    }
+
+    /**
+     * profilePointsList
+     *
+     * @param
+     * @return integer
+     */
+    
+    public static function profilePointsList()
+    {
+        $point_list = array(
+            "participate_mobile" => 10,
+            "participate_name" => 10,
+            "participate_email" => 10,
+            "participate_district" => 10,
+            "participate_post_code" => 10,
+            "participate_address" => 10,
+           // "participate_nid" => 5,
+            "participate_gender" => 10,
+            "participate_religion" => 10,
+            "participate_school" => 10,
+            "participate_age" => 10,
+        );
+        return $point_list;
+    }
+
 
 
 
