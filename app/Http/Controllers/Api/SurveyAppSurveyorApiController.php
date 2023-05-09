@@ -8,6 +8,7 @@ use App\System;
 use App\Category;
 use App\Surveyer;
 use App\Participate;
+use App\SurveyerAssign;
 use App\Traits\APIResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -65,7 +66,11 @@ class SurveyAppSurveyorApiController extends Controller
 
             });
 
-            return $this->successResponse($survey_category_list_with_count,'Surveyor Home Page',200,$now);
+            $data['lancer'] = $survey_category_list_with_count;
+            $data['task_assign'] = SurveyerAssign::getSurveyerTaskAssignList($request->user->user_mobile);
+
+
+            return $this->successResponse($data,'Surveyor Home Page',200,$now);
             
 
         }catch(\Exception $e){

@@ -42,10 +42,15 @@ Route::group(['prefix' => 'app/v1','middleware' => ['api','appToken']], function
         #ParticipateProfile
         Route::get('/profile', array('as'=>'Profile', 'uses'=>'Api\SurveyAppAuthApiController@appUserProfile'));
 
+        #categorySurveyList
+        Route::get('/category/survey-{category_id}/list', array('as'=>'Participate Category Survey List', 'uses'=>'Api\SurveyAppParticipateApiController@appParticipateCategorySurveyList'));
+
         #ParticipateRoute
         Route::group(['prefix' => '/participate'], function() {
             #HomePage
             Route::get('/home', array('as'=>'Participate Home', 'uses'=>'Api\SurveyAppParticipateApiController@appParticipateHome'));
+
+            
         });
 
 

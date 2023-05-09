@@ -851,6 +851,19 @@ class System extends Model
       }
 
 
+      /**********************************************************
+    ## MultiArraySerach
+     *************************************************************/
+
+    public static function MultiArraySearchForValue($search,$array){
+        foreach ($array as $value) {
+            if($value==$search)
+                return true;
+        }
+        return false;
+    }
+
+
 
 ####################### End #####################################
 }
