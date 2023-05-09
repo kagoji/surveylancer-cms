@@ -78,7 +78,7 @@ class SurveyAppParticipateApiController extends Controller
      /**
      * @param $mobile_number ;
      * @param $passowrd ;
-     * @param $surveyer_name ;
+     * @param $user_name ;
      * @param $device_id ;
      * @return $access_token
      */
@@ -128,7 +128,7 @@ class SurveyAppParticipateApiController extends Controller
             $participate->participate_mobile = $user_mobile;
             $participate->participate_name = $request->user_name;
             $participate->participate_name_slug = $surveyer_name_slug;
-            $participate->participate_total_earn_points = $join_points+$participate_points_data['participate_name']+$participate_points_data['participate_mobile'];
+            $participate->participate_total_earn_points = $join_points;
             $participate->participate_join_date = date('Y-m-d');
             $participate->created_at = $now;
             $participate->save();
@@ -147,6 +147,7 @@ class SurveyAppParticipateApiController extends Controller
             $user->user_role = 'participate';
             $user->status = 'active';
             $user->login_status = '1';
+            $user->profile_complete_percent = $participate_points_data['participate_name']+$participate_points_data['participate_mobile'];
             $user->device_id = $request->device_id;
             $user->created_at = $now;
             $user->save();

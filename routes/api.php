@@ -33,6 +33,9 @@ Route::group(['prefix' => 'app/v1','middleware' => ['api','appToken']], function
     #Participate
     Route::post('/signup-participate', array('as'=>'Participate Registration', 'uses'=>'Api\SurveyAppParticipateApiController@appParticipateRegistration'));
 
+    #Participate
+    Route::post('/signup-surveyer', array('as'=>'Surveyer Registration', 'uses'=>'Api\SurveyAppSurveyorApiController@appSurveyorRegistration'));
+
     #AccessTOken
     Route::group(['middleware' => 'accessToken'], function () {
 
