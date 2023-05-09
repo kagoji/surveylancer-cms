@@ -244,6 +244,8 @@ class SurveyAppParticipateApiController extends Controller
             if(count($survey_category_campaign)>0){
                 foreach($survey_category_campaign as $campaign){
                     $temp=[];
+                    $temp['category_name'] = $campaign->category_name;
+                    $temp['category_id'] = $campaign->category_id;
                     $temp['campaign_id'] = $campaign->campaign_id;
                     $temp['campaign_category'] = $campaign->campaign_category;
                     $temp['campaign_title'] = $campaign->campaign_title;
@@ -256,7 +258,8 @@ class SurveyAppParticipateApiController extends Controller
                     $temp['campaign_target_user'] = $campaign->campaign_target_user;
                     $temp['campaign_for'] = $campaign->campaign_for;
                     $temp['campaign_status'] = $campaign->campaign_status;
-                    $temp['campaign_status'] = $campaign->campaign_status;
+                    $temp['is_disclose'] = $campaign->is_disclose;
+                    $temp['is_conditional_question'] = $campaign->campaign_status;
                     $temp['is_visited'] = System::MultiArraySearchForValue($campaign->campaign_id, $is_visited)?1:0;
 
                     $survey_list[]=$temp;
