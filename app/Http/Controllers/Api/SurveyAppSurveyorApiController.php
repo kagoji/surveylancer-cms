@@ -94,6 +94,10 @@ class SurveyAppSurveyorApiController extends Controller
                 'surveyer_name' => 'required|max:30',
                 'surveyer_email' => 'email',
                 'surveyer_mobile' => 'required|numeric',
+                'surveyer_district' => 'required',
+                'surveyer_address' => 'required',
+                'surveyer_post_code' => 'required',
+                'surveyer_nid' => 'required|numeric|unique:surveyer_tbl',
                 'password' => 'required|min:6',
                 'device_id' => 'required'
             ]);
@@ -185,19 +189,6 @@ class SurveyAppSurveyorApiController extends Controller
             $profile_complete_percent = ($update_point>100)?100:$update_point;
             
 
-            #ProfileCompleteStatus
-            // $profile_update_surveyer = Surveyer::find(74)->toArray();
-            // //dd($profile_update_surveyer->toArray());
-            // //print_r($profile_update_surveyer->toArray());
-            // //dd();
-            // foreach ($profile_update_surveyer as $key => $sureveyer) {
-            //     echo "<br>".print_r($key);
-            //     if (!empty($profile_update_surveyer[$key])) {
-                    
-            //         //echo "<br>".$survey_points_data[$key];
-            //     }
-            // }
-
 
             #userTableData
             $user = new User();
@@ -221,21 +212,6 @@ class SurveyAppSurveyorApiController extends Controller
 
             System::EventLogWrite('Sign up User complete.', json_encode($user));
 
-
-
-
-            // $profile_update_surveyer = Surveyer::find(74)->toArray();
-            // //dd($profile_update_surveyer->toArray());
-            // //print_r($profile_update_surveyer->toArray());
-            // //dd();
-            // foreach ($profile_update_surveyer as $key => $sureveyer) {
-            //     echo "<br>".print_r($key);
-            //     if (!empty($profile_update_surveyer[$key])) {
-                    
-            //         //echo "<br>".$survey_points_data[$key];
-            //     }
-            // }
-
             DB::commit();
             $credentials = [
                 'user_mobile' => $user_mobile,
@@ -249,7 +225,7 @@ class SurveyAppSurveyorApiController extends Controller
                 $secretKey = Config('app.appToken');
                 $tokenExpire = Config('app.tokenExpire');
                 $refrshTokenExpire = Config('app.refrshTokenExpire');
-
+                $profile['profile']=$surveyer;
                 #AccessToken 
                 $format = date('Y-m-d H:i:s')."::".$secretKey."::".Auth::user()->id."::".date("Y-m-d H:i:s", strtotime(" + $tokenExpire minutes"));
                 $encrypToken = System::EncryptData($format);
@@ -262,8 +238,6 @@ class SurveyAppSurveyorApiController extends Controller
 
                 \App\System::APILogWrite($request->all(),$this->successResponse($profile,'Surveyor registration completed successfully',200,$now));
                 return $this->successResponse($profile,'Surveyor registration completed successfully',200,$now);
-
-
     
             }else {
                 System::APILogWrite($request->all(),$this->errorResponse("Something wrong in authentication.Please try again.",401,$now));
