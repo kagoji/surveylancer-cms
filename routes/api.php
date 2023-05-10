@@ -67,6 +67,9 @@ Route::group(['prefix' => 'app/v1','middleware' => ['api','appToken']], function
 
             #AssignHistoryList
             Route::get('/assign-history/list', array('as'=>'Surveyer Assign History List', 'uses'=>'Api\SurveyAppSurveyorApiController@appSurveyerAssignHistoryList'));
+
+            #AssignHistoryListDetails
+            Route::get('/assign-history/details/{campaign_id}', array('as'=>'Surveyer Assign History Details', 'uses'=>'Api\SurveyAppSurveyorApiController@appSurveyerAssignHistoryDetails'));
         });
 
 

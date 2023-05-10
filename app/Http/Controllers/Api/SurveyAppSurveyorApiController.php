@@ -9,6 +9,7 @@ use App\Campaign;
 use App\Category;
 use App\Surveyer;
 use App\Participate;
+use App\QuestionAnswer;
 use App\SurveyerAssign;
 use App\Traits\APIResponse;
 use App\CampaignParticipate;
@@ -303,7 +304,7 @@ class SurveyAppSurveyorApiController extends Controller
                             ->whereIn('campaign_tbl.id', $surveyer_assign_info)
                             ->where('surveyer_assign_tbl.assign_surveyer_mobile', 'LIKE', $request->user->user_mobile)
                             ->where('campaign_tbl.campaign_for', '!=', 'individual')
-                            ->select('surveyer_assign_tbl.id AS surveyer_assign_id', 'campaign_tbl.*', 'surveyer_assign_tbl.assign_surveyer_name', 'surveyer_assign_tbl.assign_surveyer_mobile', 'surveyer_assign_tbl.assign_zone', 'surveyer_assign_tbl.assign_target', 'surveyer_assign_tbl.surveyer_prize_amount', 'surveyer_assign_tbl.validate_refference', 'surveyer_assign_tbl.success_status', 'surveyer_assign_tbl.assign_status', 'surveyer_assign_tbl.assign_campaign_complain', 'category_tbl.category_name', 'category_tbl.id AS category_id')
+                            ->select('surveyer_assign_tbl.id AS surveyer_assign_id', 'campaign_tbl.*', 'surveyer_assign_tbl.assign_surveyer_name', 'surveyer_assign_tbl.assign_surveyer_mobile', 'surveyer_assign_tbl.assign_zone', 'surveyer_assign_tbl.assign_target', 'surveyer_assign_tbl.surveyer_prize_amount', 'surveyer_assign_tbl.validate_refference', 'surveyer_assign_tbl.success_status', 'surveyer_assign_tbl.assign_status', 'surveyer_assign_tbl.assign_campaign_complain', 'category_tbl.category_name', 'category_tbl.id AS category_id','campaign_tbl.id as campaign_id')
                             ->get();
 
                     } else {
@@ -319,6 +320,7 @@ class SurveyAppSurveyorApiController extends Controller
                                 ->count();
 
                             $list->target_participate = isset($list->assign_target) ? $list->assign_target : 0;
+                            $list->target_participate = isset($list->assign_target) ? $list->assign_target : 0;
                             $list->total_verified_participate = CampaignParticipate::getAllVerifiedParticipate($list->id, 'LIKE', $request->user->user_mobile);
 
                             $list->total_anonymous_participate = CampaignParticipate::getAllAnonymousParticipate($list->id, 'LIKE', $request->user->user_mobile);
@@ -332,6 +334,160 @@ class SurveyAppSurveyorApiController extends Controller
             $data['assign_history']= $assign_history;
 
             return $this->successResponse($data,'Get Surveyer Assign history successfully',200,$now);
+            
+
+        }catch(\Exception $e){
+            $message = "Message : " . $e->getMessage() . ", File : " . $e->getFile() . ", Line : " . $e->getLine();
+            System::ErrorLogWrite($message);
+            System::APILogWrite($request->all(),$this->errorResponse($message,400,$now));
+            return $this->errorResponse($e->getMessage(),400,$now);
+        }
+     }
+
+     /**
+     *  Surveyer Assign History Details
+     *  @param $campaign_id ;
+     *  @return $list
+     */
+
+     public function appSurveyerAssignHistoryDetails(Request $request,$campaign_id){
+
+        try{
+
+            $now = date('Y-m-d H:i:s');
+
+            $campaign_info = Campaign::where('id', $campaign_id)->first();
+
+            if(!isset($campaign_info->id))
+                throw new \Exception("Campaign Info missing");
+
+            $data['campaign_details']=isset($campaign_info) ? $campaign_info : [];
+
+            #Assignhistory_list
+            $surveyer_info = Surveyer::where('surveyer_mobile', $request->user->user_mobile)->first();
+
+            if(!isset($surveyer_info->id))
+                throw new \Exception("Surveyer Info missing");
+
+
+            $numberOfQuestions = DB::table('question_answer_tbl')
+                ->where('answer_campaign_id', $campaign_id)
+                ->where('answer_surveyer_id', $surveyer_info->id)
+                ->select('answer_question_id', 'question_answer_title', DB::raw('count(*) as num'))
+                ->groupBy('answer_question_id', 'question_answer_title')
+                ->get();
+
+
+            $all_content = QuestionAnswer::where('question_answer_tbl.answer_campaign_id', $campaign_id)
+            ->join('surveyer_assign_tbl', 'surveyer_assign_tbl.assign_surveyer_id', '=', 'question_answer_tbl.answer_surveyer_id')
+            ->join('campaign_tbl', 'campaign_tbl.id', '=', 'question_answer_tbl.answer_campaign_id')
+            ->join('question_tbl', 'question_tbl.id', '=', 'question_answer_tbl.answer_question_id')
+            ->where('surveyer_assign_tbl.assign_surveyer_mobile', $request->user->user_mobile)
+            ->where('surveyer_assign_tbl.assign_campaign_id', $campaign_id)
+            ->orderBy('question_answer_tbl.id', 'DESC')
+            ->select('question_answer_tbl.id AS question_answer_id',
+                'campaign_tbl.campaign_name',
+                'campaign_tbl.campaign_category',
+                'campaign_tbl.campaign_title',
+                'campaign_tbl.campaign_requester_name',
+                'campaign_tbl.campaign_start_date',
+                'campaign_tbl.campaign_end_date',
+                'campaign_tbl.campaign_cost_for_surveyer',
+                'campaign_tbl.campaign_prize_amount',
+                'campaign_tbl.campaign_physical_prize',
+                'campaign_tbl.campaign_total_num_of_zone',
+                'campaign_tbl.campaign_description',
+                'campaign_tbl.campaign_for',
+                'campaign_tbl.campaign_published_status',
+                'campaign_tbl.campaign_payment_status',
+                'campaign_tbl.campaign_status',
+                'question_tbl.question_campaign_id',
+                'question_tbl.question_type',
+                'question_tbl.question_position',
+                'question_tbl.question_title',
+                'question_tbl.question_option_1',
+                'question_tbl.question_option_2',
+                'question_tbl.question_option_3',
+                'question_tbl.question_option_4',
+                'question_tbl.question_option_5',
+                'question_tbl.question_option_6',
+                'question_tbl.question_option_7',
+                'question_tbl.question_option_8',
+                'question_tbl.question_option_9',
+                'question_tbl.question_option_10',
+                'question_tbl.question_option_11',
+                'question_tbl.question_option_new',
+                'question_tbl.question_image',
+                'question_tbl.question_special',
+                'question_tbl.question_points',
+                'question_tbl.question_published_date',
+                'question_tbl.question_published_status',
+                'question_tbl.question_status',
+                'surveyer_assign_tbl.assign_surveyer_mobile',
+                'question_answer_tbl.*')
+            ->get();
+
+        
+            $history_details = [];
+            if(count($numberOfQuestions)>0){
+                foreach($numberOfQuestions as $Questions[0]){
+                    $temp=[];
+                    $temp['question_id'] = $Questions[0]->answer_question_id;
+                    $temp['question_name'] = $Questions[0]->question_answer_title;
+
+                    $count_option1=0;
+                    $count_option2=0;
+                    $count_option3=0;
+                    $count_option4=0;
+                
+                
+                    #VoteCount
+                    foreach($all_content as $Qans[0]){
+                        if($temp['question_id']==$Qans[0]->answer_question_id){
+
+
+                            if($Qans[0]->question_answer_option_1){
+                    
+                                $count_option1=$count_option1+1;
+                                $op_name1=$Qans[0]->question_answer_option_1;
+                    
+                            }
+                            if($Qans[0]->question_answer_option_2){
+                    
+                                $count_option2=$count_option2+1;
+                                $op_name2=$Qans[0]->question_answer_option_2;
+                    
+                            }
+                            if($Qans[0]->question_answer_option_3){
+                    
+                                $count_option3=$count_option3+1;
+                                $op_name3=$Qans[0]->question_answer_option_3;
+                    
+                            }
+                            if($Qans[0]->question_answer_option_4){
+                    
+                                $count_option4=$count_option4+1;
+                                $op_name4=$Qans[0]->question_answer_option_4;
+                    
+                            }
+                    
+                        }
+                    }
+
+                    $total= $count_option1 + $count_option2 + $count_option3 + $count_option4;
+
+                    $temp['people_vote']['A']=number_format($count_option1*100/$total)." %";
+                    $temp['people_vote']['B']=number_format($count_option2*100/$total)." %";
+                    $temp['people_vote']['C']=number_format($count_option3*100/$total)." %";
+                    $temp['people_vote']['D']=number_format($count_option4*100/$total)." %";
+                    $history_details[]=$temp;
+                }
+                
+            }
+
+
+            $data['assign_history_details']=$history_details;
+            return $this->successResponse($data,'Get Surveyer Assign history details successfully',200,$now);
             
 
         }catch(\Exception $e){
