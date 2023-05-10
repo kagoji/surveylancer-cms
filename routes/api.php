@@ -43,13 +43,19 @@ Route::group(['prefix' => 'app/v1','middleware' => ['api','appToken']], function
         Route::get('/profile', array('as'=>'Profile', 'uses'=>'Api\SurveyAppAuthApiController@appUserProfile'));
 
         #categorySurveyList
-        Route::get('/category/survey-{category_id}/list', array('as'=>'Participate Category Survey List', 'uses'=>'Api\SurveyAppParticipateApiController@appParticipateCategorySurveyList'));
+        Route::get('/category/survey-{category_id}/list', array('as'=>'Participate Category Survey List', 'uses'=>'Api\SurveyAppCommonApiController@appParticipateCategorySurveyList'));
+
+
+        #HistoryList
+        Route::get('/history/list', array('as'=>'Participate History List', 'uses'=>'Api\SurveyAppCommonApiController@appUserParticipateHistoryList'));
+
+        #HistoryList
+        Route::get('/history/details/{campaign_id}', array('as'=>'Participate History Details', 'uses'=>'Api\SurveyAppCommonApiController@appUserParticipateHistoryDetails'));
 
         #ParticipateRoute
         Route::group(['prefix' => '/participate'], function() {
             #HomePage
             Route::get('/home', array('as'=>'Participate Home', 'uses'=>'Api\SurveyAppParticipateApiController@appParticipateHome'));
-
             
         });
 
@@ -58,6 +64,9 @@ Route::group(['prefix' => 'app/v1','middleware' => ['api','appToken']], function
         Route::group(['prefix' => '/surveyer'], function() {
             #HomePage
             Route::get('/home', array('as'=>'Surveyer Home', 'uses'=>'Api\SurveyAppSurveyorApiController@appSurveyorHome'));
+
+            #AssignHistoryList
+            Route::get('/assign-history/list', array('as'=>'Surveyer Assign History List', 'uses'=>'Api\SurveyAppSurveyorApiController@appSurveyerAssignHistoryList'));
         });
 
 

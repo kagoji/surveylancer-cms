@@ -5,11 +5,13 @@ namespace App\Http\Controllers\Api;
 use App\User;
 use App\Common;
 use App\System;
+use App\Campaign;
 use App\Category;
 use App\Surveyer;
 use App\Participate;
 use App\SurveyerAssign;
 use App\Traits\APIResponse;
+use App\CampaignParticipate;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use App\Http\Controllers\Controller;
@@ -35,6 +37,20 @@ class SurveyAppSurveyorApiController extends Controller
         $this->page_desc = isset($description['desc']) ? $description['desc'] : $this->page_title;
         \App\System::AccessLogWrite();
 
+        #SurveyerCheck
+        $this->middleware(function ($request, $next) {
+            if ($request->user->user_role =="surveyer"){
+                return $next($request);
+            }else{
+                $now = date('Y-m-d H:i:s');
+                $message = "You are not authorized surveyer";
+                System::ErrorLogWrite($message);
+                System::APILogWrite($request->all(),$this->errorResponse($message,400,$now));
+                return $this->errorResponse($message,400,$now);
+            }
+                
+        });
+
     }
 
     /**
@@ -59,7 +75,7 @@ class SurveyAppSurveyorApiController extends Controller
                             ->where('campaign_tbl.campaign_for','!=', 'surveyer')
                             ->where('campaign_tbl.is_hidden_campaign','!=', 1);
                     })
-                    ->select(\DB::raw('COUNT(campaign_tbl.id) as total_active_campaign'), 'category_tbl.id as category_id', 'category_tbl.category_name', 'category_tbl.category_image')
+                    ->select(DB::raw('COUNT(campaign_tbl.id) as total_active_campaign'), 'category_tbl.id as category_id', 'category_tbl.category_name', 'category_tbl.category_image')
                     ->groupBy('category_tbl.id')
                     ->get();
                 return $category_list;
@@ -252,6 +268,73 @@ class SurveyAppSurveyorApiController extends Controller
 
         }catch(\Exception $e){
             DB::rollback();
+            $message = "Message : " . $e->getMessage() . ", File : " . $e->getFile() . ", Line : " . $e->getLine();
+            System::ErrorLogWrite($message);
+            System::APILogWrite($request->all(),$this->errorResponse($message,400,$now));
+            return $this->errorResponse($e->getMessage(),400,$now);
+        }
+     }
+
+     /**
+     *  Surveyer Assign History List 
+     *  @return $list
+     */
+
+     public function appSurveyerAssignHistoryList(Request $request){
+
+        try{
+
+            $now = date('Y-m-d H:i:s');
+
+            #history_list
+            $assign_history = Cache::remember('app_surveyer_assign_history_list_' . $request->user->id, 5, function () use ($request) {
+
+                $surveyer_assign_info = SurveyerAssign::where('surveyer_assign_tbl.assign_surveyer_mobile', 'LIKE', $request->user->user_mobile)
+                        ->orderby('id', 'desc')
+                        ->select('surveyer_assign_tbl.assign_campaign_id')
+                        ->get()->toArray();
+
+                    if (!empty($surveyer_assign_info)) {
+
+                        $all_content = Campaign::orderby('campaign_tbl.id', 'desc')
+                            ->where('campaign_tbl.is_kiosk', 0)
+                            ->join('surveyer_assign_tbl', 'surveyer_assign_tbl.assign_campaign_id', '=', 'campaign_tbl.id')
+                            ->join('category_tbl', 'campaign_tbl.campaign_category', '=', 'category_tbl.id')
+                            ->whereIn('campaign_tbl.id', $surveyer_assign_info)
+                            ->where('surveyer_assign_tbl.assign_surveyer_mobile', 'LIKE', $request->user->user_mobile)
+                            ->where('campaign_tbl.campaign_for', '!=', 'individual')
+                            ->select('surveyer_assign_tbl.id AS surveyer_assign_id', 'campaign_tbl.*', 'surveyer_assign_tbl.assign_surveyer_name', 'surveyer_assign_tbl.assign_surveyer_mobile', 'surveyer_assign_tbl.assign_zone', 'surveyer_assign_tbl.assign_target', 'surveyer_assign_tbl.surveyer_prize_amount', 'surveyer_assign_tbl.validate_refference', 'surveyer_assign_tbl.success_status', 'surveyer_assign_tbl.assign_status', 'surveyer_assign_tbl.assign_campaign_complain', 'category_tbl.category_name', 'category_tbl.id AS category_id')
+                            ->get();
+
+                    } else {
+                        $all_content = [];
+                    }
+
+
+                    if (isset($all_content) && count($all_content) > 0) {
+                        foreach ($all_content as $key => $list) {
+                 
+                            $list->total_participate = CampaignParticipate::where('participate_campaign_id', $list->id)
+                                ->where('campaign_participate_surveyer_mobile', 'LIKE', $request->user->user_mobile)
+                                ->count();
+
+                            $list->target_participate = isset($list->assign_target) ? $list->assign_target : 0;
+                            $list->total_verified_participate = CampaignParticipate::getAllVerifiedParticipate($list->id, 'LIKE', $request->user->user_mobile);
+
+                            $list->total_anonymous_participate = CampaignParticipate::getAllAnonymousParticipate($list->id, 'LIKE', $request->user->user_mobile);
+
+                        }
+                    }
+
+                    return $all_content;
+
+            });
+            $data['assign_history']= $assign_history;
+
+            return $this->successResponse($data,'Get Surveyer Assign history successfully',200,$now);
+            
+
+        }catch(\Exception $e){
             $message = "Message : " . $e->getMessage() . ", File : " . $e->getFile() . ", Line : " . $e->getLine();
             System::ErrorLogWrite($message);
             System::APILogWrite($request->all(),$this->errorResponse($message,400,$now));
