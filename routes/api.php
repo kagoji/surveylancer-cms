@@ -43,14 +43,26 @@ Route::group(['prefix' => 'app/v1','middleware' => ['api','appToken']], function
         Route::get('/profile', array('as'=>'Profile', 'uses'=>'Api\SurveyAppAuthApiController@appUserProfile'));
 
         #categorySurveyList
-        Route::get('/category/survey-{category_id}/list', array('as'=>'Participate Category Survey List', 'uses'=>'Api\SurveyAppCommonApiController@appParticipateCategorySurveyList'));
+        Route::get('/category/survey-{category_id}/list', array('as'=>'Category Survey List', 'uses'=>'Api\SurveyAppCommonApiController@appParticipateCategorySurveyList'));
 
 
         #HistoryList
-        Route::get('/history/list', array('as'=>'Participate History List', 'uses'=>'Api\SurveyAppCommonApiController@appUserParticipateHistoryList'));
+        Route::get('/history/list', array('as'=>'Survey Participate History List', 'uses'=>'Api\SurveyAppCommonApiController@appUserParticipateHistoryList'));
 
         #HistoryList
-        Route::get('/history/details/{campaign_id}', array('as'=>'Participate History Details', 'uses'=>'Api\SurveyAppCommonApiController@appUserParticipateHistoryDetails'));
+        Route::get('/history/details/{campaign_id}', array('as'=>'Survey Participate History Details', 'uses'=>'Api\SurveyAppCommonApiController@appUserParticipateHistoryDetails'));
+
+        #RewardList
+        Route::get('/reward/list', array('as'=>'Survey Reward List', 'uses'=>'Api\SurveyAppCommonApiController@appUserRewardList'));
+
+
+        #RewardHistoryList
+        Route::get('/reward-claim/history/list', array('as'=>'Survey Reward List', 'uses'=>'Api\SurveyAppCommonApiController@appUserRewardClaimHistory'));
+
+
+        #RewardClaim
+        Route::post('/reward-claim/{gift_id}', array('as'=>'Survey Reward Claim', 'uses'=>'Api\SurveyAppCommonApiController@appUserRewardClaimRequestSubmit'));
+        
 
         #ParticipateRoute
         Route::group(['prefix' => '/participate'], function() {
