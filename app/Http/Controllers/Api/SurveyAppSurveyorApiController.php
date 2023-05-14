@@ -527,7 +527,8 @@ class SurveyAppSurveyorApiController extends Controller
             $profile["name"]=    $participate_info->participate_name;
             $profile["mobile"]=  $participate_info->participate_mobile;
             $profile["gender"]=  $participate_info->participate_gender;
-            $profile["age"]=     $participate_info->participate_date_of_birth;
+            $profile["date_of_birth"]=     $participate_info->participate_date_of_birth;
+            $profile["age"]=     $participate_info->participate_age;
             $profile["religion"]=$participate_info->participate_religion;
             $profile["job"]=     $participate_info->participate_occupation;
             $profile["email"]=   $participate_info->participate_email;

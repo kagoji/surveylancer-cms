@@ -236,7 +236,8 @@ class SurveyAppParticipateApiController extends Controller
             $profile["name"]=    $participate_info->participate_name;
             $profile["mobile"]=  $participate_info->participate_mobile;
             $profile["gender"]=  $participate_info->participate_gender;
-            $profile["age"]=     $participate_info->participate_date_of_birth;
+            $profile["date_of_birth"]= $participate_info->participate_date_of_birth;
+            $profile["age"]=     $participate_info->participate_age;
             $profile["religion"]=$participate_info->participate_religion;
             $profile["job"]=     $participate_info->participate_occupation;
             $profile["email"]=   $participate_info->participate_email;
@@ -264,6 +265,122 @@ class SurveyAppParticipateApiController extends Controller
             
 
         }catch(\Exception $e){
+            $message = "Message : " . $e->getMessage() . ", File : " . $e->getFile() . ", Line : " . $e->getLine();
+            System::ErrorLogWrite($message);
+            System::APILogWrite($request->all(),$this->errorResponse($message,400,$now));
+            return $this->errorResponse($e->getMessage(),400,$now);
+        }
+     }
+
+     /**
+     * Particiapte Profile update
+     * @return \Illuminate\Contracts\View\Factory|\Illuminate\View\View
+     */
+
+     public function appParticipateUpdate(Request $request){
+
+        try{
+
+            $now = date('Y-m-d H:i:s');
+
+            $participate_info = Participate::where('participate_mobile', 'LIKE', $request->user->user_mobile)
+                        ->first();
+            if(!isset($participate_info->id))
+                throw new \Exception('Profile not found. Please contact with Help center.');
+
+
+            $validator = Validator::make($request->all(), [
+                'name' => 'max:30',
+                'email' => 'email',
+                'nid' => 'numeric',
+       
+            ]);
+
+
+            if ($validator->fails()) {
+                \App\System::APILogWrite($request->all(),$this->errorResponse($validator->errors(),400,$now));
+                return $this->errorResponse($validator->errors(),400,$now);
+            }
+            
+            #ProfileDataSet
+            
+            $participate["participate_name"]=    $request->name;
+            $participate["participate_gender"]=    $request->gender;
+            $participate["participate_date_of_birth"]=    $request->date_of_birth;
+            $participate["participate_religion"]=    $request->religion;
+            $participate["participate_occupation"]=    $request->job;
+            $participate["participate_email"]=    $request->email;
+            $participate["participate_district"]=    $request->district;
+            $participate["participate_nid"]=    $request->nid;
+            $participate["participate_post_code"]=    $request->postCode;
+            $participate["participate_address"]=    $request->address;
+            $participate["participate_zone"]=    $request->zone;
+            $participate["participate_school"]=    $request->school;
+            $participate["participate_collage"]=    $request->college;
+            $participate["participate_university"]=    $request->versity;
+            $participate["participate_company"]=    $request->company;
+            $participate["participate_designation"]=    $request->employ;
+            $participate["participate_family_member"]=    $request->member;
+            $participate["participate_family_details"]=    $request->details;
+            $participate["updated_at"]=    $now;
+
+            $participate_points_data = Common::profilePointsList();
+            $update_point = 0;
+            $participate_profile_update_check=[];
+            foreach ($participate as $node => $profile) {
+                #EmptyCheck
+                if(!empty($profile))
+                    $participate_profile_update_check[$node]=$profile;
+
+                #PointCalCulate
+                if (empty($participate_info->$node) && !empty($participate_profile_update_check[$node])) {
+
+                    System::CustomLogWritter('temp','profile_update_point','CheckPoint'.$update_point);
+
+                    if (isset($participate_points_data[$node]))
+                        $update_point = $update_point + $participate_points_data[$node];
+                }
+            }
+            System::CustomLogWritter('temp','profile_update_point','Total:'.$update_point);
+
+            $user_profile_update_check=[];
+            
+            $user["name"]=    $request->name;
+            $user["email"]=    $request->email;
+            $user["district"]=    $request->district;
+            $user["nid"]=    $request->nid;
+            $user["upzilla"]=    $request->upzilla;
+            $user["post_code"]=    $request->postCode;
+            $user["updated_at"]=    $now;
+
+            foreach ($user as $node => $profile) {
+                #EmptyCheck
+                if(!empty($profile))
+                    $user_profile_update_check[$node]=$profile;
+            }
+            $total_update_points = (isset($request->user->profile_complete_percent) && $request->user->profile_complete_percent<100) ? $update_point + $request->user->profile_complete_percent:$request->user->profile_complete_percent;
+            $user_profile_update_check['profile_complete_percent'] = $total_update_points<100?$total_update_points:100;
+            $user_profile_update_check['profile_complete_status'] = $user_profile_update_check['profile_complete_percent']>= 100?1:0;
+
+            DB::beginTransaction();
+            $user_profile_update = User::where('id',$request->user->id)->update($user_profile_update_check);
+            System::EventLogWrite('User Profile Update.', json_encode($user_profile_update_check));
+
+            $participate_profile_update= Participate::where('participate_mobile', 'LIKE', $request->user->user_mobile)->update($participate_profile_update_check);
+            System::EventLogWrite('User Profile Update.', json_encode($participate_profile_update_check));
+            $data =[];
+            DB::commit();
+
+
+
+            \App\System::APILogWrite($request->all(),$this->successResponse($data,' Participate profile updated successfully',200,$now));
+            return $this->successResponse($data,' Participate profile updated successfully',200,$now);
+            
+
+        }catch(\Exception $e){
+
+
+            DB::rollback();
             $message = "Message : " . $e->getMessage() . ", File : " . $e->getFile() . ", Line : " . $e->getLine();
             System::ErrorLogWrite($message);
             System::APILogWrite($request->all(),$this->errorResponse($message,400,$now));

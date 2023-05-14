@@ -82,6 +82,9 @@ Route::group(['prefix' => 'app/v1','middleware' => ['api','appToken']], function
 
             #Profile
             Route::get('/profile', array('as'=>'Profile', 'uses'=>'Api\SurveyAppParticipateApiController@appParticipateProfile'));
+
+            #Profile
+            Route::post('/profile/update', array('as'=>'Profile', 'uses'=>'Api\SurveyAppParticipateApiController@appParticipateUpdate'));
             
         });
 
