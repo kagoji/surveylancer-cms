@@ -18,6 +18,10 @@ use Illuminate\Support\Facades\Route;
 //     return $request->user();
 // });
 
+/*################
+### App V1
+##################*/
+
 Route::group(['prefix' => 'app/v1','middleware' => ['api','appToken']], function() {
 
     #ParticipateAccess Token
@@ -39,12 +43,17 @@ Route::group(['prefix' => 'app/v1','middleware' => ['api','appToken']], function
     #AccessTOken
     Route::group(['middleware' => 'accessToken'], function () {
 
-        #ParticipateProfile
-        Route::get('/profile', array('as'=>'Profile', 'uses'=>'Api\SurveyAppAuthApiController@appUserProfile'));
+        /*################
+        ### Common App V1
+        ##################*/
+
+        
+
+        #Profile
+        Route::post('/profile-image/upload', array('as'=>'Profile Image Upload', 'uses'=>'Api\SurveyAppCommonApiController@appUserProfileImageUpload'));
 
         #categorySurveyList
         Route::get('/category/survey-{category_id}/list', array('as'=>'Category Survey List', 'uses'=>'Api\SurveyAppCommonApiController@appParticipateCategorySurveyList'));
-
 
         #HistoryList
         Route::get('/history/list', array('as'=>'Survey Participate History List', 'uses'=>'Api\SurveyAppCommonApiController@appUserParticipateHistoryList'));
@@ -55,27 +64,38 @@ Route::group(['prefix' => 'app/v1','middleware' => ['api','appToken']], function
         #RewardList
         Route::get('/reward/list', array('as'=>'Survey Reward List', 'uses'=>'Api\SurveyAppCommonApiController@appUserRewardList'));
 
-
         #RewardHistoryList
         Route::get('/reward-claim/history/list', array('as'=>'Survey Reward List', 'uses'=>'Api\SurveyAppCommonApiController@appUserRewardClaimHistory'));
-
 
         #RewardClaim
         Route::post('/reward-claim/{gift_id}', array('as'=>'Survey Reward Claim', 'uses'=>'Api\SurveyAppCommonApiController@appUserRewardClaimRequestSubmit'));
         
 
+
+      /*##########################
+        ### Participate App V1
+        ##########################*/
         #ParticipateRoute
         Route::group(['prefix' => '/participate'], function() {
             #HomePage
             Route::get('/home', array('as'=>'Participate Home', 'uses'=>'Api\SurveyAppParticipateApiController@appParticipateHome'));
+
+            #Profile
+            Route::get('/profile', array('as'=>'Profile', 'uses'=>'Api\SurveyAppParticipateApiController@appParticipateProfile'));
             
         });
 
-
+      /*########################
+        ### Surveyer App V1
+        ########################*/
         #SurveyerRoute
         Route::group(['prefix' => '/surveyer'], function() {
+
             #HomePage
             Route::get('/home', array('as'=>'Surveyer Home', 'uses'=>'Api\SurveyAppSurveyorApiController@appSurveyorHome'));
+
+            #Profile
+            Route::get('/profile', array('as'=>'Profile', 'uses'=>'Api\SurveyAppSurveyorApiController@appSurveyerProfile'));
 
             #AssignHistoryList
             Route::get('/assign-history/list', array('as'=>'Surveyer Assign History List', 'uses'=>'Api\SurveyAppSurveyorApiController@appSurveyerAssignHistoryList'));

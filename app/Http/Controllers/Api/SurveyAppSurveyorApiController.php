@@ -9,6 +9,7 @@ use App\Campaign;
 use App\Category;
 use App\Surveyer;
 use App\Participate;
+use App\Model\District;
 use App\QuestionAnswer;
 use App\SurveyerAssign;
 use App\Traits\APIResponse;
@@ -488,6 +489,78 @@ class SurveyAppSurveyorApiController extends Controller
 
             $data['assign_history_details']=$history_details;
             return $this->successResponse($data,'Get Surveyer Assign history details successfully',200,$now);
+            
+
+        }catch(\Exception $e){
+            $message = "Message : " . $e->getMessage() . ", File : " . $e->getFile() . ", Line : " . $e->getLine();
+            System::ErrorLogWrite($message);
+            System::APILogWrite($request->all(),$this->errorResponse($message,400,$now));
+            return $this->errorResponse($e->getMessage(),400,$now);
+        }
+     }
+
+      /**
+     * Surveyer Profile
+     * @return \Illuminate\Contracts\View\Factory|\Illuminate\View\View
+     */
+
+     public function appSurveyerProfile(Request $request){
+
+        try{
+
+            $now = date('Y-m-d H:i:s');
+
+            $participate_info = Participate::where('participate_mobile', 'LIKE', $request->user->user_mobile)->first();
+
+
+            if(!isset($participate_info->id))
+                throw new \Exception('Profile not found. Please contact with Help center.');
+            
+
+            $surveyer_info = Surveyer::where('surveyer_tbl.surveyer_mobile', 'LIKE', $request->user->user_mobile)->first();
+
+            if(!isset($surveyer_info->id))
+                throw new \Exception('Surveyer profile not found. Please contact with Help center.');
+
+
+            $profile["profile_image"]=   $participate_info->participate_profile_image;
+            $profile["name"]=    $participate_info->participate_name;
+            $profile["mobile"]=  $participate_info->participate_mobile;
+            $profile["gender"]=  $participate_info->participate_gender;
+            $profile["age"]=     $participate_info->participate_date_of_birth;
+            $profile["religion"]=$participate_info->participate_religion;
+            $profile["job"]=     $participate_info->participate_occupation;
+            $profile["email"]=   $participate_info->participate_email;
+            $profile["district"]=$participate_info->participate_district;
+            $profile["nid"]=     $participate_info->participate_nid;
+            $profile["postCode"]=$participate_info->participate_post_code;
+            $profile["address"]= $participate_info->participate_address;
+            $profile["zone"]=    $participate_info->participate_zone;
+            $profile["school"]=  $participate_info->participate_school;
+            $profile["college"]= $participate_info->participate_collage;
+            $profile["versity"]= $participate_info->participate_university;
+            $profile["company"]= $participate_info->participate_company;
+            $profile["employ"]=  $participate_info->participate_designation;
+            $profile["member"]=  $participate_info->participate_family_member;
+            $profile["details"]= $participate_info->participate_family_details;
+            $profile["user_role "]=$request->user->user_role;
+            $profile["device_id "]=$request->user->device_id;
+            $profile["profile_complete_percent "]=$request->user->profile_complete_percent;
+            $profile["status "]=$request->user->status;
+
+            $data['profile']=$profile;
+
+            // $data['all_district'] = District::select('district_name')->get();
+            // $all_upzilas = \App\Model\District::where('districts.district_name','LIKE',$p_district)
+            // ->leftJoin('upazilas','districts.id','=','upazilas.district_id')
+            // ->select('upazilas.upazila_name')->get();
+
+            // $all_zipcodes=  \App\Model\District::where('districts.district_name','LIKE',$p_district)
+            // ->leftJoin('postcodes','districts.id','=','postcodes.district_id')
+            // ->select('postcodes.postCode')->get();
+
+            \App\System::APILogWrite($request->all(),$this->successResponse($data,'Get Surveyer profile successfully',200,$now));
+            return $this->successResponse($data,'Get Surveyer profile successfully',200,$now);
             
 
         }catch(\Exception $e){

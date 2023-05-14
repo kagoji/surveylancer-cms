@@ -215,6 +215,62 @@ class SurveyAppParticipateApiController extends Controller
         }
      }
 
+
+     /**
+     * Particiapte Profile
+     * @return \Illuminate\Contracts\View\Factory|\Illuminate\View\View
+     */
+
+     public function appParticipateProfile(Request $request){
+
+        try{
+
+            $now = date('Y-m-d H:i:s');
+
+            $participate_info = Participate::where('participate_mobile', 'LIKE', $request->user->user_mobile)
+                        ->first();
+            if(!isset($participate_info->id))
+                throw new \Exception('Profile not found. Please contact with Help center.');
+
+            $profile["profile_image"]=   $participate_info->participate_profile_image;
+            $profile["name"]=    $participate_info->participate_name;
+            $profile["mobile"]=  $participate_info->participate_mobile;
+            $profile["gender"]=  $participate_info->participate_gender;
+            $profile["age"]=     $participate_info->participate_date_of_birth;
+            $profile["religion"]=$participate_info->participate_religion;
+            $profile["job"]=     $participate_info->participate_occupation;
+            $profile["email"]=   $participate_info->participate_email;
+            $profile["district"]=$participate_info->participate_district;
+            $profile["nid"]=     $participate_info->participate_nid;
+            $profile["postCode"]=$participate_info->participate_post_code;
+            $profile["address"]= $participate_info->participate_address;
+            $profile["zone"]=    $participate_info->participate_zone;
+            $profile["school"]=  $participate_info->participate_school;
+            $profile["college"]= $participate_info->participate_collage;
+            $profile["versity"]= $participate_info->participate_university;
+            $profile["company"]= $participate_info->participate_company;
+            $profile["employ"]=  $participate_info->participate_designation;
+            $profile["member"]=  $participate_info->participate_family_member;
+            $profile["details"]= $participate_info->participate_family_details;
+            $profile["user_role "]=$request->user->user_role;
+            $profile["device_id "]=$request->user->device_id;
+            $profile["profile_complete_percent "]=$request->user->profile_complete_percent;
+            $profile["status "]=$request->user->status;
+
+            $data['profile']=$profile;
+
+            \App\System::APILogWrite($request->all(),$this->successResponse($data,'Get Participate profile successfully',200,$now));
+            return $this->successResponse($data,'Get Participate profile successfully',200,$now);
+            
+
+        }catch(\Exception $e){
+            $message = "Message : " . $e->getMessage() . ", File : " . $e->getFile() . ", Line : " . $e->getLine();
+            System::ErrorLogWrite($message);
+            System::APILogWrite($request->all(),$this->errorResponse($message,400,$now));
+            return $this->errorResponse($e->getMessage(),400,$now);
+        }
+     }
+
      
 
 }

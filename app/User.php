@@ -2,9 +2,10 @@
 
 namespace App;
 
+use Image;
+use Tymon\JWTAuth\Contracts\JWTSubject;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Foundation\Auth\User as Authenticatable;
-use Tymon\JWTAuth\Contracts\JWTSubject;
 
 class User extends Authenticatable implements JWTSubject
 {
@@ -78,6 +79,23 @@ class User extends Authenticatable implements JWTSubject
             $loginstatuschange = \App\User::where('email',\Auth::user()->email)->update(array('login_status'=>$change_status));
             return $loginstatuschange;
         }
+    }
+
+    /**
+     * Upload user image.
+     *
+     * @param string $img_location, $slug, $img_ext
+     * @return user profile image.
+     */
+    public static function UserImageUpload($img_location, $mobile, $img_ext)
+    {
+        $filename  = $mobile.'-'.time().'-'.rand(1111111,9999999).'.'.$img_ext;
+        if (!file_exists('images/user/small/')) {
+            mkdir('images/user/small/', 0777, true);
+        }
+        $path2 = 'images/user/small/' . $filename;
+        Image::make($img_location)->resize(400,400)->save($path2);
+        return asset($path2);
     }
 
 

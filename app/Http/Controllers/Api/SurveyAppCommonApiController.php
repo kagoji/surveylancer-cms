@@ -13,7 +13,9 @@ use App\CampaignParticipate;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use App\Http\Controllers\Controller;
+use App\Surveyer;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Validator;
 
 class SurveyAppCommonApiController extends Controller
 {
@@ -102,6 +104,8 @@ class SurveyAppCommonApiController extends Controller
                 }
             }
             $data['list']=$survey_list;
+            
+            \App\System::APILogWrite($request->all(),$this->successResponse($data,'Category servey list',200,$now));
             return $this->successResponse($data,'Category servey list',200,$now);
             
 
@@ -137,6 +141,8 @@ class SurveyAppCommonApiController extends Controller
             });
             $data['history_list']= $history_list;
 
+
+            \App\System::APILogWrite($request->all(),$this->successResponse($data,'Get participate history successfully',200,$now));
             return $this->successResponse($data,'Get participate history successfully',200,$now);
             
 
@@ -167,6 +173,8 @@ class SurveyAppCommonApiController extends Controller
               
             $data['campaign_details']=isset($campaign_info) ? $campaign_info : [];
             $data['history_details']=isset($question_answer_info) ? $question_answer_info : [];
+
+            \App\System::APILogWrite($request->all(),$this->successResponse($data,'Get participate history details successfully',200,$now));
             return $this->successResponse($data,'Get participate history details successfully',200,$now);
             
 
@@ -272,7 +280,7 @@ class SurveyAppCommonApiController extends Controller
             
 
      
-           
+            \App\System::APILogWrite($request->all(),$this->successResponse($data,'Get Survey Point and gift list',200,$now));
             return $this->successResponse($data,'Get Survey Point and gift list',200,$now);
             
 
@@ -305,7 +313,7 @@ class SurveyAppCommonApiController extends Controller
      
             $data['reward_history']=$gift_history;
 
-  
+            \App\System::APILogWrite($request->all(),$this->successResponse($data,'Get Survey reward history list',200,$now));
             return $this->successResponse($data,'Get Survey reward history list',200,$now);
             
 
@@ -377,8 +385,9 @@ class SurveyAppCommonApiController extends Controller
                 DB::commit();
 
                 $success_message = "Congratulations!  You have successfully claimed " . (isset($gift_info->gift_name) ? $gift_info->gift_name : '') . ". " . (isset($gift_info->gift_points) ? $gift_info->gift_points : '') . " Points have been deducted from your account. Typically it requires " . (isset($gift_info->gift_get) ? $gift_info->gift_get : '') . " days to get the gift. Keep in touch.";
-        
+                
 
+                \App\System::APILogWrite($request->all(),$this->successResponse([],$success_message,200,$now));
                 return $this->successResponse([],$success_message,200,$now);
 
 
@@ -386,6 +395,61 @@ class SurveyAppCommonApiController extends Controller
 
            
             
+            
+
+        }catch(\Exception $e){
+            $message = "Message : " . $e->getMessage() . ", File : " . $e->getFile() . ", Line : " . $e->getLine();
+            System::ErrorLogWrite($message);
+            System::APILogWrite($request->all(),$this->errorResponse($message,400,$now));
+            return $this->errorResponse($e->getMessage(),400,$now);
+        }
+     }
+
+     /**
+     *  Profile Image Upload
+     *  @param $image_url
+     *  @return $user_profile_image
+     */
+
+     public function appUserProfileImageUpload(Request $request){
+
+        try{
+
+            $now = date('Y-m-d H:i:s');
+            $validator = Validator::make($request->all(), [
+                'image_url' => ['required','image', 'mimes:jpeg,png,jpg,gif,svg', 'max:2048']
+            ]);
+
+            if ($validator->fails()) {
+                \App\System::APILogWrite($request->all(),$this->errorResponse($validator->errors(),400,$now));
+                return $this->errorResponse($validator->errors(),400,$now);
+            }
+
+            #upload image
+            $mobile = $request->user->user_mobile;
+            $image = $request->file('image_url');
+            $img_location = $image->getRealPath();
+            $img_ext = $image->getClientOriginalExtension();
+            $user_profile_image = \App\User::UserImageUpload($img_location, $mobile, $img_ext);
+            
+            #updateImagePath
+            $request->user->user_profile_image= $user_profile_image;
+            $request->user->updated_at= $now;
+            $request->user->save();
+            System::EventLogWrite('update.users.user_profile_image',$user_profile_image);
+
+            $participate_image_update = Participate::where('participate_mobile', $request->user->user_mobile)->update(['participate_profile_image' => $user_profile_image, 'updated_at' => $now]);
+            System::EventLogWrite('update.Participate.participate_mobile',$user_profile_image);
+
+            if (($request->user->user_role) == "surveyer") {
+                $surveyer_image_update = Surveyer::where('surveyer_mobile', $request->user->user_mobile)->update(['surveyer_profile_image' => $user_profile_image, 'updated_at' => $now]);
+                System::EventLogWrite('update.Surveyer.surveyer_mobile',$user_profile_image);
+            }
+
+            $data['user_profile_image'] = $request->user->user_profile_image;
+
+            \App\System::APILogWrite($request->all(),$this->successResponse($data,'Profile image updated successfully',200,$now));
+            return $this->successResponse($data,'Profile image updated successfully',200,$now);
             
 
         }catch(\Exception $e){
