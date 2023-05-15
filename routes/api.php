@@ -83,8 +83,8 @@ Route::group(['prefix' => 'app/v1','middleware' => ['api','appToken']], function
             #Profile
             Route::get('/profile', array('as'=>'Profile', 'uses'=>'Api\SurveyAppParticipateApiController@appParticipateProfile'));
 
-            #Profile
-            Route::post('/profile/update', array('as'=>'Profile', 'uses'=>'Api\SurveyAppParticipateApiController@appParticipateUpdate'));
+            #ProfileUpdate
+            Route::post('/profile/update', array('as'=>'Surveyer Profile Update', 'uses'=>'Api\SurveyAppParticipateApiController@appParticipateProfileUpdate'));
             
         });
 
@@ -99,6 +99,9 @@ Route::group(['prefix' => 'app/v1','middleware' => ['api','appToken']], function
 
             #Profile
             Route::get('/profile', array('as'=>'Profile', 'uses'=>'Api\SurveyAppSurveyorApiController@appSurveyerProfile'));
+            
+            #ProfileUpdate
+            Route::post('/profile/update', array('as'=>'Surveyer Profile Update', 'uses'=>'Api\SurveyAppSurveyorApiController@appSurveyerProfileUpdate'));
 
             #AssignHistoryList
             Route::get('/assign-history/list', array('as'=>'Surveyer Assign History List', 'uses'=>'Api\SurveyAppSurveyorApiController@appSurveyerAssignHistoryList'));

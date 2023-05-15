@@ -277,7 +277,7 @@ class SurveyAppParticipateApiController extends Controller
      * @return \Illuminate\Contracts\View\Factory|\Illuminate\View\View
      */
 
-     public function appParticipateUpdate(Request $request){
+     public function appParticipateProfileUpdate(Request $request){
 
         try{
 
@@ -286,7 +286,7 @@ class SurveyAppParticipateApiController extends Controller
             $participate_info = Participate::where('participate_mobile', 'LIKE', $request->user->user_mobile)
                         ->first();
             if(!isset($participate_info->id))
-                throw new \Exception('Profile not found. Please contact with Help center.');
+                throw new \Exception('Participate Profile not found. Please contact with Help center.');
 
 
             $validator = Validator::make($request->all(), [
@@ -302,9 +302,15 @@ class SurveyAppParticipateApiController extends Controller
                 return $this->errorResponse($validator->errors(),400,$now);
             }
             
+          
+
+           
+            $slug = explode(' ', strtolower($request->name));
+            $name_slug = implode('-', $slug);
+
             #ProfileDataSet
-            
             $participate["participate_name"]=    $request->name;
+            $participate["participate_name_slug"]=    $name_slug;
             $participate["participate_gender"]=    $request->gender;
             $participate["participate_date_of_birth"]=    $request->date_of_birth;
             $participate["participate_religion"]=    $request->religion;
@@ -345,7 +351,8 @@ class SurveyAppParticipateApiController extends Controller
 
             $user_profile_update_check=[];
             
-            $user["name"]=    $request->name;
+            $user["name"]= $request->name;
+            $user["name_slug"]= $name_slug;
             $user["email"]=    $request->email;
             $user["district"]=    $request->district;
             $user["nid"]=    $request->nid;
@@ -367,19 +374,16 @@ class SurveyAppParticipateApiController extends Controller
             System::EventLogWrite('User Profile Update.', json_encode($user_profile_update_check));
 
             $participate_profile_update= Participate::where('participate_mobile', 'LIKE', $request->user->user_mobile)->update($participate_profile_update_check);
-            System::EventLogWrite('User Profile Update.', json_encode($participate_profile_update_check));
+            System::EventLogWrite('Participate Profile Update.', json_encode($participate_profile_update_check));
             $data =[];
             DB::commit();
 
 
-
-            \App\System::APILogWrite($request->all(),$this->successResponse($data,' Participate profile updated successfully',200,$now));
-            return $this->successResponse($data,' Participate profile updated successfully',200,$now);
+            \App\System::APILogWrite($request->all(),$this->successResponse($data,'Participate profile updated successfully',200,$now));
+            return $this->successResponse($data,'Participate profile updated successfully',200,$now);
             
 
         }catch(\Exception $e){
-
-
             DB::rollback();
             $message = "Message : " . $e->getMessage() . ", File : " . $e->getFile() . ", Line : " . $e->getLine();
             System::ErrorLogWrite($message);
