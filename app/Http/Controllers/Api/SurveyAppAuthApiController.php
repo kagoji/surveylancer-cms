@@ -151,10 +151,6 @@ class SurveyAppAuthApiController extends Controller
             $expiryDate = Carbon::parse($token[3]);
             $currentDate = Carbon::now();
 
-            if($currentDate->gt($expiryDate)) {
-                throw new \Exception('Refresh Token is Expired');
-            }
-
             #TokenCheck
             $user = User::find($token[2]);
             if(!isset($user->id))

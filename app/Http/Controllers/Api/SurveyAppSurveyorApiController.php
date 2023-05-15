@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api;
 use App\User;
 use App\Common;
 use App\System;
+use Carbon\Carbon;
 use App\Campaign;
 use App\Category;
 use App\Surveyer;
@@ -54,6 +55,63 @@ class SurveyAppSurveyorApiController extends Controller
         });
 
     }
+
+    /**
+     * Get Refresh Token
+     * @return \Illuminate\Contracts\View\Factory|\Illuminate\View\View
+     */
+
+     public function getRefreshToken(Request $request){
+
+        try{
+
+            $now = date('Y-m-d H:i:s');
+
+            $now= date('Y-m-d H:i:s');
+            $secretKey = Config('app.appToken');
+            $encrypToken = request()->bearerToken();
+
+            if(empty($encrypToken ))
+                throw new \Exception('Authorization needed');
+
+            $decrypToken = System::DecryptData($encrypToken);
+            $token = explode('::',$decrypToken);
+
+            if(!isset($token[4]) || empty($token[4]) || ($token[4]!='refresh'))
+                throw new \Exception('Refresh Token not mached');
+            
+            if(!isset($token[3]) || empty($token[3]))
+                throw new \Exception('Invalid Authorization Token format');
+
+            #TokenExpired
+            $expiryDate = Carbon::parse($token[3]);
+            $currentDate = Carbon::now();
+
+            #TokenCheck
+            $user = User::find($token[2]);
+            if(!isset($user->id))
+                throw new \Exception('Access Token Invalid');
+
+            $tokenExpire = Config('app.tokenExpire');
+            $refrshTokenExpire = Config('app.refrshTokenExpire');
+
+            #AccessToken 
+            $format = date('Y-m-d H:i:s')."::".$secretKey."::".$user->id."::".date("Y-m-d H:i:s", strtotime(" + $tokenExpire minutes"));
+            $encrypToken = System::EncryptData($format);
+            $profile['access_token'] = $encrypToken;
+
+
+            \App\System::APILogWrite($request->all(),$this->successResponse($profile,'Token has been regenerated successfully',200,$now));
+            return $this->successResponse($profile,'Token has been regenerated successfully',200,$now);
+            
+
+        }catch(\Exception $e){
+            $message = "Message : " . $e->getMessage() . ", File : " . $e->getFile() . ", Line : " . $e->getLine();
+            System::ErrorLogWrite($message);
+            System::APILogWrite($request->all(),$this->errorResponse($message,400,$now));
+            return $this->errorResponse($e->getMessage(),401,$now);
+        }
+     }
 
     /**
      * Surveyor Home page

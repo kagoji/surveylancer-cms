@@ -48,8 +48,11 @@ class AccessToken
             $expiryDate = Carbon::parse($token[3]);
             $currentDate = Carbon::now();
 
-            if($currentDate->gt($expiryDate)) {
-                throw new \Exception('Token is Expired');
+            if(!isset($token[4]) || empty($token[4]) || ($token[4]!='refresh')){
+
+                if($currentDate->gt($expiryDate)) {
+                    throw new \Exception('Token is Expired');
+                }
             }
 
             #TokenCheck

@@ -26,7 +26,8 @@ Route::group(['prefix' => 'app/v1','middleware' => ['api','appToken']], function
 
     #ParticipateAccess Token
     Route::get('/getAccessToken', array('as'=>'ParticipateGetToken', 'uses'=>'Api\SurveyAppAuthApiController@particiapteGetAccessToken'));
-    Route::get('/refreshToken', array('as'=>'RefreshToken', 'uses'=>'Api\SurveyAppAuthApiController@getRefreshToken'));
+    #RefreshToken
+    //Route::get('/refreshToken', array('as'=>'RefreshToken', 'uses'=>'Api\SurveyAppAuthApiController@getRefreshToken'));
 
 
     #Login
@@ -77,6 +78,11 @@ Route::group(['prefix' => 'app/v1','middleware' => ['api','appToken']], function
         ##########################*/
         #ParticipateRoute
         Route::group(['prefix' => '/participate'], function() {
+
+            #RefreshToken
+            Route::get('/refreshToken', array('as'=>'RefreshToken', 'uses'=>'Api\SurveyAppParticipateApiController@getRefreshToken'));
+
+    
             #HomePage
             Route::get('/home', array('as'=>'Participate Home', 'uses'=>'Api\SurveyAppParticipateApiController@appParticipateHome'));
 
@@ -93,6 +99,9 @@ Route::group(['prefix' => 'app/v1','middleware' => ['api','appToken']], function
         ########################*/
         #SurveyerRoute
         Route::group(['prefix' => '/surveyer'], function() {
+
+            #RefreshToken
+            Route::get('/refreshToken', array('as'=>'RefreshToken', 'uses'=>'Api\SurveyAppSurveyorApiController@getRefreshToken'));
 
             #HomePage
             Route::get('/home', array('as'=>'Surveyer Home', 'uses'=>'Api\SurveyAppSurveyorApiController@appSurveyorHome'));
