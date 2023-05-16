@@ -310,8 +310,8 @@ class SurveyAppAuthApiController extends Controller
             
             if(isset($current_user_info->id)){
                 $data['has_account']=true;
-                \App\System::APILogWrite($request->all(),$this->successResponse($data,'You already have an account. Please log in to continue',503,$now));
-                return $this->successResponse($data,'You already have an account. Please log in to continue',503,$now);
+                \App\System::APILogWrite($request->all(),$this->successResponse($data,'You already have an account. Please log in to continue',202,$now));
+                return $this->successResponse($data,'You already have an account. Please log in to continue',202,$now);
 
             }
             
@@ -421,8 +421,8 @@ class SurveyAppAuthApiController extends Controller
             
                 if(isset($existing_participate_info->id)){
                     $data['has_account']=true;
-                    \App\System::APILogWrite($request->all(),$this->successResponse($data,'You already have an account. Please log in to continue',503,$now));
-                    return $this->successResponse($data,'You already have an account. Please log in to continue',503,$now);
+                    \App\System::APILogWrite($request->all(),$this->successResponse($data,'You already have an account. Please log in to continue',202,$now));
+                    return $this->successResponse($data,'You already have an account. Please log in to continue',202,$now);
                 }
 
                 \App\System::APILogWrite($request->all(),$this->successResponse($data,'OTP has been verified successfully',200,$now));

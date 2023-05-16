@@ -2,6 +2,7 @@
 
 namespace App;
 
+use Illuminate\Support\Facades\DB;
 use Illuminate\Database\Eloquent\Model;
 
 class Question extends Model
@@ -84,6 +85,20 @@ class Question extends Model
         $all_question_info = \DB::table('question_tbl')->where('id',$id)->where('question_status','1')->first();
         return $all_question_info;
 
+    }
+    
+    /**
+     * get App Servey Question Data.
+     *
+     * @param campaign_id
+     * @param mobile
+     * @return question
+     */
+    public static function getAppServeyQuestionData($campaign_id,$mobile){
+
+        $question = DB::select('select * from question_tbl where question_campaign_id=? AND id NOT IN (select answer_question_id from question_answer_tbl where answer_participate_mobile=? AND answer_campaign_id=?)  ORDER BY question_tbl.id asc LIMIT ?', [$campaign_id,$mobile,$campaign_id,1]);
+
+        return $question;
     }
 
 

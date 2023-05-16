@@ -13,6 +13,7 @@ use App\CampaignParticipate;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use App\Http\Controllers\Controller;
+use App\Question;
 use App\Surveyer;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Validator;
@@ -450,6 +451,67 @@ class SurveyAppCommonApiController extends Controller
 
             \App\System::APILogWrite($request->all(),$this->successResponse($data,'Profile image updated successfully',200,$now));
             return $this->successResponse($data,'Profile image updated successfully',200,$now);
+            
+
+        }catch(\Exception $e){
+            $message = "Message : " . $e->getMessage() . ", File : " . $e->getFile() . ", Line : " . $e->getLine();
+            System::ErrorLogWrite($message);
+            System::APILogWrite($request->all(),$this->errorResponse($message,400,$now));
+            return $this->errorResponse($e->getMessage(),400,$now);
+        }
+     }
+
+     /**
+     *  Survey Campaign Question
+     *  @param $campaign_id
+     *  @return $list
+     */
+
+     public function appSurveyCampaignQuestion(Request $request,$campaign_id){
+
+        try{
+
+            $now = date('Y-m-d H:i:s');
+
+            #ParticipatationCheck
+            $campaign_check = CampaignParticipate::where('participate_campaign_id', $campaign_id)->where('campaign_participate_mobile', $request->user->user_mobile)->first();
+            
+            if (isset($campaign_check->id))
+                    throw new \Exception('You have already completed the survey');
+
+            $is_complete=0;
+            #CampaingInfo
+            $app_campaign_info = Cache::remember('app_campaign_info_' . $campaign_id, 30, function () use ($campaign_id) {
+                $campaign_info = Campaign::where('campaign_tbl.id', $campaign_id)
+                    ->where('campaign_tbl.campaign_status', 1)
+                    ->where('campaign_tbl.is_hidden_campaign','!=', 1)
+                    //->where('campaign_tbl.is_conditional_question', 1)
+                    ->join('category_tbl', 'campaign_tbl.campaign_category', '=', 'category_tbl.id')
+                    ->select('campaign_tbl.*', 'category_tbl.category_name', 'category_tbl.id AS category_id')
+                    ->first();
+             
+                return $campaign_info;
+
+            });
+
+            if (!isset($app_campaign_info->id))
+                throw new \Exception('Invalid Campaign');
+
+            #CampaignType Check
+            if($app_campaign_info->is_conditional_question==1){
+
+            }else{
+                #GeneralCampaign
+                $survey_question_info = Question::getAppServeyQuestionData($campaign_id,$request->user->user_mobile);
+                if($survey_question_info[0]->id){
+
+                }
+            }
+
+         
+
+            \App\System::APILogWrite($request->all(),$this->successResponse($data,'Get Survey reward history list',200,$now));
+            return $this->successResponse($data,'Get Survey reward history list',200,$now);
             
 
         }catch(\Exception $e){
