@@ -72,7 +72,8 @@ Route::group(['prefix' => 'app/v1','middleware' => ['api','appToken']], function
         Route::post('/reward-claim/{gift_id}', array('as'=>'Survey Reward Claim', 'uses'=>'Api\SurveyAppCommonApiController@appUserRewardClaimRequestSubmit'));
         
         #GetSurveyCampaignQuestion
-        Route::get('/survey/campaing/{campaign_id}', array('as'=>'Survey Campaign Question', 'uses'=>'Api\SurveyAppCommonApiController@appSurveyCampaignQuestion'));
+        Route::get('/survey/campaign-{campaign_id}/question', array('as'=>'Survey Campaign Question', 'uses'=>'Api\SurveyAppCommonApiController@appSurveyCampaignQuestion'));
+        Route::post('/survey/campaign-{campaign_id}/question/answer', array('as'=>'Survey Campaign Question Answer', 'uses'=>'Api\SurveyAppCommonApiController@appSurveyCampaignQuestionAnswerSubmit'));
 
 
       /*##########################
