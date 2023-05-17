@@ -36,10 +36,10 @@ Route::group(['prefix' => 'app/v1','middleware' => ['api','appToken']], function
     Route::post('/user/otp-verify', array('as'=>'User OTP Verify', 'uses'=>'Api\SurveyAppAuthApiController@appUserMobileOTPVerify'));
 
     #Participate
-    Route::post('/signup-participate', array('as'=>'Participate Registration', 'uses'=>'Api\SurveyAppParticipateApiController@appParticipateRegistration'));
+    Route::post('/signup-participate', array('as'=>'Participate Registration', 'uses'=>'Api\SurveyAppAuthApiController@appParticipateRegistration'));
 
     #Participate
-    Route::post('/signup-surveyer', array('as'=>'Surveyer Registration', 'uses'=>'Api\SurveyAppSurveyorApiController@appSurveyorRegistration'));
+    Route::post('/signup-surveyer', array('as'=>'Surveyer Registration', 'uses'=>'Api\SurveyAppAuthApiController@appSurveyorRegistration'));
 
     #AccessTOken
     Route::group(['middleware' => 'accessToken'], function () {
