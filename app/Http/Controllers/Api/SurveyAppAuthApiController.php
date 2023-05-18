@@ -589,7 +589,8 @@ class SurveyAppAuthApiController extends Controller
                 'surveyer_post_code' => 'required',
                 'surveyer_nid' => 'required|numeric|unique:surveyer_tbl',
                 'password' => 'required|min:6',
-                'device_id' => 'required'
+                'device_id' => 'required',
+                'surveyer_date_of_birth' => 'required'
             ]);
 
 
@@ -641,7 +642,7 @@ class SurveyAppAuthApiController extends Controller
             $participate->participate_name_slug= $surveyer_name_slug;
             $participate->participate_email= $request->surveyer_email;
             $participate->participate_age= $request->surveyer_age;
-            $participate->participate_date_of_birth= $request->surveyer_age;
+            $participate->participate_date_of_birth= $request->surveyer_date_of_birth;
             $participate->participate_district= $request->surveyer_district;
             $participate->participate_post_code= $request->surveyer_post_code;
             $participate->participate_address= $request->surveyer_address;
