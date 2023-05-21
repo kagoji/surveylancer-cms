@@ -590,7 +590,11 @@ class SurveyAppAuthApiController extends Controller
                 'surveyer_nid' => 'required|numeric|unique:surveyer_tbl',
                 'password' => 'required|min:6',
                 'device_id' => 'required',
-                'surveyer_date_of_birth' => 'required'
+                'surveyer_date_of_birth' => 'required',
+                'surveyer_gender' => 'required',
+                'surveyer_age' => 'required',
+                'surveyer_religion' => 'required',
+                'surveyer_occupation' => 'required'
             ]);
 
 
