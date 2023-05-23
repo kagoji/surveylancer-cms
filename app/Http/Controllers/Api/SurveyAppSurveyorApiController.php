@@ -124,6 +124,25 @@ class SurveyAppSurveyorApiController extends Controller
 
             $now = date('Y-m-d H:i:s');
 
+            #START SLIDER
+            $get_top_slider_info = Cache::remember('app_home_top_slider_info', 30, function () {
+
+
+                $all_content = Campaign::where('campaign_tbl.campaign_status', 1)
+                    ->where('campaign_tbl.campaign_for', '!=', 'surveyer')
+                    ->where('campaign_tbl.is_kiosk', 0)
+                    ->where('campaign_tbl.is_hidden_campaign','!=', 1)
+                    ->join('category_tbl', 'campaign_tbl.campaign_category', '=', 'category_tbl.id')
+                    ->select('campaign_tbl.id AS campaign_id', 'campaign_tbl.campaign_category', 'campaign_tbl.campaign_title', 'campaign_tbl.campaign_name', 'campaign_tbl.campaign_image', 'category_tbl.id', 'category_tbl.category_name','campaign_tbl.is_conditional_question')
+                    ->orderBy('campaign_tbl.id', 'DESC')
+                    ->take(5)
+                    ->get();
+
+
+                return $all_content;
+            });
+            $data['top_slider'] = $get_top_slider_info;
+
             #CategoryListWithCount
             $survey_category_list_with_count = Cache::remember('app_serveyer_survey_category_list_with_count', 30, function () {
 
