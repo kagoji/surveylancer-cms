@@ -53,7 +53,7 @@ class SurveyAppAuthApiController extends Controller
             if(empty($device_id))
                 throw new \Exception("Device Id is Required.");
             
-            $exitstingUser = User::where('device_id', $device_id)->first();
+            $exitstingUser = User::where('device_id', $device_id)->where('user_role','participate')->orderby('id', 'desc')->first();
             $secretKey = Config('app.appToken');
             $tokenExpire = Config('app.tokenExpire');
             $refrshTokenExpire = Config('app.refrshTokenExpire');
