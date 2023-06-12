@@ -71,9 +71,7 @@ Route::group(['prefix' => 'app/v1','middleware' => ['api','appToken']], function
         #RewardClaim
         Route::post('/reward-claim/{gift_id}', array('as'=>'Survey Reward Claim', 'uses'=>'Api\SurveyAppCommonApiController@appUserRewardClaimRequestSubmit'));
         
-        #GetSurveyCampaignQuestion
-        Route::get('/survey/campaign-{campaign_id}/question', array('as'=>'Survey Campaign Question', 'uses'=>'Api\SurveyAppCommonApiController@appSurveyCampaignQuestion'));
-        Route::post('/survey/campaign-{campaign_id}/question/answer', array('as'=>'Survey Campaign Question Answer', 'uses'=>'Api\SurveyAppCommonApiController@appSurveyCampaignQuestionAnswerSubmit'));
+        
 
 
       /*##########################
@@ -94,6 +92,10 @@ Route::group(['prefix' => 'app/v1','middleware' => ['api','appToken']], function
 
             #ProfileUpdate
             Route::post('/profile/update', array('as'=>'Surveyer Profile Update', 'uses'=>'Api\SurveyAppParticipateApiController@appParticipateProfileUpdate'));
+
+            #GetSurveyCampaignQuestion
+            Route::get('/survey/campaign-{campaign_id}/question', array('as'=>'Survey Campaign Question', 'uses'=>'Api\SurveyAppParticipateApiController@appSurveyCampaignQuestion'));
+            Route::post('/survey/campaign-{campaign_id}/question/answer', array('as'=>'Survey Campaign Question Answer', 'uses'=>'Api\SurveyAppParticipateApiController@appSurveyCampaignQuestionAnswerSubmit'));
             
         });
 
@@ -120,6 +122,17 @@ Route::group(['prefix' => 'app/v1','middleware' => ['api','appToken']], function
 
             #AssignHistoryListDetails
             Route::get('/assign-history/details/{campaign_id}', array('as'=>'Surveyer Assign History Details', 'uses'=>'Api\SurveyAppSurveyorApiController@appSurveyerAssignHistoryDetails'));
+        
+            #AssignCampaignParticipationAdd
+            Route::post('/assign-campaign/campaign-{campaign_id}/participate-info/add', array('as'=>'Surveyer Assign Campaign ParticipateInfo Add', 'uses'=>'Api\SurveyAppSurveyorApiController@appSurveyerAssignCampaignParticipateInfoAdd'));
+
+            #AssignCampaignParticipationQuestion
+            Route::get('/assign-campaign/campaign-{campaign_id}/participate-{participate_id}/question', array('as'=>'Surveyer Assign Campaign Participate Question', 'uses'=>'Api\SurveyAppSurveyorApiController@appSurveyerAssignCampaignParticipateQuestion'));
+
+            Route::post('/assign-campaign/campaign-{campaign_id}/participate-{participate_id}/question/answer', array('as'=>'Surveyer Assign Campaign Participate Question Answer', 'uses'=>'Api\SurveyAppSurveyorApiController@appSurveyerAssignCampaignParticipateQuestionAnswerSubmit'));
+
+
+        
         });
 
 
