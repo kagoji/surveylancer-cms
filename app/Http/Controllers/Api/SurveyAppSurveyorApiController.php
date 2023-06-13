@@ -271,6 +271,11 @@ class SurveyAppSurveyorApiController extends Controller
             $data['campaign_details']=isset($campaign_info) ? $campaign_info : [];
 
             #Assignhistory_list
+            $assign_surveyer_info = SurveyerAssign::where('assign_campaign_id', $campaign_id)->where('assign_surveyer_mobile', $request->user->user_mobile)->first();
+
+            if(!isset($assign_surveyer_info->id))
+                throw new \Exception("Campaign is not available");
+
             $surveyer_info = Surveyer::where('surveyer_mobile', $request->user->user_mobile)->first();
 
             if(!isset($surveyer_info->id))
