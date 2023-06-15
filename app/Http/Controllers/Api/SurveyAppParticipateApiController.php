@@ -424,7 +424,7 @@ class SurveyAppParticipateApiController extends Controller
                     $data['is_last'] = 0;
                 }
 
-
+                $data['total_question'] = $app_campaign_cond_question_count;
 
                 if($total_answer_count>0){
                     #LastQuestionAnswer
@@ -471,6 +471,7 @@ class SurveyAppParticipateApiController extends Controller
                     
 
                     $data['question'] = $survey_question_info;
+                    
                 }
                 
                 
@@ -484,6 +485,7 @@ class SurveyAppParticipateApiController extends Controller
     
                 });
 
+                $data['total_question'] = $app_campaign_question_count;
                 #LastQuestionChek
                 if(($total_answer_count+1)==$app_campaign_question_count){
                     $data['is_last'] = 1;

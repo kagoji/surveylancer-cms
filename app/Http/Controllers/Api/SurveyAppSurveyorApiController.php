@@ -825,7 +825,7 @@ class SurveyAppSurveyorApiController extends Controller
                     return $total_question_count;
     
                 });
-
+                $data['total_question'] = $app_campaign_cond_question_count;
                 #LastQuestionChek
                 if(($total_answer_count+1)==($app_campaign_cond_question_count+1)){
                     $data['is_last'] = 1;
@@ -866,6 +866,7 @@ class SurveyAppSurveyorApiController extends Controller
                         throw new \Exception('Campaign Question missing');
                     
                     $data['question'] = $survey_question_info;
+                    
 
                 }else{
                     #FirstQuestion
@@ -888,7 +889,7 @@ class SurveyAppSurveyorApiController extends Controller
                     return $total_question_count;
     
                 });
-
+                $data['total_question'] = $app_campaign_question_count;
                 #LastQuestionChek
                 if(($total_answer_count+1)==$app_campaign_question_count){
                     $data['is_last'] = 1;
@@ -904,6 +905,7 @@ class SurveyAppSurveyorApiController extends Controller
                     
 
                 $data['question'] = $survey_question_info[0];
+                
             }
 
         
