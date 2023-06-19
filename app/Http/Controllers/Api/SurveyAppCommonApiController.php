@@ -462,5 +462,382 @@ class SurveyAppCommonApiController extends Controller
         }
      }
 
+      /**
+     *  Survey Campaign Question
+     *  @param $campaign_id
+     *  @return $list
+     */
+
+     public function appSurveyCampaignQuestion(Request $request,$campaign_id){
+
+        try{
+
+            $now = date('Y-m-d H:i:s');
+
+            #ParticipatationCheck
+            if(!empty($request->user->user_mobile)){
+                $campaign_check = CampaignParticipate::where('participate_campaign_id', $campaign_id)->where('campaign_participate_mobile', $request->user->user_mobile)->first();
+            }else{
+                $campaign_check = CampaignParticipate::where('participate_campaign_id', $campaign_id)->where('campaign_participate_anonymous', $request->user->device_id)->first();
+            }
+            
+            if (isset($campaign_check->id))
+                    throw new \Exception('You have already completed the survey');
+
+            
+            #CampaingInfo
+            $app_campaign_info = Cache::remember('app_campaign_info_' . $campaign_id, 30, function () use ($campaign_id) {
+                $campaign_info = Campaign::where('campaign_tbl.id', $campaign_id)
+                    ->where('campaign_tbl.campaign_status', 1)
+                    ->where('campaign_tbl.is_hidden_campaign','!=', 1)
+                    ->join('category_tbl', 'campaign_tbl.campaign_category', '=', 'category_tbl.id')
+                    ->select('campaign_tbl.*', 'category_tbl.category_name', 'category_tbl.id AS category_id')
+                    ->select('campaign_tbl.id AS campaign_id', 'campaign_tbl.campaign_title', 'campaign_tbl.campaign_name', 'campaign_tbl.campaign_requester_name', 'campaign_tbl.campaign_start_date', 'campaign_tbl.campaign_end_date', 'campaign_tbl.campaign_image', 'campaign_tbl.campaign_description', 'campaign_tbl.campaign_target_user', 'campaign_tbl.campaign_for', 'campaign_tbl.campaign_status', 'campaign_tbl.is_disclose', 'category_tbl.category_name', 'category_tbl.id AS category_id','campaign_tbl.is_conditional_question')
+                    ->first();
+             
+                return $campaign_info;
+
+            });
+
+            if (!isset($app_campaign_info->campaign_id))
+                throw new \Exception('Invalid Campaign');
+            
+                
+            #CampaignType Check
+            $data['campaign'] = $app_campaign_info;
+            $data['is_last'] = 0;
+            
+            #CampaignQuestionAnswerCount
+            if(!empty($request->user->user_mobile)){
+                $total_answer_count = QuestionAnswer::where('answer_campaign_id',$campaign_id)->where('answer_participate_mobile',$request->user->user_mobile)->count();
+            }else{
+                $total_answer_count = QuestionAnswer::where('answer_campaign_id',$campaign_id)->where('answer_participate_anonymous',$request->user->device_id)->count();
+            }
+            
+
+            #CampaignQuestionCheck
+            if($app_campaign_info->is_conditional_question==1){
+
+                #ConditionalCampaign
+                $app_campaign_cond_question_count = Cache::remember('app_campaign_cond_question_count_' .$campaign_id, 30, function () use ($campaign_id) {
+                    
+                    $total_question_count = ConditionalQuestionDetails::where('conditional_question_campaign_id',$campaign_id)->count();
+                    return $total_question_count;
     
+                });
+
+                #LastQuestionChek
+                if(($total_answer_count+1)==($app_campaign_cond_question_count+1)){
+                    $data['is_last'] = 1;
+                }else{
+                    $data['is_last'] = 0;
+                }
+
+                $data['total_question'] = $app_campaign_cond_question_count;
+
+                if($total_answer_count>0){
+                    #LastQuestionAnswer
+                    if(!empty($request->user->user_mobile)){
+                        $last_question_ans = QuestionAnswer::where('answer_campaign_id',$campaign_id)->where('answer_participate_mobile',$request->user->user_mobile)->orderby('id', 'desc')->first();
+                    }else{
+                        $last_question_ans = QuestionAnswer::where('answer_campaign_id',$campaign_id)->where('answer_participate_anonymous',$request->user->device_id)->orderby('id', 'desc')->first();
+                    }
+
+                    $colum_option='';
+                    for($i=1;$i<=11;$i++){
+                        $options ='question_answer_option_'.$i;
+                        if(isset($last_question_ans->$options) && !empty($last_question_ans->$options)){
+                            $colum_option = 'question_for_option_'.$i;
+                        }
+                    }
+
+                    if(empty($colum_option))
+                        throw new \Exception('Last question answer missing');
+                    
+                    $next_quition_id = ConditionalQuestionDetails::where('conditional_question_id',$last_question_ans->answer_question_id)->where('conditional_question_campaign_id',$campaign_id)->select($colum_option)->first();
+
+                    
+                    if(empty($next_quition_id->$colum_option))
+                        throw new \Exception('Branch question missing');
+
+                        
+                    #NextQuestion
+                    $survey_question_info = Question::where('id', $next_quition_id->$colum_option)->where('question_campaign_id', $campaign_id)->where('question_status', '1')->first();
+
+                   
+                    
+                    if(!isset($survey_question_info->id))
+                        throw new \Exception('Campaign Question missing');
+                    
+                    $data['question'] = $survey_question_info;
+
+                }else{
+                    #FirstQuestion
+                    $survey_question_info = Question::where('question_campaign_id', $campaign_id)->where('question_status', '1')->whereNotIn('answer_type',['matrix','flash_image','audio'])->orderby('question_position', 'asc')->first();
+
+                    if(!isset($survey_question_info->id))
+                        throw new \Exception('Campaign Question missing');
+                    
+
+                    $data['question'] = $survey_question_info;
+                    
+                }
+                
+                
+
+            }else{
+                #GeneralCampaign
+                $app_campaign_question_count = Cache::remember('app_campaign_question_count_' .$campaign_id, 30, function () use ($campaign_id) {
+                    
+                    $total_question_count = Question::where('question_campaign_id',$campaign_id)->whereNotIn('answer_type',['matrix','flash_image','audio'])->count();
+                    return $total_question_count;
+    
+                });
+
+                $data['total_question'] = $app_campaign_question_count;
+                #LastQuestionChek
+                if(($total_answer_count+1)==$app_campaign_question_count){
+                    $data['is_last'] = 1;
+                }else{
+                    $data['is_last'] = 0;
+                }
+              
+                #GetQuestion
+                if(!empty($request->user->user_mobile)){
+                    $survey_question_info = Question::getAppServeyQuestionDataByMobile($campaign_id,$request->user->user_mobile);
+                }else{
+                    $survey_question_info = Question::getAppServeyQuestionDataByDevice($campaign_id,$request->user->device_id);
+                }
+
+                if(!isset($survey_question_info[0]->id))
+                    throw new \Exception('Campaign Question missing');
+                    
+
+                $data['question'] = $survey_question_info[0];
+            }
+
+        
+            \App\System::APILogWrite($request->all(),$this->successResponse($data,'Get Survey Campaign Question',200,$now));
+            return $this->successResponse($data,'Get Survey Campaign Question',200,$now);
+            
+
+        }catch(\Exception $e){
+            $message = "Message : " . $e->getMessage() . ", File : " . $e->getFile() . ", Line : " . $e->getLine();
+            System::ErrorLogWrite($message);
+            System::APILogWrite($request->all(),$this->errorResponse($message,400,$now));
+            return $this->errorResponse($e->getMessage(),400,$now);
+        }
+     }
+
+     /**
+     *  Survey Campaign Question Answer submit
+     *  @param $campaign_id
+     *  @return $list
+     */
+
+     public function appSurveyCampaignQuestionAnswerSubmit(Request $request,$campaign_id){
+
+        try{
+
+            $now = date('Y-m-d H:i:s');
+
+            $validator = Validator::make($request->all(), [
+                'is_last' => 'required|in:0,1',
+                'answer_campaign_id' => 'required|numeric',
+                'answer_question_id' => 'required|numeric',
+                'question_type' => 'required|in:single,multi',
+                'question_answer_type' => 'required',
+                'question_answer_text_value' => '',
+                'question_answer_option_key' => 'required|array',
+                'question_answer_option_value' => 'required|array',
+            ]);
+
+            if ($validator->fails()) {
+                \App\System::APILogWrite($request->all(),$this->errorResponse($validator->errors(),400,$now));
+                return $this->errorResponse($validator->errors(),400,$now);
+            }
+
+            if($campaign_id !=$request->answer_campaign_id)
+                throw new \Exception('Campaign Answer ID not valid');
+
+            #QuestionInfoCheck
+            $question_info = Question::where('question_campaign_id',$campaign_id)->where('id',$request->answer_question_id)->first();
+            if(!isset($question_info->id))
+                    throw new \Exception('Invalid question ID');
+
+            #ParticipatationCheck
+            if(!empty($request->user->user_mobile)){
+                $campaign_check = CampaignParticipate::where('participate_campaign_id', $campaign_id)->where('campaign_participate_mobile', $request->user->user_mobile)->first();
+            }else{
+                $campaign_check = CampaignParticipate::where('participate_campaign_id', $campaign_id)->where('campaign_participate_anonymous', $request->user->device_id)->first();
+            }
+            
+            if(isset($campaign_check->id))
+                    throw new \Exception('You have already completed the survey');
+
+            
+            #CampaingInfo
+            $app_campaign_info = Cache::remember('app_campaign_info_' . $campaign_id, 30, function () use ($campaign_id) {
+                $campaign_info = Campaign::where('campaign_tbl.id', $campaign_id)
+                    ->where('campaign_tbl.campaign_status', 1)
+                    ->where('campaign_tbl.is_hidden_campaign','!=', 1)
+                    ->join('category_tbl', 'campaign_tbl.campaign_category', '=', 'category_tbl.id')
+                    ->select('campaign_tbl.*', 'category_tbl.category_name', 'category_tbl.id AS category_id')
+                    ->select('campaign_tbl.id AS campaign_id', 'campaign_tbl.campaign_title', 'campaign_tbl.campaign_name', 'campaign_tbl.campaign_requester_name', 'campaign_tbl.campaign_start_date', 'campaign_tbl.campaign_end_date', 'campaign_tbl.campaign_image', 'campaign_tbl.campaign_description', 'campaign_tbl.campaign_target_user', 'campaign_tbl.campaign_for', 'campaign_tbl.campaign_status', 'campaign_tbl.is_disclose', 'category_tbl.category_name', 'category_tbl.id AS category_id','campaign_tbl.is_conditional_question')
+                    ->first();
+             
+                return $campaign_info;
+
+            });
+
+            if (!isset($app_campaign_info->campaign_id))
+                throw new \Exception('Invalid Campaign');
+            
+                
+            #QuestionAnserSubmit
+            $question_answer_data['answer_campaign_id'] = $request->answer_campaign_id;
+            $question_answer_data['answer_question_id'] = $request->answer_question_id;
+
+            
+
+            $question_answer_data['question_answer_type'] = $request->question_type;
+            $question_answer_data['question_answer_title'] = $request->question_answer_title;
+            $question_answer_data['created_at'] = $now;
+            $question_answer_data['updated_at'] = $now;
+            $question_answer_data['question_answer_status'] = 0;
+
+            if(isset($request->question_answer_type) && ($request->question_answer_type=='text')){
+                $question_answer_data['question_answer_text_value']= $request->question_answer_text_value;
+            }else{
+                foreach ($request->question_answer_option_value as $node => $answer) {
+                    
+                    $option_name = 'question_answer_option_' . $request->question_answer_option_key[$node];
+                    $question_answer_data[$option_name] = $answer ;
+                }
+                
+            }
+
+            DB::beginTransaction();
+            if(!empty($request->user->user_mobile)){
+                $question_answer_data['answer_participate_mobile'] = $request->user->user_mobile;
+
+                $question_answer_data_insertOrUpdate = QuestionAnswer::updateOrCreate(
+                    [
+                        'answer_campaign_id' => $question_answer_data['answer_campaign_id'],
+                        'answer_question_id' => $question_answer_data['answer_question_id'],
+                        'answer_participate_mobile' => $question_answer_data['answer_participate_mobile'],
+                    ],
+                    $question_answer_data
+                );
+            }else{
+                $question_answer_data['answer_participate_anonymous'] = $request->user->device_id;
+                $question_answer_data_insertOrUpdate = QuestionAnswer::updateOrCreate(
+                    [
+                        'answer_campaign_id' => $question_answer_data['answer_campaign_id'],
+                        'answer_question_id' => $question_answer_data['answer_question_id'],
+                        'answer_participate_anonymous' => $question_answer_data['answer_participate_anonymous'],
+                    ],
+                    $question_answer_data
+                );
+                
+            }
+            System::EventLogWrite('updateOrCreate.QuestionAnswer ', json_encode($question_answer_data_insertOrUpdate));
+
+
+            #CampaignClose
+            
+
+            if($request->is_last==1){
+
+                #LastQuestionCheck
+                if(!empty($request->user->user_mobile)){
+                    $question_answer_count = QuestionAnswer::where('answer_participate_mobile',$request->user->user_mobile)->where('answer_campaign_id',$campaign_id)->count();
+                }else{
+                    $question_answer_count = QuestionAnswer::where('answer_participate_anonymous',$request->user->device_id)->where('answer_campaign_id',$campaign_id)->count();
+                }
+                $question_count = Question::where('question_campaign_id',$campaign_id)->whereNotIn('answer_type',['matrix','flash_image','audio'])->count();
+           
+                if($question_count != $question_answer_count)
+                    throw new \Exception('It is not a last question');
+
+
+                $total_earn_points = Question::where('question_campaign_id',$campaign_id)->whereNotIn('answer_type',['matrix','flash_image','audio'])->sum('question_points');
+
+                #CampaingParticaipateInsert
+                $campaign_participate_data['participate_campaign_id'] = $app_campaign_info->campaign_id;
+                $campaign_participate_data['participate_campaign_name'] = $app_campaign_info->campaign_title;
+                $campaign_participate_data['campaign_participate_status'] = 1;
+                $campaign_participate_data['complete_participation'] = 1;
+                $campaign_participate_data['participate_prize_amount'] = $total_earn_points;
+                $campaign_participate_data['updated_at'] = $now;
+                $campaign_participate_data['permission_for_analysis'] = 1;
+                $campaign_participate_data['created_at'] = $now;
+
+                if(!empty($request->user->user_mobile)){
+
+                    $participate_info = Participate::where('participate_mobile', $request->user->user_mobile)->first();
+                    
+                    if(!isset($participate_info->id))
+                        throw new \Exception('Invalid Participate');
+
+                    $campaign_participate_data['campaign_participate_mobile'] = $request->user->user_mobile;
+                    $campaign_participate_data['campaign_participate_occupation'] = $participate_info->participate_occupation;
+                    $campaign_participate_data['campaign_participate_age'] = $participate_info->participate_age;
+                    $campaign_participate_data['campaign_participate_district'] = $participate_info->participate_district;
+                    $campaign_participate_data['campaign_participate_post_code'] = $participate_info->participate_post_code;
+                    $campaign_participate_data['campaign_participate_zone'] = $participate_info->participate_zone;
+                    $campaign_participate_data['campaign_participate_address'] = $participate_info->participate_address;
+                    $campaign_participate_data['disclose_name'] = 1;
+
+                    $campaign_participate_insertOrUpdate = CampaignParticipate::updateOrCreate(
+                        [
+                            'campaign_participate_mobile' => $campaign_participate_data['campaign_participate_mobile'],
+                            'participate_campaign_id' =>$app_campaign_info->campaign_id,
+                        ],
+                        $campaign_participate_data
+                    );
+
+                    System::EventLogWrite('updateOrCreate.CampaignParticipate',json_encode($campaign_participate_insertOrUpdate));
+
+                    #QuestionPointUpdate
+                    $participate_info->participate_total_earn_points = ($participate_info->participate_total_earn_points) + ($total_earn_points);
+                    $participate_info->save();
+
+                    System::EventLogWrite('Update.Participate Points', $participate_info->participate_total_earn_points);
+
+                }else{
+                    $campaign_participate_data['campaign_participate_anonymous'] = $request->user->device_ids;
+                    $campaign_participate_data['disclose_name'] = 1;
+                    $campaign_participate_insertOrUpdate = CampaignParticipate::updateOrCreate(
+                        [
+                            'campaign_participate_anonymous' => $request->user->device_id,
+                            'participate_campaign_id' => $app_campaign_info->campaign_id,
+                        ],
+                        $campaign_participate_data
+                    );
+                    System::EventLogWrite('updateOrCreate.CampaignParticipate',json_encode($campaign_participate_insertOrUpdate));
+                }
+
+                DB::commit();
+                \App\System::APILogWrite($request->all(),$this->successResponse([],'Campaign successfully completed',200,$now));
+                return $this->successResponse([],'Campaign successfully completed',200,$now);
+
+            }else{
+                DB::commit();
+                \App\System::APILogWrite($request->all(),$this->successResponse([],'Question answer submitted successfully',200,$now));
+                return $this->successResponse([],'Question answer submitted successfully',200,$now);
+            }
+            
+            
+            
+
+        }catch(\Exception $e){
+            DB::rollback();
+            $message = "Message : " . $e->getMessage() . ", File : " . $e->getFile() . ", Line : " . $e->getLine();
+            System::ErrorLogWrite($message);
+            System::APILogWrite($request->all(),$this->errorResponse($message,400,$now));
+            return $this->errorResponse($e->getMessage(),400,$now);
+        }
+     }
+     
 }
