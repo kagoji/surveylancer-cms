@@ -1050,7 +1050,7 @@ class SurveyAppSurveyorApiController extends Controller
                 }
                 $question_count = Question::where('question_campaign_id',$campaign_id)->whereNotIn('answer_type',['matrix','flash_image','audio'])->count();
 
-                if($question_count !=$question_answer_count)
+                if($question_count <=($question_answer_count+1))
                     throw new \Exception('It is not a last question');
 
                 $total_earn_points = Question::where('question_campaign_id',$campaign_id)->whereNotIn('answer_type',['matrix','flash_image','audio'])->sum('question_points');
