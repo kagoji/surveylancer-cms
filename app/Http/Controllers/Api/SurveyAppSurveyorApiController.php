@@ -1049,6 +1049,10 @@ class SurveyAppSurveyorApiController extends Controller
                     $question_answer_count = QuestionAnswer::where('answer_participate_anonymous',$request->user->device_id)->where('answer_campaign_id',$campaign_id)->count();
                 }
                 $question_count = Question::where('question_campaign_id',$campaign_id)->whereNotIn('answer_type',['matrix','flash_image','audio'])->count();
+                
+                $temp = " question_count: $question_count | question_answer_count: $question_answer_count";
+
+                System::CustomLogWritter('temp','temp_log',$temp);
 
                 if($question_count <=($question_answer_count+1))
                     throw new \Exception('It is not a last question');
