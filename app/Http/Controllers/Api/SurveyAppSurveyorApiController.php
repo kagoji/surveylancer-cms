@@ -455,10 +455,10 @@ class SurveyAppSurveyorApiController extends Controller
             $profile["employ"]=  $participate_info->participate_designation;
             $profile["member"]=  $participate_info->participate_family_member;
             $profile["details"]= $participate_info->participate_family_details;
-            $profile["user_role "]=$request->user->user_role;
-            $profile["device_id "]=$request->user->device_id;
-            $profile["profile_complete_percent "]=$request->user->profile_complete_percent;
-            $profile["status "]=$request->user->status;
+            $profile["user_role"]=$request->user->user_role;
+            $profile["device_id"]=$request->user->device_id;
+            $profile["profile_complete_percent"]=$request->user->profile_complete_percent;
+            $profile["status"]=$request->user->status;
 
             $data['profile']=$profile;
 
@@ -870,7 +870,7 @@ class SurveyAppSurveyorApiController extends Controller
 
                 }else{
                     #FirstQuestion
-                    $survey_question_info = Question::where('question_campaign_id', $campaign_id)->where('question_status', '1')->orderby('question_position', 'asc')->first();
+                    $survey_question_info = Question::where('question_campaign_id', $campaign_id)->where('question_status', '1')->whereNotIn('answer_type',['matrix','flash_image','audio'])->orderby('question_position', 'asc')->first();
 
                     if(!isset($survey_question_info->id))
                         throw new \Exception('Campaign Question missing');
@@ -885,7 +885,7 @@ class SurveyAppSurveyorApiController extends Controller
                 #GeneralCampaign
                 $app_campaign_question_count = Cache::remember('app_assign_campaign_question_count_' .$campaign_id, 30, function () use ($campaign_id) {
                     
-                    $total_question_count = Question::where('question_campaign_id',$campaign_id)->count();
+                    $total_question_count = Question::where('question_campaign_id',$campaign_id)->whereNotIn('answer_type',['matrix','flash_image','audio'])->count();
                     return $total_question_count;
     
                 });
@@ -1048,12 +1048,12 @@ class SurveyAppSurveyorApiController extends Controller
                 }else{
                     $question_answer_count = QuestionAnswer::where('answer_participate_anonymous',$request->user->device_id)->where('answer_campaign_id',$campaign_id)->count();
                 }
-                $question_count = Question::where('question_campaign_id',$campaign_id)->count();
+                $question_count = Question::where('question_campaign_id',$campaign_id)->whereNotIn('answer_type',['matrix','flash_image','audio'])->count();
 
                 if($question_count !=$question_answer_count)
                     throw new \Exception('It is not a last question');
 
-                $total_earn_points = Question::where('question_campaign_id',$campaign_id)->sum('question_points');
+                $total_earn_points = Question::where('question_campaign_id',$campaign_id)->whereNotIn('answer_type',['matrix','flash_image','audio'])->sum('question_points');
 
                 #CampaingParticaipateInsert
                 $campaign_participate_data['participate_campaign_id'] = $app_campaign_info->campaign_id;
