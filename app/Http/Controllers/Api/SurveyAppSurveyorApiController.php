@@ -1043,18 +1043,18 @@ class SurveyAppSurveyorApiController extends Controller
             if($request->is_last==1 ){
 
                 #LastQuestionCheck
-                if(!empty($request->user->user_mobile)){
-                    $question_answer_count = QuestionAnswer::where('answer_participate_mobile',$request->user->user_mobile)->where('answer_campaign_id',$campaign_id)->count();
+                if(!empty($participate->participate_mobile)){
+                    $question_answer_count = QuestionAnswer::where('answer_participate_mobile',$participate->participate_mobile)->where('answer_campaign_id',$campaign_id)->count();
                 }else{
                     $question_answer_count = QuestionAnswer::where('answer_participate_anonymous',$request->user->device_id)->where('answer_campaign_id',$campaign_id)->count();
                 }
                 $question_count = Question::where('question_campaign_id',$campaign_id)->whereNotIn('answer_type',['matrix','flash_image','audio'])->count();
                 
-                $temp = " question_count: $question_count | question_answer_count: $question_answer_count";
+                $temp = " $participate->participate_mobile| campaign_id: $campaign_id | question_count: $question_count | question_answer_count: $question_answer_count";
 
                 System::CustomLogWritter('temp','temp_log',$temp);
 
-                if($question_count <=($question_answer_count+1))
+                if($question_count !=$question_answer_count)
                     throw new \Exception('It is not a last question');
 
                 $total_earn_points = Question::where('question_campaign_id',$campaign_id)->whereNotIn('answer_type',['matrix','flash_image','audio'])->sum('question_points');
