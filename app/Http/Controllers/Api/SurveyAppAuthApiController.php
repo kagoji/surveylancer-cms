@@ -295,7 +295,8 @@ class SurveyAppAuthApiController extends Controller
                 return $this->errorResponse($validator->errors(),400,$now);
             }
 
-            $device_id = (System::SerialNumberCheck($request->device_id)) ?$request->device_id:"";
+            //$device_id = (System::SerialNumberCheck($request->device_id)) ?$request->device_id:"";
+            $device_id = $request->device_id ??"";
 
             if(empty($device_id))
                 throw new \Exception("Device Id is Required.");
@@ -535,7 +536,8 @@ class SurveyAppAuthApiController extends Controller
                 return $this->errorResponse($validator->errors(),400,$now);
             }
 
-            $device_id = (System::SerialNumberCheck($request->device_id)) ?$request->device_id:"";
+            //$device_id = (System::SerialNumberCheck($request->device_id)) ?$request->device_id:"";
+            $device_id = $request->device_id ?? "";
 
             if(empty($device_id))
                 throw new \Exception("Device Id is Required.");
