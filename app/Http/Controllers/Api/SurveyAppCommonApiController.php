@@ -643,6 +643,7 @@ class SurveyAppCommonApiController extends Controller
 
             $validator = Validator::make($request->all(), [
                 'is_last' => 'required|in:0,1',
+                'is_new_login' => 'required|in:0,1',
                 'answer_campaign_id' => 'required|numeric',
                 'answer_question_id' => 'required|numeric',
                 'question_type' => 'required|in:single,multi',
@@ -748,6 +749,12 @@ class SurveyAppCommonApiController extends Controller
             
 
             if($request->is_last==1){
+
+                #CampaignAnswerUpdateAsLoggedInuser
+                if($request->is_new_login==1){
+                    $updaet_new_login=QuestionAnswer::where('answer_participate_anonymous',$request->user->device_id)->where('answer_campaign_id',$campaign_id)->update(['answer_participate_mobile'=>$request->user->user_mobile]) ;
+                    System::EventLogWrite('update.is_new_login', json_encode($updaet_new_login));
+                }
 
                 #LastQuestionCheck
                 if(!empty($request->user->user_mobile)){
