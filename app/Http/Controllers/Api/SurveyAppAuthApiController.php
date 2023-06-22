@@ -10,6 +10,7 @@ use App\Surveyer;
 use Carbon\Carbon;
 use App\Participate;
 use App\Traits\APIResponse;
+use Illuminate\Support\Str;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use App\Http\Controllers\Controller;
@@ -110,6 +111,71 @@ class SurveyAppAuthApiController extends Controller
                 return $this->successResponse($profile,'Token has been generated successfully',200,$now);
 
             }
+
+            
+
+        }catch(\Exception $e){
+            $message = "Message : " . $e->getMessage() . ", File : " . $e->getFile() . ", Line : " . $e->getLine();
+            System::ErrorLogWrite($message);
+            System::APILogWrite($request->all(),$this->errorResponse($message,400,$now));
+            return $this->errorResponse($e->getMessage(),400,$now);
+        }
+     }
+
+     /**
+     * Particiapte Get Access Token
+     * @return \Illuminate\Contracts\View\Factory|\Illuminate\View\View
+     */
+
+     public function particiapteGetAccessTokenV2(Request $request){
+
+        try{
+
+            $now = date('Y-m-d H:i:s');
+
+            $device_id = $request->device_id ??"";
+
+            if(empty($device_id))
+                throw new \Exception("Device Id is Required.");
+            
+            
+            $secretKey = Config('app.appToken');
+            $tokenExpire = Config('app.tokenExpire');
+            $refrshTokenExpire = Config('app.refrshTokenExpire');
+            
+            #GenerateUUID as device_id
+            $device_id = Str::uuid();
+
+
+            $user = new User();
+            $user->name = 'Unknown';
+            $user->name_slug = 'unknown';
+            $user->user_type = 'app';
+            $user->user_role = 'participate';
+            $user->device_id = $device_id;
+            $user->password = \Hash::make('1234');
+            $user->plain_password ='1234';
+            $user->login_status ='1';
+            $user->status ='active';
+            $user->save();
+
+            System::EventLogWrite('insert.users,particiapte',$user);
+
+            #AccessToken 
+            $format = date('Y-m-d H:i:s')."::".$secretKey."::".$user->id."::".date("Y-m-d H:i:s", strtotime(" + $tokenExpire minutes"));
+            $encrypToken = System::EncryptData($format);
+            $profile['access_token'] = $encrypToken;
+
+            #RefreshToken
+            $format = date('Y-m-d H:i:s')."::".$secretKey."::".$user->id."::".date("Y-m-d H:i:s", strtotime(" + $refrshTokenExpire minutes"))."::refresh";
+            $encrypToken = System::EncryptData($format);
+            $profile['refresh_token'] = $encrypToken;
+            $profile['device_id'] = $device_id;
+
+            \App\System::APILogWrite($request->all(),$this->successResponse($profile,'Token has been generated successfully',200,$now));
+            return $this->successResponse($profile,'Token has been generated successfully',200,$now);
+
+            
 
             
 

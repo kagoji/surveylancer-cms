@@ -25,7 +25,7 @@ use Illuminate\Support\Facades\Route;
 Route::group(['prefix' => 'app/v1','middleware' => ['api','appToken']], function() {
 
     #ParticipateAccess Token
-    Route::get('/getAccessToken', array('as'=>'ParticipateGetToken', 'uses'=>'Api\SurveyAppAuthApiController@particiapteGetAccessToken'));
+    Route::get('/getAccessToken', array('as'=>'ParticipateGetToken', 'uses'=>'Api\SurveyAppAuthApiController@particiapteGetAccessTokenV2'));
     #RefreshToken
     //Route::get('/refreshToken', array('as'=>'RefreshToken', 'uses'=>'Api\SurveyAppAuthApiController@getRefreshToken'));
 
