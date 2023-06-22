@@ -642,9 +642,9 @@ class SurveyAppParticipateApiController extends Controller
             if($request->is_last==1){
 
                 #CampaignAnswerUpdateAsLoggedInuser
-                if($request->is_new_login==1){
+                if($request->is_new_login=="1"){
                     $updaet_new_login=QuestionAnswer::where('answer_participate_anonymous',$request->user->device_id)->where('answer_campaign_id',$campaign_id)->update(['answer_participate_mobile'=>$request->user->user_mobile]) ;
-                    System::EventLogWrite('update.QuestionAnswer is_new_login', json_encode($updaet_new_login));
+                    System::EventLogWrite('update.is_new_login', json_encode($updaet_new_login));
                 }
 
                 #LastQuestionCheck
