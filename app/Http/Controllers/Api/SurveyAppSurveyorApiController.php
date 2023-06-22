@@ -505,9 +505,9 @@ class SurveyAppSurveyorApiController extends Controller
                 throw new \Exception('Surveyer Profile not found. Please contact with Help center.');
 
             $validator = Validator::make($request->all(), [
-                'name' => 'max:30',
-                'email' => 'email',
-                'nid' => 'numeric',
+                'name' => 'nullable|max:30',
+                'email' => 'nullable|email',
+                'nid' => 'nullable|numeric',
        
             ]);
 

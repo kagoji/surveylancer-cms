@@ -251,9 +251,9 @@ class SurveyAppParticipateApiController extends Controller
 
 
             $validator = Validator::make($request->all(), [
-                'name' => 'max:30',
-                'email' => 'email',
-                'nid' => 'numeric',
+                'name' => 'nullable|max:30',
+                'email' => 'nullable|email',
+                'nid' => 'nullable|numeric',
        
             ]);
 
