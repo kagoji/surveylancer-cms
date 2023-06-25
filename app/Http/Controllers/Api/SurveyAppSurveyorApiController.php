@@ -433,7 +433,8 @@ class SurveyAppSurveyorApiController extends Controller
             if(!isset($surveyer_info->id))
                 throw new \Exception('Surveyer profile not found. Please contact with Help center.');
 
-
+            $profile["user_id"]=$request->user->id;
+            $profile["surveyer_id"]=$surveyer_info->id;
             $profile["profile_image"]=   $participate_info->participate_profile_image;
             $profile["name"]=    $participate_info->participate_name;
             $profile["mobile"]=  $participate_info->participate_mobile;

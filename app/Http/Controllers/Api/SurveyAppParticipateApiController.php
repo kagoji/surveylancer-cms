@@ -193,6 +193,7 @@ class SurveyAppParticipateApiController extends Controller
             if(!isset($participate_info->id))
                 throw new \Exception('Profile not found. Please contact with Help center.');
 
+            $profile["user_id"]=$request->user->id;
             $profile["profile_image"]=   $participate_info->participate_profile_image;
             $profile["name"]=    $participate_info->participate_name;
             $profile["mobile"]=  $participate_info->participate_mobile;
