@@ -419,7 +419,8 @@ class SurveyAppCommonApiController extends Controller
 
             $now = date('Y-m-d H:i:s');
             $validator = Validator::make($request->all(), [
-                'image_url' => ['required','image', 'mimes:jpeg,png,jpg,gif,svg', 'max:2048']
+                //'image_url' => ['required','image', 'mimes:jpeg,png,jpg,gif,svg', 'max:2048']
+                'image_url' => ['required','mimes:jpeg,png,jpg,gif,svg']
             ]);
 
             if ($validator->fails()) {
