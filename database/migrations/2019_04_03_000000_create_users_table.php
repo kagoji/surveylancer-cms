@@ -31,6 +31,8 @@ class CreateUsersTable extends Migration
             $table->integer('requester_id')->nullable();
             $table->string('user_app_key')->nullable();
             $table->string('user_imei_info')->nullable();
+            $table->string('device_id')->nullable();
+            $table->text('firbase_token')->nullable();
             $table->timestamp('last_login');
             $table->string('login_status');
             $table->string('status');

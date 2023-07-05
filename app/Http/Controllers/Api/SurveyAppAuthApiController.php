@@ -297,6 +297,7 @@ class SurveyAppAuthApiController extends Controller
 
             //$device_id = (System::SerialNumberCheck($request->device_id)) ?$request->device_id:"";
             $device_id = $request->device_id ??"";
+            $firbase_token = $request->firbase_token ??"";
 
             if(empty($device_id))
                 throw new \Exception("Device Id is Required.");
@@ -310,8 +311,11 @@ class SurveyAppAuthApiController extends Controller
 
             if (Auth::attempt($credentials)) {
 
-                #DeviceId 
-                $device_update = User::where('id',Auth::user()->id)->update(['device_id'=>$request->device_id]);
+                #DeviceIdAndFIrbase
+                if(!empty($firbase_token)){
+                    $device_update = User::where('id',Auth::user()->id)->update(['device_id'=>$request->device_id,'firbase_token'=>$request->firbase_token]);
+                }else $device_update = User::where('id',Auth::user()->id)->update(['device_id'=>$request->device_id]);
+                
 
                 $secretKey = Config('app.appToken');
                 $tokenExpire = Config('app.tokenExpire');
