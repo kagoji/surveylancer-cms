@@ -17,6 +17,7 @@ class AddColumnInPushNotificationTblTable extends Migration
             $table->string('district')->after('push_content_detail')->default('all')->nullable();
             $table->string('gender')->after('push_content_detail')->default('all')->nullable();
             $table->string('age')->after('push_content_detail')->default('all')->nullable();
+            $table->bigInteger('push_user_id')->after('push_message_id')->default('-1');
         });
     }
 

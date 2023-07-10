@@ -76,6 +76,10 @@ Route::group(['prefix' => 'app/v1','middleware' => ['api','appToken']], function
         Route::post('/survey/campaign-{campaign_id}/question/answer', array('as'=>'Survey Campaign Question Answer', 'uses'=>'Api\SurveyAppCommonApiController@appSurveyCampaignQuestionAnswerSubmit'));
 
 
+        #NotificationList
+        Route::get('/notificatio/list', array('as'=>'Notification List', 'uses'=>'Api\SurveyAppCommonApiController@appUserNotificationList'));
+
+
       /*##########################
         ### Participate App V1
         ##########################*/

@@ -14,12 +14,13 @@ class PushNotify extends Model
      */
     protected $table = 'push_notification_tbl';
 
+    protected $guarded = [];
     /**
      * The attributes that are mass assignable.
      *
      * @var array
      */
-    protected $fillable = [
+    /*protected $fillable = [
         'push_message_id',
         'push_type',
         'push_service',
@@ -32,7 +33,7 @@ class PushNotify extends Model
         'age',
         'push_key',
         'push_status'
-    ];
+    ];*/
 
 
     /********************************************
@@ -63,7 +64,9 @@ class PushNotify extends Model
 
         // $host_url = 'AAAAQrlGScA:APA91bGzREVCNpZLnrcvBKZtVxe60K-1BtwDtjctGubbgbXDQblPJsfYXQ5cqq8oan4NfbsENPdmVbTCHDCiJkR-7Ga8fxXXZQW4Jz13dnDatO5I4hLUJQEuvH8IldhtipXPNM1-30YN'; //rajon;
         
-        $host_url = 'AAAAxkR6Bi8:APA91bGaIEIx-rIsUgRaMmJ1yFRR8FbSjLau4wQFa4EzS_3deG70OOFdSKrQGMYwBJOacPjPOTy24lE4IqvlDMfG7XdIM9T2gVj3wHCcfFUaxc4wCoXrDn8_HHWOgsqaEUzH2BfSegoq'; #final by surveylancer.lt@gmail.com
+        //$host_url = 'AAAAxkR6Bi8:APA91bGaIEIx-rIsUgRaMmJ1yFRR8FbSjLau4wQFa4EzS_3deG70OOFdSKrQGMYwBJOacPjPOTy24lE4IqvlDMfG7XdIM9T2gVj3wHCcfFUaxc4wCoXrDn8_HHWOgsqaEUzH2BfSegoq'; #final by surveylancer.lt@gmail.com
+        
+        $host_url = 'AAAAre5MQHk:APA91bFFEyBC-lz1zAmmbgjILmUXH_nqtdhZFbFdvRuczZS5T2tUkSnNL7DcCuMK_YA-zUYXC_a5NEe6Q4D6avAPb-C1aDWKuUleXfhTGgOBCZUlbi0av-NBG2advkNRrmdEI6qoMuXf'; #final by shohel new App
 
         $app_push_key = isset($host_url) && !empty($host_url)? $host_url :'';
 
