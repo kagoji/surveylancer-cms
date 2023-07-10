@@ -652,6 +652,8 @@ class SurveyAppCommonApiController extends Controller
                 'question_answer_text_value' => '',
                 'question_answer_option_key' => 'required|array',
                 'question_answer_option_value' => 'required|array',
+                'latitude' => 'required_if:is_last,1',
+                'longitude' => 'required_if:is_last,1',
             ]);
 
             if ($validator->fails()) {
@@ -780,6 +782,8 @@ class SurveyAppCommonApiController extends Controller
                 $campaign_participate_data['updated_at'] = $now;
                 $campaign_participate_data['permission_for_analysis'] = 1;
                 $campaign_participate_data['created_at'] = $now;
+                $campaign_participate_data['campaign_participate_latitude'] = $request->latitude;
+                $campaign_participate_data['campaign_participate_longitude'] = $request->longitude;
 
                 if(!empty($request->user->user_mobile)){
 

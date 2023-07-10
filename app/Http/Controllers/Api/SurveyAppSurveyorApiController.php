@@ -944,6 +944,8 @@ class SurveyAppSurveyorApiController extends Controller
                 'question_answer_text_value' => '',
                 'question_answer_option_key' => 'required|array',
                 'question_answer_option_value' => 'required|array',
+                'latitude' => 'required_if:is_last,1',
+                'longitude' => 'required_if:is_last,1',
             ]);
 
             if ($validator->fails()) {
@@ -1070,6 +1072,8 @@ class SurveyAppSurveyorApiController extends Controller
                 $campaign_participate_data['updated_at'] = $now;
                 $campaign_participate_data['permission_for_analysis'] = 1;
                 $campaign_participate_data['created_at'] = $now;
+                $campaign_participate_data['campaign_participate_latitude'] = $request->latitude;
+                $campaign_participate_data['campaign_participate_longitude'] = $request->longitude;
 
                 $participate_info = $participate;
                     
@@ -1081,6 +1085,7 @@ class SurveyAppSurveyorApiController extends Controller
                 $campaign_participate_data['campaign_participate_zone'] = $participate_info->participate_zone;
                 $campaign_participate_data['campaign_participate_address'] = $participate_info->participate_address;
                 $campaign_participate_data['disclose_name'] = 1;
+                
 
                 $campaign_participate_insertOrUpdate = CampaignParticipate::updateOrCreate(
                     [
