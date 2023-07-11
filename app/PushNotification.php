@@ -8,13 +8,13 @@ class PushNotification extends Model
 {
 
 	protected $table='push_notifications';
-
-    protected $fillable = [
-        'push_message_id',
-        'push_type',
-        'push_content_detail',
-        'push_status'
-    ];
+	protected $guarded = [];
+    // protected $fillable = [
+    //     'push_message_id',
+    //     'push_type',
+    //     'push_content_detail',
+    //     'push_status'
+    // ];
 
 	/**
 	* Android FCM Notification Send
@@ -24,7 +24,7 @@ class PushNotification extends Model
 	*/
 	public static function AndroidFirbaseNotication($push_data,$push_type)
 	{
-		$app_push_key = 'AAAAsSnjgao:APA91bEqEH73c7383cZ2VZEDld4m3HsY70mGKviNdP4C_avq2wwWMXwF_QtW5IcOa1B_l5b2ecsf79JzRQtignJYOtasxvScJTXmKNoSQY2Td9WGtnbfazPVwg0181IXUvamTuhFbOzI';
+		$app_push_key = 'AAAAre5MQHk:APA91bFFEyBC-lz1zAmmbgjILmUXH_nqtdhZFbFdvRuczZS5T2tUkSnNL7DcCuMK_YA-zUYXC_a5NEe6Q4D6avAPb-C1aDWKuUleXfhTGgOBCZUlbi0av-NBG2advkNRrmdEI6qoMuXf';
 		$d = date('Y-m-d H:i:s');
 		$url = "https://fcm.googleapis.com/fcm/send";
 		$headers = array('Content-Type:application/json','Authorization:key='.$app_push_key,'Content-Length:' .strlen(json_encode($push_data)));

@@ -33,8 +33,8 @@
                 <ul id="myTab" class="nav nav-tabs tab-bricky">
 
                     <li class="active">
-                        <a href="{{url('campaign/category/push/create')}}">
-                            <i class="fa fa-th-list"></i> Add Category wise Push
+                        <a href="{{url('campaign/alert/push/send')}}">
+                            <i class="fa fa-th-list"></i> Add Survey Alert Push
                         </a>
                     </li>
                     <li>
@@ -57,7 +57,7 @@
                 <div class="tab-content">
                     <div class="tab-pane active" id="add_push">
 
-                        <form action="{{url('/campaign/category/push/send')}}" method="post" enctype="multipart/form-data">
+                        <form action="{{url('/campaign/alert/push/send')}}" method="post" enctype="multipart/form-data">
                             <input type="hidden" name="_token" value="{{csrf_token()}}">
                             <div class="row">
 
@@ -111,7 +111,7 @@
                                             <option value="19-25">19-25</option>
                                             <option value="26-35">26-35</option>
                                             <option value="36-50">36-50</option>
-                                            <option value="50-100">50-100</option>
+                                            <option value="51-100">51-100</option>
                                         </select>
                                     </div>
 
@@ -126,9 +126,9 @@
                                             <option value="all">&nbsp;All</option>
 
                                             @if(!empty($all_district))
-                                            @foreach($all_district as $key =>$list)
-                                                <option value="{{$list}}">{{$list}}</option>
-                                            @endforeach
+                                                @foreach($all_district as $key =>$list)
+                                                    <option value="{{$list}}">{{$list}}</option>
+                                                @endforeach
                                             @endif
 
                                         </select>

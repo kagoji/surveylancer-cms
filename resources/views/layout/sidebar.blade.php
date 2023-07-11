@@ -472,7 +472,7 @@
             </li>
 
 
-            <li class="{{(isset($page_title) && (strpos($page_title,'Push Create')!== false )) ? 'active' : ''}}">
+            <li class="{{(isset($page_title) && (strpos($page_title,'Push')!== false )) ? 'active' : ''}}">
                 <a href="javascript:void (0)">
                     <i class="fa fa-file-text" aria-hidden="true"></i>
                     <span class="title"> Push  </span><i class="icon-arrow"></i>
@@ -480,10 +480,10 @@
                 </a>
                 <ul class="sub-menu" style="display: {{( isset($page_title) && (strpos($page_title,'Push') !== false) ) ? 'block':'active'}};">
 
-                    <li class="{{isset($page_title) && ($page_title=='Cate Wise Push Create') ? 'active' : ''}}">
-                        <a href="{{url('/campaign/category/push/create')}}">
+                    <li class="{{isset($page_title) && ($page_title=='Add Campaign Alert Push') ? 'active' : ''}}">
+                        <a href="{{url('/campaign/alert/push/send')}}">
                             <i class="clip-plus-circle"></i>
-                            <span class="title"> Category Wise Campaign Push Send </span>
+                            <span class="title"> Campaign Alert Push Send </span>
                             <span class="selected"></span>
                         </a>
                     </li>

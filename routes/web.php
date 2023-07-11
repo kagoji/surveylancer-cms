@@ -670,10 +670,10 @@ Route::group(['middleware' => ['admin_auth']], function () {
 
 
       #Category wise campaign Push Create
-      Route::get('/campaign/category/push/create', array('as' => 'Cate Wise Push Create', 'desc'=>'Cate Wise Push Create','uses' => 'PushNotifyController@CreateCategoryWiseCampaignPush'));
+      Route::get('/campaign/alert/push/send', array('as' => 'Survey Alert Push Send', 'desc'=>'Survey Alert Push Send','uses' => 'PushNotifyController@CreateCampaignAlertPush'));
 
       #Category wise campaign Push Send
-      Route::post('/campaign/category/push/send', array('as' => 'Cate Wise Push Send', 'desc'=>'Cate Wise Push Send','uses' => 'PushNotifyController@CategoryWiseCampaignPushNotificationSend'));
+      Route::post('/campaign/alert/push/send', array('as' => 'Survey Alert Push Send', 'desc'=>'Cate Wise Push Send','uses' => 'PushNotifyController@CampaignAlertPushNotificationSend'));
 
 
       #Category wise custom Push Create

@@ -33,8 +33,8 @@
                         <ul id="myTab" class="nav nav-tabs tab-bricky">
 
                             <li class="">
-                                <a href="{{url('campaign/category/push/create')}}">
-                                    <i class="fa fa-th-list"></i> Add Category wise Push
+                                <a href="{{url('campaign/alert/push/send')}}">
+                                    <i class="fa fa-th-list"></i> Add Campaign Alert Push
                                 </a>
                             </li>
                             <li class="">
