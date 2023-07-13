@@ -38,18 +38,18 @@
                         </a>
                     </li>
                     <li>
-                        <a href="{{url('/custom/category/push/create')}}">
-                            <i class="fa fa-plus-square"></i> Add Category Wise Custom Push
+                        <a href="{{url('/link-open/push/send')}}">
+                            <i class="fa fa-plus-square"></i> Add Link Open Push
                         </a>
                     </li>
                     <li>
-                        <a href="{{url('/custom/push/create')}}">
-                            <i class="fa fa-plus-square"></i> Add Custom Push
+                        <a href="{{url('/event-news/push/send')}}">
+                            <i class="fa fa-plus-square"></i> Add Event or News Push
                         </a>
                     </li>
                     <li class="">
-                        <a href="{{url('/push/list')}}">
-                            <i class="fa fa-th-list"></i> Push List
+                        <a href="{{url('/user-profile/push/list')}}">
+                            <i class="fa fa-th-list"></i> User Profile Push List
                         </a>
                     </li>
                     

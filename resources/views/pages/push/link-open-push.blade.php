@@ -37,19 +37,19 @@
                             <i class="fa fa-th-list"></i> Add Campaign Alert Push
                         </a>
                     </li>
-                    <li class="">
-                        <a href="{{url('/custom/category/push/create')}}">
-                            <i class="fa fa-plus-square"></i> Add Category Wise Custom Push
-                        </a>
-                    </li>
                     <li class="active">
-                        <a href="{{url('/custom/push/create')}}">
-                            <i class="fa fa-plus-square"></i> Add Custom Push
+                        <a href="{{url('/link-open/push/send')}}">
+                            <i class="fa fa-plus-square"></i> Add Link Open Push
                         </a>
                     </li>
                     <li class="">
-                        <a href="{{url('/push/list')}}">
-                            <i class="fa fa-th-list"></i> Push List
+                        <a href="{{url('/event-news/push/send')}}">
+                            <i class="fa fa-plus-square"></i> Add Event or News Push
+                        </a>
+                    </li>
+                    <li class="">
+                        <a href="{{url('/user-profile/push/list')}}">
+                            <i class="fa fa-th-list"></i> User Profile Push List
                         </a>
                     </li>
 
@@ -57,7 +57,7 @@
                 <div class="tab-content">
                     <div class="tab-pane active" id="add_push">
 
-                        <form action="{{url('/custom/push/send')}}" method="post" enctype="multipart/form-data">
+                        <form action="{{url('/link-open/push/send')}}" method="post" enctype="multipart/form-data">
                             <input type="hidden" name="_token" value="{{csrf_token()}}">
                             <div class="row">
 
@@ -74,24 +74,24 @@
                                         <span class="symbol required" aria-required="true"></span>
                                         <input class="form-control" name="content_title" type="text" value="">
                                     </div>
-                                    <input type="hidden" name="send_push_type" value="custom">
                                     <div class="form-group">
                                         <label class="control-label">
-                                            Description
+                                            <strong>Description</strong>
                                         </label>
                                         <span class="symbol required" aria-required="true"></span>
-                                        <textarea class="form-control" name="content_desc" ></textarea>
+                                        <textarea class="form-control" name="content_desc" rows="6"></textarea>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label class="control-label">
+                                           Link
+                                        </label>
+                                        <span class="symbol required" aria-required="true"></span>
+                                        <input class="form-control" name="content_link" type="text" value="">
                                     </div>
                                     <div class="image_upload_option">
 
                                         <div class="form-group new_image_upload" id="">
-                                            <!-- <div class="form-group add_image_url" id="">
-                                                <label class="control-label">
-                                                    Add Image URL
-                                                </label>
-                                                <input placeholder="Image URL" class="form-control" id="content_image_url"
-                                                       name="content_image_url" type="text" value="">
-                                            </div> -->
                                             <label>
                                                 ADD New Image File
                                             </label>

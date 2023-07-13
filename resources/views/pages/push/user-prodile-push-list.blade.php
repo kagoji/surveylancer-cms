@@ -17,7 +17,7 @@
             <div class="panel panel-default btn-squared">
                 <div class="panel-heading">
                     <i class="fa fa-external-link-square"></i>
-                    Push List
+                    User Profile Push List
                     <div class="panel-tools">
                         <a class="btn btn-xs btn-link panel-collapse collapses" href="#">
                         </a>
@@ -38,18 +38,18 @@
                                 </a>
                             </li>
                             <li class="">
-                                <a href="{{url('/custom/category/push/create')}}">
-                                    <i class="fa fa-plus-square"></i> Add Category Wise Custom Push
+                                <a href="{{url('/link-open/push/send')}}">
+                                    <i class="fa fa-plus-square"></i> Add Link Open Push
                                 </a>
                             </li>
                             <li class="">
-                                <a href="{{url('/custom/push/create')}}">
-                                    <i class="fa fa-plus-square"></i> Add Custom Push
+                                <a href="{{url('/event-news/push/send')}}">
+                                    <i class="fa fa-plus-square"></i> Add Event or News Push
                                 </a>
                             </li>
                             <li class="active">
-                                <a href="{{url('/push/list')}}">
-                                    <i class="fa fa-th-list"></i> Push List
+                                <a href="{{url('/user-profile/push/list')}}">
+                                    <i class="fa fa-th-list"></i> User Profile Push List
                                 </a>
                             </li>
 
@@ -63,9 +63,12 @@
                             <tr>
                                 <th>#</th>
                                 <th>Message id</th>
+                                <th>Name</th>
+                                <th>Mobile</th>
                                 <th>Type</th>
                                 <th>Service</th>
                                 <th>Content Details</th>
+                                <th>Status</th>
                                 <th>Date</th>
                             </tr>
                             </thead>
@@ -76,9 +79,18 @@
                                     <tr>
                                         <td>{{($key+1+($perPage*$page))}}</td>
                                         <td>{{$Participate->push_message_id}}</td>
+                                        <td>{{$Participate->name}}</td>
+                                        <td>{{$Participate->user_mobile}}</td>
                                         <td>{{$Participate->push_type}}</td>
                                         <td>{{$Participate->push_service}}</td>
                                         <td>{{$Participate->push_content_detail}}</td>
+                                        <td>
+                                            @if($Participate->push_status == 1)
+                                                <span class="label label-success btn-squared">Sent</span>
+                                            @else
+                                                <span class="label label-danger btn-squared">Failed</span>
+                                            @endif
+                                        </td>
                                         <td>{{$Participate->created_at}}</td>
                                     </tr>
                                 @endforeach

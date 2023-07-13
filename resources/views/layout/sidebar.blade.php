@@ -488,28 +488,28 @@
                         </a>
                     </li>
 
-                    <li class="{{isset($page_title) && ($page_title=='Cate Wise Custom Push Create') ? 'active' : ''}}">
-                        <a href="{{url('/custom/category/push/create')}}">
+                    <li class="{{isset($page_title) && ($page_title=='Link Open Push') ? 'active' : ''}}">
+                        <a href="{{url('/link-open/push/send')}}">
                             <i class="clip-plus-circle"></i>
-                            <span class="title"> Category Wise Custom Push Send </span>
+                            <span class="title"> Add Link Open Push </span>
                             <span class="selected"></span>
                         </a>
                     </li>
 
-                    <li class="{{isset($page_title) && ($page_title=='Custom Push Create') ? 'active' : ''}}">
-                        <a href="{{url('/custom/push/create')}}">
+                    <li class="{{isset($page_title) && ($page_title=='Event or News Push Send') ? 'active' : ''}}">
+                        <a href="{{url('/event-news/push/send')}}">
                             <i class="clip-plus-circle"></i>
-                            <span class="title"> Custom Push Send </span>
+                            <span class="title">Add Event or News Push </span>
                             <span class="selected"></span>
                         </a>
                     </li>
-                    <!-- <li class="{{isset($page_title) && ($page_title=='Push list') ? 'active' : ''}}">
-                        <a href="{{url('/push/list')}}">
+                    <li class="{{isset($page_title) && ($page_title=='User Profile Push Send List') ? 'active' : ''}}">
+                        <a href="{{url('/user-profile/push/list')}}">
                             <i class="fa fa-tasks" aria-hidden="true"></i>
-                            <span class="title">Push list</span>
+                            <span class="title">User Profile Push List</span>
                             <span class="selected"></span>
                         </a>
-                    </li> -->
+                    </li>
                 </ul>
             </li>
 

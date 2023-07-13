@@ -657,30 +657,33 @@ Route::group(['middleware' => ['admin_auth']], function () {
       #ParticipateQuestionAnswerStore
       Route::post('/participate/question/answer/save/{participate_mobile}/{campaign_id}',array('as'=>'Participate Question Answer Store' , 'desc'=>'entry & edit', 'uses' =>'QuestionAnswerController@ParticipateQuestionAnswerStore'));
 
+      /**
+       * 
+       * Push Notifications
+       */
 
+      #User Profile Push List
+      Route::get('/user-profile/push/list', array('as' => 'User Profile Push Send List', 'desc'=>'User Profile Push Send List','uses' => 'PushNotifyController@UserProfilePushNotificationList'));
 
-      #Custom Push Create
-      Route::get('/custom/push/create', array('as' => 'Custom Push Create', 'desc'=>'Custom Push Create','uses' => 'PushNotifyController@CreatePushNotification'));
-
-      #Custom Push Send
-      Route::post('/custom/push/send', array('as' => 'Custom Push Send', 'desc'=>'Custom Push Send','uses' => 'PushNotifyController@CustomPushNotificationSend'));
-
-      #Push List
-      Route::get('/push/list', array('as' => 'Push list', 'desc'=>'Push Notification List','uses' => 'PushNotifyController@PushNotificationList'));
-
-
-      #Category wise campaign Push Create
+      #Campaign Alert Push Send
       Route::get('/campaign/alert/push/send', array('as' => 'Survey Alert Push Send', 'desc'=>'Survey Alert Push Send','uses' => 'PushNotifyController@CreateCampaignAlertPush'));
+      Route::post('/campaign/alert/push/send', array('as' => 'Survey Alert Push Send', 'desc'=>'Survey Alert Push Send','uses' => 'PushNotifyController@CampaignAlertPushNotificationSend'));
 
-      #Category wise campaign Push Send
-      Route::post('/campaign/alert/push/send', array('as' => 'Survey Alert Push Send', 'desc'=>'Cate Wise Push Send','uses' => 'PushNotifyController@CampaignAlertPushNotificationSend'));
+      #Event or News Push Send
+      Route::get('/event-news/push/send', array('as' => 'Event or News Push Send', 'desc'=>'Event or News Push Send','uses' => 'PushNotifyController@EventOrNewsPushNotification'));
+      Route::post('/event-news/push/send', array('as' => 'Event or News Push Send', 'desc'=>'Event or News Push Send','uses' => 'PushNotifyController@EventOrNewsPushNotificationSend'));
+
+      
+
+
+      
 
 
       #Category wise custom Push Create
-      Route::get('/custom/category/push/create', array('as' => 'Cate Wise Custom Push Create', 'desc'=>'Cate Wise Custom Push Create','uses' => 'PushNotifyController@CreateCategoryWiseCustomPush'));
+      Route::get('/link-open/push/send', array('as' => 'Link Open Push Send', 'desc'=>'Link Open Push Send','uses' => 'PushNotifyController@LinkOrAppInstallPush'));
 
-      #Category wise custom Push Send
-      Route::post('/custom/category/push/send', array('as' => 'Cate Wise Custom Push Send', 'desc'=>'Cate Wise Custom Push Send','uses' => 'PushNotifyController@CategoryWiseCustomPushNotificationSend'));
+      #Add Link Open Push
+      Route::post('/link-open/push/send', array('as' => 'Link Open Push Send', 'desc'=>'Link Open Push Send','uses' => 'PushNotifyController@LinkOrAppInstallPushSend'));
 
 
 

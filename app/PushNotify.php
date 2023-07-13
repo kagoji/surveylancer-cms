@@ -49,8 +49,8 @@ class PushNotify extends Model
         $path = 'images/push-notification/'.$keywords_type.'/'. $filename;
         \Image::make($img_location)->save($path);
 
-        $image_host_path = 'http://surveylancer.com/'.$path;
-        return $path;
+        $image_host_path = 'http://cms.surveylancer.com/'.$path;
+        return asset($path);
     }
 
 
@@ -90,14 +90,14 @@ class PushNotify extends Model
             curl_close($ch);
 
             $logdata=PHP_EOL."Request : ".json_encode($push_data)."| Response : ".$curl_response;
-            \App\System::CustomLogWritter("push_notification",$push_type,$logdata);
+            \App\System::CustomLogWritter("push_notification",'push_notification_log',$logdata);
 
             return $curl_response;
 
         }else{
             $response = 'Push key empty or Invalid';
             $logdata=PHP_EOL."Request : ".json_encode($push_data)."| Response : ".$response;
-            \App\System::CustomLogWritter("push_notification",$push_type,$logdata);
+            \App\System::CustomLogWritter("push_notification",'push_notification_log',$logdata);
 
             return $response;
         }
