@@ -132,6 +132,25 @@ class PushNotifyController extends Controller
     }
 
     /********************************************
+    ## AllPushNotificationList
+     *********************************************/
+    public function AllPushNotificationList()
+    {
+
+        $all_content =  \App\PushNotification::orderBy('id','DESC')->paginate(20);
+                        
+        $all_content->setPath(url('/all-notification/push/list'));
+        $pagination = $all_content->render();
+        $data['pagination'] = $pagination;
+        $data['perPage'] = $all_content->perPage();
+        $data['all_content'] = $all_content;
+
+        $data['page_title'] = $this->page_title;
+        $data['page_desc'] = $this->page_desc;
+        return view('pages.push.all-push-list',$data);
+    }
+
+    /********************************************
     ## CreateCampaignAlertPush
      *********************************************/
     public function CreateCampaignAlertPush()

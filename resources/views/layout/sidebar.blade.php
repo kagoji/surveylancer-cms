@@ -510,6 +510,13 @@
                             <span class="selected"></span>
                         </a>
                     </li>
+                    <li class="{{isset($page_title) && ($page_title=='All Notification Push Send List') ? 'active' : ''}}">
+                        <a href="{{url('/all-notification/push/list')}}">
+                            <i class="fa fa-tasks" aria-hidden="true"></i>
+                            <span class="title">All Notification List</span>
+                            <span class="selected"></span>
+                        </a>
+                    </li>
                 </ul>
             </li>
 
@@ -536,6 +543,7 @@
                             <span class="selected"></span>
                         </a>
                     </li>
+                    
                 </ul>
             </li>
 

@@ -52,6 +52,11 @@
                             <i class="fa fa-th-list"></i> User Profile Push List
                         </a>
                     </li>
+                    <li class="">
+                        <a href="{{url('/all-notification/push/list')}}">
+                            <i class="fa fa-th-list"></i> All Notification List
+                        </a>
+                    </li>
                     
                 </ul>
                 <div class="tab-content">

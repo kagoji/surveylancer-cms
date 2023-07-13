@@ -52,6 +52,11 @@
                                     <i class="fa fa-th-list"></i> User Profile Push List
                                 </a>
                             </li>
+                            <li class="">
+                                <a href="{{url('/all-notification/push/list')}}">
+                                    <i class="fa fa-th-list"></i> All Notification List
+                                </a>
+                            </li>
 
                         </ul>
 
@@ -66,7 +71,6 @@
                                 <th>Name</th>
                                 <th>Mobile</th>
                                 <th>Type</th>
-                                <th>Service</th>
                                 <th>Content Details</th>
                                 <th>Status</th>
                                 <th>Date</th>
@@ -82,7 +86,6 @@
                                         <td>{{$Participate->name}}</td>
                                         <td>{{$Participate->user_mobile}}</td>
                                         <td>{{$Participate->push_type}}</td>
-                                        <td>{{$Participate->push_service}}</td>
                                         <td>{{$Participate->push_content_detail}}</td>
                                         <td>
                                             @if($Participate->push_status == 1)

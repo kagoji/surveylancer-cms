@@ -665,6 +665,9 @@ Route::group(['middleware' => ['admin_auth']], function () {
       #User Profile Push List
       Route::get('/user-profile/push/list', array('as' => 'User Profile Push Send List', 'desc'=>'User Profile Push Send List','uses' => 'PushNotifyController@UserProfilePushNotificationList'));
 
+      #All Notification Push List
+      Route::get('/all-notification/push/list', array('as' => 'All Notification Push Send List', 'desc'=>'All Notification Push Send List','uses' => 'PushNotifyController@AllPushNotificationList'));
+
       #Campaign Alert Push Send
       Route::get('/campaign/alert/push/send', array('as' => 'Survey Alert Push Send', 'desc'=>'Survey Alert Push Send','uses' => 'PushNotifyController@CreateCampaignAlertPush'));
       Route::post('/campaign/alert/push/send', array('as' => 'Survey Alert Push Send', 'desc'=>'Survey Alert Push Send','uses' => 'PushNotifyController@CampaignAlertPushNotificationSend'));
