@@ -104,6 +104,8 @@ class BulkPushProcessJob implements ShouldQueue
         }catch (\Exception $e){
             $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine().", Request data".json_encode($job_info);
             \App\System::ErrorLogWrite($message);
+            $message = "Job end -->Failed: $message | Campaign: $job_info[campaign_id] | district: $job_info[district] | gender: $job_info[gender] | age: $job_info[age]";
+            System::CustomLogWritter('job','push_process_job',$message);
         }
     }
 }

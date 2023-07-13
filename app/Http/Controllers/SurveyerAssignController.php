@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Jobs\SurveyAssignPushProcessJob;
+use App\System;
 use Illuminate\Http\Request;
 
 class SurveyerAssignController extends Controller
@@ -164,6 +166,13 @@ class SurveyerAssignController extends Controller
             $now = date('Y-m-d H:i:s');
             if($status=='1'){
                 $data['assign_status']=1;
+
+                #JobProcess
+                $survey_assign_id = $id;
+                dispatch(new SurveyAssignPushProcessJob($survey_assign_id))->onQueue('push_process_queue');
+                $message = "Job Start --> survey_assign_id: $survey_assign_id";
+                System::CustomLogWritter('job','push_process_job',$message);
+
             } else{
                 $data['assign_status']=0;
             }

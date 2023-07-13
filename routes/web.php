@@ -676,16 +676,8 @@ Route::group(['middleware' => ['admin_auth']], function () {
       Route::get('/event-news/push/send', array('as' => 'Event or News Push Send', 'desc'=>'Event or News Push Send','uses' => 'PushNotifyController@EventOrNewsPushNotification'));
       Route::post('/event-news/push/send', array('as' => 'Event or News Push Send', 'desc'=>'Event or News Push Send','uses' => 'PushNotifyController@EventOrNewsPushNotificationSend'));
 
-      
-
-
-      
-
-
-      #Category wise custom Push Create
-      Route::get('/link-open/push/send', array('as' => 'Link Open Push Send', 'desc'=>'Link Open Push Send','uses' => 'PushNotifyController@LinkOrAppInstallPush'));
-
       #Add Link Open Push
+      Route::get('/link-open/push/send', array('as' => 'Link Open Push Send', 'desc'=>'Link Open Push Send','uses' => 'PushNotifyController@LinkOrAppInstallPush'));
       Route::post('/link-open/push/send', array('as' => 'Link Open Push Send', 'desc'=>'Link Open Push Send','uses' => 'PushNotifyController@LinkOrAppInstallPushSend'));
 
 
