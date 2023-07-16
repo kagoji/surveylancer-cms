@@ -50,7 +50,7 @@ class SurveyAssignPushProcessJob implements ShouldQueue
                 throw new \Exception('Campaign not found');
             
             #UserInfoCheck
-            $user_info= User::where('user_mobile',$assign_info->assign_surveyer_mobile)->whereNotNull('users.firbase_token')->where('users.status','active')->whereIn('users.user_role', ['participate', 'surveyer'])->first();
+            $user_info= User::where('user_mobile',$assign_info->assign_surveyer_mobile)->whereNotNull('users.firebase_token')->where('users.status','active')->whereIn('users.user_role', ['participate', 'surveyer'])->first();
 
             if(!isset($user_info->id))
                 throw new \Exception('User not found');
@@ -66,7 +66,7 @@ class SurveyAssignPushProcessJob implements ShouldQueue
                 'campaign_id' => $campaign_info->id,
             ];
             #PushAlert
-            $data = ['to'=>$user_info->firbase_token,'data' =>$push_data];
+            $data = ['to'=>$user_info->firebase_token,'data' =>$push_data];
 
             $push_alert_send = \App\PushNotify::FireBugPushData($data,$send_push_type);
 

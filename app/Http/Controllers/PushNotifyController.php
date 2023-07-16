@@ -191,7 +191,7 @@ class PushNotifyController extends Controller
                     throw new \Exception('Campaign not found');
 
                 #UserTOkenCollect
-                $userlist = User::whereNotNull('users.firbase_token')->where('users.status','active')->whereIn('users.user_role', ['participate', 'surveyer'])
+                $userlist = User::whereNotNull('users.firebase_token')->where('users.status','active')->whereIn('users.user_role', ['participate', 'surveyer'])
                 ->join('participate_tbl','users.user_mobile','LIKE','participate_tbl.participate_mobile')
                 ->where(function ($query) use($request){
 
@@ -206,7 +206,7 @@ class PushNotifyController extends Controller
                     if ($request->input('age') !='all') {
                         $query->where('participate_tbl.participate_age', 'LIKE',$request->input('age'));
                     }
-                })->pluck('users.firbase_token');
+                })->pluck('users.firebase_token');
         
 
                 if(count($userlist)==0)

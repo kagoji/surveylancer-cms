@@ -297,7 +297,7 @@ class SurveyAppAuthApiController extends Controller
 
             //$device_id = (System::SerialNumberCheck($request->device_id)) ?$request->device_id:"";
             $device_id = $request->device_id ??"";
-            $firbase_token = $request->firbase_token ??"";
+            $firebase_token = $request->firebase_token ??"";
 
             if(empty($device_id))
                 throw new \Exception("Device Id is Required.");
@@ -311,9 +311,9 @@ class SurveyAppAuthApiController extends Controller
 
             if (Auth::attempt($credentials)) {
 
-                #DeviceIdAndFIrbase
-                if(!empty($firbase_token)){
-                    $device_update = User::where('id',Auth::user()->id)->update(['device_id'=>$request->device_id,'firbase_token'=>$request->firbase_token]);
+                #DeviceIdAndFIrebase
+                if(!empty($firebase_token)){
+                    $device_update = User::where('id',Auth::user()->id)->update(['device_id'=>$request->device_id,'firebase_token'=>$request->firebase_token]);
                 }else $device_update = User::where('id',Auth::user()->id)->update(['device_id'=>$request->device_id]);
                 
 
@@ -830,11 +830,11 @@ class SurveyAppAuthApiController extends Controller
 
         try{
             $now = date('Y-m-d H:i:s');
-            #DeviceIdAndFIrbase
-            $firbase_token_update = User::where('id',$request->user->id)->update(['firbase_token'=>""]);
+            #DeviceIdAndFIrebase
+            $firebase_token_update = User::where('id',$request->user->id)->update(['firebase_token'=>""]);
             
-            \App\System::APILogWrite($request->all(),$this->successResponse($firbase_token_update,'Profile logout successfully',200,$now));
-            return $this->successResponse([],'Profile logout successfully',200,$now);
+            \App\System::APILogWrite($request->all(),$this->successResponse($firebase_token_update,'Profile logout successfully',200,$now));
+            return $this->successResponse($firebase_token_update,'Profile logout successfully',200,$now);
             
 
         }catch(\Exception $e){

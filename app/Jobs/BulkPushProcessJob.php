@@ -44,7 +44,7 @@ class BulkPushProcessJob implements ShouldQueue
             $campaign_info = \App\Campaign::where('id',$job_info['campaign_id'])->whereIn('campaign_status', array('1','5'))->first();
 
             #UserTOkenCollect
-            $userlist = User::whereNotNull('users.firbase_token')->where('users.status','active')->whereIn('users.user_role', ['participate', 'surveyer'])
+            $userlist = User::whereNotNull('users.firebase_token')->where('users.status','active')->whereIn('users.user_role', ['participate', 'surveyer'])
             ->join('participate_tbl','users.user_mobile','LIKE','participate_tbl.participate_mobile')
             ->where(function ($query) use($job_info) {
 
