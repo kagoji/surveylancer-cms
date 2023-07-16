@@ -48,7 +48,8 @@ Route::group(['prefix' => 'app/v1','middleware' => ['api','appToken']], function
         ### Common App V1
         ##################*/
 
-        
+        #Logout
+        Route::get('/user/logout', array('as'=>'Logout', 'uses'=>'Api\SurveyAppAuthApiController@appUserProfileLogout'));
 
         #Profile
         Route::post('/profile-image/upload', array('as'=>'Profile Image Upload', 'uses'=>'Api\SurveyAppCommonApiController@appUserProfileImageUpload'));

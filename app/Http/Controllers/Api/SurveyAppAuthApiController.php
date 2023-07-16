@@ -821,6 +821,29 @@ class SurveyAppAuthApiController extends Controller
         }
      }
 
+     /**
+     * Profile Logout
+     * @return \Illuminate\Contracts\View\Factory|\Illuminate\View\View
+     */
+
+     public function appUserProfileLogout(Request $request){
+
+        try{
+            $now = date('Y-m-d H:i:s');
+            #DeviceIdAndFIrbase
+            $firbase_token_update = User::where('id',$request->user->id)->update(['firbase_token'=>""]);
+            
+            \App\System::APILogWrite($request->all(),$this->successResponse($firbase_token_update,'Profile logout successfully',200,$now));
+            return $this->successResponse([],'Profile logout successfully',200,$now);
+            
+
+        }catch(\Exception $e){
+            $message = "Message : " . $e->getMessage() . ", File : " . $e->getFile() . ", Line : " . $e->getLine();
+            System::ErrorLogWrite($message);
+            System::APILogWrite($request->all(),$this->errorResponse($message,400,$now));
+            return $this->errorResponse($e->getMessage(),400,$now);
+        }
+     }
 
 
 }
