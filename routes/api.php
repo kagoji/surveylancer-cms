@@ -35,6 +35,11 @@ Route::group(['prefix' => 'app/v1','middleware' => ['api','appToken']], function
     Route::post('/user/otp-send', array('as'=>'User OTP Send', 'uses'=>'Api\SurveyAppAuthApiController@appUserMobileOTPSend'));
     Route::post('/user/otp-verify', array('as'=>'User OTP Verify', 'uses'=>'Api\SurveyAppAuthApiController@appUserMobileOTPVerify'));
 
+    #ForgetPassword
+    Route::post('/user/forget/otp-send', array('as'=>'User Forget OTP Send', 'uses'=>'Api\SurveyAppAuthApiController@appUserForgetMobileOTPSend'));
+    Route::post('/user/forget/otp-verify', array('as'=>'User Forget OTP Verify', 'uses'=>'Api\SurveyAppAuthApiController@appUserForgetMobileOTPVerify'));
+    Route::post('/user/forget/password/reset', array('as'=>'User Forget Password Reset', 'uses'=>'Api\SurveyAppAuthApiController@appUserForgetPasswordReset'));
+
     #Participate
     Route::post('/signup-participate', array('as'=>'Participate Registration', 'uses'=>'Api\SurveyAppAuthApiController@appParticipateRegistration'));
 

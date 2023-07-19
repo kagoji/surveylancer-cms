@@ -380,7 +380,7 @@ class SurveyAppAuthApiController extends Controller
             if(empty($operator))
                 throw new \Exception("Please enter 11 Digit Mobile Number.");
             
-            $current_user_info = User::where('user_mobile', $user_mobile)->first();
+            $current_user_info = User::where('user_mobile', $user_mobile)->where('user_role',$request->user_role)->first();
             
             if(isset($current_user_info->id)){
                 $data['has_account']=true;
@@ -422,7 +422,7 @@ class SurveyAppAuthApiController extends Controller
                     'send_date' => date('Y-m-d'),
                     'send_time' => $now,
                     'expired_time' => $expired_time,
-                    'verify_status' => $verify_status,
+                    'verify_status' => 0,
                     'otp_status' => '1',
                     'created_at' => $now,
                     'updated_at' => $now,
@@ -483,14 +483,18 @@ class SurveyAppAuthApiController extends Controller
                 throw new \Exception("Please enter 11 Digit Mobile Number.");
 
             #OTPVerify
-            $client_otp_info = \DB::table('otp_tbl')->where('msisdn', $user_mobile)
+            $client_otp_info = OTP::where('msisdn', $user_mobile)
                 ->where('expired_time', '>=', $now)
+                ->where('verify_status', 0)
                 ->orderBy('id', 'desc')
                 ->first();
             
             
             if (isset($client_otp_info) && !empty($client_otp_info) && ($client_otp_info->secret_key == trim($request->otp_code))) {
                 
+                $client_otp_info->verify_status=1;
+                $client_otp_info->save();
+
                 $existing_participate_info = Participate::where('participate_mobile', $user_mobile)->first();
             
                 if(isset($existing_participate_info->id)){
@@ -836,6 +840,253 @@ class SurveyAppAuthApiController extends Controller
             \App\System::APILogWrite($request->all(),$this->successResponse($firebase_token_update,'Profile logout successfully',200,$now));
             return $this->successResponse($firebase_token_update,'Profile logout successfully',200,$now);
             
+
+        }catch(\Exception $e){
+            $message = "Message : " . $e->getMessage() . ", File : " . $e->getFile() . ", Line : " . $e->getLine();
+            System::ErrorLogWrite($message);
+            System::APILogWrite($request->all(),$this->errorResponse($message,400,$now));
+            return $this->errorResponse($e->getMessage(),400,$now);
+        }
+     }
+
+     /**
+     * User Forget Mobile  OTP Send
+     * @param $mobile_number ;
+     * @param $user_role ;
+     * @return 
+     */
+
+     public function appUserForgetMobileOTPSend(Request $request){
+
+        try{
+
+            $now = date('Y-m-d H:i:s');
+
+            $validator = Validator::make($request->all(), [
+                'user_mobile' => 'required|numeric',
+                'user_role' => 'required|in:participate,surveyer',
+            ]);
+
+            if ($validator->fails()) {
+                \App\System::APILogWrite($request->all(),$this->errorResponse($validator->errors(),400,$now));
+                return $this->errorResponse($validator->errors(),400,$now);
+            }
+
+           
+            $user_mobile = substr($request->user_mobile, -11);
+            $operator = System::MobileNumberVerifyed($user_mobile);
+
+            if(empty($operator))
+                throw new \Exception("Please enter 11 Digit Mobile Number.");
+            
+            $current_user_info = User::where('user_mobile', $user_mobile)->where('user_role',$request->user_role)->where('status',"active")->first();
+            
+            if(!isset($current_user_info->id))
+                throw new \Exception('No account found of this mobile number: '.$user_mobile.'. Please Sign up');
+            
+            $data['has_account']= true;
+            $data['user_mobile']= $user_mobile;
+
+            #OTP Send Request
+            $now = date('Y-m-d H:i:s');
+            $today = date('Y-m-d');
+            $expired_time = date("Y-m-d H:i:s", strtotime(date("Y-m-d H:i:s") . " +5 minutes"));
+            $client_otp_info = \DB::table('otp_tbl')->where('msisdn', $user_mobile)->where('send_date', $today)->count();
+
+            if ($client_otp_info <= 10) {
+
+                $client_otp = mt_rand(1000, 9999);
+                
+                $message = 'Surveylancer verification code is ' . $client_otp;
+
+                $otp_send = OTP::SendSMS($user_mobile, $message);
+
+                
+                $client_otp_data_info = array(
+                    'msisdn' => $user_mobile,
+                    'operator' => '',
+                    'otp_for' => 'forget-password',
+                    'secret_key' => $client_otp,
+                    'send_date' => date('Y-m-d'),
+                    'send_time' => $now,
+                    'expired_time' => $expired_time,
+                    'verify_status' => 0,
+                    'otp_status' => '1',
+                    'created_at' => $now,
+                    'updated_at' => $now,
+                );
+
+
+                $client_otp_send = \DB::table('otp_tbl')->insert($client_otp_data_info);
+                System::CustomLogWritter('smslog', 'otp_send_log', json_encode($client_otp_data_info));
+
+                \App\System::APILogWrite($request->all(),$this->successResponse($data,'OTP has been send successfully',200,$now));
+                return $this->successResponse($data,'OTP has been send successfully',200,$now);
+
+
+            } else {
+                throw new \Exception("Your today OTP limit is over, try at tomorrow.");
+            }
+            
+
+        }catch(\Exception $e){
+            $message = "Message : " . $e->getMessage() . ", File : " . $e->getFile() . ", Line : " . $e->getLine();
+            System::ErrorLogWrite($message);
+            System::APILogWrite($request->all(),$this->errorResponse($message,400,$now));
+            return $this->errorResponse($e->getMessage(),400,$now);
+        }
+     }
+
+     /**
+     * User Forget Mobile OTP Verify
+     * @param $mobile_number ;
+     * @param $user_role ;
+     * @param $otp_code ;
+     * @return 
+     */
+
+     public function appUserForgetMobileOTPVerify(Request $request){
+
+        try{
+
+            $now = date('Y-m-d H:i:s');
+
+            $validator = Validator::make($request->all(), [
+                'user_mobile' => 'required|numeric',
+                'otp_code' => 'required|numeric',
+                'user_role' => 'required|in:participate,surveyer',
+            ]);
+
+            if ($validator->fails()) {
+                \App\System::APILogWrite($request->all(),$this->errorResponse($validator->errors(),400,$now));
+                return $this->errorResponse($validator->errors(),400,$now);
+            }
+
+            $data['has_account']= true;
+            $user_mobile = substr($request->user_mobile, -11);
+            $operator = System::MobileNumberVerifyed($user_mobile);
+
+            if(empty($operator))
+                throw new \Exception("Please enter 11 Digit Mobile Number.");
+
+            #usercheck 
+            $current_user_info = User::where('user_mobile', $user_mobile)->where('user_role',$request->user_role)->where('status',"active")->first();
+            
+            if(!isset($current_user_info->id))
+                throw new \Exception('No account found of this mobile number: '.$user_mobile.'. Please Sign up');
+            
+
+            #OTPVerify
+            $client_otp_info = OTP::where('msisdn', $user_mobile)
+                ->where('expired_time', '>=', $now)
+                ->where('verify_status', 0)
+                ->orderBy('id', 'desc')
+                ->first();
+            
+            if (isset($client_otp_info) && !empty($client_otp_info) && ($client_otp_info->secret_key == trim($request->otp_code))) {
+                
+                $client_otp_info->verify_status=1;
+                $client_otp_info->save();
+
+                \App\System::APILogWrite($request->all(),$this->successResponse($data,'OTP has been verified successfully',200,$now));
+                return $this->successResponse($data,'OTP has been verified successfully',200,$now);
+
+            }else throw new \Exception("Incorrect OTP");
+            
+
+        }catch(\Exception $e){
+            $message = "Message : " . $e->getMessage() . ", File : " . $e->getFile() . ", Line : " . $e->getLine();
+            System::ErrorLogWrite($message);
+            System::APILogWrite($request->all(),$this->errorResponse($message,400,$now));
+            return $this->errorResponse($e->getMessage(),400,$now);
+        }
+     }
+
+     /**
+     * User forget password reset
+     * @param $mobile_number ;
+     * @param $passowrd ;
+     * @param $user_role ;
+     * @param $device_id ;
+     * @return $access_token
+     */
+
+     public function appUserForgetPasswordReset(Request $request){
+
+        try{
+
+            $now = date('Y-m-d H:i:s');
+
+            $validator = Validator::make($request->all(), [
+                'password' => 'required|min:4',
+                'confirm_password' => 'required|same:password',
+                'user_mobile' => 'required|numeric|digits:11',
+                'user_role' => 'required|in:participate,surveyer'
+            ]);
+
+            if ($validator->fails()) {
+                \App\System::APILogWrite($request->all(),$this->errorResponse($validator->errors(),400,$now));
+                return $this->errorResponse($validator->errors(),400,$now);
+            }
+
+            $firebase_token = $request->firebase_token ??"";
+
+            #usercheck 
+            $current_user_info = User::where('user_mobile', $request->user_mobile)->where('user_role',$request->user_role)->where('status',"active")->first();
+            
+            if(!isset($current_user_info->id))
+                throw new \Exception('No account found of this mobile number: '.$request->user_mobile.'. Please Sign up');
+
+            #PasswordReset
+            $current_user_info->password= bcrypt($request->password);
+            $current_user_info->plain_password= $request->password;
+            $current_user_info->updated_at= $now;
+            $current_user_info->save();
+
+            $user_mobile = substr($request->user_mobile, -11);
+            $operator = System::MobileNumberVerifyed($user_mobile);
+
+            if(empty($operator))
+                throw new \Exception("Please enter 11 Digit Mobile Number.");
+
+            $credentials = [
+                'user_mobile' => substr($request->input('user_mobile'),-11),
+                'password'=>$request->input('password'),
+                'user_role'=>$request->input('user_role'),
+                'status'=> "active"
+            ];
+
+            if (Auth::attempt($credentials)) {
+
+                #DeviceIdAndFIrebase
+                if(!empty($firebase_token)){
+                    $device_update = User::where('id',Auth::user()->id)->update(['device_id'=>$request->device_id,'firebase_token'=>$request->firebase_token]);
+                }
+                
+
+                $secretKey = Config('app.appToken');
+                $tokenExpire = Config('app.tokenExpire');
+                $refrshTokenExpire = Config('app.refrshTokenExpire');
+
+                #AccessToken 
+                $format = date('Y-m-d H:i:s')."::".$secretKey."::".Auth::user()->id."::".date("Y-m-d H:i:s", strtotime(" + $tokenExpire minutes"));
+                $encrypToken = System::EncryptData($format);
+                $profile['access_token'] = $encrypToken;
+
+                #RefreshToken
+                $format = date('Y-m-d H:i:s')."::".$secretKey."::".Auth::user()->id."::".date("Y-m-d H:i:s", strtotime(" + $refrshTokenExpire minutes"))."::refresh";
+                $encrypToken = System::EncryptData($format);
+                $profile['refresh_token'] = $encrypToken;
+
+                \App\System::APILogWrite($request->all(),$this->successResponse($profile,'Token has been generated successfully',200,$now));
+                return $this->successResponse($profile,'Token has been generated successfully',200,$now);
+
+
+    
+            }else {
+                System::APILogWrite($request->all(),$this->errorResponse("Incorrect combinations.Please try again.",401,$now));
+                return $this->errorResponse("Incorrect combinations.Please try again.",401,$now);
+            }   
 
         }catch(\Exception $e){
             $message = "Message : " . $e->getMessage() . ", File : " . $e->getFile() . ", Line : " . $e->getLine();
