@@ -274,6 +274,7 @@ class SurveyAppParticipateApiController extends Controller
             $participate["participate_name"]=    $request->name;
             $participate["participate_name_slug"]=    $name_slug;
             $participate["participate_gender"]=    $request->gender;
+            $participate["participate_age"]=    $request->age;
             $participate["participate_date_of_birth"]=    $request->date_of_birth;
             $participate["participate_religion"]=    $request->religion;
             $participate["participate_occupation"]=    $request->job;
@@ -297,6 +298,7 @@ class SurveyAppParticipateApiController extends Controller
             $participate_profile_update_check=[];
             foreach ($participate as $node => $profile) {
                 #EmptyCheck
+               
                 if(!empty($profile))
                     $participate_profile_update_check[$node]=$profile;
 

@@ -463,15 +463,6 @@ class SurveyAppSurveyorApiController extends Controller
 
             $data['profile']=$profile;
 
-            // $data['all_district'] = District::select('district_name')->get();
-            // $all_upzilas = \App\Model\District::where('districts.district_name','LIKE',$p_district)
-            // ->leftJoin('upazilas','districts.id','=','upazilas.district_id')
-            // ->select('upazilas.upazila_name')->get();
-
-            // $all_zipcodes=  \App\Model\District::where('districts.district_name','LIKE',$p_district)
-            // ->leftJoin('postcodes','districts.id','=','postcodes.district_id')
-            // ->select('postcodes.postCode')->get();
-
             \App\System::APILogWrite($request->all(),$this->successResponse($data,'Get Surveyer profile successfully',200,$now));
             return $this->successResponse($data,'Get Surveyer profile successfully',200,$now);
             
@@ -547,6 +538,7 @@ class SurveyAppSurveyorApiController extends Controller
             $participate["participate_name"]=    $request->name;
             $participate["participate_name_slug"]=    $name_slug;
             $participate["participate_gender"]=    $request->gender;
+            $participate["participate_age"]=    $request->age;
             $participate["participate_date_of_birth"]=    $request->date_of_birth;
             $participate["participate_religion"]=    $request->religion;
             $participate["participate_occupation"]=    $request->job;
