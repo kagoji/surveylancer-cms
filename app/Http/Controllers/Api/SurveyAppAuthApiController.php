@@ -331,6 +331,17 @@ class SurveyAppAuthApiController extends Controller
                 $encrypToken = System::EncryptData($format);
                 $profile['refresh_token'] = $encrypToken;
 
+                #surveyer_id
+                if($request->input('user_role')=='surveyer'){
+                    $user_mobile =substr($request->input('user_mobile'),-11);
+                    $sureyerInfo = Surveyer::where('surveyer_mobile',$user_mobile)->first();
+                    if(isset($sureyerInfo->id))
+                    {
+                        $profile['surveyer_id'] = $sureyerInfo->id;
+                    }
+                }
+                
+
                 \App\System::APILogWrite($request->all(),$this->successResponse($profile,'Token has been generated successfully',200,$now));
                 return $this->successResponse($profile,'Token has been generated successfully',200,$now);
 
@@ -807,6 +818,9 @@ class SurveyAppAuthApiController extends Controller
                 $encrypToken = System::EncryptData($format);
                 $profile['refresh_token'] = $encrypToken;
 
+                #surveyer_id
+                $profile['surveyer_id'] = $surveyer->id;
+                 
                 \App\System::APILogWrite($request->all(),$this->successResponse($profile,'Surveyor registration completed successfully',200,$now));
                 return $this->successResponse($profile,'Surveyor registration completed successfully',200,$now);
     
