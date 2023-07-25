@@ -773,9 +773,14 @@ class SurveyAppCommonApiController extends Controller
 
                     $question_count = ConditionalQuestionDetails::where('conditional_question_campaign_id',$campaign_id)->count();
 
+                    $total_earn_points = ConditionalQuestionDetails::where('conditional_question_campaign_id',$campaign_id)
+                    ->leftJoin('question_tbl','conditional_question_details_tbl.conditional_question_id','question_tbl.id')->sum('question_tbl.question_points');
+
                 }else{
-                    
+
                     $question_count = Question::where('question_campaign_id',$campaign_id)->whereNotIn('answer_type',['matrix','flash_image','audio'])->count();
+
+                    $total_earn_points = Question::where('question_campaign_id',$campaign_id)->whereNotIn('answer_type',['matrix','flash_image','audio'])->sum('question_points');
                 }
                 
            
@@ -783,7 +788,7 @@ class SurveyAppCommonApiController extends Controller
                     throw new \Exception('It is not a last question');
 
 
-                $total_earn_points = Question::where('question_campaign_id',$campaign_id)->whereNotIn('answer_type',['matrix','flash_image','audio'])->sum('question_points');
+               // $total_earn_points = Question::where('question_campaign_id',$campaign_id)->whereNotIn('answer_type',['matrix','flash_image','audio'])->sum('question_points');
 
                 #CampaingParticaipateInsert
                 $campaign_participate_data['participate_campaign_id'] = $app_campaign_info->campaign_id;
@@ -830,7 +835,7 @@ class SurveyAppCommonApiController extends Controller
                     System::EventLogWrite('Update.Participate Points', $participate_info->participate_total_earn_points);
 
                 }else{
-                    $campaign_participate_data['campaign_participate_anonymous'] = $request->user->device_ids;
+                    $campaign_participate_data['campaign_participate_anonymous'] = $request->user->device_id;
                     $campaign_participate_data['disclose_name'] = 1;
                     $campaign_participate_insertOrUpdate = CampaignParticipate::updateOrCreate(
                         [

@@ -1092,8 +1092,8 @@ class SurveyAppAuthApiController extends Controller
                 $encrypToken = System::EncryptData($format);
                 $profile['refresh_token'] = $encrypToken;
 
-                \App\System::APILogWrite($request->all(),$this->successResponse($profile,'Token has been generated successfully',200,$now));
-                return $this->successResponse($profile,'Token has been generated successfully',200,$now);
+                \App\System::APILogWrite($request->all(),$this->successResponse($profile,'Password updated successfully',200,$now));
+                return $this->successResponse($profile,'Password updated successfully',200,$now);
 
 
     
