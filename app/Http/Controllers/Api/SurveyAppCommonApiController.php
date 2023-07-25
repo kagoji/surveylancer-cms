@@ -529,7 +529,7 @@ class SurveyAppCommonApiController extends Controller
                 });
 
                 #LastQuestionChek
-                if(($total_answer_count+1)==($app_campaign_cond_question_count+1)){
+                if(($total_answer_count+1)==($app_campaign_cond_question_count)){
                     $data['is_last'] = 1;
                 }else{
                     $data['is_last'] = 0;
@@ -766,7 +766,18 @@ class SurveyAppCommonApiController extends Controller
                 }else{
                     $question_answer_count = QuestionAnswer::where('answer_participate_anonymous',$request->user->device_id)->where('answer_campaign_id',$campaign_id)->count();
                 }
-                $question_count = Question::where('question_campaign_id',$campaign_id)->whereNotIn('answer_type',['matrix','flash_image','audio'])->count();
+
+                #CampaignQuestionCheck
+            
+                if($app_campaign_info->is_conditional_question==1){
+
+                    $question_count = ConditionalQuestionDetails::where('conditional_question_campaign_id',$campaign_id)->count();
+
+                }else{
+                    
+                    $question_count = Question::where('question_campaign_id',$campaign_id)->whereNotIn('answer_type',['matrix','flash_image','audio'])->count();
+                }
+                
            
                 if($question_count != $question_answer_count)
                     throw new \Exception('It is not a last question');
