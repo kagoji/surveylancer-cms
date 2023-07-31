@@ -823,11 +823,15 @@ class System extends Model
             $op = 'airtel';
         } else if (strncmp($mobileno, '17', 2) == 0) {
             $op = 'gp';
+        }else if (strncmp($mobileno, '13', 2) == 0) {
+            $op = 'gp';
         } else if (strncmp($mobileno, '18', 2) == 0) {
             $op = 'robi';
         } else if (strncmp($mobileno, '19', 2) == 0) {
             $op = 'blink';
-        } else {
+        }else if (strncmp($mobileno, '14', 2) == 0) {
+            $op = 'blink';
+        }else {
             return 0;
         }
         return $op;
