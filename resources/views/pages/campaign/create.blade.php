@@ -172,9 +172,33 @@
                                                     <span class="symbol required" aria-required="true"></span>
                                                 </label>
                                                 <div class="col-sm-6">
-                                                    <input type="date" class="form-control" name="campaign_start_date">
+                                                    <input type="date" id="campaign_start_date" class="form-control campaign_start_date" name="campaign_start_date">
                                                 </div>
                                             </div>
+
+                                            <script src="//ajax.googleapis.com/ajax/libs/jquery/1.9.1/jquery.min.js"></script>
+                                            <script type="text/javascript" >
+                                                campaign_start_date.min = new Date().toISOString().split("T")[0];
+
+                                                $(document).ready(function() {
+                                                $("#campaign_start_date").change(function() {
+                                                    var campaign_start_date = $("#campaign_start_date").val();
+                                                    $("#campaign_end_date").prop('disabled', false);
+                                                    $("#campaign_end_date").attr("min", campaign_start_date);
+                                                });
+
+                                                    $("#campaign_end_date").change(function() {
+                                                        let start_date = $('#campaign_start_date').val();
+                                                        let end_date = $('#campaign_end_date').val();
+                                                        const date1 = new Date(start_date);
+                                                        const date2 = new Date(end_date);
+                                                        const diffInMs = Math.abs(date2 - date1);
+                                                        const result = diffInMs / (1000 * 60 * 60 * 24)+1;
+                                                        $("#campaign_num_of_days").val(result);
+                                                    });
+
+                                                });
+                                            </script>
 
                                             <div class="form-group">
                                                 <label class="col-sm-2 control-label">
@@ -182,9 +206,12 @@
                                                     <span class="symbol required" aria-required="true"></span>
                                                 </label>
                                                 <div class="col-sm-6">
-                                                    <input type="date" class="form-control" name="campaign_end_date">
+                                                    <input type="date" disabled id="campaign_end_date" disabled class="form-control" name="campaign_end_date">
                                                 </div>
                                             </div>
+                                            <script>
+
+                                            </script>
 
                                             <div class="form-group">
                                                 <label class="col-sm-2 control-label">
@@ -192,7 +219,7 @@
                                                     <span class="symbol required" aria-required="true"></span>
                                                 </label>
                                                 <div class="col-sm-6">
-                                                    <input type="number" class="form-control" name="campaign_num_of_days">
+                                                    <input id="campaign_num_of_days" type="number" min="0" class="form-control" name="campaign_num_of_days">
                                                 </div>
                                             </div>
 
@@ -203,7 +230,7 @@
                                                     <span class="symbol required" aria-required="true"></span>
                                                 </label>
                                                 <div class="col-sm-6">
-                                                    <input type="number" class="form-control" name="campaign_total_cost">
+                                                    <input type="number" min="0" class="form-control" name="campaign_total_cost">
                                                 </div>
                                             </div>
 
@@ -242,7 +269,7 @@
                                                     <span class="symbol required" aria-required="true"></span>
                                                 </label>
                                                 <div class="col-sm-6">
-                                                    <input type="number" class="form-control" name="campaign_target_user">
+                                                    <input min="1" type="number" class="form-control" name="campaign_target_user">
                                                 </div>
                                             </div>
 
@@ -253,7 +280,7 @@
                                                     <strong>Campaign Physical Prize</strong>
                                                 </label>
                                                 <div class="col-sm-6">
-                                                    <input type="text" class="form-control" name="campaign_physical_prize">
+                                                    <input min="0" type="text" class="form-control" name="campaign_physical_prize">
                                                 </div>
                                             </div>
 
