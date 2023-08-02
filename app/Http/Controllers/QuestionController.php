@@ -94,6 +94,7 @@ class QuestionController extends Controller
      *********************************************/
     public function Store(Request $request)
     {
+//        return 'ok';
         $v = \Validator::make($request->all(), [
             'question_title' => 'required',
             'question_type' => 'required',
@@ -146,6 +147,7 @@ class QuestionController extends Controller
                     $question_image='';
                 }
 
+
                 if(!empty($request->input('question_option_1')) && !empty($request->file('question_option_1_image'))){
 
                     $image_wide = $request->file('question_option_1_image');
@@ -157,6 +159,7 @@ class QuestionController extends Controller
                 else{
                     $question_option_1_image='';
                 }
+
 
                 if(!empty($request->input('question_option_2')) && !empty($request->file('question_option_2_image'))){
 

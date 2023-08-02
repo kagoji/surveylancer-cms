@@ -23,7 +23,7 @@ class Admin extends Model
         }
         $path2 = 'images/user/admin/small/' . $filename;
         Image::make($img_location)->resize(150, 150)->save($path2);
-        return $path2;
+        return Request()->root().'/'.$path2;
     }
 
 
@@ -41,7 +41,7 @@ class Admin extends Model
         }
         $path2 = 'images/survey/'.$image_type.'/small/' . $filename;
         Image::make($img_location)->save($path2);
-        return $path2;
+        return Request()->root().'/'.$path2;
     }
 
 
@@ -97,7 +97,7 @@ class Admin extends Model
         }
         $path2 = 'images/question/small/'.$filename;
         Image::make($img_location)->save($path2);
-        return $path2;
+        return Request()->root().'/'.$path2;
     }
 
     /**
@@ -114,7 +114,7 @@ class Admin extends Model
         }
         $path2 = 'images/question/option/'.$filename;
         Image::make($img_location)->resize(150, 150)->save($path2);
-        return $path2;
+        return Request()->root().'/'.$path2;
     }
 
     /**
@@ -140,7 +140,7 @@ class Admin extends Model
             $path = 'poster-image/album/'.$filename;
         }
         \Image::make($img_location)->save($path);
-        return $path;
+        return Request()->root().'/'.$path;
     }
 
 
@@ -189,7 +189,7 @@ class Admin extends Model
 
 
             $user_profile_image=$filename;
-            return $user_profile_image;
+            return Request()->root().'/'.$user_profile_image;
 
             }
 
@@ -229,7 +229,7 @@ class Admin extends Model
         $path2 = 'images/survey/slider/' . $filename;
         Image::make($img_location)->resize(325, 183)->save($path2);
 
-        return $path2;
+        return Request()->root().'/'.$path2;
     }
 
 
@@ -248,7 +248,7 @@ class Admin extends Model
         $path2 = 'images/survey/news/' . $filename;
         Image::make($img_location)->resize(480, 270)->save($path2);
 
-        return $path2;
+        return Request()->root().'/'.$path2;
     }
 
 
@@ -297,7 +297,7 @@ class Admin extends Model
         $path2 = 'images/survey/partner/' . $filename;
         Image::make($img_location)->resize(150, 150)->save($path2);
 
-        return $path2;
+        return Request()->root().'/'.$path2;
     }
 
 
@@ -316,7 +316,7 @@ class Admin extends Model
         $path2 = 'images/survey/slider/web/' . $filename;
         Image::make($img_location)->resize(1520, 500)->save($path2);
 
-        return $path2;
+        return Request()->root().'/'.$path2;
     }
 
 

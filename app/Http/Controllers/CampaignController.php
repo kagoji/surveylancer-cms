@@ -140,8 +140,7 @@ class CampaignController extends Controller
                     $image_wide = $request->file('campaign_image');
                     $img_location_wide=$image_wide->getRealPath();
                     $img_ext_wide=$image_wide->getClientOriginalExtension();
-                    $campaign_image=\App\Admin::campaignImageUpload($img_location_wide,$img_ext_wide,$image_type,$campaign_name_slug);
-
+                    $campaign_image=Request()->root().'/'.\App\Admin::campaignImageUpload($img_location_wide,$img_ext_wide,$image_type,$campaign_name_slug);
                 }
 
                 $data['campaign_name_slug']=$campaign_name_slug;
@@ -350,7 +349,7 @@ class CampaignController extends Controller
                     $image_wide = $request->file('campaign_image');
                     $img_location_wide=$image_wide->getRealPath();
                     $img_ext_wide=$image_wide->getClientOriginalExtension();
-                    $campaign_image=\App\Admin::campaignImageUpload($img_location_wide,$img_ext_wide,$image_type,$campaign_name_slug);
+                    $campaign_image=Request()->root().'/'.\App\Admin::campaignImageUpload($img_location_wide,$img_ext_wide,$image_type,$campaign_name_slug);
                     if(File::exists($campaign_data->campaign_image))
                     {
                         unlink($campaign_data->campaign_image);
