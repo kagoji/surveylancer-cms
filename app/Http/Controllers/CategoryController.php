@@ -216,7 +216,7 @@ class CategoryController extends Controller
                         $image_wide = $request->file('category_image');
                         $img_location_wide=$image_wide->getRealPath();
                         $img_ext_wide=$image_wide->getClientOriginalExtension();
-                        $category_image=\App\Admin::CategoryImageUpload($img_location_wide,$img_ext_wide,$image_type,$category_name);
+                        $category_image=Request()->root().'/'.\App\Admin::CategoryImageUpload($img_location_wide,$img_ext_wide,$image_type,$category_name);
                         if(File::exists($current_data->category_image))
                         {
                             unlink($current_data->category_image);
