@@ -173,7 +173,7 @@
                                                                             <i class="fa fa-lock"></i> Unpublish
                                                                         </a>
                                                                     @elseif($list->campaign_status == 5)
-                                                                        <a class="status-change" data-campaign-publish-status="1" data-campaign-id="{{ $list->id}}" title="Click for unpublish">
+                                                                        <a class="status-change" data-campaign-publish-status="1" data-campaign-id="{{ $list->id}}" title="Click for Publish">
                                                                             <i class="fa fa-lock"></i> Republish
                                                                         </a>
                                                                     @else

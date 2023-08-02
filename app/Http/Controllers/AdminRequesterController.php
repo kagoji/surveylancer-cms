@@ -1652,6 +1652,7 @@ class AdminRequesterController extends Controller
      *********************************************/
     public function QuestionCreate()
     {
+//        echo \Auth::user()->id; exit;
         $data['all_campaign'] = \DB::table('campaign_tbl')->whereNotIn('campaign_status', array('1','5'))->where('campaign_requester_mobile',\Auth::user()->user_mobile)->orderby('id','desc')->get();
         $data['page_title'] = $this->page_title;
         $data['page_desc'] = $this->page_desc;

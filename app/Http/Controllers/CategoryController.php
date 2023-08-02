@@ -103,7 +103,7 @@ class CategoryController extends Controller
                     $image_wide = $request->file('category_image');
                     $img_location_wide=$image_wide->getRealPath();
                     $img_ext_wide=$image_wide->getClientOriginalExtension();
-                    $category_image=\App\Admin::CategoryImageUpload($img_location_wide,$img_ext_wide,$image_type,$category_name);
+                    $category_image=Request()->root().'/'.\App\Admin::CategoryImageUpload($img_location_wide,$img_ext_wide,$image_type,$category_name);
 
                 }
 
@@ -111,11 +111,13 @@ class CategoryController extends Controller
                 $data['category_image']=$category_image;
 
                 $data['category_status']=0;
+//                $data['domain']=Request()->root().'/';
                 $data['category_created_by']=\Auth::user()->id;
                 $data['category_updated_by']=\Auth::user()->id;
                
 
                 // $insert=\DB::table('category_tbl')->insert($data);
+
 
                 $category_insert = \App\Category::firstOrCreate(
                     [
