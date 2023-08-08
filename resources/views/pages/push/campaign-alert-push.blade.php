@@ -1,5 +1,28 @@
 @extends('layout.master')
 @section('content')
+
+    <style>
+        .upazila-select .form-control.search-select {
+            box-shadow: none;
+            border: 1px solid #D5D5D5;
+            padding: 5px 5px !important;
+            position: relative;
+        }
+        .upazila-select{
+            position: relative;
+        }
+        .upazila-select:after {
+            content: '';
+            position: absolute;
+            right: 28px;
+            bottom: 0;
+            background: #d5d5d5;
+            width: 1px;
+            height: 34px;
+        }
+
+    </style>
+
     <div class="row">
         <div class="col-md-12">
             @if ($errors->count() > 0 )
@@ -126,7 +149,7 @@
                                             <strong>Participate District</strong>
                                             <span class="symbol required" aria-required="true"></span>
                                         </label>
-                                        <select id="form-field-select-3" class="form-control search-select"
+                                        <select id="form-field-select-3" onclick="getUpazilla(this.value)" class="form-control search-select"
                                                 name="district">
                                             <option value="all">&nbsp;All</option>
 
@@ -135,8 +158,11 @@
                                                     <option value="{{$list}}">{{$list}}</option>
                                                 @endforeach
                                             @endif
-
                                         </select>
+                                    </div>
+
+                                    <div id="upazila_div" class="upazila-select">
+
                                     </div>
 
                                     <span class="btn btn-default send_push_content_cancel">Cancel</span>
@@ -157,6 +183,22 @@
 @section('JScript')
 
     <script>
-
+        function getUpazilla(id) {
+            var site_url = $('.site_url').val();
+            var request_url = site_url+'/campaign/alert/push/district-'+id;
+            $.ajax({
+                type:'GET',
+                // url:'/getsms',
+                url:request_url,
+                /*data:{
+                    id: q_id,
+                    sms: 'send data'
+                },*/
+                success:function(data) {
+                   $("#upazila_div").html(data);
+                    console.log(data);
+                }
+            });
+        };
     </script>
 @endsection

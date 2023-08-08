@@ -162,6 +162,14 @@ class PushNotifyController extends Controller
         return view('pages.push.campaign-alert-push',$data);
     }
 
+    public function AjaxGetUpazilla($district)
+    {
+        $data['upazillas'] = \App\Common::upzillaInfo($district);
+        $data['page_title'] = $this->page_title;
+        $data['page_desc'] = $this->page_desc;
+        return view('pages.push.ajax-upazilla',$data);
+    }
+
 
     /********************************************
     ## CampaignAlertPushNotificationSend

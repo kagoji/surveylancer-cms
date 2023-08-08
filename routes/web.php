@@ -670,6 +670,7 @@ Route::group(['middleware' => ['admin_auth']], function () {
 
       #Campaign Alert Push Send
       Route::get('/campaign/alert/push/send', array('as' => 'Survey Alert Push Send', 'desc'=>'Survey Alert Push Send','uses' => 'PushNotifyController@CreateCampaignAlertPush'));
+    Route::get('/campaign/alert/push/district-{district}',array('as'=>'Ajax Get Upazilla' , 'desc'=>'entry & Edit', 'uses' =>'PushNotifyController@AjaxGetUpazilla'));
       Route::post('/campaign/alert/push/send', array('as' => 'Survey Alert Push Send', 'desc'=>'Survey Alert Push Send','uses' => 'PushNotifyController@CampaignAlertPushNotificationSend'));
 
       #Event or News Push Send
