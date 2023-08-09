@@ -5,7 +5,7 @@
 </label>
 
 <select id="form-field-select-3" class="form-control search-select"
-        name="district">
+        name="upazilla">
     <option value="all">&nbsp;All</option>
 
     @if(!empty($upazillas))

@@ -186,6 +186,7 @@ class PushNotifyController extends Controller
 
         if($v->passes()){
 
+
             try{
 
                 $campaign_id = $request->input('campaign');
@@ -214,11 +215,16 @@ class PushNotifyController extends Controller
                     if ($request->input('age') !='all') {
                         $query->where('participate_tbl.participate_age', 'LIKE',$request->input('age'));
                     }
+
+                    if ($request->input('upazilla') !='all') {
+                        $query->where('participate_tbl.participate_zone', 'LIKE',$request->input('upazilla'));
+                    }
                 })->pluck('users.firebase_token');
         
 
                 if(count($userlist)==0)
-                    throw new \Exception('Participate not found');
+                    return redirect()->back()->with('message','Participate not found');
+//                    throw new \Exception('Participate not found');
 
                 #PushDataSend
                 $send_push_type='survey';
@@ -240,7 +246,8 @@ class PushNotifyController extends Controller
                 $push_table_data['push_message_id'] = isset($result->multicast_id)?$result->multicast_id:0;
 
                 if(isset($result->success) &&($result->success<=0))
-                    throw new \Exception('Notification Send Failed');
+                    return redirect()->back()->with('message','Notification Send Failed');
+//                    throw new \Exception('Notification Send Failed');
         
                  $push_table_data['push_type'] = $send_push_type;
                  $push_table_data['push_content_detail'] = json_encode($data);

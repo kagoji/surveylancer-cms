@@ -1050,7 +1050,7 @@ class QuestionAnswerController extends Controller
 
         $all_content= \App\Campaign::where('campaign_status',1)->orderBy('id','DESC')->paginate(10);
 
-        $all_content->setPath(url('/getAllCampaign'));
+        $all_content->setPath(url('/participate/campaign/list'));
         $pagination = $all_content->render();
 
         $data['all_content'] = $all_content;
