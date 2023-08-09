@@ -53,9 +53,10 @@
                                     </thead>
                                     <tbody>
                                     @if (isset($all_content)&& count($all_content)>0)
+                                        <?php $page=isset($_GET['page'])? ($_GET['page']-1):0;?>
                                         @foreach ($all_content as $key => $list)
                                             <tr>
-                                                <td class="text-center">{{($key+1)}}</td>
+                                                <td class="text-center">{{($key+1+($perPage*$page))}}</td>
                                                 <td class="text-center">{{ $list->campaign_name }}</td>
                                                 <td class="text-center">{{ $list->campaign_title }}</td>
                                                 <td class="text-center">{{ $list->campaign_start_date }}</td>
