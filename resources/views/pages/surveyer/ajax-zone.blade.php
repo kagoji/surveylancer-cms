@@ -9,7 +9,7 @@
 
             @if(!empty($zone_info))
             @foreach($zone_info as $key =>$list)
-                <option value="{{$list->zone_name}}">{{$list->zone_name}}</option>
+                <option value="{{$list}}">{{$list}}</option>
             @endforeach
             @endif
 

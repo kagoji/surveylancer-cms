@@ -215,6 +215,7 @@ class Common extends Model
 
     /**
      * @return array
+     * updated upazilla
      */
     public static function allUpzillaInfo()
     {

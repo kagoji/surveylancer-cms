@@ -161,6 +161,7 @@ class SurveyerController extends Controller
         $data['all_zone']=\App\Zone::where('zone_status',1)->get();
         $data['page_title'] = $this->page_title;
         $data['page_desc'] = $this->page_desc;
+
         return view('pages.surveyer.create',$data);
     }
 
@@ -171,9 +172,13 @@ class SurveyerController extends Controller
     public function AjaxGetZone($district)
     {
 
-        $data['zone_info'] =  \App\Zone::where('zone_district',$district)->orderby('id','desc')->get();
+//        $data['zone_info1'] =  \App\Zone::where('zone_district',$district)->orderby('id','desc')->get();
+        $data['zone_info'] =  $data['upazillas'] = \App\Common::upzillaInfo($district);
         $data['page_title'] = $this->page_title;
         $data['page_desc'] = $this->page_desc;
+
+
+
         return view('pages.surveyer.ajax-zone',$data);
     }
 
