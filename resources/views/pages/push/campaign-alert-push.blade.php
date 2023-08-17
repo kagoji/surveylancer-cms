@@ -155,7 +155,7 @@
 
                                             @if(!empty($all_district))
                                                 @foreach($all_district as $key =>$list)
-                                                    <option value="{{$list}}">{{$list}}</option>
+                                                    <option value="{{$list->id}}">{{$list->district_name}}</option>
                                                 @endforeach
                                             @endif
                                         </select>
@@ -184,6 +184,7 @@
 
     <script>
         function getUpazilla(id) {
+            // alert(id);
             var site_url = $('.site_url').val();
             var request_url = site_url+'/campaign/alert/push/district-'+id;
             $.ajax({

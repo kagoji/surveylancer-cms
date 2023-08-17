@@ -157,7 +157,8 @@ class SurveyerController extends Controller
      *********************************************/
     public function Create()
     {
-        $data['all_district']=\App\Common::AllDistrict();
+//        $data['all_district']=\App\Common::AllDistrict();
+        $data['all_district']=\DB::table('districts')->orderBy('district_name')->get();
         $data['all_zone']=\App\Zone::where('zone_status',1)->get();
         $data['page_title'] = $this->page_title;
         $data['page_desc'] = $this->page_desc;
@@ -172,12 +173,10 @@ class SurveyerController extends Controller
     public function AjaxGetZone($district)
     {
 
-//        $data['zone_info1'] =  \App\Zone::where('zone_district',$district)->orderby('id','desc')->get();
-        $data['zone_info'] =  $data['upazillas'] = \App\Common::upzillaInfo($district);
+        $data['zone_info'] =  \DB::table('postcodes')->where('district_id',$district)->orderBy('postOffice')->get();
+//        $data['zone_info'] =  $data['upazillas'] = \App\Common::upzillaInfo($district);
         $data['page_title'] = $this->page_title;
         $data['page_desc'] = $this->page_desc;
-
-
 
         return view('pages.surveyer.ajax-zone',$data);
     }
@@ -226,13 +225,15 @@ class SurveyerController extends Controller
                         $surveyer_profile_image=\App\Admin::CommonImageUpload($img_location,$img_ext,$image_type,$surveyer_name);
                     }
 
+                    $getDistrictName = \DB::table('districts')->where('id',$request->input('surveyer_district'))->first();
+
                     $data['surveyer_name']=$request->input('surveyer_name');
                     $data['surveyer_name_slug']=$surveyer_name_slug;
                     $data['surveyer_email']=$request->input('surveyer_email');
                     $data['surveyer_mobile']=$request->input('surveyer_mobile');
                     $data['surveyer_join_date']=$request->input('surveyer_join_date');
-                    $data['surveyer_district']=$request->input('surveyer_district');
-                    $data['surveyer_post_code']=$request->input('surveyer_post_code');
+                    $data['surveyer_district']=$getDistrictName->district_name;
+                    $data['surveyer_post_code']=$request->input('surveyer_zone');
                     $data['surveyer_address']=$request->input('surveyer_address');
                     $data['surveyer_nid']=$request->input('surveyer_nid');
                     $data['surveyer_zone']=$request->input('surveyer_zone');
@@ -283,8 +284,8 @@ class SurveyerController extends Controller
                         'participate_email' => $request->input('surveyer_email'),
                         'participate_mobile' =>$request->input('surveyer_mobile'),
                         'participate_status' => 1,
-                        'participate_district' => $request->input('surveyer_district'),
-                        'participate_post_code' => $request->input('surveyer_post_code'),
+                        'participate_district' => $getDistrictName->district_name,
+                        'participate_post_code' => $request->input('surveyer_zone'),
                         'participate_address' =>$request->input('surveyer_address'),
                         'participate_nid' => $request->input('surveyer_nid'),
                         'participate_zone' => $request->input('surveyer_zone'),
@@ -374,7 +375,8 @@ class SurveyerController extends Controller
      *********************************************/
     public function Edit($id)
     {
-        $data['all_district']=\App\Common::AllDistrict();
+//        $data['all_district']=\App\Common::AllDistrict();
+        $data['all_district']=\DB::table('districts')->orderBy('district_name')->get();
         $data['all_zone']=\App\Zone::where('zone_status',1)->get();
         $data['edit'] = \App\Surveyer::where('id', $id)->first();
         $data['page_title'] = $this->page_title;
@@ -430,13 +432,15 @@ class SurveyerController extends Controller
 	                	$surveyer_profile_image=$current_data->surveyer_profile_image;
 	                }
 
+                    $getDistrictName = \DB::table('districts')->where('id',$request->input('surveyer_district'))->first();
+
 	                $data['surveyer_name']=$request->input('surveyer_name');
 	                $data['surveyer_name_slug']=$surveyer_name_slug;
 	                $data['surveyer_email']=$request->input('surveyer_email');
 	                $data['surveyer_mobile']=$request->input('surveyer_mobile');
 	                $data['surveyer_join_date']=$request->input('surveyer_join_date');
-	                $data['surveyer_district']=$request->input('surveyer_district');
-	                $data['surveyer_post_code']=$request->input('surveyer_post_code');
+	                $data['surveyer_district']=$getDistrictName->district_name;
+//	                $data['surveyer_post_code']=$request->input('surveyer_post_code');
 	                $data['surveyer_address']=$request->input('surveyer_address');
 	                $data['surveyer_nid']=$request->input('surveyer_nid');
 	                $data['surveyer_zone']=$request->input('surveyer_zone');
@@ -463,8 +467,8 @@ class SurveyerController extends Controller
                         'participate_name_slug' => $surveyer_name_slug,
                         'participate_email' => $request->input('surveyer_email'),
                         'participate_mobile' =>$request->input('surveyer_mobile'),
-                        'participate_district' => $request->input('surveyer_district'),
-                        'participate_post_code' => $request->input('surveyer_post_code'),
+                        'participate_district' => $getDistrictName->district_name,
+//                        'participate_post_code' => $request->input('surveyer_post_code'),
                         'participate_address' =>$request->input('surveyer_address'),
                         'participate_nid' => $request->input('surveyer_nid'),
                         'participate_zone' => $request->input('surveyer_zone'),

@@ -155,16 +155,24 @@ class PushNotifyController extends Controller
      *********************************************/
     public function CreateCampaignAlertPush()
     {
-        $data['all_district']=\App\Common::AllDistrict();
+//        $data['all_district']=\App\Common::AllDistrict();
+        $data['all_district']=\DB::table('districts')->orderBy('district_name')->get();
         $data['all_campaign'] = \DB::table('campaign_tbl')->whereIn('campaign_status', array('1','5'))->orderby('id','desc')->get();
         $data['page_title'] = $this->page_title;
         $data['page_desc'] = $this->page_desc;
+//
+//        echo '<pre>';
+//        print_r($data['all_district']);
+//        exit;
+
         return view('pages.push.campaign-alert-push',$data);
     }
 
     public function AjaxGetUpazilla($district)
     {
-        $data['upazillas'] = \App\Common::upzillaInfo($district);
+//        return $district;
+//        $data['upazillas'] = \App\Common::upzillaInfo($district);
+        $data['upazillas'] = \DB::table('postcodes')->where('district_id',$district)->orderBy('postOffice')->get();
         $data['page_title'] = $this->page_title;
         $data['page_desc'] = $this->page_desc;
         return view('pages.push.ajax-upazilla',$data);
@@ -189,6 +197,11 @@ class PushNotifyController extends Controller
 
             try{
 
+//                $getDistrictName = \DB::table('districts')->where('id',$request->input('district'))->first();
+//
+//                print_r($getDistrictName);
+//                echo $getDistrictName->district_name;exit;
+
                 $campaign_id = $request->input('campaign');
                 $district = $request->input('district');
                 $gender = $request->input('gender');
@@ -205,7 +218,8 @@ class PushNotifyController extends Controller
                 ->where(function ($query) use($request){
 
                     if ($request->input('district') !='all') {
-                        $query->where('participate_tbl.participate_district', 'LIKE',$request->input('district'));
+                        $getDistrictName = \DB::table('districts')->where('id',$request->input('district'))->first();
+                        $query->where('participate_tbl.participate_district', 'LIKE',$getDistrictName->district_name);
                     }
 
                     if ($request->input('gender') !='all') {
@@ -216,8 +230,8 @@ class PushNotifyController extends Controller
                         $query->where('participate_tbl.participate_age', 'LIKE',$request->input('age'));
                     }
 
-                    if ($request->input('upazilla') !='all') {
-                        $query->where('participate_tbl.participate_zone', 'LIKE',$request->input('upazilla'));
+                    if ($request->input('post_code') !='all') {
+                        $query->where('participate_tbl.participate_zone', 'LIKE',$request->input('post_code'));
                     }
                 })->pluck('users.firebase_token');
         

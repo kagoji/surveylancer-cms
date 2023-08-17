@@ -143,7 +143,7 @@
                                                        
                                                         @if(!empty($all_district))
                                                         @foreach($all_district as $key =>$list)
-                                                            <option <?php echo old('surveyer_district')==$list?'selected':'' ?> value="{{$list}}">{{$list}}</option>
+                                                            <option <?php echo old('surveyer_district')==$list->id?'selected':'' ?> value="{{$list->id}}">{{$list->district_name}}</option>
                                                         @endforeach
                                                         @endif
 
@@ -157,7 +157,7 @@
                                             </div>
 
 
-                                            <div class="form-group">
+                                            {{--<div class="form-group">
                                                 <label class="col-sm-3 control-label">
                                                     <strong>Surveyor Post Code</strong>
                                                     <span class="symbol required" aria-required="true"></span>
@@ -165,7 +165,7 @@
                                                 <div class="col-sm-4">
                                                     <input value="{{ old('surveyer_post_code') }}" type="text" class="form-control" name="surveyer_post_code">
                                                 </div>
-                                            </div>
+                                            </div>--}}
 
                                             <div class="form-group">
                                                 <label class="col-sm-3 control-label">

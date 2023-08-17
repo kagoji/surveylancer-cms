@@ -1,6 +1,6 @@
 <div class="form-group">
     <label class="col-sm-3 control-label">
-        <strong>Surveyor Zone</strong>
+        <strong>Surveyor Police Station</strong>
         <span class="symbol required" aria-required="true"></span>
     </label>
     <div class="col-sm-4">
@@ -9,7 +9,7 @@
 
             @if(!empty($zone_info))
             @foreach($zone_info as $key =>$list)
-                <option value="{{$list}}">{{$list}}</option>
+                <option value="{{$list->postCode}}">{{$list->postOffice}}({{$list->postCode}})</option>
             @endforeach
             @endif
 
