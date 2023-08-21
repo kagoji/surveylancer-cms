@@ -30,14 +30,16 @@ class SliderController extends Controller
     public function getAllContent()
     {
         if(isset($_GET['slider_status'])){
-            $all_content =  \App\Slider::where(function($query){
+            $all_content =  DB::table('slider_tbl')->where(function($query){
                 if(isset($_GET['slider_status'])){
                     $query->where(function ($q){
                         $q->where('slider_status', $_GET['slider_status']);
                     });
                 }
             })
-                ->orderBy('id','DESC')
+                ->leftjoin('category_tbl', 'slider_tbl.slider_category', '=', 'category_tbl.id')
+//                ->with('category')
+                ->orderBy('slider_tbl.id','DESC')
                 ->paginate(20);
 
             $slider_status = isset($_GET['slider_status'])? $_GET['slider_status']:0;
@@ -49,7 +51,7 @@ class SliderController extends Controller
             $data['all_content'] = $all_content;
 
         } else{
-            $all_content= \App\Slider::orderBy('id','DESC')->paginate(20);
+            $all_content= DB::table('slider_tbl')->leftjoin('category_tbl', 'slider_tbl.slider_category', '=', 'category_tbl.id')->orderBy('slider_tbl.id','DESC')->paginate(20);
             $all_content->setPath(url('/slider/list'));
             $pagination = $all_content->render();
             $data['perPage'] = $all_content->perPage();
@@ -57,6 +59,9 @@ class SliderController extends Controller
             $data['all_content'] = $all_content;
 
         }
+
+//        echo '<pre>';
+//        print_r($all_content);exit;
 
         $data['all_data'] =  \App\Slider::orderby('id','desc')->get();
         $data['page_title'] = $this->page_title;
@@ -69,6 +74,7 @@ class SliderController extends Controller
      *********************************************/
     public function Create()
     {
+        $data['all_campaign'] = \DB::table('category_tbl')->orderby('id','desc')->get();
         $data['page_title'] = $this->page_title;
         $data['page_desc'] = $this->page_desc;
         return view('pages.slider.create',$data);
@@ -81,10 +87,13 @@ class SliderController extends Controller
     {
         $v = \Validator::make($request->all(), [
             'slider_title' => 'required',
+            'slider_category' => 'required',
             // 'slider_url' => 'required',
             'slider_web_image' => 'required|image|mimes:jpeg,png,jpg,gif,svg|dimensions:width=1520,height=500|max:2048',
             'slider_image' => 'required|image|mimes:jpeg,png,jpg,gif,svg|dimensions:width=325,height=183|max:2048',
         ]);
+
+
 
 
         if($v->passes()){
@@ -115,6 +124,7 @@ class SliderController extends Controller
                 }
 
                 $data['slider_title']=$request->input('slider_title');
+                $data['slider_category']=$request->input('slider_category');
                 $data['slider_url']=$request->input('slider_url');
                 $data['slider_image']=$slider_image;
                 $data['slider_web_image']=$slider_web_image;
@@ -134,10 +144,10 @@ class SliderController extends Controller
                 }else return redirect()->back()->with('errormessage','Slider already created.');
 
             }catch (\Exception $e){
-                $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
-                \App\System::ErrorLogWrite($message);
-                return redirect()->back()->with('errormessage','Something wrong happend in Slider Upload');
-            }
+        $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
+        \App\System::ErrorLogWrite($message);
+        return redirect()->back()->with('errormessage','Something wrong happend in Slider Upload');
+    }
 
         } else{
             return redirect()->back()->withErrors($v)->withInput();
@@ -208,6 +218,7 @@ class SliderController extends Controller
     public function Edit($id)
     {
         $data['edit'] = \App\Slider::where('id', $id)->first();
+        $data['all_campaign'] = \DB::table('category_tbl')->orderby('id','desc')->get();
         $data['page_title'] = $this->page_title;
         $data['page_desc'] = $this->page_desc;
         return view('pages.slider.edit',$data);
@@ -220,6 +231,7 @@ class SliderController extends Controller
     {
         $v = \Validator::make($request->all(), [
             'slider_title' => 'required',
+            'slider_category' => 'required',
             // 'slider_url' => 'required',
             'slider_image' => 'image|mimes:jpeg,png,jpg,gif,svg|dimensions:width=325,height=183|max:2048',
             'slider_web_image' => 'image|mimes:jpeg,png,jpg,gif,svg|dimensions:width=1520,height=500|max:2048',
@@ -269,6 +281,7 @@ class SliderController extends Controller
 
                 $data['slider_title']=$request->input('slider_title');
                 $data['slider_url']=$request->input('slider_url');
+                $data['slider_category']=$request->input('slider_category');
                 $data['slider_image']=$slider_image;
                 $data['slider_web_image']=$slider_web_image;
                 $data['slider_updated_by'] = \Auth::user()->id;

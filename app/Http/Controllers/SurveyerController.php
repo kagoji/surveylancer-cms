@@ -192,7 +192,7 @@ class SurveyerController extends Controller
             'surveyer_mobile' => 'required|unique:surveyer_tbl|regex:/^[^0-9]*(88)?0/|max:11',
             'surveyer_join_date' => 'required',
             'surveyer_district' => 'required',
-            'surveyer_post_code' => 'required',
+//            'surveyer_post_code' => 'required',
             'surveyer_address' => 'required',
             'surveyer_nid' => 'required',
             'surveyer_zone' => 'required',
@@ -395,7 +395,7 @@ class SurveyerController extends Controller
             'surveyer_mobile' => 'Required|regex:/^[^0-9]*(88)?0/|max:11',
             'surveyer_join_date' => 'required',
             'surveyer_district' => 'required',
-            'surveyer_post_code' => 'required',
+//            'surveyer_post_code' => 'required',
             'surveyer_address' => 'required',
             'surveyer_nid' => 'required',
         ]);

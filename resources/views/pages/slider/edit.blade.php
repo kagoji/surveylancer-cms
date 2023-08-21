@@ -55,6 +55,25 @@
                             </div>
                         </div>
 
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label">
+                                <strong>Campaign</strong>
+                                <span class="symbol required" aria-required="true"></span>
+                            </label>
+                            <div class="col-sm-6">
+                                <select id="form-field-select-3" class="form-control search-select" name="slider_category">
+                                    <option value="">&nbsp;Please Select a Campaign</option>
+
+                                    @if(!empty($all_campaign))
+                                        @foreach($all_campaign as $key =>$list)
+                                            <option {{($edit->slider_category == $list->id) ? "selected" :''}} value="{{$list->id}}">{{$list->category_name}}</option>
+                                        @endforeach
+                                    @endif
+
+                                </select>
+                            </div>
+                        </div>
+
 
                         <div class="form-group">
                             <label class="col-sm-2 control-label">

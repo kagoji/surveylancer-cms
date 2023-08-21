@@ -66,7 +66,26 @@
 
                                     <div class="form-group">
                                         <label class="col-sm-2 control-label">
-                                            <strong>Slider Url</strong>
+                                            <strong>Category</strong>
+                                            <span class="symbol required" aria-required="true"></span>
+                                        </label>
+                                        <div class="col-sm-6">
+                                            <select id="form-field-select-3" class="form-control search-select" name="slider_category">
+                                                <option value="">&nbsp;Please Select a Category</option>
+
+                                                @if(!empty($all_campaign))
+                                                    @foreach($all_campaign as $key =>$list)
+                                                        <option value="{{$list->id}}">{{$list->category_name}}</option>
+                                                    @endforeach
+                                                @endif
+
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label class="col-sm-2 control-label">
+                                            <strong>Survey Url</strong>
                                         </label>
                                         <div class="col-sm-6">
                                             <input type="text" class="form-control" name="slider_url">
@@ -165,7 +184,10 @@
                     },
                     slider_image: {
                         required: true
-                    }
+                    },
+                    slider_web_image: {
+                        required: true
+                    },
                 },
                 highlight: function (element) {
                     $(element).closest('.form-group').removeClass('has-success').addClass('has-error');

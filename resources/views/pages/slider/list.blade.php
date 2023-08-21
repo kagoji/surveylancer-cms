@@ -76,7 +76,8 @@
                                         <tr>
                                             <th>#</th>
                                             <th>Slider Title</th>
-                                            <th>Slider URL</th>
+                                            <th>Survey Category</th>
+                                            <th>Survey URL</th>
                                             <th>Slider Image</th>
                                             <th>Slider Status</th>
                                             <th>Action</th>
@@ -89,6 +90,7 @@
                                                 <tr>
                                                     <td>{{($key+1+($perPage*$page))}}</td>
                                                     <td>{{ $list->slider_title }}</td>
+                                                    <td>{{ $list->category_name }}</td>
                                                     <td>{{ str_limit($list->slider_url, 15)  }}</td>
                                                     <?php
                                                         if (isset($list->slider_image) && ($list->slider_image != '')) {

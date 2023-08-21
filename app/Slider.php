@@ -11,6 +11,7 @@ class Slider extends Model
 
     protected $fillable = [
         'slider_title',
+        'slider_category',
         'slider_image',
         'slider_web_image',
         'slider_url',
@@ -24,6 +25,13 @@ class Slider extends Model
      *
      * @return mixed
      */
+
+    public function category()
+    {
+        return $this->hasOne('App\Category', 'id', 'slider_category');
+    }
+
+
     public static function getAllContent()
     {
         $data = Slider::where('slider_status',1)
@@ -31,6 +39,8 @@ class Slider extends Model
             ->get();
         return $data;
     }
+
+
 
     /**
      * @param  $id
