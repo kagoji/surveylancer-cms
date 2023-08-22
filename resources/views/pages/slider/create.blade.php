@@ -113,7 +113,7 @@
                                                         <span class="fileupload-exists"><i class="fa fa-picture"></i>
                                                             Change
                                                         </span>
-                                                        <input type="file" name="slider_image">
+                                                        <input accept="image/png, image/gif, image/jpeg, image/gif, image/svg" type="file" name="slider_image">
                                                     </span>
                                                     <a href="#" class="btn fileupload-exists btn-light-grey" data-dismiss="fileupload">
                                                         <i class="fa fa-times"></i> Remove
@@ -145,7 +145,7 @@
                                                         <span class="fileupload-exists"><i class="fa fa-picture"></i>
                                                             Change
                                                         </span>
-                                                        <input type="file" name="slider_web_image">
+                                                        <input accept="image/png, image/gif, image/jpeg, image/gif, image/svg" type="file" name="slider_web_image">
                                                     </span>
                                                     <a href="#" class="btn fileupload-exists btn-light-grey" data-dismiss="fileupload">
                                                         <i class="fa fa-times"></i> Remove

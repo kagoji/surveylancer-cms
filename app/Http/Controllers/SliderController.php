@@ -89,8 +89,10 @@ class SliderController extends Controller
             'slider_title' => 'required',
             'slider_category' => 'required',
             // 'slider_url' => 'required',
-            'slider_web_image' => 'required|image|mimes:jpeg,png,jpg,gif,svg|dimensions:width=1520,height=500|max:2048',
-            'slider_image' => 'required|image|mimes:jpeg,png,jpg,gif,svg|dimensions:width=325,height=183|max:2048',
+//            'slider_web_image' => 'required|image|mimes:jpeg,png,jpg,gif,svg|dimensions:width=1520,height=500|max:2048',
+//            'slider_image' => 'required|image|mimes:jpeg,png,jpg,gif,svg|dimensions:width=325,height=183|max:2048',
+            'slider_web_image' => 'required|dimensions:width=1520,height=500|max:2048',
+            'slider_image' => 'required|dimensions:width=325,height=183|max:2048',
         ]);
 
 
@@ -232,8 +234,10 @@ class SliderController extends Controller
             'slider_title' => 'required',
             'slider_category' => 'required',
             // 'slider_url' => 'required',
-            'slider_image' => 'image|mimes:jpeg,png,jpg,gif,svg|dimensions:width=325,height=183|max:2048',
-            'slider_web_image' => 'image|mimes:jpeg,png,jpg,gif,svg|dimensions:width=1520,height=500|max:2048',
+//            'slider_image' => 'image|mimes:jpeg,png,jpg,gif,svg|dimensions:width=325,height=183|max:2048',
+//            'slider_web_image' => 'image|mimes:jpeg,png,jpg,gif,svg|dimensions:width=1520,height=500|max:2048',
+            'slider_web_image' => 'required|dimensions:width=1520,height=500|max:2048',
+            'slider_image' => 'required|dimensions:width=325,height=183|max:2048',
         ]);
 
         try{
