@@ -51,7 +51,7 @@ class SliderController extends Controller
             $data['all_content'] = $all_content;
 
         } else{
-            $all_content= DB::table('slider_tbl')->leftjoin('category_tbl', 'slider_tbl.slider_category', '=', 'category_tbl.id')->orderBy('slider_tbl.id','DESC')->paginate(20);
+            $all_content= DB::table('slider_tbl')->select('slider_tbl.*','category_tbl.category_name')->leftjoin('category_tbl', 'slider_tbl.slider_category', '=', 'category_tbl.id')->orderBy('slider_tbl.id','DESC')->paginate(20);
             $all_content->setPath(url('/slider/list'));
             $pagination = $all_content->render();
             $data['perPage'] = $all_content->perPage();
@@ -161,7 +161,6 @@ class SliderController extends Controller
     {
 
         try{
-
             //check if this Slider has any content published or not
             $content_exists = \App\Slider::where('id',$id)->first();
             if($content_exists)
