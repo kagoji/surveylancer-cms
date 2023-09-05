@@ -150,14 +150,15 @@ class SurveyAppSurveyorApiController extends Controller
 
             #CategoryListWithCount
             $survey_category_list_with_count = Cache::remember('app_serveyer_survey_category_list_with_count', 30, function () {
-
+                $current_date = date("Y-m-d");
                 $category_list = Category::where('category_tbl.category_status', 1)
                     ->leftJoin('campaign_tbl', 'campaign_tbl.campaign_category', '=', 'category_tbl.id')
-                    ->Where(function ($query) {
+                    ->Where(function ($query) use ($current_date) {
                         $query->where('campaign_tbl.campaign_status', 1)
                             ->where('campaign_tbl.is_kiosk', 0)
                             ->where('campaign_tbl.campaign_for','!=', 'surveyer')
-                            ->where('campaign_tbl.is_hidden_campaign','!=', 1);
+                            ->where('campaign_tbl.is_hidden_campaign','!=', 1)
+                            ->whereDate('campaign_tbl.campaign_end_date','>=', $current_date);
                     })
                     ->select(DB::raw('COUNT(campaign_tbl.id) as total_active_campaign'), 'category_tbl.id as category_id', 'category_tbl.category_name', 'category_tbl.category_image')
                     ->groupBy('category_tbl.id')
