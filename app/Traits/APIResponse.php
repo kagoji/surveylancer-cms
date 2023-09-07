@@ -26,4 +26,13 @@ trait APIResponse
             'serverReferenceCode'=>$serverReferenceCode
         ], $statusCode,[], JSON_UNESCAPED_SLASHES|JSON_PRETTY_PRINT);
     }
+
+
+    public function validationErrorResponse($message,$statusCode,$serverReferenceCode){
+        return response()->json([
+            'status'=>false,
+            'errors'=>$message,
+            'serverReferenceCode'=>$serverReferenceCode
+        ], $statusCode,[], JSON_UNESCAPED_SLASHES|JSON_PRETTY_PRINT);
+    }
 }

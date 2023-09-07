@@ -432,8 +432,8 @@ class SurveyAppCommonApiController extends Controller
             ]);
 
             if ($validator->fails()) {
-                \App\System::APILogWrite($request->all(),$this->errorResponse($validator->errors(),400,$now));
-                return $this->errorResponse($validator->errors(),400,$now);
+                \App\System::APILogWrite($request->all(),$this->validationErrorResponse($validator->errors(),400,$now));
+                return $this->validationErrorResponse($validator->errors(),400,$now);
             }
 
             #upload image
@@ -665,8 +665,8 @@ class SurveyAppCommonApiController extends Controller
             ]);
 
             if ($validator->fails()) {
-                \App\System::APILogWrite($request->all(),$this->errorResponse($validator->errors(),400,$now));
-                return $this->errorResponse($validator->errors(),400,$now);
+                \App\System::APILogWrite($request->all(),$this->validationErrorResponse($validator->errors(),400,$now));
+                return $this->validationErrorResponse($validator->errors(),400,$now);
             }
 
             if($campaign_id !=$request->answer_campaign_id)

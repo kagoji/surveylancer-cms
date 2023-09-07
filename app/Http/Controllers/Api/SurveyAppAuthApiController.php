@@ -291,8 +291,8 @@ class SurveyAppAuthApiController extends Controller
             ]);
 
             if ($validator->fails()) {
-                \App\System::APILogWrite($request->all(),$this->errorResponse($validator->errors(),400,$now));
-                return $this->errorResponse($validator->errors(),400,$now);
+                \App\System::APILogWrite($request->all(),$this->validationErrorResponse($validator->errors(),400,$now));
+                return $this->validationErrorResponse($validator->errors(),400,$now);
             }
 
             //$device_id = (System::SerialNumberCheck($request->device_id)) ?$request->device_id:"";
@@ -380,8 +380,8 @@ class SurveyAppAuthApiController extends Controller
             ]);
 
             if ($validator->fails()) {
-                \App\System::APILogWrite($request->all(),$this->errorResponse($validator->errors(),400,$now));
-                return $this->errorResponse($validator->errors(),400,$now);
+                \App\System::APILogWrite($request->all(),$this->validationErrorResponse($validator->errors(),400,$now));
+                return $this->validationErrorResponse($validator->errors(),400,$now);
             }
 
             $data['has_account'] = false;
@@ -482,8 +482,8 @@ class SurveyAppAuthApiController extends Controller
             ]);
 
             if ($validator->fails()) {
-                \App\System::APILogWrite($request->all(),$this->errorResponse($validator->errors(),400,$now));
-                return $this->errorResponse($validator->errors(),400,$now);
+                \App\System::APILogWrite($request->all(),$this->validationErrorResponse($validator->errors(),400,$now));
+                return $this->validationErrorResponse($validator->errors(),400,$now);
             }
 
             $data['has_account']= false;
@@ -551,8 +551,8 @@ class SurveyAppAuthApiController extends Controller
             ]);
 
             if ($validator->fails()) {
-                \App\System::APILogWrite($request->all(),$this->errorResponse($validator->errors(),400,$now));
-                return $this->errorResponse($validator->errors(),400,$now);
+                \App\System::APILogWrite($request->all(),$this->validationErrorResponse($validator->errors(),400,$now));
+                return $this->validationErrorResponse($validator->errors(),400,$now);
             }
 
             //$device_id = (System::SerialNumberCheck($request->device_id)) ?$request->device_id:"";
@@ -686,8 +686,8 @@ class SurveyAppAuthApiController extends Controller
 
 
             if ($validator->fails()) {
-                \App\System::APILogWrite($request->all(),$this->errorResponse($validator->errors(),400,$now));
-                return $this->errorResponse($validator->errors(),400,$now);
+                \App\System::APILogWrite($request->all(),$this->validationErrorResponse($validator->errors(),400,$now));
+                return $this->validationErrorResponse($validator->errors(),400,$now);
             }
 
             $user_mobile = substr($request->input('surveyer_mobile'),-11);
@@ -882,8 +882,8 @@ class SurveyAppAuthApiController extends Controller
             ]);
 
             if ($validator->fails()) {
-                \App\System::APILogWrite($request->all(),$this->errorResponse($validator->errors(),400,$now));
-                return $this->errorResponse($validator->errors(),400,$now);
+                \App\System::APILogWrite($request->all(),$this->validationErrorResponse($validator->errors(),400,$now));
+                return $this->validationErrorResponse($validator->errors(),400,$now);
             }
 
            
@@ -972,8 +972,8 @@ class SurveyAppAuthApiController extends Controller
             ]);
 
             if ($validator->fails()) {
-                \App\System::APILogWrite($request->all(),$this->errorResponse($validator->errors(),400,$now));
-                return $this->errorResponse($validator->errors(),400,$now);
+                \App\System::APILogWrite($request->all(),$this->validationErrorResponse($validator->errors(),400,$now));
+                return $this->validationErrorResponse($validator->errors(),400,$now);
             }
 
             $data['has_account']= true;
@@ -1039,8 +1039,8 @@ class SurveyAppAuthApiController extends Controller
             ]);
 
             if ($validator->fails()) {
-                \App\System::APILogWrite($request->all(),$this->errorResponse($validator->errors(),400,$now));
-                return $this->errorResponse($validator->errors(),400,$now);
+                \App\System::APILogWrite($request->all(),$this->validationErrorResponse($validator->errors(),400,$now));
+                return $this->validationErrorResponse($validator->errors(),400,$now);
             }
 
             $firebase_token = $request->firebase_token ??"";

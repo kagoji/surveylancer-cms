@@ -260,8 +260,8 @@ class SurveyAppParticipateApiController extends Controller
 
 
             if ($validator->fails()) {
-                \App\System::APILogWrite($request->all(),$this->errorResponse($validator->errors(),400,$now));
-                return $this->errorResponse($validator->errors(),400,$now);
+                \App\System::APILogWrite($request->all(),$this->validationErrorResponse($validator->errors(),400,$now));
+                return $this->validationErrorResponse($validator->errors(),400,$now);
             }
             
           
