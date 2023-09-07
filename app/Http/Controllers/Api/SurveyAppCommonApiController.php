@@ -496,9 +496,12 @@ class SurveyAppCommonApiController extends Controller
             
             #CampaingInfo
             $app_campaign_info = Cache::remember('app_campaign_info_' . $campaign_id, 30, function () use ($campaign_id) {
+                
+                $current_date = date("Y-m-d");
                 $campaign_info = Campaign::where('campaign_tbl.id', $campaign_id)
                     ->where('campaign_tbl.campaign_status', 1)
                     ->where('campaign_tbl.is_hidden_campaign','!=', 1)
+                    ->whereDate('campaign_tbl.campaign_end_date','>=', $current_date)
                     ->join('category_tbl', 'campaign_tbl.campaign_category', '=', 'category_tbl.id')
                     ->select('campaign_tbl.*', 'category_tbl.category_name', 'category_tbl.id AS category_id')
                     ->select('campaign_tbl.id AS campaign_id', 'campaign_tbl.campaign_title', 'campaign_tbl.campaign_name', 'campaign_tbl.campaign_requester_name', 'campaign_tbl.campaign_start_date', 'campaign_tbl.campaign_end_date', 'campaign_tbl.campaign_image', 'campaign_tbl.campaign_description', 'campaign_tbl.campaign_target_user', 'campaign_tbl.campaign_for', 'campaign_tbl.campaign_status', 'campaign_tbl.is_disclose', 'category_tbl.category_name', 'category_tbl.id AS category_id','campaign_tbl.is_conditional_question')
@@ -690,9 +693,11 @@ class SurveyAppCommonApiController extends Controller
             
             #CampaingInfo
             $app_campaign_info = Cache::remember('app_campaign_info_' . $campaign_id, 30, function () use ($campaign_id) {
+                $current_date = date("Y-m-d");
                 $campaign_info = Campaign::where('campaign_tbl.id', $campaign_id)
                     ->where('campaign_tbl.campaign_status', 1)
                     ->where('campaign_tbl.is_hidden_campaign','!=', 1)
+                    ->whereDate('campaign_tbl.campaign_end_date','>=', $current_date)
                     ->join('category_tbl', 'campaign_tbl.campaign_category', '=', 'category_tbl.id')
                     ->select('campaign_tbl.*', 'category_tbl.category_name', 'category_tbl.id AS category_id')
                     ->select('campaign_tbl.id AS campaign_id', 'campaign_tbl.campaign_title', 'campaign_tbl.campaign_name', 'campaign_tbl.campaign_requester_name', 'campaign_tbl.campaign_start_date', 'campaign_tbl.campaign_end_date', 'campaign_tbl.campaign_image', 'campaign_tbl.campaign_description', 'campaign_tbl.campaign_target_user', 'campaign_tbl.campaign_for', 'campaign_tbl.campaign_status', 'campaign_tbl.is_disclose', 'category_tbl.category_name', 'category_tbl.id AS category_id','campaign_tbl.is_conditional_question')

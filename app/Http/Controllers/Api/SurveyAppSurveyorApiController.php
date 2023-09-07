@@ -132,11 +132,12 @@ class SurveyAppSurveyorApiController extends Controller
             #START SLIDER
             $get_top_slider_info = Cache::remember('app_home_top_slider_info', 30, function () {
 
-
+                $current_date = date("Y-m-d");
                 $all_content = Campaign::where('campaign_tbl.campaign_status', 1)
                     ->where('campaign_tbl.campaign_for', '!=', 'surveyer')
                     ->where('campaign_tbl.is_kiosk', 0)
                     ->where('campaign_tbl.is_hidden_campaign','!=', 1)
+                    ->whereDate('campaign_tbl.campaign_end_date','>=', $current_date)
                     ->join('category_tbl', 'campaign_tbl.campaign_category', '=', 'category_tbl.id')
                     ->select('campaign_tbl.id AS campaign_id', 'campaign_tbl.campaign_category', 'campaign_tbl.campaign_title', 'campaign_tbl.campaign_name', 'campaign_tbl.campaign_image', 'category_tbl.id', 'category_tbl.category_name','campaign_tbl.is_conditional_question')
                     ->orderBy('campaign_tbl.id', 'DESC')
@@ -656,9 +657,11 @@ class SurveyAppSurveyorApiController extends Controller
             $participate_gender = $request->participate_gender;
 
             #CampaingFisibilityCheck
-            $select_campaign = Campaign::where('id', $campaign_id)->where('campaign_status', '1')->orderby('id', 'desc')->first();
-                if(!isset($select_campaign->id))
-                    throw new \Exception("Campaign is not available");
+            $current_date = date("Y-m-d");
+            $select_campaign = Campaign::where('id', $campaign_id)->where('campaign_status', '1')->whereDate('campaign_tbl.campaign_end_date','>=', $current_date)->orderby('id', 'desc')->first();
+
+            if(!isset($select_campaign->id))
+                throw new \Exception("Campaign is not available");
 
             $assign_surveyer_info = SurveyerAssign::where('assign_campaign_id', $campaign_id)->where('assign_surveyer_mobile', $request->user->user_mobile)->first();
 
@@ -763,7 +766,8 @@ class SurveyAppSurveyorApiController extends Controller
             $now = date('Y-m-d H:i:s');
 
             #CampaingFisibilityCheck
-            $select_campaign = Campaign::where('id', $campaign_id)->where('campaign_status', '1')->orderby('id', 'desc')->first();
+            $current_date = date("Y-m-d");
+            $select_campaign = Campaign::where('id', $campaign_id)->where('campaign_status', '1')->whereDate('campaign_tbl.campaign_end_date','>=', $current_date)->orderby('id', 'desc')->first();
                 if(!isset($select_campaign->id))
                     throw new \Exception("Campaign is not available");
 
@@ -948,7 +952,8 @@ class SurveyAppSurveyorApiController extends Controller
 
 
             #CampaingFisibilityCheck
-            $select_campaign = Campaign::where('id', $campaign_id)->where('campaign_status', '1')->orderby('id', 'desc')->first();
+            $current_date = date("Y-m-d");
+            $select_campaign = Campaign::where('id', $campaign_id)->where('campaign_status', '1')->whereDate('campaign_tbl.campaign_end_date','>=', $current_date)->orderby('id', 'desc')->first();
                 if(!isset($select_campaign->id))
                     throw new \Exception("Campaign is not available");
 
