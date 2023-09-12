@@ -110,7 +110,7 @@
 
                         <div class="form-group">
                             <label class="col-sm-3 control-label">
-                                <strong> Zone</strong>
+                                <strong> Surveyor Police Station</strong>
                                 <span class="symbol required" aria-required="true"></span>
                             </label>
                             <div class="col-sm-4">
@@ -119,7 +119,7 @@
 
                                     @if(!empty($all_zone))
                                     @foreach($all_zone as $key =>$list)
-                                        <option {{($edit->assign_zone == $list->zone_name) ? 'selected' : ''}} value="{{$list->zone_name}}">{{$list->zone_name}}</option>
+                                        <option {{($edit->assign_zone == $list->postCode) ? 'selected' : ''}} value="{{$list->postCode}}">{{$list->postOffice}}({{$list->postCode}})</option>
                                     @endforeach
                                     @endif
 

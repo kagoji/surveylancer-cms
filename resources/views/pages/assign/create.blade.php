@@ -123,9 +123,9 @@
                                                         <option value="">&nbsp;Please Select a Type</option>
 
                                                         @if(!empty($all_district))
-                                                        @foreach($all_district as $key =>$list)
-                                                            <option value="{{$list}}">{{$list}}</option>
-                                                        @endforeach
+                                                            @foreach($all_district as $key =>$list)
+                                                                <option <?php echo old('surveyer_district')==$list->id?'selected':'' ?> value="{{$list->id}}">{{$list->district_name}}</option>
+                                                            @endforeach
                                                         @endif
 
                                                     </select>

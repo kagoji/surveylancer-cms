@@ -172,7 +172,6 @@ class SurveyerController extends Controller
      *********************************************/
     public function AjaxGetZone($district)
     {
-
         $data['zone_info'] =  \DB::table('postcodes')->where('district_id',$district)->orderBy('postOffice')->get();
 //        $data['zone_info'] =  $data['upazillas'] = \App\Common::upzillaInfo($district);
         $data['page_title'] = $this->page_title;

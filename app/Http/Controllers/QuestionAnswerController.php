@@ -2290,8 +2290,16 @@ class QuestionAnswerController extends Controller
 
                     $data['question_summery'] = $question_summery;
 
+                    if ($target_info->campaign_for=='surveyer'){
+                        $total_participate_count = $total_field_participate;
+                    }elseif ($target_info->campaign_for=='individual'){
+                        $total_participate_count = $total_valid_participate;
+                    }else{
+                        $total_participate_count = $total_participate;
+                    }
+
                     $target_user = isset($target_info->campaign_target_user)? $target_info->campaign_target_user : 1;
-                    $total_count_participate = isset($total_participate) && ($total_participate != 0)? $total_participate : 1;
+                    $total_count_participate = isset($total_participate_count) && ($total_participate_count != 0)? $total_participate_count : 0;
                     // $data['response_rate'] = round((($target_user / $total_count_participate)*100), 2);
                     $data['response_rate'] = round((($total_count_participate / $target_user)*100), 2);
                 }

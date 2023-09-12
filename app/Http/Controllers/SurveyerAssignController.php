@@ -78,7 +78,8 @@ class SurveyerAssignController extends Controller
     {
         $data['all_campaign'] = \App\Campaign::where('campaign_status','1')->orderby('id','desc')->get();
         $data['all_surveyer'] = \App\Surveyer::where('surveyer_status','1')->orderby('id','desc')->get();
-        $data['all_district']=\App\Common::AllDistrict();
+//        $data['all_district']=\App\Common::AllDistrict();
+        $data['all_district']=\DB::table('districts')->orderBy('district_name')->get();
         $data['all_zone']=\App\Zone::where('zone_status',1)->get();
         $data['page_title'] = $this->page_title;
         $data['page_desc'] = $this->page_desc;
@@ -90,6 +91,7 @@ class SurveyerAssignController extends Controller
      *********************************************/
     public function Store(Request $request)
     {
+
         $v = \Validator::make($request->all(), [
             'assign_surveyer_id' => 'required',
             // 'assign_surveyer_name' => 'required',
@@ -119,6 +121,8 @@ class SurveyerAssignController extends Controller
                 if(!empty($surveyer_campaign_assign_info)){
                     return redirect()->back()->with('errormessage','Campaign Assign Already exist.');
                 }
+
+                $getDistrictName = \DB::table('districts')->where('id',$request->input('surveyer_district'))->first();
 
 
                 $data['assign_surveyer_id']=$request->input('assign_surveyer_id');
@@ -458,6 +462,7 @@ class SurveyerAssignController extends Controller
         $data['all_campaign'] = \App\Campaign::where('campaign_status','1')->orderby('id','desc')->get();
         $data['all_surveyer'] = \App\Surveyer::where('surveyer_status','1')->orderby('id','desc')->get();
         $data['all_zone']=\App\Zone::where('zone_status',1)->get();
+        $data['all_zone']=\DB::table('postcodes')->orderBy('postOffice')->get();
         $data['page_title'] = $this->page_title;
         $data['page_desc'] = $this->page_desc;
         return view('pages.assign.edit',$data);
