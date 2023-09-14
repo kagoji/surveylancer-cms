@@ -513,6 +513,44 @@ class SurveyAppCommonApiController extends Controller
 
             if (!isset($app_campaign_info->campaign_id))
                 throw new \Exception('Invalid Campaign');
+
+            #CampaignZoneCheck
+            if(isset($app_campaign_info->campaign_zone) && !empty($app_campaign_info->campaign_zone)){
+                if(!empty($request->user->user_mobile)){
+                    $zone_validation = \DB::table('campaign_tbl')
+                        ->where('campaign_tbl.id', $campaign_id)
+                        ->where('campaign_tbl.campaign_zone','like', "%".$request->user->district."%")
+                        ->first();
+                    if(!isset($zone_validation->id)){
+                        throw new \Exception('Your zone is not eligible for this Campaign ');
+                    }
+                }else{
+                    throw new \Exception('Please login or Registration required to participate this campaign');
+                }
+            }
+
+            #CampaignTargetCheck
+            if (!empty($request->user->user_mobile) && isset($app_campaign_info->id)) {
+                if($request->user->user_role == 'surveyer'){
+                    $total_surveyer_participant = DB::table('campaign_participate_tbl')->where('participate_campaign_id', $campaign_id)
+                        ->where('campaign_participate_tbl.campaign_participate_surveyer_mobile', '!=', Null)
+                        ->count();
+
+                    if ($total_surveyer_participant >= $app_campaign_info->campaign_target_user){
+                        throw new \Exception('The campaign participant numbers have been met.');
+                    }
+
+                }
+                if($request->user->user_role == 'participate'){
+                    $total_valid_participate = DB::table('campaign_participate_tbl')->where('participate_campaign_id', $campaign_id)
+                        ->where('campaign_participate_tbl.campaign_participate_mobile', '!=', Null)
+                        ->count();
+
+                    if ($total_valid_participate >= $app_campaign_info->campaign_target_user){
+                        throw new \Exception('The campaign participant numbers have been met.');
+                    }
+                }
+            }
             
                 
             #CampaignType Check
