@@ -1,5 +1,41 @@
 @extends('layout.master')
 @section('content')
+    <link rel="stylesheet" href="{{asset('assets/multiselect/jquery.multiselect.css')}}">
+    <style>
+        #framework button {
+            width: inherit!important;
+        }
+
+        .campaign_zone_div .dropdown-menu.show {
+            display: block;
+            height: 250px;
+            overflow-y: auto;
+            overflow-x: hidden;
+        }
+
+        .campaign_zone_div .btn-group {
+            width: 100%;
+
+        }
+        .campaign_zone_div .btn-group button {
+            width: 100%;
+            overflow: hidden;
+        }
+        .ms-options-wrap > .ms-options > ul{
+            list-style: none;
+            padding: 0;
+        }
+        .ms-options-wrap > .ms-options > ul label {
+            padding: 0px 4px;
+        }
+        .ms-options-wrap > .ms-options > ul input[type="checkbox"] {
+            margin-right: 5px;
+            position: absolute;
+            left: 4px;
+            top: 0px;
+        }
+
+    </style>
     <!--SHOW ERROR MESSAGE DIV-->
     <div class="row page_row">
         <div class="col-md-12">
@@ -289,8 +325,17 @@
                                                 <label class="col-sm-2 control-label">
                                                     <strong>Campaign Zone Dertails</strong>
                                                 </label>
-                                                <div class="col-sm-6">
-                                                    <input type="text" class="form-control" name="campaign_zone">
+                                                <div class="formInput col-sm-6 campaign_zone_div">
+                                                    {{--<input type="text" class="form-control" name="campaign_zone">--}}
+                                                    <select id="campaign_zone" name="campaign_zone[]" required="true" multiple class="form-control" >
+                                                        {{--<option value="all">All</option>--}}
+                                                        @forelse($districts as $key=>$district)
+                                                            {{--<option value="{{$district->id}}">{{$district->district_name}}</option>--}}
+                                                            <option value="{{$district->district_name}}">{{$district->district_name}}</option>
+                                                        @empty
+                                                            <option value="">Empty</option>
+                                                        @endforelse
+                                                    </select>
                                                 </div>
                                             </div>
 
@@ -423,6 +468,11 @@
     </div>
 @endsection
 @section('JScript')
+    <script src="{{asset('plugins/select2/js/select2.full.min.js')}}"></script>
+    {{--multiselect--}}
+    <script src="{{asset('assets/multiselect/jquery.multiselect.js')}}"></script>
+    <script src="<?php echo e(asset('assets/multiselect/jquery.multiselect.js')); ?>"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.3/js/select2.min.js"></script>
     <script>
         $(function () {
             $('#campaign').validate({
@@ -470,5 +520,12 @@
                 }
             });
         })
+
+        $('#campaign_zone').multiselect({
+            columns: 1,
+            placeholder: 'Select Zone',
+            search: true,
+            selectAll: true
+        });
     </script>
 @endsection

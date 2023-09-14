@@ -1,5 +1,41 @@
 @extends('layout.master')
 @section('content')
+    <link rel="stylesheet" href="{{asset('assets/multiselect/jquery.multiselect.css')}}">
+    <style>
+        #framework button {
+            width: inherit!important;
+        }
+
+        .campaign_zone_div .dropdown-menu.show {
+            display: block;
+            height: 250px;
+            overflow-y: auto;
+            overflow-x: hidden;
+        }
+
+        .campaign_zone_div .btn-group {
+            width: 100%;
+
+        }
+        .campaign_zone_div .btn-group button {
+            width: 100%;
+            overflow: hidden;
+        }
+        .ms-options-wrap > .ms-options > ul{
+            list-style: none;
+            padding: 0;
+        }
+        .ms-options-wrap > .ms-options > ul label {
+            padding: 0px 4px;
+        }
+        .ms-options-wrap > .ms-options > ul input[type="checkbox"] {
+            margin-right: 5px;
+            position: absolute;
+            left: 4px;
+            top: 0px;
+        }
+
+    </style>
     <div class="row">
         <div class="col-md-12">
             <!-- start: FORM VALIDATION 2 PANEL -->
@@ -203,7 +239,19 @@
                                 <strong>Campaign Zone Dertails</strong>
                             </label>
                             <div class="col-sm-4">
-                                <input type="text" class="form-control" value="{{isset($edit->campaign_zone)? $edit->campaign_zone:''}}" name="campaign_zone">
+                                {{--<input type="text" class="form-control" value="{{isset($edit->campaign_zone)? $edit->campaign_zone:''}}" name="campaign_zone">--}}
+
+                                <?php $zone_array = explode(",", $edit->campaign_zone);
+                                array_unshift($zone_array, "0");
+                                ?>
+                                <select id="campaign_zone" name="campaign_zone[]" required multiple class="form-control" >
+                                    @forelse($districts as $key=>$district)
+                                        <?php $selected = (array_search($district->district_name,$zone_array) ? 'selected="selected"' : ''); ?>
+                                        <option value="{{$district->district_name}}" {{$selected}}>{{$district->district_name}}</option>
+                                    @empty
+                                        <option value="">Empty</option>
+                                    @endforelse
+                                </select>
                             </div>
                         </div>
 
@@ -338,6 +386,11 @@
     </div>
 @endsection
 @section('JScript')
+    <script src="{{asset('plugins/select2/js/select2.full.min.js')}}"></script>
+    {{--multiselect--}}
+    <script src="{{asset('assets/multiselect/jquery.multiselect.js')}}"></script>
+    <script src="<?php echo e(asset('assets/multiselect/jquery.multiselect.js')); ?>"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.3/js/select2.min.js"></script>
     <script>
         $(function () {
             $('#campaign').validate({
@@ -385,5 +438,12 @@
                 }
             });
         })
+
+        $('#campaign_zone').multiselect({
+            columns: 1,
+            placeholder: 'Select Zone',
+            search: true,
+            selectAll: true
+        });
     </script>
 @endsection
