@@ -176,7 +176,7 @@ class SurveyerController extends Controller
 //        $data['zone_info'] =  $data['upazillas'] = \App\Common::upzillaInfo($district);
         $data['page_title'] = $this->page_title;
         $data['page_desc'] = $this->page_desc;
-
+        
         return view('pages.surveyer.ajax-zone',$data);
     }
 
