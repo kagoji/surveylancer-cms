@@ -6,7 +6,7 @@ use Illuminate\Http\Request;
 use App\Requester;
 use App\Campaign;
 use Exception;
-use Db;
+use DB;
 use File;
 
 class CampaignController extends Controller
@@ -77,6 +77,7 @@ class CampaignController extends Controller
     public function Create()
     {
         $data['all_requester'] = \App\Requester::where('requester_status','1')->orderby('id','desc')->get();
+        $data['districts'] = DB::table('districts')->orderBy('district_name')->get();
         $data['all_category'] = \App\Category::where('category_status','1')->orderby('id','desc')->get();
         $data['template_category'] = \App\TemplateCategory::where('template_category_status','1')->orderby('id','desc')->get();
         $data['page_title'] = $this->page_title;
@@ -143,6 +144,9 @@ class CampaignController extends Controller
                     $campaign_image=Request()->root().'/'.\App\Admin::campaignImageUpload($img_location_wide,$img_ext_wide,$image_type,$campaign_name_slug);
                 }
 
+//                $campaign_zone = if(isset($request->input('campaign_zone')))?implode(",", $request->input('campaign_zone'):'';
+                $campaign_zone = isset($request->campaign_zone)?implode(",", $request->campaign_zone):'';
+
                 $data['campaign_name_slug']=$campaign_name_slug;
                 $data['campaign_title']=$request->input('campaign_title');
                 $data['campaign_category']=$request->input('campaign_category');
@@ -161,7 +165,7 @@ class CampaignController extends Controller
                 $data['campaign_cost_for_surveyer']=$request->input('campaign_cost_for_surveyer');
                 $data['campaign_prize_amount']=$request->input('campaign_prize_amount');
                 $data['campaign_physical_prize']=$request->input('campaign_physical_prize');
-                $data['campaign_zone']=$request->input('campaign_zone');
+                $data['campaign_zone'] = $campaign_zone;
                 $data['campaign_total_num_of_zone']=$request->input('campaign_total_num_of_zone');
                 $data['campaign_cost_for_surveyer']=$request->input('campaign_cost_for_surveyer');
                 $data['campaign_description']=$request->input('campaign_description');
@@ -287,6 +291,7 @@ class CampaignController extends Controller
     public function Edit($id)
     {
         $data['edit'] = \App\Campaign::where('id', $id)->first();
+        $data['districts'] = DB::table('districts')->orderBy('district_name')->get();
         $data['all_requester'] = \App\Requester::where('requester_status','1')->orderby('id','desc')->get();
         $data['all_category'] = \App\Category::where('category_status','1')->orderby('id','desc')->get();
         $data['page_title'] = $this->page_title;
@@ -358,6 +363,8 @@ class CampaignController extends Controller
                     $campaign_image = $campaign_data->campaign_image;
                 }
 
+                $campaign_zone = isset($request->campaign_zone)?implode(",", $request->campaign_zone):'';
+
                 $data['campaign_name_slug']=$campaign_name_slug;
                 $data['campaign_title']=$request->input('campaign_title');
                 $data['campaign_category']=$request->input('campaign_category');
@@ -374,7 +381,7 @@ class CampaignController extends Controller
                 $data['campaign_cost_for_surveyer']=$request->input('campaign_cost_for_surveyer');
                 $data['campaign_prize_amount']=$request->input('campaign_prize_amount');
                 $data['campaign_physical_prize']=$request->input('campaign_physical_prize');
-                $data['campaign_zone']=$request->input('campaign_zone');
+                $data['campaign_zone']=$campaign_zone;
                 $data['campaign_total_num_of_zone']=$request->input('campaign_total_num_of_zone');
                 $data['campaign_cost_for_surveyer']=$request->input('campaign_cost_for_surveyer');
                 $data['campaign_description']=$request->input('campaign_description');
