@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Postcode;
 use Illuminate\Http\Request;
 
 class ZoneController extends Controller
@@ -288,6 +289,45 @@ class ZoneController extends Controller
         } else {
             \App\System::EventLogWrite('delete,zone_tbl|Content did not delete.',$id);
             echo 'Content did not delete successfully.';
+        }
+    }
+    /********************************************   
+    ## getZipCodeByDistrict
+     *********************************************/
+    public function getZipCodeByDistrict(Request $request)
+    {
+
+        try {
+            
+
+            $district_list = [];
+
+            if ($request->district) {
+                $district_list = explode(',', $request->district);
+            }
+
+            $items = Postcode::whereIn('district_name', $district_list)->get();
+
+            ?>
+
+            
+                    <select name="campaign_postcode[]" id="campaign_postcode"  class="form-control" multiple>
+
+                        <?php 
+                            if(count($items)>0){
+                            foreach ($items as $item) { ?>
+                                <option value="<?php echo $item->postCode; ?>"><?php echo ucfirst($item->postOffice).'('.$item->postCode.')'; ?></option>
+                        <?php }
+                            } ?>
+
+                    </select>
+                
+            <?php
+
+            
+        } catch (\Exception $e) {
+
+            return $e->getMessage();
         }
     }
 
