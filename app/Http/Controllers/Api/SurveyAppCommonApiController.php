@@ -517,13 +517,26 @@ class SurveyAppCommonApiController extends Controller
             #CampaignZoneCheck
             if(isset($app_campaign_info->campaign_zone) && !empty($app_campaign_info->campaign_zone)){
                 if(!empty($request->user->user_mobile)){
-                    $zone_validation = \DB::table('campaign_tbl')
+
+                    if(isset($app_campaign_info->campaign_postcode) && !empty($app_campaign_info->campaign_postcode)){
+
+                        $zone_validation = \DB::table('campaign_tbl')
+                        ->where('campaign_tbl.id', $campaign_id)
+                        ->where('campaign_tbl.campaign_zone','like', "%".$request->user->district."%")
+                        ->where('campaign_tbl.campaign_postcode','like', "%".$request->user->post_code."%")
+                        ->first();
+
+                    }else{
+                        $zone_validation = \DB::table('campaign_tbl')
                         ->where('campaign_tbl.id', $campaign_id)
                         ->where('campaign_tbl.campaign_zone','like', "%".$request->user->district."%")
                         ->first();
+                    }
+
                     if(!isset($zone_validation->id)){
                         throw new \Exception('Your zone is not eligible for this Campaign ');
                     }
+                    
                 }else{
                     throw new \Exception('Please login or Registration required to participate this campaign');
                 }

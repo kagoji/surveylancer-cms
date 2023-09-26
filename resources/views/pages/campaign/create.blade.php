@@ -323,11 +323,11 @@
 
                                             <div class="form-group">
                                                 <label class="col-sm-2 control-label">
-                                                    <strong>Campaign Zone Dertails</strong>
+                                                    <strong>Campaign Zone List</strong>
                                                 </label>
                                                 <div class="formInput col-sm-6 campaign_zone_div">
                                                     {{--<input type="text" class="form-control" name="campaign_zone">--}}
-                                                    <select id="campaign_zone" name="campaign_zone[]" required="true" multiple class="form-control" >
+                                                    <select id="campaign_zone" name="campaign_zone[]" onchange="getSubDistrictCodeForProfile()" required="true" multiple class="form-control" >
                                                         {{--<option value="all">All</option>--}}
                                                         @forelse($districts as $key=>$district)
                                                             {{--<option value="{{$district->id}}">{{$district->district_name}}</option>--}}
@@ -335,6 +335,18 @@
                                                         @empty
                                                             <option value="">Empty</option>
                                                         @endforelse
+                                                    </select>
+                                                </div>
+                                            </div>
+
+                                            <div class="form-group">
+                                                <label class="col-sm-2 control-label">
+                                                    <strong>Police Station</strong>
+                                                </label>
+                                                <div class="formInput col-sm-6" id="campaign_postcode_div">
+                                                   
+                                                    <select name="campaign_postcode[]" id="campaign_postcode"  class="form-control" multiple>
+                                                        
                                                     </select>
                                                 </div>
                                             </div>
@@ -348,9 +360,6 @@
                                                     <input type="number" class="form-control" name="campaign_total_num_of_zone">
                                                 </div>
                                             </div>
-
-
-
 
                                             <div class="form-group">
                                                 <label class="col-sm-2 control-label">
@@ -527,5 +536,43 @@
             search: true,
             selectAll: true
         });
+
+        $('#campaign_postcode').multiselect({
+            columns: 1,
+            placeholder: 'Select Police station',
+            search: true,
+            selectAll: true
+        });
+
+        function getSubDistrictCodeForProfile() {
+
+            var options = document.getElementById('campaign_zone').selectedOptions;
+            var postCode = Array.from(options).map(({ value }) => value);
+            console.log(postCode.toLocaleString());
+
+            var site_url = '{{url('/')}}';
+            console.log(site_url);
+
+            if(postCode.toLocaleString()){
+                console.log('Ajax load');
+                $.ajax({
+                    url: site_url+'/get-zip-code-by-district/'+postCode.toLocaleString(),
+                    type: "GET",
+                    success: function(response) {
+                        //console.log(response);
+                        if(response){
+                            document.getElementById('campaign_postcode_div').innerHTML = response;
+                            $('#campaign_postcode').multiselect({
+                                columns: 1,
+                                placeholder: 'Select Police station',
+                                search: true,
+                                selectAll: true
+                            });
+                        }
+                    },
+
+                });
+            }
+        }
     </script>
 @endsection

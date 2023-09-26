@@ -457,6 +457,8 @@ Route::group(['middleware' => ['admin_auth']], function () {
       #AllReport
       Route::get('/all/report/list',array('as'=>'All Report List' , 'desc'=>'entry & edit', 'uses' =>'CampaignController@getAllReport'));
 
+       ##Postcode for Campaign
+       Route::get('/get-zip-code-by-district/{district}','ZoneController@getZipCodeByDistrict');
 
       /*################
       ## Campaign Payment Settings
