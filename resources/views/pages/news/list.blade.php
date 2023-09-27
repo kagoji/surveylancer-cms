@@ -93,7 +93,7 @@
                                                     <td>{{ $list->news_date }}</td>
                                                     <td>{{ $list->news_title }}</td>
                                                     <td>{{ str_limit($list->author, 15)  }}</td>
-                                                    <td>{{ str_limit($list->news_details, 15)  }}</td>
+                                                    <td>{{ strip_tags(str_limit($list->news_details, 15))  }}</td>
                                                     <?php
                                                         if (isset($list->news_image) && ($list->news_image != '')) {
                                                             $news_image = $list->news_image;

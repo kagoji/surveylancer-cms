@@ -11,7 +11,7 @@
                     {{isset($page_title) ? $page_title : ''}}
                 </a>
             </li>
-            <li class="search-box">
+            {{--<li class="search-box">
                 <form class="sidebar-search">
                     <div class="form-group">
                         <input type="text" placeholder="Start Searching...">
@@ -20,7 +20,7 @@
                         </button>
                     </div>
                 </form>
-            </li>
+            </li>--}}
         </ol>
         <div class="page-header">
             <h1>

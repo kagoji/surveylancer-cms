@@ -147,6 +147,12 @@ class PushNotifyController extends Controller
 
         $data['page_title'] = $this->page_title;
         $data['page_desc'] = $this->page_desc;
+
+//        echo '<pre>';
+//        print_r($all_content);
+//        exit;
+
+
         return view('pages.push.all-push-list',$data);
     }
 
