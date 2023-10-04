@@ -1159,6 +1159,28 @@ Route::get('/app-tokenDD', function () {
       // echo "$decrypToken";
 });
 
+
+### Cash Clear ####
+
+Route::get('/portal-cache-clear',function(){
+
+    try {
+
+        $exitCode = Artisan::call('config:cache');
+        $exitCode = Artisan::call('cache:clear');
+        $exitCode = Artisan::call('view:clear');
+
+        echo "cache clear successfully completed";
+
+
+    } catch (\Exception $e) {
+        $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
+        echo $$message;
+    }
+
+
+});
+
 ##################### END OF Common Auth #######################################
 
 

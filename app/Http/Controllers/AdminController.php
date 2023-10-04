@@ -369,6 +369,14 @@ class AdminController extends Controller
                 ->whereNotIn('user_role',array('app','participate',''))
                 ->orderBy('id','desc')
                 ->paginate(20);
+            $participate = \DB::table('users')
+                ->whereIn('user_role',array('app','participate',''))
+                ->orderBy('id','desc')
+                ->paginate(20);
+
+            $data['participates'] = $participate;
+
+            $participate->setPath(url('/admin/user/management?tab=participate'));
 
 //            return $data['user_info'];
             return view('pages.admin.user-management',$data);
@@ -376,6 +384,8 @@ class AdminController extends Controller
             return redirect('admin/dashboard')->with('errormessage',"Request Wrong Url");
         }
     }
+
+
     /**
      * Creating new User
      * insert user meta data if data input else insert null to user meta table.
