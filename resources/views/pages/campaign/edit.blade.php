@@ -259,16 +259,20 @@
                                 <strong>Police Station</strong>
                             </label>
 
-                            <?php $postcode_array = explode(",", $edit->campaign_postcode);
+                            @php
+                            
+                                    $postcode_array = explode(",", $edit->campaign_postcode);
                                     array_unshift($postcode_array, "0");
                                     
-                            ?>
+                            @endphp
                             <div class="formInput col-sm-6" id="campaign_postcode_div">
                                
                                 <select name="campaign_postcode[]" id="campaign_postcode"  class="form-control" multiple>
                                     
                                     @forelse($postcodes as $key=>$postcode)
-                                        <?php $selected = (array_search($postcode->postCode,$postcode_array) ? 'selected="selected"' : ''); ?>
+                                        @php    
+                                            $selected = (array_search($postcode->postCode,$postcode_array) ? 'selected="selected"' : '');
+                                        @endphp
                                         <option value="{{$postcode->postCode}}" {{$selected}}>{{ucfirst($postcode->postOffice)}}({{$postcode->postCode}})</option>
                                     @empty
                                         <option value="">Empty</option>
@@ -306,13 +310,13 @@
                             </label>
                             <div class="col-sm-9">
                                 <div class="fileupload fileupload-new" data-provides="fileupload">
-                                    <?php
+                                    @php 
                                     if ($edit->campaign_image != '') {
                                         $campaign_image = $edit->campaign_image;
                                     } else {
                                         $campaign_image = '/images/default.jpg';
                                     }
-                                    ?>
+                                    @endphp
                                     <div class="fileupload-new thumbnail" style="width: 150px; height: 150px;">
                                         <img width="150px" height="150px" src="{{asset($campaign_image)}}" alt="">
                                     </div>
