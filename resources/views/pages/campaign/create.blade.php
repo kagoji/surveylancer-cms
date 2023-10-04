@@ -161,7 +161,7 @@
 
                                                         @if(!empty($all_requester))
                                                         @foreach($all_requester as $key =>$list)
-                                                            <option value="{{$list->id}}">{{$list->requester_name}}  {{$list->requester_mobile}}</option>
+                                                            <option value="{{$list->id}}">{{$list->name}}  {{$list->user_mobile}}</option>
                                                             <!-- <input type="hidden" class="form-control" name="campaign_requester_name" value="{{$list->requester_name}}">
                                                             <input type="hidden" class="form-control" name="campaign_requester_mobile" value="{{$list->requester_mobile}}"> -->
                                                         @endforeach

@@ -76,7 +76,7 @@ class CampaignController extends Controller
      *********************************************/
     public function Create()
     {
-        $data['all_requester'] = \App\Requester::where('requester_status','1')->orderby('id','desc')->get();
+        $data['all_requester'] = \App\User::where('user_role','client')->where('status','active')->orderby('id','desc')->get();
         $data['districts'] = DB::table('districts')->orderBy('district_name')->get();
         $data['all_category'] = \App\Category::where('category_status','1')->orderby('id','desc')->get();
         $data['template_category'] = \App\TemplateCategory::where('template_category_status','1')->orderby('id','desc')->get();
@@ -122,11 +122,11 @@ class CampaignController extends Controller
 
                 $campaign_requester_id=$request->input('campaign_requester_id');
 
-                $requester_info = \App\Requester::where('id',$campaign_requester_id)->first();
+                $requester_info = \App\User::where('user_role','client')->where('id',$campaign_requester_id)->first();
 
                 if(!empty($requester_info)){
-                    $campaign_requester_name=$requester_info->requester_name;
-                    $campaign_requester_mobile=$requester_info->requester_mobile;
+                    $campaign_requester_name=$requester_info->name;
+                    $campaign_requester_mobile=$requester_info->user_mobile;
                 }else{
                     return redirect()->back()->with('errormessage','Something wrong happend in campaign Upload');
                 }
