@@ -239,41 +239,42 @@
                                 <strong>Campaign Zone List</strong>
                             </label>
                             <div class="col-sm-4">
-
-                                <?php $zone_array = explode(",", $edit->campaign_zone);
-                                array_unshift($zone_array, "0");
-                                ?>
-                                <select id="campaign_zone" onchange="getSubDistrictCodeForProfile()" name="campaign_zone[]" required multiple class="form-control" >
-                                    @forelse($districts as $key=>$district)
-                                        <?php $selected = (array_search($district->district_name,$zone_array) ? 'selected="selected"' : ''); ?>
-                                        <option value="{{$district->district_name}}" {{$selected}}>{{$district->district_name}}</option>
+                                @php
+                                    $zone_array = explode(",", $edit->campaign_zone);
+                                    array_unshift($zone_array, "0");
+                                @endphp
+                                <select id="campaign_zone" onchange="getSubDistrictCodeForProfile()" name="campaign_zone[]" required multiple class="form-control">
+                                    @forelse($districts as $key => $district)
+                                        @php
+                                            $selected = (in_array($district->district_name, $zone_array) ? 'selected' : '');
+                                        @endphp
+                                        <option value="{{ $district->district_name }}" {{ $selected }}>{{ $district->district_name }}</option>
                                     @empty
                                         <option value="">Empty</option>
                                     @endforelse
                                 </select>
                             </div>
-                        </div>
+                        </div>                        
 
                         <div class="form-group">
                             <label class="col-sm-2 control-label">
                                 <strong>Police Station</strong>
                             </label>
-
-                            @php
                             
-                                    $postcode_array = explode(",", $edit->campaign_postcode);
-                                    array_unshift($postcode_array, "0");
-                                    
+                            @php
+                                $postcode_array = explode(",", $edit->campaign_postcode);
+                                array_unshift($postcode_array, "0");
                             @endphp
+                            
                             <div class="formInput col-sm-6" id="campaign_postcode_div">
-                               
-                                <select name="campaign_postcode[]" id="campaign_postcode"  class="form-control" multiple>
-                                    
-                                    @forelse($postcodes as $key=>$postcode)
-                                        @php    
-                                            $selected = (array_search($postcode->postCode,$postcode_array) ? 'selected="selected"' : '');
+                                <select name="campaign_postcode[]" id="campaign_postcode" class="form-control" multiple>
+                                    @forelse($postcodes as $key => $postcode)
+                                        @php
+                                            $selected = (in_array($postcode->postCode, $postcode_array) ? 'selected' : '');
                                         @endphp
-                                        <option value="{{$postcode->postCode}}" {{$selected}}>{{ucfirst($postcode->postOffice)}}({{$postcode->postCode}})</option>
+                                        <option value="{{ $postcode->postCode }}" {{ $selected }}>
+                                            {{ ucfirst($postcode->postOffice) }} ({{ $postcode->postCode }})
+                                        </option>
                                     @empty
                                         <option value="">Empty</option>
                                     @endforelse
