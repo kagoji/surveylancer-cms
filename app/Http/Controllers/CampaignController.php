@@ -295,7 +295,7 @@ class CampaignController extends Controller
         $data['edit'] = \App\Campaign::where('id', $id)->first();
         $data['districts'] = DB::table('districts')->orderBy('district_name')->get();
         $data['postcodes'] = DB::table('postcodes')->orderBy('postCode')->get();
-        $data['all_requester'] = \App\Requester::where('requester_status','1')->orderby('id','desc')->get();
+        $data['all_requester'] = \App\User::where('user_role','client')->where('status','active')->orderby('id','desc')->get();
         $data['all_category'] = \App\Category::where('category_status','1')->orderby('id','desc')->get();
         $data['page_title'] = $this->page_title;
         $data['page_desc'] = $this->page_desc;
@@ -338,11 +338,11 @@ class CampaignController extends Controller
 
                 $campaign_requester_id=$request->input('campaign_requester_id');
 
-                $requester_info = \App\Requester::where('id',$campaign_requester_id)->first();
+                $requester_info = \App\User::where('user_role','client')->where('id',$campaign_requester_id)->first();
 
                 if(!empty($requester_info)){
-                    $campaign_requester_name=$requester_info->requester_name;
-                    $campaign_requester_mobile=$requester_info->requester_mobile;
+                    $campaign_requester_name=$requester_info->name;
+                    $campaign_requester_mobile=$requester_info->user_mobile;
                 }else{
                     return redirect()->back()->with('errormessage','Something wrong happend in campaign Upload');
                 }
@@ -390,12 +390,21 @@ class CampaignController extends Controller
                 $data['campaign_total_num_of_zone']=$request->input('campaign_total_num_of_zone');
                 $data['campaign_cost_for_surveyer']=$request->input('campaign_cost_for_surveyer');
                 $data['campaign_description']=$request->input('campaign_description');
-                $data['campaign_is_in_general']=!empty($request->input('campaign_is_in_general')) && ($request->input('campaign_is_in_general') != '')? $request->input('campaign_is_in_general') : 0;
+
+               /* $data['campaign_is_in_general']=!empty($request->input('campaign_is_in_general')) && ($request->input('campaign_is_in_general') != '')? $request->input('campaign_is_in_general') : 0;
                 $data['is_paid_campaign']=!empty($request->input('is_paid_campaign')) && ($request->input('is_paid_campaign') != '')? $request->input('is_paid_campaign') : 0;
                 $data['is_hidden_campaign']=!empty($request->input('is_hidden_campaign')) && ($request->input('is_hidden_campaign') != '')? $request->input('is_hidden_campaign') : 0;
                 $data['is_disclose']=!empty($request->input('is_disclose')) && ($request->input('is_disclose') != '')? $request->input('is_disclose') : 0;
                 $data['is_kiosk']= !empty($request->input('is_kiosk')) && ($request->input('is_kiosk') != '')? $request->input('is_kiosk') : 0;
                 $data['is_conditional_question']= !empty($request->input('is_conditional_question')) && ($request->input('is_conditional_question') != '')? $request->input('is_conditional_question') : 0;
+                */
+
+                $data['campaign_is_in_general'] = $request->input('campaign_is_in_general')?? 0;
+                $data['is_paid_campaign'] = $request->input('is_paid_campaign')?? 0;
+                $data['is_hidden_campaign'] = $request->input('is_hidden_campaign')?? 0;
+                $data['is_disclose'] = $request->input('is_disclose')?? 0;
+                $data['is_conditional_question'] = $request->input('is_conditional_question')?? 0;
+
                 $data['target_user_type']=$request->input('target_user_type');
                 $data['campaign_image'] = $campaign_image;
                 $data['campaign_updated_by'] = \Auth::user()->id;
