@@ -122,7 +122,41 @@
 			                                              id="question" method="post" role="form" enctype="multipart/form-data">
 			                                            <input type="hidden" name="_token" value="{{csrf_token()}}">
 			                                            <input type="hidden" name="question_campaign_id" value="{{isset($_GET['question_campaign_id'])? $_GET['question_campaign_id'] : ''}}">
-			                                            <div class="form-group">
+			                                            
+                                                        <div class="form-group">
+                                                            <label class="col-sm-12 text-left">
+                                                                <strong>Question Answer Type</strong>
+                                                                <span class="symbol required" aria-required="true"></span>
+                                                            </label>
+                                                            <div class="col-sm-12">
+                                                                <select id="option_image" class="form-control search-select" name="question_answer_type">
+                                                                    <option value="">&nbsp;Please Select a Type</option>
+                                                                    <option value="mcq">Question with single answer</option>
+                                                                    <option value="checkbox">Question With multiple answer</option>
+                                                                    <option value="rating">Classification according to grade between 1 to 10</option>
+                                                                    <option value="dropdown">List Option With Drop-down</option>
+                                                                    <option value="image">Question Option With Image</option>
+                                                                    <option value="slider">Range Between 1 to 10</option>
+                                                                </select>
+                                                            </div>
+                                                        </div>
+
+                                                        <div class="form-group">
+                                                            <label class="col-sm-12 text-left">
+                                                                <strong>Question Type</strong>
+                                                                <span class="symbol required" aria-required="true"></span>
+                                                            </label>
+                                                            <div class="col-sm-12">
+                                                                <select id="form-field-select-3" class="form-control search-select" name="question_type">
+                                                                    <option value="">&nbsp;Please Select a Type</option>
+                                                                    <option value="multi">Multi</option>
+                                                                    <option value="single">Single</option>
+                                                                </select>
+                                                            </div>
+                                                        </div>
+                                                        
+                                                        
+                                                        <div class="form-group">
 			                                                <label class="col-sm-12 text-left">
 			                                                    <strong>Text Description</strong>
 			                                                </label>

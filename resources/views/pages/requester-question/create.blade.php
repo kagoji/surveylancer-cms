@@ -669,7 +669,7 @@
                                                 </div>
                                             </div> -->
 
-                                            <div class="form-group">
+                                            <!-- <div class="form-group">
                                                 <label class="col-sm-3 control-label">
                                                     <strong>Question Special</strong>
                                                     <span class="symbol required" aria-required="true"></span>
@@ -678,7 +678,8 @@
                                                     <input type="radio" name="question_special" value="1"> Yes<br>
                                                     <input type="radio" name="question_special" value="0" checked=""> No
                                                 </div>
-                                            </div>
+                                            </div> -->
+                                            <input type="hidden" name="question_special" value="0"> 
 
 
                                             <div class="form-group">

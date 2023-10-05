@@ -784,6 +784,7 @@ class QuestionController extends Controller
     {
         $v = \Validator::make($request->all(), [
             'question_campaign_id' => 'required',
+            'question_answer_type' => 'required',
             'text_description' => 'max:190',
         ]);
 
@@ -809,28 +810,29 @@ class QuestionController extends Controller
                 $text_description=$request->input('text_description');
 
                 $final_text_description=nl2br($text_description);
+         
                 $all_option_info =explode('<br />', $final_text_description);
-
-                $question_title = isset($all_option_info[0])? $all_option_info[0] : '';
-                $question_option_1 = isset($all_option_info[1])? $all_option_info[1] : '';
-                $question_option_2 = isset($all_option_info[2])? $all_option_info[2] : '';
-                $question_option_3 = isset($all_option_info[3])? $all_option_info[3] : '';
-                $question_option_4 = isset($all_option_info[4])? $all_option_info[4] : '';
-                $question_option_5 = isset($all_option_info[5])? $all_option_info[5] : '';
-                $question_option_6 = isset($all_option_info[6])? $all_option_info[6] : '';
-                $question_option_7 = isset($all_option_info[7])? $all_option_info[7] : '';
-                $question_option_8 = isset($all_option_info[8])? $all_option_info[8] : '';
-                $question_option_9 = isset($all_option_info[9])? $all_option_info[9] : '';
-                $question_option_10 = isset($all_option_info[10])? $all_option_info[10] : '';
-                $question_option_11 = isset($all_option_info[11])? $all_option_info[11] : '';
+           
+                $question_title = isset($all_option_info[0])? trim($all_option_info[0] ): '';
+                $question_option_1 = isset($all_option_info[1])? trim($all_option_info[1] ): '';
+                $question_option_2 = isset($all_option_info[2])? trim($all_option_info[2] ): '';
+                $question_option_3 = isset($all_option_info[3])? trim($all_option_info[3] ): '';
+                $question_option_4 = isset($all_option_info[4])? trim($all_option_info[4] ): '';
+                $question_option_5 = isset($all_option_info[5])? trim($all_option_info[5] ): '';
+                $question_option_6 = isset($all_option_info[6])? trim($all_option_info[6] ): '';
+                $question_option_7 = isset($all_option_info[7])? trim($all_option_info[7] ): '';
+                $question_option_8 = isset($all_option_info[8])? trim($all_option_info[8] ): '';
+                $question_option_9 = isset($all_option_info[9])? trim($all_option_info[9] ): '';
+                $question_option_10 = isset($all_option_info[10])? trim($all_option_info[10]) : '';
+                $question_option_11 = isset($all_option_info[11])? trim($all_option_info[11]) : '';
 
                 if(empty($question_title) || empty($question_option_1) || empty($question_option_2)){
                     return redirect()->back()->with('errormessage','Invalid title or option');
                 }
 
                 $data['question_title']=$question_title;
-                $data['question_type']='single';
-                $data['answer_type']='mcq';
+                $data['question_type']= $request->input('question_answer_type');
+                $data['answer_type']= $request->input('question_type');
                 $data['question_campaign_name']=$question_campaign_name;
                 $data['question_campaign_id']=$question_campaign_id;
                 $data['question_position']=$question_position;

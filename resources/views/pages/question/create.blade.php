@@ -103,21 +103,20 @@
                                                 <div class="col-sm-6">
                                                     <select id="option_image" class="form-control search-select" name="question_answer_type">
                                                         <option value="">&nbsp;Please Select a Type</option>
-                                                        <option value="mcq">MCQ</option>
-                                                        <option value="rating">Rating</option>
-                                                        <option value="matrix">Matrix</option>
-                                                        <option value="dropdown">Dropdown</option>
-                                                        <option value="image">Image</option>
-                                                        <option value="flash_image">Flash Image</option>
-                                                        <option value="slider">Slider</option>
-                                                        <option value="text">Text</option>
-                                                        <option value="audio">Audio</option>
+                                                        <option value="mcq">Question with single answer</option>
+                                                        <option value="checkbox">Question With multiple answer</option>
+                                                        <option value="rating">Classification according to grade between 1 to 10</option>
+
+                                                        <option value="dropdown">List Option With Drop-down</option>
+                                                        <option value="image">Question Option With Image</option>
+                                                        
+                                                        <option value="slider" selected="">Range Between 1 to 10</option>
                                                     </select>
                                                 </div>
                                             </div>
 
 
-                                            <div class="form-group setbox">
+                                            <!-- <div class="form-group setbox">
                                                 <label class="col-sm-3 control-label">
                                                     <strong>Matrix Question Set</strong>
                                                 </label>
@@ -136,9 +135,9 @@
                                                         <option value="J">J</option>
                                                     </select>
                                                 </div>
-                                            </div>
+                                            </div> -->
 
-                                            <div class="form-group setbox2">
+                                            <!-- <div class="form-group setbox2">
                                                 <label class="col-sm-3 control-label">
                                                     <strong>Is Matrix Title?</strong>
                                                 </label>
@@ -158,7 +157,7 @@
                                                 <div class="col-sm-6">
                                                     <input type="text" class="form-control" name="matrix_set_title">
                                                 </div>
-                                            </div>
+                                            </div> -->
 
 
                                             <!-- <div class="form-group setsingle">
@@ -689,7 +688,7 @@
                                                 </div>
                                             </div> -->
 
-                                            <div class="form-group">
+                                            <!-- <div class="form-group">
                                                 <label class="col-sm-3 control-label">
                                                     <strong>Question Special</strong>
                                                     <span class="symbol required" aria-required="true"></span>
@@ -698,8 +697,8 @@
                                                     <input type="radio" name="question_special" value="1"> Yes<br>
                                                     <input type="radio" name="question_special" value="0" checked=""> No
                                                 </div>
-                                            </div>
-
+                                            </div> -->
+                                            <input type="hidden" name="question_special" value="0"> 
                                             <div class="form-group">
                                                 <label class="col-sm-3 control-label">
                                                     <strong>Question Description</strong>
