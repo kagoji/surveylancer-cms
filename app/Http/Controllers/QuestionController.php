@@ -831,8 +831,8 @@ class QuestionController extends Controller
                 }
 
                 $data['question_title']=$question_title;
-                $data['question_type']= $request->input('question_answer_type');
-                $data['answer_type']= $request->input('question_type');
+                $data['question_type']= $request->input('question_type');
+                $data['answer_type']= $request->input('question_answer_type');
                 $data['question_campaign_name']=$question_campaign_name;
                 $data['question_campaign_id']=$question_campaign_id;
                 $data['question_position']=$question_position;
