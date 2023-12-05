@@ -292,6 +292,18 @@
                             </div>
                         </div>
 
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label">
+                                <strong>Login status required</strong>
+                            </label>
+                            <div class="col-sm-4">
+                                <select class="form-control search-select" name="is_login_required" id="is_login_required" required>
+                                    <option {{($edit->is_login_required == 0) ? 'selected' : ''}} value="0">Login not required</option>
+                                    <option {{($edit->is_login_required == 1) ? 'selected' : ''}} value="1">Login required</option>
+                                </select>
+                            </div>
+                        </div>
+
 
                         <div class="form-group">
                             <label class="col-sm-2 control-label">
