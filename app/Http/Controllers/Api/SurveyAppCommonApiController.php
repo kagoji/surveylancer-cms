@@ -109,6 +109,7 @@ class SurveyAppCommonApiController extends Controller
                 $temp['is_disclose'] = $campaign->is_disclose;
                 $temp['is_conditional_question'] = $campaign->campaign_status;
                 $temp['is_visited'] = System::MultiArraySearchForValue($campaign->campaign_id, $is_visited)?1:0;
+                $temp['is_login_required'] = $campaign->is_login_required;
 
                 $survey_list[]=$temp;
             }
