@@ -702,6 +702,60 @@ class SurveyAppCommonApiController extends Controller
      }
 
      /**
+     *  Survey Campaign Question Answer Audio File submit
+     *  @param $campaign_id
+     *  @return $file
+     */
+
+     public function appSurveyCampaignAudioQuestionAnswerSubmit(Request $request){
+        // return $request->all();
+        try{
+            $now = date('Y-m-d H:i:s');
+
+            $validator = Validator::make($request->all(),                     
+            [
+                // 'audio' => 'required|mimes:mp3,wav,ogg|max:20480',
+                'audio' => 'required|max:20480',
+            ],
+            [
+                'audio.required' => 'Please upload an audio file.',
+                // 'audio.mimes' => 'Only mp3, wav, and ogg files are allowed.',
+                'audio.max' => 'The audio file must not be larger than 20MB.',
+            ]);
+
+
+            if ($validator->fails()) {
+                \App\System::APILogWrite($request->all(),$this->validationErrorResponse($validator->errors(),400,$now));
+                return $this->validationErrorResponse($validator->errors(),400,$now);
+            }
+
+            if ($request->hasFile('audio')) {
+                $audio = $request->file('audio');
+                $random = rand(1,999999);
+
+                $fileName = $random.time().'_'.'recorded_audio.wav'; // Name for the uploaded file
+
+                // Move the uploaded file to the desired location
+                $audio->move(public_path('uploads'), $fileName);
+
+                $data = array();
+
+                $data['file_path'] = 'https://cms.surveylancer.com/uploads/'.$fileName;
+
+
+                \App\System::APILogWrite($request->all(),$this->successResponse($data,'Get Survey Campaign Question',200,$now));
+                return $this->successResponse($data,'Audio saved successfully',200,$now);                
+            }
+            return response()->json(['message' => 'No audio file received'], 400);
+        }catch(\Exception $e){
+            $message = "Message : " . $e->getMessage() . ", File : " . $e->getFile() . ", Line : " . $e->getLine();
+            System::ErrorLogWrite($message);
+            System::APILogWrite($request->all(),$this->errorResponse($message,400,$now));
+            return $this->errorResponse($e->getMessage(),400,$now);
+        }
+     }
+
+     /**
      *  Survey Campaign Question Answer submit
      *  @param $campaign_id
      *  @return $list

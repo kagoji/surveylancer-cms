@@ -22,6 +22,9 @@ use Illuminate\Support\Facades\Route;
 ### App V1
 ##################*/
 
+// Route::post('/survey/audio/question', array('as'=>'Survey Campaign Audio Question', 'uses'=>'Api\SurveyAppCommonApiController@appSurveyCampaignAudioQuestionAnswerSubmit'));
+
+
 Route::group(['prefix' => 'app/v1','middleware' => ['api','appToken']], function() {
 
     #ParticipateAccess Token
@@ -80,6 +83,7 @@ Route::group(['prefix' => 'app/v1','middleware' => ['api','appToken']], function
         #GetSurveyCampaignQuestion
         Route::get('/survey/campaign-{campaign_id}/question', array('as'=>'Survey Campaign Question', 'uses'=>'Api\SurveyAppCommonApiController@appSurveyCampaignQuestion'));
         Route::post('/survey/campaign-{campaign_id}/question/answer', array('as'=>'Survey Campaign Question Answer', 'uses'=>'Api\SurveyAppCommonApiController@appSurveyCampaignQuestionAnswerSubmit'));
+        Route::post('/survey/audio/question', array('as'=>'Survey Campaign Audio Question', 'uses'=>'Api\SurveyAppCommonApiController@appSurveyCampaignAudioQuestionAnswerSubmit'));
 
 
         #NotificationList
