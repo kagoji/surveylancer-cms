@@ -101,6 +101,7 @@ class CampaignController extends Controller
             'campaign_num_of_days' => 'required',
             'campaign_total_cost' => 'required',
             'campaign_target_user' => 'required',
+            'is_login_required' => 'required',
             'campaign_description' => 'max:191',
             // 'campaign_title' => 'required',
             // 'campaign_cost_for_surveyer' => 'required',
@@ -178,6 +179,7 @@ class CampaignController extends Controller
                 $data['is_kiosk']= !empty($request->input('is_kiosk')) && ($request->input('is_kiosk') != '')? $request->input('is_kiosk') : 0;
                 $data['is_conditional_question']= !empty($request->input('is_conditional_question')) && ($request->input('is_conditional_question') != '')? $request->input('is_conditional_question') : 0;
                 $data['target_user_type']=$request->input('target_user_type');
+                $data['is_login_required']=$request->input('is_login_required');
                 $data['campaign_published_status']= 0;
                 $data['campaign_status']= 0;
                 $data['campaign_image'] = $campaign_image;
@@ -317,6 +319,7 @@ class CampaignController extends Controller
             'campaign_num_of_days' => 'required',
             'campaign_total_cost' => 'required',
             'campaign_target_user' => 'required',
+            'is_login_required' => 'required',
             'campaign_description' => 'max:191',
             // 'campaign_title' => 'required',
             // 'campaign_cost_for_surveyer' => 'required',
@@ -390,6 +393,7 @@ class CampaignController extends Controller
                 $data['campaign_total_num_of_zone']=$request->input('campaign_total_num_of_zone');
                 $data['campaign_cost_for_surveyer']=$request->input('campaign_cost_for_surveyer');
                 $data['campaign_description']=$request->input('campaign_description');
+                $data['is_login_required']=$request->input('is_login_required');
 
                /* $data['campaign_is_in_general']=!empty($request->input('campaign_is_in_general')) && ($request->input('campaign_is_in_general') != '')? $request->input('campaign_is_in_general') : 0;
                 $data['is_paid_campaign']=!empty($request->input('is_paid_campaign')) && ($request->input('is_paid_campaign') != '')? $request->input('is_paid_campaign') : 0;

@@ -363,6 +363,19 @@
 
                                             <div class="form-group">
                                                 <label class="col-sm-2 control-label">
+                                                    <strong>Login status required </strong>
+                                                    <span class="symbol required" aria-required="true"></span>
+                                                </label>
+                                                <div class="col-sm-6">
+                                                    <select class="form-control search-select" name="is_login_required" id="is_login_required" required>
+                                                        <option value="0">Login not required</option>
+                                                        <option value="1">Login required</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+
+                                            <div class="form-group">
+                                                <label class="col-sm-2 control-label">
                                                     <strong>Description</strong>
                                                 </label>
                                                 <div class="col-sm-6">
