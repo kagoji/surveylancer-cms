@@ -70,6 +70,8 @@ class SurveyAppCommonApiController extends Controller
                         ->where('campaign_tbl.is_hidden_campaign','!=', 1)
                         ->whereDate('campaign_tbl.campaign_end_date','>=', $current_date);
                 })
+                // ->select('campaign_tbl.id AS campaign_id', 'campaign_tbl.campaign_category', 'campaign_tbl.campaign_title', 'campaign_tbl.campaign_name', 'campaign_tbl.campaign_requester_name', 'campaign_tbl.campaign_start_date', 'campaign_tbl.campaign_end_date', 'campaign_tbl.campaign_image', 'campaign_tbl.campaign_description', 'campaign_tbl.campaign_target_user', 'campaign_tbl.campaign_for', 'campaign_tbl.campaign_status', 'campaign_tbl.is_disclose', 'category_tbl.category_name', 'category_tbl.id AS category_id','campaign_tbl.is_conditional_question')
+                #login required condition add
                 ->select('campaign_tbl.id AS campaign_id', 'campaign_tbl.campaign_category', 'campaign_tbl.campaign_title', 'campaign_tbl.campaign_name', 'campaign_tbl.campaign_requester_name', 'campaign_tbl.campaign_start_date', 'campaign_tbl.campaign_end_date', 'campaign_tbl.campaign_image', 'campaign_tbl.campaign_description', 'campaign_tbl.campaign_target_user', 'campaign_tbl.campaign_for', 'campaign_tbl.campaign_status', 'campaign_tbl.is_disclose', 'category_tbl.category_name', 'category_tbl.id AS category_id','campaign_tbl.is_conditional_question','campaign_tbl.is_login_required')
                 ->orderBy('campaign_tbl.id', 'DESC')
                 ->get();
@@ -109,6 +111,7 @@ class SurveyAppCommonApiController extends Controller
                 $temp['is_disclose'] = $campaign->is_disclose;
                 $temp['is_conditional_question'] = $campaign->campaign_status;
                 $temp['is_visited'] = System::MultiArraySearchForValue($campaign->campaign_id, $is_visited)?1:0;
+                #login required condition add
                 $temp['is_login_required'] = $campaign->is_login_required;
 
                 $survey_list[]=$temp;
@@ -505,6 +508,8 @@ class SurveyAppCommonApiController extends Controller
                     ->whereDate('campaign_tbl.campaign_end_date','>=', $current_date)
                     ->join('category_tbl', 'campaign_tbl.campaign_category', '=', 'category_tbl.id')
                     ->select('campaign_tbl.*', 'category_tbl.category_name', 'category_tbl.id AS category_id')
+                    // ->select('campaign_tbl.id AS campaign_id', 'campaign_tbl.campaign_title', 'campaign_tbl.campaign_name', 'campaign_tbl.campaign_requester_name', 'campaign_tbl.campaign_start_date', 'campaign_tbl.campaign_end_date', 'campaign_tbl.campaign_image', 'campaign_tbl.campaign_description', 'campaign_tbl.campaign_target_user', 'campaign_tbl.campaign_for', 'campaign_tbl.campaign_status', 'campaign_tbl.is_disclose', 'category_tbl.category_name', 'category_tbl.id AS category_id','campaign_tbl.is_conditional_question')
+                    #login required condition add
                     ->select('campaign_tbl.id AS campaign_id', 'campaign_tbl.campaign_title', 'campaign_tbl.campaign_name', 'campaign_tbl.campaign_requester_name', 'campaign_tbl.campaign_start_date', 'campaign_tbl.campaign_end_date', 'campaign_tbl.campaign_image', 'campaign_tbl.campaign_description', 'campaign_tbl.campaign_target_user', 'campaign_tbl.campaign_for', 'campaign_tbl.campaign_status', 'campaign_tbl.is_disclose', 'category_tbl.category_name', 'category_tbl.id AS category_id','campaign_tbl.is_conditional_question','campaign_tbl.is_login_required')
                     ->first();
              
@@ -637,8 +642,9 @@ class SurveyAppCommonApiController extends Controller
 
                 }else{
                     #FirstQuestion
+                    // $survey_question_info = Question::where('question_campaign_id', $campaign_id)->where('question_status', '1')->whereNotIn('answer_type',['matrix','flash_image','audio'])->orderby('question_position', 'asc')->first();
+                    #Audio type question open
                     $survey_question_info = Question::where('question_campaign_id', $campaign_id)->where('question_status', '1')->whereNotIn('answer_type',['matrix','flash_image'])->orderby('question_position', 'asc')->first();
-
                     if(!isset($survey_question_info->id))
                         throw new \Exception('Campaign Question missing');
                     
@@ -653,6 +659,8 @@ class SurveyAppCommonApiController extends Controller
                 #GeneralCampaign
                 $app_campaign_question_count = Cache::remember('app_campaign_question_count_' .$campaign_id, 30, function () use ($campaign_id) {
                     
+                    // $total_question_count = Question::where('question_campaign_id',$campaign_id)->whereNotIn('answer_type',['matrix','flash_image','audio'])->count();
+                    #Audio type question open
                     $total_question_count = Question::where('question_campaign_id',$campaign_id)->whereNotIn('answer_type',['matrix','flash_image'])->count();
                     return $total_question_count;
     
@@ -842,8 +850,10 @@ class SurveyAppCommonApiController extends Controller
 
                 }else{
 
+                    // $question_count = Question::where('question_campaign_id',$campaign_id)->whereNotIn('answer_type',['matrix','flash_image','audio'])->count();
+                    // $total_earn_points = Question::where('question_campaign_id',$campaign_id)->whereNotIn('answer_type',['matrix','flash_image','audio'])->sum('question_points');
+                    #Audio type question open
                     $question_count = Question::where('question_campaign_id',$campaign_id)->whereNotIn('answer_type',['matrix','flash_image'])->count();
-
                     $total_earn_points = Question::where('question_campaign_id',$campaign_id)->whereNotIn('answer_type',['matrix','flash_image'])->sum('question_points');
                 }
                 
