@@ -96,7 +96,10 @@ class Question extends Model
      */
     public static function getAppServeyQuestionDataByMobile($campaign_id,$mobile){
 
-        $question = DB::select('select * from question_tbl where question_campaign_id=? AND answer_type NOT IN ("matrix","flash_image","audio") AND id NOT IN (select answer_question_id from question_answer_tbl where answer_participate_mobile=? AND answer_campaign_id=?)  ORDER BY question_tbl.id asc LIMIT ?', [$campaign_id,$mobile,$campaign_id,1]);
+        //$question = DB::select('select * from question_tbl where question_campaign_id=? AND answer_type NOT IN ("matrix","flash_image","audio") AND id NOT IN (select answer_question_id from question_answer_tbl where answer_participate_mobile=? AND answer_campaign_id=?)  ORDER BY question_tbl.id asc LIMIT ?', [$campaign_id,$mobile,$campaign_id,1]);
+        
+        #Audio Allow 19-05-2024
+        $question = DB::select('select * from question_tbl where question_campaign_id=? AND answer_type NOT IN ("matrix","flash_image") AND id NOT IN (select answer_question_id from question_answer_tbl where answer_participate_mobile=? AND answer_campaign_id=?)  ORDER BY question_tbl.id asc LIMIT ?', [$campaign_id,$mobile,$campaign_id,1]);
 
         return $question;
     }
@@ -110,7 +113,10 @@ class Question extends Model
      */
     public static function getAppServeyQuestionDataByDevice($campaign_id,$device_id){
 
-        $question = DB::select('select * from question_tbl where question_campaign_id=? AND answer_type NOT IN ("matrix","flash_image","audio")  AND id NOT IN (select answer_question_id from question_answer_tbl where answer_participate_anonymous=? AND answer_campaign_id=?)  ORDER BY question_tbl.id asc LIMIT ?', [$campaign_id,$device_id,$campaign_id,1]);
+        //$question = DB::select('select * from question_tbl where question_campaign_id=? AND answer_type NOT IN ("matrix","flash_image","audio")  AND id NOT IN (select answer_question_id from question_answer_tbl where answer_participate_anonymous=? AND answer_campaign_id=?)  ORDER BY question_tbl.id asc LIMIT ?', [$campaign_id,$device_id,$campaign_id,1]);
+        
+        #Audio Allow 19-05-2024
+        $question = DB::select('select * from question_tbl where question_campaign_id=? AND answer_type NOT IN ("matrix","flash_image")  AND id NOT IN (select answer_question_id from question_answer_tbl where answer_participate_anonymous=? AND answer_campaign_id=?)  ORDER BY question_tbl.id asc LIMIT ?', [$campaign_id,$device_id,$campaign_id,1]);
 
         return $question;
     }
