@@ -22,8 +22,6 @@ use Illuminate\Support\Facades\Route;
 ### App V1
 ##################*/
 
-// Route::post('/survey/audio/question', array('as'=>'Survey Campaign Audio Question', 'uses'=>'Api\SurveyAppCommonApiController@appSurveyCampaignAudioQuestionAnswerSubmit'));
-
 
 Route::group(['prefix' => 'app/v1','middleware' => ['api','appToken']], function() {
 

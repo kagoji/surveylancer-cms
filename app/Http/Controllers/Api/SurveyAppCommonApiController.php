@@ -253,7 +253,7 @@ class SurveyAppCommonApiController extends Controller
                     ->select('question_tbl.*','campaign_tbl.campaign_name')
                     ->count();
 
-
+                #Audio question count add
                 $total_participate_question = DB::table('question_tbl')
                     ->join('campaign_tbl', 'campaign_tbl.id', '=', 'question_tbl.question_campaign_id')
                     ->join('question_answer_tbl', 'question_answer_tbl.answer_question_id', '=', 'question_tbl.id')
@@ -274,7 +274,8 @@ class SurveyAppCommonApiController extends Controller
                         'question_answer_tbl.question_answer_option_9',
                         'question_answer_tbl.question_answer_option_10',
                         'question_answer_tbl.question_answer_option_11',
-                        'question_answer_tbl.question_answer_text_value'
+                        'question_answer_tbl.question_answer_text_value',
+                        'question_answer_tbl.question_answer_audio_value'
                     )
                     ->count();
 
@@ -775,8 +776,12 @@ class SurveyAppCommonApiController extends Controller
                 'question_type' => 'required|in:single,multi',
                 'question_answer_type' => 'required',
                 'question_answer_text_value' => '',
-                'question_answer_option_key' => 'required|array',
-                'question_answer_option_value' => 'required|array',
+                'question_answer_audio_value' => '',  //Audio validation add
+                'question_answer_option_key' => '',
+                'question_answer_option_value' => '',
+                // 'question_answer_option_key' => 'required|array',
+                // 'question_answer_option_value' => 'required|array',
+                'company_name' => 'required_if:is_company,1',
                 'latitude' => 'required_if:is_last,1',
                 'longitude' => 'required_if:is_last,1',
             ]);
@@ -839,6 +844,8 @@ class SurveyAppCommonApiController extends Controller
 
             if(isset($request->question_answer_type) && ($request->question_answer_type=='text')){
                 $question_answer_data['question_answer_text_value']= $request->question_answer_text_value;
+            }else if(isset($request->question_answer_type) && ($request->question_answer_type=='audio')){  //audio file save
+                $question_answer_data['question_answer_audio_value']= $request->question_answer_audio_value;
             }else{
                 foreach ($request->question_answer_option_value as $node => $answer) {
                     
