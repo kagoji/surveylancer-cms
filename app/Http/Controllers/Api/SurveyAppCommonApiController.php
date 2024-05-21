@@ -1041,8 +1041,11 @@ class SurveyAppCommonApiController extends Controller
             }
 
             #ProcessList
-            $survey_list=[];
+           
             if(count($campaign_list)>0){
+                $survey_list=[];
+                $count_visit = 0;
+                $count_not_visit = 0;
                 foreach($campaign_list as $campaign){
                     $temp=[];
                     $temp['push_message_id'] = $campaign->push_message_id;
@@ -1076,16 +1079,23 @@ class SurveyAppCommonApiController extends Controller
                 
                 $count_visit = count(array_filter($survey_list, function($item) {
                     return $item['is_visited'] === 1;
-                }));               
+                })); 
 
-            }           
+                $data['list']=$survey_list;
+                $data['visited']=$count_visit;
+                $data['not_visit']=$count_not_visit;  
+                \App\System::APILogWrite($request->all(),$this->successResponse($data,'Notification list',200,$now));
+                return $this->successResponse($data,'Notification list',200,$now);          
 
-            $data['list']=$survey_list;
-            $data['visited']=$count_visit;
-            $data['not_visit']=$count_not_visit; 
+            }else{
+                $message= 'No Notification Found';
+                System::APILogWrite($request->all(),$this->errorResponse($message,400,$now));
+                return $this->errorResponse($message,400,$now);
+            }        
+
+           
             
-            \App\System::APILogWrite($request->all(),$this->successResponse($data,'Notification list',200,$now));
-            return $this->successResponse($data,'Notification list',200,$now);
+            
             
 
         }catch(\Exception $e){
