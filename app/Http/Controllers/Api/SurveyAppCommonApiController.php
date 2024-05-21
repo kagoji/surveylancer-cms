@@ -1067,8 +1067,22 @@ class SurveyAppCommonApiController extends Controller
 
                     $survey_list[]=$temp;
                 }
-            }
+
+                #notification reach count
+
+                $count_not_visit = count(array_filter($survey_list, function($item) {
+                    return $item['is_visited'] === 0;
+                })); 
+                
+                $count_visit = count(array_filter($survey_list, function($item) {
+                    return $item['is_visited'] === 1;
+                }));               
+
+            }           
+
             $data['list']=$survey_list;
+            $data['visited']=$count_visit;
+            $data['not_visit']=$count_not_visit; 
             
             \App\System::APILogWrite($request->all(),$this->successResponse($data,'Notification list',200,$now));
             return $this->successResponse($data,'Notification list',200,$now);
