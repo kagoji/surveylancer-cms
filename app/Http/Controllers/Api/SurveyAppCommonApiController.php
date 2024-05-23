@@ -187,8 +187,8 @@ class SurveyAppCommonApiController extends Controller
             #Answer type and image value show
             $question_answer_info = QuestionAnswer::join('question_tbl', 'question_answer_tbl.answer_question_id', '=', 'question_tbl.id')
                     ->select('question_answer_tbl.*', 'question_tbl.answer_type as answer_type', 'question_tbl.question_option_1_image', 'question_tbl.question_option_2_image', 'question_tbl.question_option_3_image', 'question_tbl.question_option_4_image', 'question_tbl.question_option_5_image', 'question_tbl.question_option_6_image', 'question_tbl.question_option_7_image', 'question_tbl.question_option_8_image', 'question_tbl.question_option_9_image', 'question_tbl.question_option_10_image', 'question_tbl.question_option_11_image')
-                    ->where('answer_participate_mobile', $request->user->user_mobile)
-                    ->orderBy('id', 'ASC')
+                    ->where('question_answer_tbl.answer_participate_mobile', $request->user->user_mobile)
+                    ->orderBy('question_answer_tbl.id', 'ASC')
                     ->get();
 
               
