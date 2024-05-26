@@ -927,11 +927,21 @@ class SurveyAppCommonApiController extends Controller
                 #CampaignQuestionCheck
             
                 if($app_campaign_info->is_conditional_question==1){
-
+                    /* Omit 26-05-2024
                     $question_count = ConditionalQuestionDetails::where('conditional_question_campaign_id',$campaign_id)->count();
 
                     $total_earn_points = ConditionalQuestionDetails::where('conditional_question_campaign_id',$campaign_id)
                     ->leftJoin('question_tbl','conditional_question_details_tbl.conditional_question_id','question_tbl.id')->sum('question_tbl.question_points');
+                    */
+
+                    #Branch Last Question check 26-05-2024
+                    $last_question_exits = ConditionalQuestionDetails::where('conditional_question_id',$question_info->id)->where('conditional_question_campaign_id',$campaign_id)->first();
+
+                    if(isset($last_question_exits->id)){
+                        throw new \Exception('It is not a last question');
+
+
+
 
                 }else{
 
@@ -940,12 +950,16 @@ class SurveyAppCommonApiController extends Controller
                     #Audio type question open
                     $question_count = Question::where('question_campaign_id',$campaign_id)->whereNotIn('answer_type',['matrix','flash_image'])->count();
                     $total_earn_points = Question::where('question_campaign_id',$campaign_id)->whereNotIn('answer_type',['matrix','flash_image'])->sum('question_points');
+
+                    #General cmapaign check 26-05-2024
+                    if($question_count != $question_answer_count)
+                        throw new \Exception('It is not a last question');
                 }
                 
-           
+                /* Omit 26-05-2024
                 if($question_count != $question_answer_count)
                     throw new \Exception('It is not a last question');
-
+                */
 
                // $total_earn_points = Question::where('question_campaign_id',$campaign_id)->whereNotIn('answer_type',['matrix','flash_image','audio'])->sum('question_points');
 
