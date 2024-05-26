@@ -937,7 +937,7 @@ class SurveyAppCommonApiController extends Controller
                     #Branch Last Question check 26-05-2024
                     $last_question_exits = ConditionalQuestionDetails::where('conditional_question_id',$question_info->id)->where('conditional_question_campaign_id',$campaign_id)->first();
 
-                    if(isset($last_question_exits->id)){
+                    if(isset($last_question_exits->id))
                         throw new \Exception('It is not a last question');
 
 
