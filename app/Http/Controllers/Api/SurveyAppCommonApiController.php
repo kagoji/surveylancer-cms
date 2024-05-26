@@ -70,6 +70,8 @@ class SurveyAppCommonApiController extends Controller
                         ->where('campaign_tbl.is_hidden_campaign','!=', 1)
                         ->whereDate('campaign_tbl.campaign_end_date','>=', $current_date);
                 })
+                // ->select('campaign_tbl.id AS campaign_id', 'campaign_tbl.campaign_category', 'campaign_tbl.campaign_title', 'campaign_tbl.campaign_name', 'campaign_tbl.campaign_requester_name', 'campaign_tbl.campaign_start_date', 'campaign_tbl.campaign_end_date', 'campaign_tbl.campaign_image', 'campaign_tbl.campaign_description', 'campaign_tbl.campaign_target_user', 'campaign_tbl.campaign_for', 'campaign_tbl.campaign_status', 'campaign_tbl.is_disclose', 'category_tbl.category_name', 'category_tbl.id AS category_id','campaign_tbl.is_conditional_question')
+                #login required condition add
                 ->select('campaign_tbl.id AS campaign_id', 'campaign_tbl.campaign_category', 'campaign_tbl.campaign_title', 'campaign_tbl.campaign_name', 'campaign_tbl.campaign_requester_name', 'campaign_tbl.campaign_start_date', 'campaign_tbl.campaign_end_date', 'campaign_tbl.campaign_image', 'campaign_tbl.campaign_description', 'campaign_tbl.campaign_target_user', 'campaign_tbl.campaign_for', 'campaign_tbl.campaign_status', 'campaign_tbl.is_disclose', 'category_tbl.category_name', 'category_tbl.id AS category_id','campaign_tbl.is_conditional_question','campaign_tbl.is_login_required')
                 ->orderBy('campaign_tbl.id', 'DESC')
                 ->get();
@@ -109,6 +111,7 @@ class SurveyAppCommonApiController extends Controller
                 $temp['is_disclose'] = $campaign->is_disclose;
                 $temp['is_conditional_question'] = $campaign->campaign_status;
                 $temp['is_visited'] = System::MultiArraySearchForValue($campaign->campaign_id, $is_visited)?1:0;
+                #login required condition add
                 $temp['is_login_required'] = $campaign->is_login_required;
 
                 $survey_list[]=$temp;
@@ -179,7 +182,15 @@ class SurveyAppCommonApiController extends Controller
 
             #history_list
             $campaign_info = Campaign::where('id', $campaign_id)->first();
-            $question_answer_info = QuestionAnswer::where('answer_campaign_id', $campaign_id)->where('answer_participate_mobile', $request->user->user_mobile)->orderBy('id', 'ASC')->get();
+            // $question_answer_info = QuestionAnswer::where('answer_campaign_id', $campaign_id)->where('answer_participate_mobile', $request->user->user_mobile)->orderBy('id', 'ASC')->get();
+            
+            #Answer type and image value show
+            $question_answer_info = QuestionAnswer::join('question_tbl', 'question_answer_tbl.answer_question_id', '=', 'question_tbl.id')
+                    ->select('question_answer_tbl.*', 'question_tbl.answer_type as answer_type', 'question_tbl.question_option_1_image', 'question_tbl.question_option_2_image', 'question_tbl.question_option_3_image', 'question_tbl.question_option_4_image', 'question_tbl.question_option_5_image', 'question_tbl.question_option_6_image', 'question_tbl.question_option_7_image', 'question_tbl.question_option_8_image', 'question_tbl.question_option_9_image', 'question_tbl.question_option_10_image', 'question_tbl.question_option_11_image')
+                    ->where('answer_campaign_id', $campaign_id)
+                    ->where('question_answer_tbl.answer_participate_mobile', $request->user->user_mobile)
+                    ->orderBy('question_answer_tbl.id', 'ASC')
+                    ->get();
 
               
             $data['campaign_details']=isset($campaign_info) ? $campaign_info : [];
@@ -250,7 +261,7 @@ class SurveyAppCommonApiController extends Controller
                     ->select('question_tbl.*','campaign_tbl.campaign_name')
                     ->count();
 
-
+                #Audio question count add
                 $total_participate_question = DB::table('question_tbl')
                     ->join('campaign_tbl', 'campaign_tbl.id', '=', 'question_tbl.question_campaign_id')
                     ->join('question_answer_tbl', 'question_answer_tbl.answer_question_id', '=', 'question_tbl.id')
@@ -271,7 +282,8 @@ class SurveyAppCommonApiController extends Controller
                         'question_answer_tbl.question_answer_option_9',
                         'question_answer_tbl.question_answer_option_10',
                         'question_answer_tbl.question_answer_option_11',
-                        'question_answer_tbl.question_answer_text_value'
+                        'question_answer_tbl.question_answer_text_value',
+                        'question_answer_tbl.question_answer_audio_value'
                     )
                     ->count();
 
@@ -505,6 +517,8 @@ class SurveyAppCommonApiController extends Controller
                     ->whereDate('campaign_tbl.campaign_end_date','>=', $current_date)
                     ->join('category_tbl', 'campaign_tbl.campaign_category', '=', 'category_tbl.id')
                     ->select('campaign_tbl.*', 'category_tbl.category_name', 'category_tbl.id AS category_id')
+                    // ->select('campaign_tbl.id AS campaign_id', 'campaign_tbl.campaign_title', 'campaign_tbl.campaign_name', 'campaign_tbl.campaign_requester_name', 'campaign_tbl.campaign_start_date', 'campaign_tbl.campaign_end_date', 'campaign_tbl.campaign_image', 'campaign_tbl.campaign_description', 'campaign_tbl.campaign_target_user', 'campaign_tbl.campaign_for', 'campaign_tbl.campaign_status', 'campaign_tbl.is_disclose', 'category_tbl.category_name', 'category_tbl.id AS category_id','campaign_tbl.is_conditional_question')
+                    #login required condition add
                     ->select('campaign_tbl.id AS campaign_id', 'campaign_tbl.campaign_title', 'campaign_tbl.campaign_name', 'campaign_tbl.campaign_requester_name', 'campaign_tbl.campaign_start_date', 'campaign_tbl.campaign_end_date', 'campaign_tbl.campaign_image', 'campaign_tbl.campaign_description', 'campaign_tbl.campaign_target_user', 'campaign_tbl.campaign_for', 'campaign_tbl.campaign_status', 'campaign_tbl.is_disclose', 'category_tbl.category_name', 'category_tbl.id AS category_id','campaign_tbl.is_conditional_question','campaign_tbl.is_login_required')
                     ->first();
              
@@ -651,8 +665,9 @@ class SurveyAppCommonApiController extends Controller
 
                 }else{
                     #FirstQuestion
+                    // $survey_question_info = Question::where('question_campaign_id', $campaign_id)->where('question_status', '1')->whereNotIn('answer_type',['matrix','flash_image','audio'])->orderby('question_position', 'asc')->first();
+                    #Audio type question open
                     $survey_question_info = Question::where('question_campaign_id', $campaign_id)->where('question_status', '1')->whereNotIn('answer_type',['matrix','flash_image'])->orderby('question_position', 'asc')->first();
-
                     if(!isset($survey_question_info->id))
                         throw new \Exception('Campaign Question missing');
                     
@@ -669,6 +684,8 @@ class SurveyAppCommonApiController extends Controller
                 #GeneralCampaign
                 $app_campaign_question_count = Cache::remember('app_campaign_question_count_' .$campaign_id, 30, function () use ($campaign_id) {
                     
+                    // $total_question_count = Question::where('question_campaign_id',$campaign_id)->whereNotIn('answer_type',['matrix','flash_image','audio'])->count();
+                    #Audio type question open
                     $total_question_count = Question::where('question_campaign_id',$campaign_id)->whereNotIn('answer_type',['matrix','flash_image'])->count();
                     return $total_question_count;
     
@@ -710,6 +727,60 @@ class SurveyAppCommonApiController extends Controller
      }
 
      /**
+     *  Survey Campaign Question Answer Audio File submit
+     *  @param $campaign_id
+     *  @return $file
+     */
+
+     public function appSurveyCampaignAudioQuestionAnswerSubmit(Request $request){
+        // return $request->all();
+        try{
+            $now = date('Y-m-d H:i:s');
+
+            $validator = Validator::make($request->all(),                     
+            [
+                // 'audio' => 'required|mimes:mp3,wav,ogg|max:20480',
+                'audio' => 'required|max:20480',
+            ],
+            [
+                'audio.required' => 'Please upload an audio file.',
+                // 'audio.mimes' => 'Only mp3, wav, and ogg files are allowed.',
+                'audio.max' => 'The audio file must not be larger than 20MB.',
+            ]);
+
+
+            if ($validator->fails()) {
+                \App\System::APILogWrite($request->all(),$this->validationErrorResponse($validator->errors(),400,$now));
+                return $this->validationErrorResponse($validator->errors(),400,$now);
+            }
+
+            if ($request->hasFile('audio')) {
+                $audio = $request->file('audio');
+                $random = rand(1,999999);
+
+                $fileName = $random.time().'_'.'recorded_audio.wav'; // Name for the uploaded file
+
+                // Move the uploaded file to the desired location
+                $audio->move(public_path('uploads'), $fileName);
+
+                $data = array();
+
+                $data['file_path'] = 'https://cms.surveylancer.com/uploads/'.$fileName;
+
+
+                \App\System::APILogWrite($request->all(),$this->successResponse($data,'Get Survey Campaign Question',200,$now));
+                return $this->successResponse($data,'Audio saved successfully',200,$now);                
+            }
+            return response()->json(['message' => 'No audio file received'], 400);
+        }catch(\Exception $e){
+            $message = "Message : " . $e->getMessage() . ", File : " . $e->getFile() . ", Line : " . $e->getLine();
+            System::ErrorLogWrite($message);
+            System::APILogWrite($request->all(),$this->errorResponse($message,400,$now));
+            return $this->errorResponse($e->getMessage(),400,$now);
+        }
+     }
+
+     /**
      *  Survey Campaign Question Answer submit
      *  @param $campaign_id
      *  @return $list
@@ -729,8 +800,12 @@ class SurveyAppCommonApiController extends Controller
                 'question_type' => 'required|in:single,multi',
                 'question_answer_type' => 'required',
                 'question_answer_text_value' => '',
-                'question_answer_option_key' => 'required|array',
-                'question_answer_option_value' => 'required|array',
+                'question_answer_audio_value' => '',  //Audio validation add
+                'question_answer_option_key' => '',
+                'question_answer_option_value' => '',
+                // 'question_answer_option_key' => 'required|array',
+                // 'question_answer_option_value' => 'required|array',
+                'company_name' => 'required_if:is_company,1',
                 'latitude' => 'required_if:is_last,1',
                 'longitude' => 'required_if:is_last,1',
             ]);
@@ -793,6 +868,8 @@ class SurveyAppCommonApiController extends Controller
 
             if(isset($request->question_answer_type) && ($request->question_answer_type=='text')){
                 $question_answer_data['question_answer_text_value']= $request->question_answer_text_value;
+            }else if(isset($request->question_answer_type) && ($request->question_answer_type=='audio')){  //audio file save
+                $question_answer_data['question_answer_audio_value']= $request->question_answer_audio_value;
             }else{
                 foreach ($request->question_answer_option_value as $node => $answer) {
                     
@@ -858,8 +935,10 @@ class SurveyAppCommonApiController extends Controller
 
                 }else{
 
+                    // $question_count = Question::where('question_campaign_id',$campaign_id)->whereNotIn('answer_type',['matrix','flash_image','audio'])->count();
+                    // $total_earn_points = Question::where('question_campaign_id',$campaign_id)->whereNotIn('answer_type',['matrix','flash_image','audio'])->sum('question_points');
+                    #Audio type question open
                     $question_count = Question::where('question_campaign_id',$campaign_id)->whereNotIn('answer_type',['matrix','flash_image'])->count();
-
                     $total_earn_points = Question::where('question_campaign_id',$campaign_id)->whereNotIn('answer_type',['matrix','flash_image'])->sum('question_points');
                 }
                 
@@ -986,8 +1065,11 @@ class SurveyAppCommonApiController extends Controller
             }
 
             #ProcessList
-            $survey_list=[];
+           
             if(count($campaign_list)>0){
+                $survey_list=[];
+                $count_visit = 0;
+                $count_not_visit = 0;
                 foreach($campaign_list as $campaign){
                     $temp=[];
                     $temp['push_message_id'] = $campaign->push_message_id;
@@ -1012,11 +1094,32 @@ class SurveyAppCommonApiController extends Controller
 
                     $survey_list[]=$temp;
                 }
-            }
-            $data['list']=$survey_list;
+
+                #notification reach count
+
+                $count_not_visit = count(array_filter($survey_list, function($item) {
+                    return $item['is_visited'] === 0;
+                })); 
+                
+                $count_visit = count(array_filter($survey_list, function($item) {
+                    return $item['is_visited'] === 1;
+                })); 
+
+                $data['list']=$survey_list;
+                $data['visited']=$count_visit;
+                $data['not_visit']=$count_not_visit;  
+                \App\System::APILogWrite($request->all(),$this->successResponse($data,'Notification list',200,$now));
+                return $this->successResponse($data,'Notification list',200,$now);          
+
+            }else{
+                $message= 'No Notification Found';
+                System::APILogWrite($request->all(),$this->errorResponse($message,400,$now));
+                return $this->errorResponse($message,400,$now);
+            }        
+
+           
             
-            \App\System::APILogWrite($request->all(),$this->successResponse($data,'Notification list',200,$now));
-            return $this->successResponse($data,'Notification list',200,$now);
+            
             
 
         }catch(\Exception $e){

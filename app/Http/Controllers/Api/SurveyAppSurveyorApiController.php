@@ -139,7 +139,9 @@ class SurveyAppSurveyorApiController extends Controller
                     ->where('campaign_tbl.is_hidden_campaign','!=', 1)
                     ->whereDate('campaign_tbl.campaign_end_date','>=', $current_date)
                     ->join('category_tbl', 'campaign_tbl.campaign_category', '=', 'category_tbl.id')
-                    ->select('campaign_tbl.id AS campaign_id', 'campaign_tbl.campaign_category', 'campaign_tbl.campaign_title', 'campaign_tbl.campaign_name', 'campaign_tbl.campaign_image', 'category_tbl.id', 'category_tbl.category_name','campaign_tbl.is_conditional_question')
+                    // ->select('campaign_tbl.id AS campaign_id', 'campaign_tbl.campaign_category', 'campaign_tbl.campaign_title', 'campaign_tbl.campaign_name', 'campaign_tbl.campaign_image', 'category_tbl.id', 'category_tbl.category_name','campaign_tbl.is_conditional_question')
+                    #survey login required check
+                    ->select('campaign_tbl.id AS campaign_id', 'campaign_tbl.campaign_category', 'campaign_tbl.campaign_title', 'campaign_tbl.campaign_name', 'campaign_tbl.campaign_image', 'category_tbl.id', 'category_tbl.category_name','campaign_tbl.is_conditional_question','campaign_tbl.is_login_required')
                     ->orderBy('campaign_tbl.id', 'DESC')
                     ->take(5)
                     ->get();
