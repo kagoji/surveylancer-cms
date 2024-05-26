@@ -590,14 +590,16 @@ class SurveyAppCommonApiController extends Controller
     
                 });
 
-                #LastQuestionChek
+                /*#LastQuestionChek --omit from 26-05-2024
                 if(($total_answer_count+1)==($app_campaign_cond_question_count)){
                     $data['is_last'] = 1;
                 }else{
                     $data['is_last'] = 0;
                 }
-
                 $data['total_question'] = $app_campaign_cond_question_count;
+                */
+
+                
 
                 if($total_answer_count>0){
                     #LastQuestionAnswer
@@ -635,6 +637,18 @@ class SurveyAppCommonApiController extends Controller
                     
                     $data['question'] = $survey_question_info;
 
+                    #Branch Last Question check 26-05-2024
+                    $last_question_exits = ConditionalQuestionDetails::where('conditional_question_id',$survey_question_info->id)->where('conditional_question_campaign_id',$campaign_id)->first();
+
+                    if(!isset($last_question_exits->id)){
+                        $data['is_last'] = 1;
+                    }else{
+                        $data['is_last'] = 0;
+                    }
+
+                        
+
+
                 }else{
                     #FirstQuestion
                     $survey_question_info = Question::where('question_campaign_id', $campaign_id)->where('question_status', '1')->whereNotIn('answer_type',['matrix','flash_image'])->orderby('question_position', 'asc')->first();
@@ -642,10 +656,12 @@ class SurveyAppCommonApiController extends Controller
                     if(!isset($survey_question_info->id))
                         throw new \Exception('Campaign Question missing');
                     
-
+                    
                     $data['question'] = $survey_question_info;
                     
                 }
+                #Total Question check 26-05-2024
+                $data['total_question'] = $survey_question_info->question_position;
                 
                 
 
