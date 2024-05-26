@@ -930,9 +930,11 @@ class SurveyAppCommonApiController extends Controller
                     /* Omit 26-05-2024
                     $question_count = ConditionalQuestionDetails::where('conditional_question_campaign_id',$campaign_id)->count();
 
+                    
+                    */
+
                     $total_earn_points = ConditionalQuestionDetails::where('conditional_question_campaign_id',$campaign_id)
                     ->leftJoin('question_tbl','conditional_question_details_tbl.conditional_question_id','question_tbl.id')->sum('question_tbl.question_points');
-                    */
 
                     #Branch Last Question check 26-05-2024
                     $last_question_exits = ConditionalQuestionDetails::where('conditional_question_id',$question_info->id)->where('conditional_question_campaign_id',$campaign_id)->first();
