@@ -378,7 +378,7 @@ class CpvRequestController extends Controller
     }
 
     #Assign request to surveyer
-    public function assignRequest($request_id)
+    public function assignRequest($request_id) 
     {
         
         #Residence address
@@ -401,6 +401,7 @@ class CpvRequestController extends Controller
                 ->where('cpv_answer_option_type','text')
                 ->where('cpv_answer_question_title', 'District')
                 ->first();
+                
         $office_postal_code = CpvQuestionAnswerProvider::where('cpv_answers_request_id', $request_id)
                 ->where('cpv_answer_question_type',['office_address'])
                 ->where('cpv_answer_option_type','text')

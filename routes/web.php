@@ -836,7 +836,7 @@ Route::group(['middleware' => ['admin_auth']], function () {
       #################*/
 
       #getAllContent
-      Route::get('/cpv/bank/list', array( 'as' => 'Mange Cpv Bank','desc' => 'Entry & Edit','uses' => 'CpvBankController@cpvBankList'));
+      Route::get('/cpv/bank/list', array( 'as' => 'Mange Cpv Bank','desc' => 'Entry & Edit','uses' => 'CpvBankController@cpvBankList')); 
       #Store
       Route::post('/cpv/bank/save', array( 'as' => 'Cpv Bank Save','desc' => 'Entry & Edit','uses' => 'CpvBankController@Store'));
       #Edit

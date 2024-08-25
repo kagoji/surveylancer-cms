@@ -285,7 +285,7 @@
                                                     Mobile
                                                     <span class="symbol " aria-required="true"></span>
                                                 </label>
-                                                <input type="text" value="{{ old('user_mobile') }}" placeholder="User Mobile" class="form-control"
+                                                <input type="number" value="{{ old('user_mobile') }}" placeholder="User Mobile" class="form-control"
                                                        id="user_mobile" name="user_mobile"  >
                                             </div>
                                             <div class="form-group">

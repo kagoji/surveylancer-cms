@@ -33,7 +33,7 @@
 
                         <ul id="myTab" class="nav nav-tabs tab-bricky">
                             <li class="active">
-                                <a href="{{url('/admin/partner/list')}}">
+                                <a href="{{url('/admin/trafic/countdown')}}">
                                     <i class="green clip-feed"></i> Partner Trafic History
                                 </a>
                             </li>

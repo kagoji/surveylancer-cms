@@ -151,8 +151,8 @@
                                     <input type="text" name="cpv_question_option[]" placeholder="Add option" class="form-control">
                                 </div>
                                 <div class="col-md-2 bottons">
-                                    <div class="btn add">+</div>
-                                    <div class="btn remove">-</div>
+                                    <div class="btn add" style="background: rgb(231, 203, 169); margin-left: 9px;">+</div>
+                                    <div class="btn remove" style="background: rgb(243, 63, 8); margin-left: 9px;">-</div>
                                 </div>
                             </div>
                         </div>

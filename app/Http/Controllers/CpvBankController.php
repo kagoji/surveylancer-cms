@@ -41,7 +41,7 @@ class CpvBankController extends Controller
             $data['all_content'] = $all_content;
 
         } else{
-            $all_content= \App\CpvBank::orderBy('id','DESC')->paginate(2);
+            $all_content= \App\CpvBank::orderBy('id','DESC')->paginate(5);
             $all_content->setPath(url('/cpv/bank/list'));
             $pagination = $all_content->render();
             $data['perPage'] = $all_content->perPage();
