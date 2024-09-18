@@ -111,15 +111,19 @@
                                                     <input type="password" class="form-control" name="repeat_password">
                                                 </div>
                                             </div>
+
+
                                             <div class="form-group">
                                                 <label class="col-sm-3 control-label">
                                                     <strong>Surveyor Mobile</strong>
                                                     <span class="symbol required" aria-required="true"></span>
                                                 </label>
                                                 <div class="col-sm-6">
-                                                    <input value="{{ old('surveyer_mobile') }}" type="text" class="form-control" name="surveyer_mobile">
+                                                    <input value="{{ old('surveyer_mobile') }}" type="number" class="form-control" id="surveyer_mobile" name="surveyer_mobile">
                                                 </div>
                                             </div>
+
+
                                             <div class="form-group">
                                                 <label class="col-sm-3 control-label">
                                                     <strong>Surveyor Join Date</strong>
@@ -173,7 +177,7 @@
                                                     <span class="symbol required" aria-required="true"></span>
                                                 </label>
                                                 <div class="col-sm-4">
-                                                    <input value="{{ old('surveyer_nid') }}" type="text" class="form-control" name="surveyer_nid">
+                                                    <input value="{{ old('surveyer_nid') }}" type="number" class="form-control" name="surveyer_nid">
                                                 </div>
                                             </div>
 
@@ -233,6 +237,15 @@
     </div>
 @endsection
 @section('JScript')
+
+<script>
+    document.getElementById('surveyer_mobile').addEventListener('input', function () {
+      let value = this.value;
+      if (value.length > 11) {
+        this.value = value.slice(0, 11); // Limiting to 3 digits
+      }
+    });
+  </script>
     <script>
 
        /* $(function(){

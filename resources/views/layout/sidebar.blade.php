@@ -49,11 +49,11 @@
                                     All Users
                                 </a>
                             </li>
-                            <li>
+                            {{-- <li>
                                 <a href="{{url('admin/user/management/participate?tab=participate')}}">
                                     All Users
                                 </a>
-                            </li>
+                            </li> --}}
                             <!-- <li>
                                 <a href="{{url('change/password/by/admin')}}">
                                     User Password Change

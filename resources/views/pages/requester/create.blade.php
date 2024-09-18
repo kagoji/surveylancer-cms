@@ -108,7 +108,7 @@
                                                     <span class="symbol required" aria-required="true"></span>
                                                 </label>
                                                 <div class="col-sm-6">
-                                                    <input type="text" class="form-control" name="requester_mobile">
+                                                    <input type="number" id="requester_mobile" class="form-control" name="requester_mobile">
                                                 </div>
                                             </div>
                                             <div class="form-group">
@@ -158,7 +158,7 @@
                                                     <span class="symbol required" aria-required="true"></span>
                                                 </label>
                                                 <div class="col-sm-4">
-                                                    <input type="text" class="form-control" name="requester_nid">
+                                                    <input type="number" class="form-control" name="requester_nid">
                                                 </div>
                                             </div>
 
@@ -219,6 +219,14 @@
     </div>
 @endsection
 @section('JScript')
+<script>
+    document.getElementById('requester_mobile').addEventListener('input', function () {
+      let value = this.value;
+      if (value.length > 11) {
+        this.value = value.slice(0, 11); // Limiting to 3 digits
+      }
+    });
+  </script>
     <script>
         $(function () {
             $('#requester').validate({

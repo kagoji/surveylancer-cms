@@ -155,7 +155,7 @@ class SurveyerController extends Controller
     /********************************************
     ##  Create View
      *********************************************/
-    public function Create()
+    public function Create() 
     {
 //        $data['all_district']=\App\Common::AllDistrict();
         $data['all_district']=\DB::table('districts')->orderBy('district_name')->get();

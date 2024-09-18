@@ -718,8 +718,9 @@ Route::group(['middleware' => ['admin_auth']], function () {
       #trafic
       Route::get('/admin/trafic/countdown',array('as'=>'Trafic Countdown' , 'desc'=>'entry & edit', 'uses' =>'AdminPartnerController@getAdminAllContentCountdown'));
 
-      #Subscriber
+      #Subscriber 
       Route::get('/subscriber/list',array('as'=>'Subscriber List' , 'desc'=>'entry & edit', 'uses' =>'SubscriberControleer@getAllContent'));
+      Route::post('/subcriber/user/search',array('as'=>'Subscriber List' , 'desc'=>'entry & edit', 'uses' =>'SubscriberControleer@getAllSearchContent'));
 
 
       #SurveyCountSummery

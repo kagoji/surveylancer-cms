@@ -14,6 +14,16 @@
                     {{ Session::get('errormessage') }}
                 </div>
             @endif
+
+            <div>
+                <form method="POST" action="{{ url('subcriber/user/search') }}">
+                    <div class="form-group">
+                        <input type="hidden" name="_token" value="{{csrf_token()}}">
+                        <input name="subcriber_email" placeholder="Enter Email Address" required>
+                        <button type="submit">Search</button>                        
+                    </div>
+                </form>
+            </div>
             <div class="panel panel-default btn-squared">
                 <div class="panel-heading">
                     <i class="fa fa-external-link-square"></i>
@@ -35,7 +45,7 @@
                         <ul id="myTab" class="nav nav-tabs tab-bricky">
 
                             <li class="active">
-                                <a href="#">
+                                <a href="{{url('/subscriber/list')}}">
                                     <i class="green clip-feed"></i> Subscriber List
                                 </a>
                             </li>
