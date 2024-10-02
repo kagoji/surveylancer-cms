@@ -1,5 +1,20 @@
 @extends('layout.master')
 @section('content')
+<style>
+    /* Input arrow off */
+
+ /* Hide the spinners for WebKit browsers (Chrome, Safari, Edge) */
+ input[type="number"]::-webkit-outer-spin-button,
+ input[type="number"]::-webkit-inner-spin-button {
+     -webkit-appearance: none;
+     margin: 0;
+ }
+
+ /* Hide the spinners for Firefox */
+ input[type="number"] {
+     -moz-appearance: textfield;
+ }
+</style>
     <div class="row">
         <div class="col-md-12">
             <!-- start: FORM VALIDATION 2 PANEL -->

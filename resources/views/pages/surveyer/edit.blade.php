@@ -1,5 +1,20 @@
 @extends('layout.master')
 @section('content')
+<style>
+    /* Input arrow off */
+
+ /* Hide the spinners for WebKit browsers (Chrome, Safari, Edge) */
+ input[type="number"]::-webkit-outer-spin-button,
+ input[type="number"]::-webkit-inner-spin-button {
+     -webkit-appearance: none;
+     margin: 0;
+ }
+
+ /* Hide the spinners for Firefox */
+ input[type="number"] {
+     -moz-appearance: textfield;
+ }
+</style>
     <div class="row">
         <div class="col-md-12">
             <!-- start: FORM VALIDATION 2 PANEL -->
@@ -93,7 +108,7 @@
                                 <span class="symbol required" aria-required="true"></span>
                             </label>
                             <div class="col-sm-4">
-                                <input type="text" class="form-control" name="surveyer_mobile" value="{{isset($edit)? $edit->surveyer_mobile :''}}">
+                                <input type="number" id="surveyer_mobile" class="form-control" name="surveyer_mobile" value="{{isset($edit)? $edit->surveyer_mobile :''}}">
                             </div>
                         </div>
                         <div class="form-group">
@@ -171,7 +186,7 @@
                                 <span class="symbol required" aria-required="true"></span>
                             </label>
                             <div class="col-sm-4">
-                                <input type="text" class="form-control" name="surveyer_nid" value="{{isset($edit)? $edit->surveyer_nid :''}}">
+                                <input type="number" class="form-control" name="surveyer_nid" value="{{isset($edit)? $edit->surveyer_nid :''}}">
                             </div>
                         </div>
 
@@ -230,6 +245,14 @@
     </div>
 @endsection
 @section('JScript')
+<script>
+    document.getElementById('surveyer_mobile').addEventListener('input', function () {
+      let value = this.value;
+      if (value.length > 11) {
+        this.value = value.slice(0, 11); // Limiting to 3 digits
+      }
+    });
+  </script>
     <script>
         $(function () {
             $('#surveyer').validate({
