@@ -488,6 +488,7 @@ class SurveyAppCommonApiController extends Controller
      *  Survey Campaign Question
      *  @param $campaign_id
      *  @return $list
+     * NB: question_for_option_1 must be filled up.
      */
 
      public function appSurveyCampaignQuestion(Request $request,$campaign_id){
@@ -600,7 +601,7 @@ class SurveyAppCommonApiController extends Controller
                 $app_campaign_cond_question_count = Cache::remember('app_campaign_cond_question_count_' .$campaign_id, 30, function () use ($campaign_id) {
                     
                     $total_question_count = ConditionalQuestionDetails::where('conditional_question_campaign_id',$campaign_id)->count();
-                    return $total_question_count+1;
+                    return $total_question_count + 1;
     
                 });
 
@@ -650,7 +651,7 @@ class SurveyAppCommonApiController extends Controller
                         if(!isset($survey_question_info->id))
                             throw new \Exception('Campaign Question missing');
 
-                        // Update the question_position key
+                        // Update the question_position key 24-11-2024/KF
                         $survey_question_info->question_position = $total_answer_count + 1;
                         
                         $data['question'] = $survey_question_info;
@@ -671,20 +672,15 @@ class SurveyAppCommonApiController extends Controller
                         $data['question'] = $survey_question_info;
                     }
                         
+                    // #Branch Last Question check 26-05-2024
+                    // $last_question_exits = ConditionalQuestionDetails::where('conditional_question_id',$survey_question_info->id)->where('conditional_question_campaign_id',$campaign_id)->first();
 
-                        
+                    // if(!isset($last_question_exits->id)){
+                    //     $data['is_last'] = 1;
+                    // }else{
+                    //     $data['is_last'] = 0;
+                    // }
                     
-
-                    /* Close at 24-11-2024/KF
-                    #Branch Last Question check 26-05-2024
-                    $last_question_exits = ConditionalQuestionDetails::where('conditional_question_id',$survey_question_info->id)->where('conditional_question_campaign_id',$campaign_id)->first();
-
-                    if(!isset($last_question_exits->id)){
-                        $data['is_last'] = 1;
-                    }else{
-                        $data['is_last'] = 0;
-                    }
-                    */
 
                         
 
