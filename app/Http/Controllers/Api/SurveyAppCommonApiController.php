@@ -600,7 +600,7 @@ class SurveyAppCommonApiController extends Controller
                 $app_campaign_cond_question_count = Cache::remember('app_campaign_cond_question_count_' .$campaign_id, 30, function () use ($campaign_id) {
                     
                     $total_question_count = ConditionalQuestionDetails::where('conditional_question_campaign_id',$campaign_id)->count();
-                    return $total_question_count;
+                    return $total_question_count+1;
     
                 });
 
@@ -633,24 +633,49 @@ class SurveyAppCommonApiController extends Controller
 
                     if(empty($colum_option))
                         throw new \Exception('Last question answer missing');
-                    
-                    $next_quition_id = ConditionalQuestionDetails::where('conditional_question_id',$last_question_ans->answer_question_id)->where('conditional_question_campaign_id',$campaign_id)->select($colum_option)->first();
 
+
+                    #Modify 24-11-2024/KF
+                    #FindNextCondtionQuesID
+                    $next_quition_id = ConditionalQuestionDetails::where('conditional_question_id',$last_question_ans->answer_question_id)->where('conditional_question_campaign_id',$campaign_id)->select($colum_option)->first();
                     
-                    if(empty($next_quition_id->$colum_option))
-                        throw new \Exception('Branch question missing');
+                    #LastConditionQuestion
+                    if(empty($next_quition_id->$colum_option)){
+
+                        #NextQuestionFromQuestion
+                        $survey_question_info = Question::where('id', $last_question_ans->answer_question_id)->where('question_campaign_id', $campaign_id)->where('question_status', '1')->first();
+                        $data['is_last'] = 1;
+                    
+                        
+                        if(!isset($survey_question_info->id))
+                            throw new \Exception('Campaign Question missing');
+
+                        // Update the question_position key
+                        $survey_question_info->question_position = $total_answer_count + 1;
+                        
+                        $data['question'] = $survey_question_info;
+
+                    }else{
+
+                        #NextQuestionFromQuestion
+                        $survey_question_info = Question::where('id', $next_quition_id->$colum_option)->where('question_campaign_id', $campaign_id)->where('question_status', '1')->first();
+                        $data['is_last'] = 0;
+                    
+                        
+                        if(!isset($survey_question_info->id))
+                            throw new \Exception('Campaign Question missing');
+
+                        // Update the question_position key 24-11-2024/KF
+                        $survey_question_info->question_position = $total_answer_count + 1;
+                        
+                        $data['question'] = $survey_question_info;
+                    }
+                        
 
                         
-                    #NextQuestion
-                    $survey_question_info = Question::where('id', $next_quition_id->$colum_option)->where('question_campaign_id', $campaign_id)->where('question_status', '1')->first();
-
-                   
                     
-                    if(!isset($survey_question_info->id))
-                        throw new \Exception('Campaign Question missing');
-                    
-                    $data['question'] = $survey_question_info;
 
+                    /* Close at 24-11-2024/KF
                     #Branch Last Question check 26-05-2024
                     $last_question_exits = ConditionalQuestionDetails::where('conditional_question_id',$survey_question_info->id)->where('conditional_question_campaign_id',$campaign_id)->first();
 
@@ -659,6 +684,7 @@ class SurveyAppCommonApiController extends Controller
                     }else{
                         $data['is_last'] = 0;
                     }
+                    */
 
                         
 
@@ -671,12 +697,17 @@ class SurveyAppCommonApiController extends Controller
                     if(!isset($survey_question_info->id))
                         throw new \Exception('Campaign Question missing');
                     
-                    
+                    // Update the question_position key 24-11-2024/KF
+                    $survey_question_info->question_position = $total_answer_count + 1;
+
                     $data['question'] = $survey_question_info;
                     
                 }
                 #Total Question check 26-05-2024
-                $data['total_question'] = $survey_question_info->question_position;
+                //$data['total_question'] = $survey_question_info->question_position;
+
+                #Total Question check 24-11-2024/KF
+                $data['total_question'] = $total_answer_count + 1;
                 
                 
 
