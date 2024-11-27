@@ -22,6 +22,12 @@ use Illuminate\Support\Facades\Route;
 ### App V1
 ##################*/
 
+Route::group(['prefix' => 'app/v1','middleware' => ['api']], function() {
+    #AppTokenReset
+    Route::get('/appTokenReset', array('as'=>'AppTokenReset', 'uses'=>'Api\SurveyAppAuthApiController@appTokenRegenerate'));
+});
+
+
 
 Route::group(['prefix' => 'app/v1','middleware' => ['api','appToken']], function() {
 

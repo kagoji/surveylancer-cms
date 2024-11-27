@@ -1111,4 +1111,32 @@ class SurveyAppAuthApiController extends Controller
      }
 
 
+     /**
+     * appTokenRegenarate
+     * @return \Illuminate\Contracts\View\Factory|\Illuminate\View\View
+     */
+
+     public function appTokenRegenerate(Request $request){
+
+        try{
+            $now = date('Y-m-d H:i:s');
+            $secretKey = Config('app.appToken');
+            $format = \App\System::RandomStringNum(18)."::$secretKey::".date('YmdHis');
+            $encrypToken = \App\System::EncryptData($format);
+            $decrypToken = \App\System::DecryptData($encrypToken);
+
+            $data['appToken'] = $encrypToken;
+
+            return $this->successResponse($data,'App Token has been re-generated successfully',200,$now);
+            
+
+        }catch(\Exception $e){
+            $message = "Message : " . $e->getMessage() . ", File : " . $e->getFile() . ", Line : " . $e->getLine();
+            System::ErrorLogWrite($message);
+            System::APILogWrite($request->all(),$this->errorResponse($message,400,$now));
+            return $this->errorResponse($e->getMessage(),400,$now);
+        }
+     }
+
+
 }
