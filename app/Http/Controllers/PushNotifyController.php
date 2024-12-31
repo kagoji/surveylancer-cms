@@ -411,6 +411,8 @@ class PushNotifyController extends Controller
     {
         $now = date('Y-m-d H:i:s');
 
+        
+
         try{
             $campaign_info = \App\Campaign::where('id',$campaign_id)->first();
 
