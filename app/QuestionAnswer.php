@@ -11,6 +11,7 @@ class QuestionAnswer extends Model
 
     protected $fillable = [
         'answer_campaign_id',
+        'answer_flow_id',
         'answer_surveyer_id',
         'answer_question_id',
         'answer_participate_mobile',
