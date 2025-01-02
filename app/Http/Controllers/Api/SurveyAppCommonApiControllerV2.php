@@ -613,6 +613,10 @@ class SurveyAppCommonApiControllerV2 extends Controller
 
                 #FindNextCondtionQuestionProcess
                 $last_flow_ans = CampaignFlow::find($last_question_ans->answer_flow_id);
+
+                if(!isset($last_flow_ans->id))
+                    throw new \Exception('Last question Flow missing');
+
                 //brach_option_check
                 $jump_question = $last_flow_ans->$colum_option;
 
@@ -776,6 +780,7 @@ class SurveyAppCommonApiControllerV2 extends Controller
                 'is_last' => 'required|in:0,1',
                 'is_new_login' => 'required|in:0,1',
                 'answer_campaign_id' => 'required|numeric',
+                'answer_flow_id' => 'required|numeric',
                 'answer_question_id' => 'required|numeric',
                 'question_type' => 'required|in:single,multi',
                 'question_answer_type' => 'required',
