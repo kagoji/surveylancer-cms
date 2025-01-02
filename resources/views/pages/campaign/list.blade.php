@@ -160,11 +160,13 @@
                                                     <td style="width:14%">
                                                         <div class="btn-group">
                                                             <button type="button" class="btn btn-purple"><i class="fa fa-wrench"></i> Action</button><button data-toggle="dropdown" class="btn btn-purple dropdown-toggle"><span class="caret"></span></button><ul class="dropdown-menu" role="menu">
+                                                                @if($list->campaign_status != 1)
                                                                 <li>
                                                                     <a href="{{url('/campaign/edit/id-'.$list->id)}}">
                                                                         <i class="fa fa-pencil"></i> Edit
                                                                     </a>
                                                                 </li>
+                                                                @endif
 
                                                                 <li>
 
@@ -416,6 +418,7 @@
                                     type: 'GET',
                                     url: site_url+'/campaign-push/'+campaign_id+'/send',
                                 }).done(function(response){
+                                // console.log(response);
                                     bootbox.alert(response,
                                         function(){
                                             location.reload(true);

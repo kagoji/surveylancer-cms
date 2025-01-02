@@ -68,7 +68,7 @@ class CampaignController extends Controller
         $data['all_data'] =  \App\Campaign::orderby('id','desc')->get();
         $data['page_title'] = $this->page_title;
         $data['page_desc'] = $this->page_desc;
-        return view('pages.campaign.list',$data);
+        return view('pages.campaign.list',$data); 
     }
 
     /********************************************
@@ -320,7 +320,7 @@ class CampaignController extends Controller
             'campaign_total_cost' => 'required',
             'campaign_target_user' => 'required',
             'is_login_required' => 'required',
-            'campaign_description' => 'max:191',
+            'campaign_description' => 'max:191', 
             // 'campaign_title' => 'required',
             // 'campaign_cost_for_surveyer' => 'required',
             // 'campaign_zone' => 'required',
