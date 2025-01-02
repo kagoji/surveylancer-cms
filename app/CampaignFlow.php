@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Model;
+namespace App;
 
 use App\System;
 use Illuminate\Support\Facades\Auth;

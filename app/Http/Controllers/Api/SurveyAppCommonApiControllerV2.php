@@ -11,7 +11,7 @@ use App\Surveyer;
 use App\PushNotify;
 use App\Participate;
 use App\QuestionAnswer;
-use App\Model\CampaignFlow;
+use App\CampaignFlow;
 use App\Traits\APIResponse;
 use App\CampaignParticipate;
 use Illuminate\Http\Request;
