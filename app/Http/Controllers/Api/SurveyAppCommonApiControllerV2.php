@@ -587,7 +587,7 @@ class SurveyAppCommonApiControllerV2 extends Controller
             });
 
             $campaign_level = count($app_level_questions);
-
+            $data['total_question'] = $campaign_level;
 
             #CampaignQuestionCheck
             if ($total_answer_count > 0) {
@@ -641,6 +641,10 @@ class SurveyAppCommonApiControllerV2 extends Controller
                     if (!isset($survey_question_info->id))
                         throw new \Exception('Campaign Flow Question missing');
 
+                    #PositionSet
+                    $get_floq_pos = CampaignFlow::find($survey_question_info->flow_id);
+                    $survey_question_info->question_position = $get_floq_pos->conditional_question_level;
+
                     $data['question'] = $survey_question_info;
 
                 } else { //level next question with option
@@ -662,6 +666,10 @@ class SurveyAppCommonApiControllerV2 extends Controller
                     if (!isset($survey_question_info->id))
                         throw new \Exception('Campaign Flow Question missing');
 
+                    #PositionSet
+                    $get_floq_pos = CampaignFlow::find($survey_question_info->flow_id);
+                    $survey_question_info->question_position = $get_floq_pos->conditional_question_level.".".$get_floq_pos->conditional_question_branch;
+
                     $data['question'] = $survey_question_info;
                 }
             } else {
@@ -680,6 +688,10 @@ class SurveyAppCommonApiControllerV2 extends Controller
 
                 if (!isset($survey_question_info->id))
                     throw new \Exception('Campaign Flow Question missing');
+
+                #PositionSet
+                $get_floq_pos = CampaignFlow::find($survey_question_info->flow_id);
+                $survey_question_info->question_position = $get_floq_pos->conditional_question_level;
 
                 $data['question'] = $survey_question_info;
             }
