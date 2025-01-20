@@ -514,7 +514,7 @@ class SurveyAppCommonApiControllerV2 extends Controller
                 throw new \Exception('Invalid Campaign');
 
             #CampaignZoneCheck
-            //if (isset($app_campaign_info->campaign_zone) && !empty($app_campaign_info->campaign_zone)) {
+            if (isset($app_campaign_info->campaign_zone) && !empty($app_campaign_info->campaign_zone)) {
                 if (!empty($request->user->user_mobile)) {
 
                     if (isset($app_campaign_info->campaign_postcode) && !empty($app_campaign_info->campaign_postcode)) {
@@ -537,7 +537,7 @@ class SurveyAppCommonApiControllerV2 extends Controller
                 } else {
                     throw new \Exception('Please login or Registration required to participate this campaign');
                 }
-            //}
+            }
 
             #CampaignTargetCheck
             if (!empty($request->user->user_mobile) && isset($app_campaign_info->id)) {

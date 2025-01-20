@@ -8,8 +8,9 @@ class Campaign extends Model
 {
     
     protected $table='campaign_tbl';
+    protected $guarded = [];
 
-    protected $fillable = [
+    /*protected $fillable = [
         'campaign_name',
         'campaign_name_slug',
         'campaign_category',
@@ -47,6 +48,7 @@ class Campaign extends Model
         'campaign_created_by',
         'campaign_updated_by'
     ];
+    */
 
     /**
      * get all content.
