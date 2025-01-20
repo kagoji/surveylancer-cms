@@ -124,13 +124,14 @@ class SurveyAppParticipateApiController extends Controller
             $now = date('Y-m-d H:i:s');
 
             #START SLIDER
-            $get_top_slider_info = Cache::remember('app_home_top_slider_info', 30, function () {
+            $get_top_slider_info = Cache::remember('app_home_top_slider_info_participate', 30, function () {
 
                 $current_date = date("Y-m-d");
                 $all_content = Campaign::where('campaign_tbl.campaign_status', 1)
-                    ->where('campaign_tbl.campaign_for', '!=', 'surveyer')
+                    ->wherein('campaign_tbl.campaign_for', ['individual','both'])
                     ->where('campaign_tbl.is_kiosk', 0)
                     ->where('campaign_tbl.is_hidden_campaign','!=', 1)
+                    ->whereDate('campaign_tbl.campaign_start_date','<=', $current_date)
                     ->whereDate('campaign_tbl.campaign_end_date','>=', $current_date)
                     ->join('category_tbl', 'campaign_tbl.campaign_category', '=', 'category_tbl.id')
                     // ->select('campaign_tbl.id AS campaign_id', 'campaign_tbl.campaign_category', 'campaign_tbl.campaign_title', 'campaign_tbl.campaign_name', 'campaign_tbl.campaign_image', 'category_tbl.id', 'category_tbl.category_name','campaign_tbl.is_conditional_question')
@@ -153,8 +154,9 @@ class SurveyAppParticipateApiController extends Controller
                     ->Where(function ($query) use ($current_date) {
                         $query->where('campaign_tbl.campaign_status', 1)
                             ->where('campaign_tbl.is_kiosk', 0)
-                            ->where('campaign_tbl.campaign_for','!=', 'surveyer')
+                            ->wherein('campaign_tbl.campaign_for', ['individual','both'])
                             ->where('campaign_tbl.is_hidden_campaign','!=', 1)
+                            ->whereDate('campaign_tbl.campaign_start_date','<=', $current_date)
                             ->whereDate('campaign_tbl.campaign_end_date','>=', $current_date);
                     })
                     ->select(\DB::raw('COUNT(campaign_tbl.id) as total_active_campaign'), 'category_tbl.id as category_id', 'category_tbl.category_name', 'category_tbl.category_image')
