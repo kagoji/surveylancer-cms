@@ -519,20 +519,36 @@ class SurveyAppCommonApiControllerV2 extends Controller
                 if (!empty($request->user->user_mobile)) {
 
                     if (isset($app_campaign_info->campaign_postcode) && !empty($app_campaign_info->campaign_postcode)) {
-                        $campaign_zone_validation = empty($request->user->district) ? null : $request->user->district;
-                        $campaign_postcode_validation = empty($request->user->post_code) ? null : $request->user->post_code;
-
-
+                   
                         $zone_validation = \DB::table('campaign_tbl')
                             ->where('campaign_tbl.id', $campaign_id)
-                            ->where('campaign_tbl.campaign_zone', 'like', "%" . $campaign_zone_validation . "%")
-                            ->where('campaign_tbl.campaign_postcode', 'like', "%" . $campaign_postcode_validation . "%")
+                            ->where(function ($query) use ($request) {
+                                if (!empty($request->user->district)) {
+                                    $query->where('campaign_tbl.campaign_zone', 'like', "%" . $request->user->post_code . "%");
+                                } else {
+                                    $query->where('campaign_tbl.campaign_zone', 'like',null); // Always false condition
+                                }
+                            })
+                            ->where(function ($query) use ($request) {
+                                if (!empty($request->user->post_code)) {
+                                    $query->where('campaign_tbl.campaign_postcode', 'like', "%" . $request->user->post_code . "%");
+                                } else {
+                                    $query->where('campaign_tbl.campaign_postcode', 'like',null); // Always false condition
+                                }
+                            })
                             ->first();
+
                     } else {
-                        $campaign_zone_validation = empty($request->user->district) ? null : $request->user->district;
+                        
                         $zone_validation = \DB::table('campaign_tbl')
                             ->where('campaign_tbl.id', $campaign_id)
-                            ->where('campaign_tbl.campaign_zone', 'like', "%" . $campaign_zone_validation . "%")
+                            ->where(function ($query) use ($request) {
+                                if (!empty($request->user->district)) {
+                                    $query->where('campaign_tbl.campaign_zone', 'like', "%" . $request->user->post_code . "%");
+                                } else {
+                                    $query->where('campaign_tbl.campaign_zone', 'like',null); // Always false condition
+                                }
+                            })
                             ->first();
                     }
 
