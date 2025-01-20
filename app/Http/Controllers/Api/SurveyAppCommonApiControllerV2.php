@@ -524,16 +524,16 @@ class SurveyAppCommonApiControllerV2 extends Controller
                             ->where('campaign_tbl.id', $campaign_id)
                             ->where(function ($query) use ($request) {
                                 if (!empty($request->user->district)) {
-                                    $query->where('campaign_tbl.campaign_zone', 'like', "%" . $request->user->post_code . "%");
+                                    $query->where('campaign_tbl.campaign_zone', 'like', "%" . $request->user->district . "%");
                                 } else {
-                                    $query->where('campaign_tbl.campaign_zone', 'like',null); // Always false condition
+                                    $query->whereRaw('1 = 0'); // Always false condition
                                 }
                             })
                             ->where(function ($query) use ($request) {
                                 if (!empty($request->user->post_code)) {
                                     $query->where('campaign_tbl.campaign_postcode', 'like', "%" . $request->user->post_code . "%");
                                 } else {
-                                    $query->where('campaign_tbl.campaign_postcode', 'like',null); // Always false condition
+                                    $query->whereRaw('1 = 0'); // Always false condition
                                 }
                             })
                             ->first();
@@ -544,9 +544,9 @@ class SurveyAppCommonApiControllerV2 extends Controller
                             ->where('campaign_tbl.id', $campaign_id)
                             ->where(function ($query) use ($request) {
                                 if (!empty($request->user->district)) {
-                                    $query->where('campaign_tbl.campaign_zone', 'like', "%" . $request->user->post_code . "%");
+                                    $query->where('campaign_tbl.campaign_zone', 'like', "%" . $request->user->district . "%");
                                 } else {
-                                    $query->where('campaign_tbl.campaign_zone', 'like',null); // Always false condition
+                                    $query->whereRaw('1 = 0'); // Always false condition
                                 }
                             })
                             ->first();
