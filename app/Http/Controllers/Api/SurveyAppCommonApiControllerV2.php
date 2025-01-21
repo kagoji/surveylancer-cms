@@ -516,50 +516,53 @@ class SurveyAppCommonApiControllerV2 extends Controller
                 throw new \Exception('Invalid Campaign');
 
             #CampaignZoneCheck
-            if (isset($app_campaign_info->campaign_zone) && !empty($app_campaign_info->campaign_zone)) {
-                if (!empty($request->user->user_mobile)) {
-
-                    if (isset($app_campaign_info->campaign_postcode) && !empty($app_campaign_info->campaign_postcode)) {
-                   
-                        $zone_validation = \DB::table('campaign_tbl')
-                            ->where('campaign_tbl.id', $campaign_id)
-                            ->where(function ($query) use ($request) {
-                                if (!empty($request->user->district)) {
-                                    $query->where('campaign_tbl.campaign_zone', 'like', "%" . $request->user->district . "%");
-                                } else {
-                                    $query->whereRaw('1 = 0'); // Always false condition
-                                }
-                            })
-                            ->where(function ($query) use ($request) {
-                                if (!empty($request->user->post_code)) {
-                                    $query->where('campaign_tbl.campaign_postcode', 'like', "%" . $request->user->post_code . "%");
-                                } else {
-                                    $query->whereRaw('1 = 0'); // Always false condition
-                                }
-                            })
-                            ->first();
-
+            if($app_campaign_info->is_login_required==1){
+                if (isset($app_campaign_info->campaign_zone) && !empty($app_campaign_info->campaign_zone)) {
+                    if (!empty($request->user->user_mobile)) {
+    
+                        if (isset($app_campaign_info->campaign_postcode) && !empty($app_campaign_info->campaign_postcode)) {
+                       
+                            $zone_validation = \DB::table('campaign_tbl')
+                                ->where('campaign_tbl.id', $campaign_id)
+                                ->where(function ($query) use ($request) {
+                                    if (!empty($request->user->district)) {
+                                        $query->where('campaign_tbl.campaign_zone', 'like', "%" . $request->user->district . "%");
+                                    } else {
+                                        $query->whereRaw('1 = 0'); // Always false condition
+                                    }
+                                })
+                                ->where(function ($query) use ($request) {
+                                    if (!empty($request->user->post_code)) {
+                                        $query->where('campaign_tbl.campaign_postcode', 'like', "%" . $request->user->post_code . "%");
+                                    } else {
+                                        $query->whereRaw('1 = 0'); // Always false condition
+                                    }
+                                })
+                                ->first();
+    
+                        } else {
+                            
+                            $zone_validation = \DB::table('campaign_tbl')
+                                ->where('campaign_tbl.id', $campaign_id)
+                                ->where(function ($query) use ($request) {
+                                    if (!empty($request->user->district)) {
+                                        $query->where('campaign_tbl.campaign_zone', 'like', "%" . $request->user->district . "%");
+                                    } else {
+                                        $query->whereRaw('1 = 0'); // Always false condition
+                                    }
+                                })
+                                ->first();
+                        }
+    
+                        if (!isset($zone_validation->id)) {
+                            throw new \Exception('Your zone is not eligible for this Campaign ');
+                        }
                     } else {
-                        
-                        $zone_validation = \DB::table('campaign_tbl')
-                            ->where('campaign_tbl.id', $campaign_id)
-                            ->where(function ($query) use ($request) {
-                                if (!empty($request->user->district)) {
-                                    $query->where('campaign_tbl.campaign_zone', 'like', "%" . $request->user->district . "%");
-                                } else {
-                                    $query->whereRaw('1 = 0'); // Always false condition
-                                }
-                            })
-                            ->first();
+                        throw new \Exception('Please login or Registration required to participate this campaign');
                     }
-
-                    if (!isset($zone_validation->id)) {
-                        throw new \Exception('Your zone is not eligible for this Campaign ');
-                    }
-                } else {
-                    throw new \Exception('Please login or Registration required to participate this campaign');
-                }
+                } 
             }
+            
 
             #CampaignTargetCheck
             if (!empty($request->user->user_mobile) && isset($app_campaign_info->id)) {
