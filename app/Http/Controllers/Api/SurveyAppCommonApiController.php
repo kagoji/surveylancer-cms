@@ -1146,7 +1146,7 @@ class SurveyAppCommonApiController extends Controller
             }else{
                 $message= 'No Notification Found';
                 System::APILogWrite($request->all(),$this->errorResponse($message,400,$now));
-                return $this->successResponse([],'No Notification Found',200,$now);
+                return $this->successResponse($data['list']=[],'No Notification Found',200,$now);
             }        
             
 
