@@ -67,7 +67,7 @@ Route::group(['prefix' => 'app/v1','middleware' => ['api','appToken']], function
         Route::post('/profile-image/upload', array('as'=>'Profile Image Upload', 'uses'=>'Api\SurveyAppCommonApiController@appUserProfileImageUpload'));
 
         #categorySurveyList
-        Route::get('/category/survey-{category_id}/list', array('as'=>'Category Survey List', 'uses'=>'Api\SurveyAppCommonApiController@appParticipateCategorySurveyList'));
+        Route::get('/category/survey-{category_id}/list', array('as'=>'Category Survey List', 'uses'=>'Api\SurveyAppCommonApiControllerV2@appParticipateCategorySurveyList'));
 
         #HistoryList
         Route::get('/history/list', array('as'=>'Survey Participate History List', 'uses'=>'Api\SurveyAppCommonApiController@appUserParticipateHistoryList'));
