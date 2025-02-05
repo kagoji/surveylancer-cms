@@ -55,30 +55,32 @@ class SurveyAppCommonApiControllerV2 extends Controller
 
 
             #CampaignList
-            $survey_category_campaign = Cache::remember('app_survey_category_list_' . $category_id, 30, function () use ($category_id) {
+            $survey_category_campaign = Cache::remember('app_survey_category_list_' . $category_id, 30, function () use ($category_id,$request) {
                 $current_date = date("Y-m-d");
                 $campaign_list = Category::where('category_tbl.id', $category_id)
                     ->leftJoin('campaign_tbl', 'campaign_tbl.campaign_category', '=', 'category_tbl.id')
                   
-                    ->Where(function ($query) use ($current_date) {
+                    ->Where(function ($query) use ($current_date,$request) {
                         $query->where('campaign_tbl.campaign_status', 1)
                             ->where('campaign_tbl.is_kiosk', 0)
                             ->where('campaign_tbl.is_hidden_campaign', '!=', 1)
                             ->whereDate('campaign_tbl.campaign_start_date','<=', $current_date)
                             ->whereDate('campaign_tbl.campaign_end_date','>=', $current_date);
 
-                            if (\Auth::check()) {
-                                $userRole = \Auth::user()->user_role;
+                            if (!empty($request->user->user_role)) {
+                                $userRole = $request->user->user_role;
                                 $roleCampaigns = match ($userRole) {
-                                    'surveyer' => ['surveyer', 'both'],
-                                    'participate' => ['individual', 'both'],
-                                    default => [],
+                                    'surveyer' => ['surveyer', 'both'], 
+                                    'participate' => ['individual', 'both']
+                                 
                                 };
                     
                                 if (!empty($roleCampaigns)) {
                                     $query->whereIn('campaign_tbl.campaign_for', $roleCampaigns);
-                                }
-                            }
+                                }else $query->whereIn('campaign_tbl.campaign_for', ['individual', 'both']);
+
+                                
+                            }else $query->whereIn('campaign_tbl.campaign_for', ['individual', 'both']);
                     })
                     // ->select('campaign_tbl.id AS campaign_id', 'campaign_tbl.campaign_category', 'campaign_tbl.campaign_title', 'campaign_tbl.campaign_name', 'campaign_tbl.campaign_requester_name', 'campaign_tbl.campaign_start_date', 'campaign_tbl.campaign_end_date', 'campaign_tbl.campaign_image', 'campaign_tbl.campaign_description', 'campaign_tbl.campaign_target_user', 'campaign_tbl.campaign_for', 'campaign_tbl.campaign_status', 'campaign_tbl.is_disclose', 'category_tbl.category_name', 'category_tbl.id AS category_id','campaign_tbl.is_conditional_question')
                     #login required condition add
