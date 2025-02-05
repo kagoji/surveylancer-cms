@@ -64,30 +64,30 @@ Route::group(['prefix' => 'app/v1','middleware' => ['api','appToken']], function
         Route::get('/user/logout', array('as'=>'Logout', 'uses'=>'Api\SurveyAppAuthApiController@appUserProfileLogout'));
 
         #Profile
-        Route::post('/profile-image/upload', array('as'=>'Profile Image Upload', 'uses'=>'Api\SurveyAppCommonApiController@appUserProfileImageUpload'));
+        Route::post('/profile-image/upload', array('as'=>'Profile Image Upload', 'uses'=>'Api\SurveyAppCommonApiControllerV2@appUserProfileImageUpload'));
 
         #categorySurveyList
         Route::get('/category/survey-{category_id}/list', array('as'=>'Category Survey List', 'uses'=>'Api\SurveyAppCommonApiControllerV2@appParticipateCategorySurveyList'));
 
         #HistoryList
-        Route::get('/history/list', array('as'=>'Survey Participate History List', 'uses'=>'Api\SurveyAppCommonApiController@appUserParticipateHistoryList'));
+        Route::get('/history/list', array('as'=>'Survey Participate History List', 'uses'=>'Api\SurveyAppCommonApiControllerV2@appUserParticipateHistoryList'));
 
         #HistoryList
-        Route::get('/history/details/{campaign_id}', array('as'=>'Survey Participate History Details', 'uses'=>'Api\SurveyAppCommonApiController@appUserParticipateHistoryDetails'));
+        Route::get('/history/details/{campaign_id}', array('as'=>'Survey Participate History Details', 'uses'=>'Api\SurveyAppCommonApiControllerV2@appUserParticipateHistoryDetails'));
 
         #RewardList
-        Route::get('/reward/list', array('as'=>'Survey Reward List', 'uses'=>'Api\SurveyAppCommonApiController@appUserRewardList'));
+        Route::get('/reward/list', array('as'=>'Survey Reward List', 'uses'=>'Api\SurveyAppCommonApiControllerV2@appUserRewardList'));
 
         #RewardHistoryList
-        Route::get('/reward-claim/history/list', array('as'=>'Survey Reward List', 'uses'=>'Api\SurveyAppCommonApiController@appUserRewardClaimHistory'));
+        Route::get('/reward-claim/history/list', array('as'=>'Survey Reward List', 'uses'=>'Api\SurveyAppCommonApiControllerV2@appUserRewardClaimHistory'));
 
         #RewardClaim
-        Route::post('/reward-claim/{gift_id}', array('as'=>'Survey Reward Claim', 'uses'=>'Api\SurveyAppCommonApiController@appUserRewardClaimRequestSubmit'));
+        Route::post('/reward-claim/{gift_id}', array('as'=>'Survey Reward Claim', 'uses'=>'Api\SurveyAppCommonApiControllerV2@appUserRewardClaimRequestSubmit'));
         
         #GetSurveyCampaignQuestion
         //Route::get('/survey/campaign-{campaign_id}/question', array('as'=>'Survey Campaign Question', 'uses'=>'Api\SurveyAppCommonApiController@appSurveyCampaignQuestion'));
         //Route::post('/survey/campaign-{campaign_id}/question/answer', array('as'=>'Survey Campaign Question Answer', 'uses'=>'Api\SurveyAppCommonApiController@appSurveyCampaignQuestionAnswerSubmit'));
-        Route::post('/survey/audio/question', array('as'=>'Survey Campaign Audio Question', 'uses'=>'Api\SurveyAppCommonApiController@appSurveyCampaignAudioQuestionAnswerSubmit'));
+        Route::post('/survey/audio/question', array('as'=>'Survey Campaign Audio Question', 'uses'=>'Api\SurveyAppCommonApiControllerV2@appSurveyCampaignAudioQuestionAnswerSubmit'));
 
         #v2
         Route::get('/survey/campaign-{campaign_id}/question', array('as'=>'Survey Campaign Question', 'uses'=>'Api\SurveyAppCommonApiControllerV2@appSurveyCampaignQuestion'));
@@ -95,7 +95,7 @@ Route::group(['prefix' => 'app/v1','middleware' => ['api','appToken']], function
 
 
         #NotificationList
-        Route::get('/notificatio/list', array('as'=>'Notification List', 'uses'=>'Api\SurveyAppCommonApiController@appUserNotificationList'));
+        Route::get('/notificatio/list', array('as'=>'Notification List', 'uses'=>'Api\SurveyAppCommonApiControllerV2@appUserNotificationList'));
 
 
       /*##########################
