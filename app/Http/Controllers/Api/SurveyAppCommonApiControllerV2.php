@@ -69,7 +69,19 @@ class SurveyAppCommonApiControllerV2 extends Controller
                         $query->where('campaign_tbl.campaign_status', 1)
                             ->where('campaign_tbl.is_kiosk', 0)
                             ->where('campaign_tbl.is_hidden_campaign', '!=', 1)
-                            ->whereDate('campaign_tbl.campaign_end_date', '>=', $current_date);
+                            ->whereDate('campaign_tbl.campaign_start_date','<=', $current_date)
+                            ->whereDate('campaign_tbl.campaign_end_date','>=', $current_date);
+
+                            if (\Auth::check()){
+                                if ( \Auth::user()->user_role == 'surveyer'){
+                                    $query->wherein('campaign_tbl.campaign_for', ['surveyer','both']);
+                                }
+                            }
+                            if (\Auth::check()){
+                                if ( \Auth::user()->user_role == 'participate'){
+                                    $query->wherein('campaign_tbl.campaign_for', ['individual','both']);
+                                }
+                            }
                     })
                     // ->select('campaign_tbl.id AS campaign_id', 'campaign_tbl.campaign_category', 'campaign_tbl.campaign_title', 'campaign_tbl.campaign_name', 'campaign_tbl.campaign_requester_name', 'campaign_tbl.campaign_start_date', 'campaign_tbl.campaign_end_date', 'campaign_tbl.campaign_image', 'campaign_tbl.campaign_description', 'campaign_tbl.campaign_target_user', 'campaign_tbl.campaign_for', 'campaign_tbl.campaign_status', 'campaign_tbl.is_disclose', 'category_tbl.category_name', 'category_tbl.id AS category_id','campaign_tbl.is_conditional_question')
                     #login required condition add
