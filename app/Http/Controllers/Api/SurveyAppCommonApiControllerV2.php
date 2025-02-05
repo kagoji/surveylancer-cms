@@ -67,20 +67,13 @@ class SurveyAppCommonApiControllerV2 extends Controller
                             ->whereDate('campaign_tbl.campaign_start_date','<=', $current_date)
                             ->whereDate('campaign_tbl.campaign_end_date','>=', $current_date);
 
-                            if (!empty($request->user->user_role)) {
-                                $userRole = $request->user->user_role;
-                                $roleCampaigns = match ($userRole) {
-                                    'surveyer' => ['surveyer', 'both'], 
-                                    'participate' => ['individual', 'both']
-                                 
-                                };
-                    
-                                if (!empty($roleCampaigns)) {
-                                    $query->whereIn('campaign_tbl.campaign_for', $roleCampaigns);
-                                }else $query->whereIn('campaign_tbl.campaign_for', ['individual', 'both']);
-
-                                
+                            #role check
+                            if (!empty($request->user->user_role)){
+                                if ( $request->user->user_role == 'surveyer'){
+                                    $query->wherein('campaign_tbl.campaign_for', ['surveyer','both']);
+                                }else $query->wherein('campaign_tbl.campaign_for', ['individual','both']);
                             }else $query->whereIn('campaign_tbl.campaign_for', ['individual', 'both']);
+                            
                     })
                     // ->select('campaign_tbl.id AS campaign_id', 'campaign_tbl.campaign_category', 'campaign_tbl.campaign_title', 'campaign_tbl.campaign_name', 'campaign_tbl.campaign_requester_name', 'campaign_tbl.campaign_start_date', 'campaign_tbl.campaign_end_date', 'campaign_tbl.campaign_image', 'campaign_tbl.campaign_description', 'campaign_tbl.campaign_target_user', 'campaign_tbl.campaign_for', 'campaign_tbl.campaign_status', 'campaign_tbl.is_disclose', 'category_tbl.category_name', 'category_tbl.id AS category_id','campaign_tbl.is_conditional_question')
                     #login required condition add
