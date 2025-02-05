@@ -59,12 +59,7 @@ class SurveyAppCommonApiControllerV2 extends Controller
                 $current_date = date("Y-m-d");
                 $campaign_list = Category::where('category_tbl.id', $category_id)
                     ->leftJoin('campaign_tbl', 'campaign_tbl.campaign_category', '=', 'category_tbl.id')
-                    /*->Where(function ($query) {
-                    $query->where('campaign_tbl.campaign_status', 1)
-                        ->where('campaign_tbl.campaign_for', '!=', 'surveyer')
-                        ->where('campaign_tbl.is_kiosk', '!=', '1')
-                        ->where('campaign_tbl.is_hidden_campaign','!=', 1);
-                })*/
+                  
                     ->Where(function ($query) use ($current_date) {
                         $query->where('campaign_tbl.campaign_status', 1)
                             ->where('campaign_tbl.is_kiosk', 0)
@@ -72,14 +67,16 @@ class SurveyAppCommonApiControllerV2 extends Controller
                             ->whereDate('campaign_tbl.campaign_start_date','<=', $current_date)
                             ->whereDate('campaign_tbl.campaign_end_date','>=', $current_date);
 
-                            if (\Auth::check()){
-                                if ( \Auth::user()->user_role == 'surveyer'){
-                                    $query->wherein('campaign_tbl.campaign_for', ['surveyer','both']);
-                                }
-                            }
-                            if (\Auth::check()){
-                                if ( \Auth::user()->user_role == 'participate'){
-                                    $query->wherein('campaign_tbl.campaign_for', ['individual','both']);
+                            if (\Auth::check()) {
+                                $userRole = \Auth::user()->user_role;
+                                $roleCampaigns = match ($userRole) {
+                                    'surveyer' => ['surveyer', 'both'],
+                                    'participate' => ['individual', 'both'],
+                                    default => [],
+                                };
+                    
+                                if (!empty($roleCampaigns)) {
+                                    $query->whereIn('campaign_tbl.campaign_for', $roleCampaigns);
                                 }
                             }
                     })
