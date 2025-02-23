@@ -628,26 +628,32 @@ class SurveyAppCommonApiControllerV2 extends Controller
                     $last_question_ans = QuestionAnswer::where('answer_campaign_id', $campaign_id)->where('answer_participate_anonymous', $request->user->device_id)->orderby('id', 'desc')->first();
                 }
 
-                $colum_option = '';
-                for ($i = 1; $i <= 11; $i++) {
-                    $options = 'question_answer_option_' . $i;
-                    if (isset($last_question_ans->$options) && !empty($last_question_ans->$options)) {
-                        $colum_option = 'question_for_option_' . $i;
-                        $colum_number = $i;
+                
+                 #FindNextCondtionQuestionProcess
+                 $last_flow_ans = CampaignFlow::find($last_question_ans->answer_flow_id);
+
+                 if(!isset($last_flow_ans->id))
+                     throw new \Exception('Last question Flow missing');
+
+                //ForText QuestionAnswer
+                if(isset($last_flow_ans->question_for_option_text)&&($last_flow_ans->question_for_option_text==1)){
+                    $jump_question = -1;
+                }else{
+                    $colum_option = '';
+                    for ($i = 1; $i <= 11; $i++) {
+                        $options = 'question_answer_option_' . $i;
+                        if (isset($last_question_ans->$options) && !empty($last_question_ans->$options)) {
+                            $colum_option = 'question_for_option_' . $i;
+                            $colum_number = $i;
+                        }
                     }
+
+                    if (empty($colum_option))
+                        throw new \Exception('Last question answer missing');
+
+                    //brach_option_check
+                    $jump_question = $last_flow_ans->$colum_option;
                 }
-
-                if (empty($colum_option))
-                    throw new \Exception('Last question answer missing');
-
-                #FindNextCondtionQuestionProcess
-                $last_flow_ans = CampaignFlow::find($last_question_ans->answer_flow_id);
-
-                if(!isset($last_flow_ans->id))
-                    throw new \Exception('Last question Flow missing');
-
-                //brach_option_check
-                $jump_question = $last_flow_ans->$colum_option;
 
                 if ($jump_question == -1) { //no jump & goto next level
 
